@@ -250,6 +250,8 @@ describe('LandingPage Public Marketing Website', () => {
     const collectFeeBtn = screen.getByRole('button', { name: 'Collect Fee' });
     fireEvent.click(collectFeeBtn);
     expect(collectFeeBtn).toHaveAttribute('aria-pressed', 'true');
+    const feePassBeat = screen.getByRole('button', { name: /Fee pass/i });
+    fireEvent.click(feePassBeat);
     expect(screen.getByText('Invoice marked settled')).toBeInTheDocument();
   });
 });

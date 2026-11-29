@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+  <defs>
+    <radialGradient id="bgGrad" cx="45%" cy="35%" r="70%">
+      <stop offset="0%" stop-color="#1c5a3b"/>
+      <stop offset="100%" stop-color="#113824"/>
+    </radialGradient>
+  </defs>
+  <rect width="240" height="240" fill="url(#bgGrad)"/>
+  <!-- Shoulders & Shirt -->
+  <path d="M44 240 C48 184, 80 166, 120 166 C160 166, 192 184, 196 240 Z" fill="#e8e2d0"/>
+  <path d="M98 166 L120 198 L142 166 Z" fill="#f5f1e4"/>
+  <!-- Backpack Straps -->
+  <path d="M68 178 C74 198, 78 220, 78 240 L94 240 C94 216, 90 192, 82 172 Z" fill="#b4532a"/>
+  <path d="M172 178 C166 198, 162 220, 162 240 L146 240 C146 216, 150 192, 158 172 Z" fill="#b4532a"/>
+  <!-- Neck -->
+  <rect x="104" y="138" width="32" height="34" rx="14" fill="#c98863"/>
+  <path d="M104 146 C112 156, 128 156, 136 146 L136 138 L104 138 Z" fill="#b57450" opacity="0.5"/>
+  <!-- Ears -->
+  <ellipse cx="77" cy="108" rx="7" ry="11" fill="#c98863"/>
+  <ellipse cx="163" cy="108" rx="7" ry="11" fill="#c98863"/>
+  <!-- Head -->
+  <path d="M80 96 C80 62, 160 62, 160 96 C160 132, 144 150, 120 150 C96 150, 80 132, 80 96 Z" fill="#d99a74"/>
+  <!-- Hair -->
+  <path d="M76 96 C74 64, 96 44, 124 46 C152 48, 166 66, 163 96 C160 76, 146 66, 120 68 C98 69, 86 78, 76 96 Z" fill="#231f20"/>
+  <path d="M94 56 C112 48, 136 52, 148 64 C132 60, 110 60, 94 56 Z" fill="#352f31"/>
+  <!-- Eyebrows & Eyes -->
+  <path d="M94 94 Q102 90 110 94" fill="none" stroke="#231f20" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="M130 94 Q138 90 146 94" fill="none" stroke="#231f20" stroke-width="3.2" stroke-linecap="round"/>
+  <circle cx="102" cy="104" r="3.6" fill="#231f20"/>
+  <circle cx="138" cy="104" r="3.6" fill="#231f20"/>
+  <!-- Nose & Warm Smile -->
+  <path d="M120 104 L117 118 L123 119" fill="none" stroke="#b57450" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M107 128 Q120 138 133 128" fill="none" stroke="#8c4a32" stroke-width="3" stroke-linecap="round"/>
+  <!-- Notebook -->
+  <rect x="132" y="188" width="54" height="52" rx="5" fill="#f2d06b" transform="rotate(-6 159 214)"/>
+  <line x1="142" y1="202" x2="174" y2="198" stroke="#14442c" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="143" y1="214" x2="170" y2="211" stroke="#14442c" stroke-width="2.5" stroke-linecap="round"/>
+</svg>
