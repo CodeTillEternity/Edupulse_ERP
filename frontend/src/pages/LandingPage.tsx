@@ -274,6 +274,9 @@ export default function LandingPage() {
           <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 xl:gap-16 items-center">
             {/* Left: Commanding Editorial Hero Copy */}
             <div className="lg:col-span-5 min-w-0">
+              <p className="font-chalk text-2xl sm:text-[26px] text-amber-400 mb-3 -rotate-1 inline-block">
+                Institutional Campus ERP
+              </p>
               <h1 className="text-4xl sm:text-5xl sm:leading-[1.16] lg:text-[56px] lg:leading-[1.15] xl:text-[64px] xl:leading-[1.15] font-medium tracking-[-0.035em] text-white">
                 Run your institution with{' '}
                 <span className="relative inline-block px-2.5 mx-0.5">
@@ -371,7 +374,7 @@ export default function LandingPage() {
             <h2 className="text-sm font-medium uppercase tracking-wider text-zinc-400">
               Built for every type of campus
             </h2>
-            <span className="text-xs text-zinc-500">
+            <span className="font-chalk text-lg text-amber-400">
               Configurable academic years, terms, fee heads &amp; role permissions
             </span>
           </div>

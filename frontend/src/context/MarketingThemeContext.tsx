@@ -1,6 +1,6 @@
 import { createContext, useContext } from 'react';
 
-export type MarketingTheme = 'dark' | 'light';
+export type MarketingTheme = 'chalkboard' | 'light' | 'dark';
 
 interface MarketingThemeContextValue {
   theme: MarketingTheme;
@@ -8,7 +8,7 @@ interface MarketingThemeContextValue {
 }
 
 export const MarketingThemeContext = createContext<MarketingThemeContextValue>({
-  theme: 'dark',
+  theme: 'chalkboard',
   toggleTheme: () => {},
 });
 

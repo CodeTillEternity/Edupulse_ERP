@@ -576,12 +576,15 @@ function RazorpayPaymentsStage({ prefersReducedMotion }: { prefersReducedMotion:
         <div className="grid lg:grid-cols-12 gap-10 lg:gap-16 items-center">
           {/* Left Authentic White Razorpay Checkout + Ledger Flow */}
           <div className="lg:col-span-7 order-2 lg:order-1 min-w-0">
-            <div className="marketing-keep-dark rounded-xl border border-zinc-800 bg-zinc-950 p-4 sm:p-6 shadow-2xl">
+            <div className="rounded-xl border border-slate-200 bg-[#F1F5F9] p-4 sm:p-6 shadow-2xl">
               <div className="grid sm:grid-cols-12 gap-5 items-center">
                 {/* Authentic Light-Mode Razorpay Standard Checkout Modal */}
                 <div className="sm:col-span-7 rounded-xl overflow-hidden bg-white text-slate-900 shadow-xl border border-slate-200">
                   {/* Iconic Razorpay Deep Navy Header */}
-                  <div className="px-4 py-3.5 bg-[#072654] text-white flex items-center justify-between">
+                  <div
+                    style={{ color: '#FFFFFF' }}
+                    className="px-4 py-3.5 bg-[#072654] flex items-center justify-between"
+                  >
                     <div className="flex items-center gap-2.5">
                       <div className="w-9 h-9 rounded-lg bg-white flex items-center justify-center shrink-0">
                         <RazorpayLogo className="w-5 h-5" />
@@ -685,7 +688,10 @@ function RazorpayPaymentsStage({ prefersReducedMotion }: { prefersReducedMotion:
                     <span className="text-[11px] text-slate-400 font-medium">
                       Secured by Razorpay
                     </span>
-                    <span className="px-3.5 py-1.5 rounded bg-[#2B84EA] text-white text-xs font-semibold">
+                    <span
+                      style={{ color: '#FFFFFF' }}
+                      className="px-3.5 py-1.5 rounded bg-[#2B84EA] text-xs font-semibold"
+                    >
                       Pay Now
                     </span>
                   </div>
@@ -693,7 +699,7 @@ function RazorpayPaymentsStage({ prefersReducedMotion }: { prefersReducedMotion:
 
                 {/* EduPulse Ledger */}
                 <div className="sm:col-span-5 space-y-2.5">
-                  <p className="text-xs font-mono uppercase tracking-wider text-zinc-500 mb-2">
+                  <p className="text-xs font-mono uppercase tracking-wider text-slate-500 mb-2">
                     Institutional Fee Ledger
                   </p>
                   {['Tuition Fee', 'Hostel & Mess', 'Exam Registration'].map((head, idx) => {
@@ -701,12 +707,12 @@ function RazorpayPaymentsStage({ prefersReducedMotion }: { prefersReducedMotion:
                     return (
                       <div
                         key={head}
-                        className="flex items-center justify-between px-4 py-3 rounded-lg border border-zinc-800 bg-[#09090B]"
+                        className="flex items-center justify-between px-4 py-3 rounded-lg border border-slate-200 bg-white shadow-sm"
                       >
-                        <span className="text-sm text-zinc-200">{head}</span>
+                        <span className="text-sm font-medium text-slate-800">{head}</span>
                         <span
-                          className={`inline-flex items-center gap-1.5 text-xs font-medium ${
-                            settled ? 'text-emerald-400' : 'text-sky-400'
+                          className={`inline-flex items-center gap-1.5 text-xs font-semibold ${
+                            settled ? 'text-emerald-600' : 'text-blue-600'
                           }`}
                         >
                           <Check className="w-3.5 h-3.5" />
