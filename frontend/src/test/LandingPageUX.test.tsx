@@ -160,8 +160,9 @@ describe('LandingPage Public Marketing Website', () => {
       </BrowserRouter>
     );
 
+    expect(screen.getByText('Built for every type of campus')).toBeInTheDocument();
     expect(screen.getByText('Built for institutional trust')).toBeInTheDocument();
-    expect(screen.getByText('Tenant isolation')).toBeInTheDocument();
+    expect(screen.getByText('Private campus data')).toBeInTheDocument();
     expect(screen.getByText('Built for India')).toBeInTheDocument();
   });
 
@@ -223,18 +224,20 @@ describe('LandingPage Public Marketing Website', () => {
     expect(jitsiBtn).toHaveAttribute('aria-pressed', 'true');
   });
 
-  it('toggles light theme and switches WhatsApp preview to dark mode in light theme', () => {
+  it('defaults to light theme and toggles to dark theme', () => {
     render(
       <BrowserRouter>
         <LandingPage />
       </BrowserRouter>
     );
 
-    const toggleBtns = screen.getAllByRole('button', { name: /Switch to light theme/i });
-    fireEvent.click(toggleBtns[0]);
-
     const root = document.querySelector('.marketing');
     expect(root).toHaveAttribute('data-marketing-theme', 'light');
+
+    const toggleBtns = screen.getAllByRole('button', { name: /Switch to dark theme/i });
+    fireEvent.click(toggleBtns[0]);
+
+    expect(root).toHaveAttribute('data-marketing-theme', 'dark');
   });
 
   it('renders interactive EduPulse Effect connected workflow demo', () => {

@@ -7,7 +7,6 @@ import {
   ChevronRight,
   FileText,
   FolderOpen,
-  Code2,
   CreditCard,
   Smartphone,
   Building2,
@@ -357,10 +356,10 @@ function NotionNotesStage({ prefersReducedMotion }: { prefersReducedMotion: bool
   const [selectedPage, setSelectedPage] = useState(0);
 
   const sidebarPages = [
-    'CS-301 · Algorithms',
-    'Graph Traversal',
-    'Dynamic Programming',
-    'Lab Submissions',
+    'Term II · Lesson Plan',
+    'Unit 04 · Syllabus',
+    'Practicals & Labs',
+    'Exam Blueprint',
   ];
 
   return (
@@ -380,16 +379,16 @@ function NotionNotesStage({ prefersReducedMotion }: { prefersReducedMotion: bool
               Every lecture turns into structured Notion notes.
             </h2>
             <p className="text-base sm:text-lg text-zinc-400 leading-relaxed mb-7">
-              Sync course syllabi, live whiteboard notes, code snippets, and reading
+              Sync course syllabi, lesson plans, reading lists, and practical
               checklists straight to Notion workspaces — organized automatically by
-              department and subject.
+              department and class.
             </p>
 
             <ul className="space-y-3 border-t border-zinc-800 pt-6">
               {[
-                'Collaborative lecture notes updated live during class',
-                'Rich code blocks, equations, and structured study guides',
-                'Automatic access control synced with course enrollment',
+                'Collaborative lesson plans and lecture notes updated live',
+                'Structured unit schedules, reading guides, and exam blueprints',
+                'Automatic access control synced with class and batch enrollment',
               ].map((bullet) => (
                 <li key={bullet} className="flex items-start gap-2.5 text-sm sm:text-base text-zinc-300">
                   <Check className="w-4 h-4 text-zinc-400 shrink-0 mt-1" />
@@ -429,7 +428,7 @@ function NotionNotesStage({ prefersReducedMotion }: { prefersReducedMotion: bool
 
                     <div className="flex items-center gap-2 px-2 py-1.5 text-[11px] font-medium uppercase tracking-wider text-zinc-500">
                       <FolderOpen className="w-3.5 h-3.5" />
-                      <span>Course Spaces</span>
+                      <span>Academic Spaces</span>
                     </div>
                     {sidebarPages.map((page, idx) => (
                       <button
@@ -471,62 +470,51 @@ function NotionNotesStage({ prefersReducedMotion }: { prefersReducedMotion: bool
                     {/* Page Properties Table */}
                     <div className="grid grid-cols-3 gap-y-2.5 py-3 border-y border-zinc-800 text-xs">
                       <div className="text-zinc-500">Department</div>
-                      <div className="col-span-2 text-zinc-200">Computer Science &amp; Engineering</div>
-                      <div className="text-zinc-500">Instructor</div>
+                      <div className="col-span-2 text-zinc-200">Sciences &amp; Humanities</div>
+                      <div className="text-zinc-500">Faculty Lead</div>
                       <div className="col-span-2 text-zinc-200">Prof. Rajesh Verma</div>
                       <div className="text-zinc-500">Sync Status</div>
                       <div className="col-span-2">
                         <span className="inline-flex items-center px-2 py-0.5 rounded bg-[#2C2C2C] text-zinc-200 font-medium border border-zinc-700/70">
-                          Live Class Notes
+                          Published to Students
                         </span>
                       </div>
                     </div>
 
                     {/* Callout Block */}
                     <div className="rounded-lg bg-[#252525] border border-zinc-800 p-4 text-xs sm:text-sm text-zinc-200 leading-relaxed">
-                      Breadth-first traversal explores level by level using a queue,
-                      guaranteeing shortest unweighted paths across connected graphs.
+                      Unit 04 covers applied lab work, weekly reading summaries, and
+                      internal assessment rubrics synced directly to the student portal.
                     </div>
 
-                    {/* Notion Comparison Table */}
+                    {/* Syllabus Schedule Table */}
                     <div className="rounded-lg border border-zinc-800 overflow-hidden text-xs">
                       <div className="grid grid-cols-3 bg-[#202020] border-b border-zinc-800 text-zinc-400 font-medium">
-                        <div className="px-3 py-2 border-r border-zinc-800">Algorithm</div>
-                        <div className="px-3 py-2 border-r border-zinc-800">Structure</div>
-                        <div className="px-3 py-2">Complexity</div>
+                        <div className="px-3 py-2 border-r border-zinc-800">Week</div>
+                        <div className="px-3 py-2 border-r border-zinc-800">Topic</div>
+                        <div className="px-3 py-2">Deliverable</div>
                       </div>
                       <div className="grid grid-cols-3 border-b border-zinc-800/80 text-zinc-200">
-                        <div className="px-3 py-2 border-r border-zinc-800/80">BFS</div>
-                        <div className="px-3 py-2 border-r border-zinc-800/80">Queue</div>
-                        <div className="px-3 py-2 font-mono text-zinc-300">O(V + E)</div>
+                        <div className="px-3 py-2 border-r border-zinc-800/80">Week 01</div>
+                        <div className="px-3 py-2 border-r border-zinc-800/80">Core Foundations</div>
+                        <div className="px-3 py-2 text-zinc-300">Worksheet 1</div>
                       </div>
                       <div className="grid grid-cols-3 text-zinc-200">
-                        <div className="px-3 py-2 border-r border-zinc-800/80">DFS</div>
-                        <div className="px-3 py-2 border-r border-zinc-800/80">Stack</div>
-                        <div className="px-3 py-2 font-mono text-zinc-300">O(V + E)</div>
+                        <div className="px-3 py-2 border-r border-zinc-800/80">Week 02</div>
+                        <div className="px-3 py-2 border-r border-zinc-800/80">Guided Practicals</div>
+                        <div className="px-3 py-2 text-zinc-300">Lab Evaluation</div>
                       </div>
-                    </div>
-
-                    {/* Code Snippet */}
-                    <div className="rounded-lg bg-[#141414] border border-zinc-800 p-4 font-mono text-xs text-zinc-300">
-                      <div className="flex items-center gap-1.5 text-[11px] text-zinc-500 mb-2">
-                        <Code2 className="w-3.5 h-3.5" />
-                        <span>TypeScript</span>
-                      </div>
-                      <pre className="overflow-x-auto leading-relaxed">
-                        <code>{`const queue: Node[] = [root];\nwhile (queue.length > 0) visit(queue.shift()!);`}</code>
-                      </pre>
                     </div>
 
                     {/* Checklist */}
                     <div className="space-y-2.5 text-xs sm:text-sm pt-1">
                       <div className="flex items-center gap-2 text-zinc-400">
                         <Check className="w-4 h-4 text-zinc-400 shrink-0" />
-                        <span className="line-through">Queue invariant &amp; time complexity</span>
+                        <span className="line-through">Distribute Unit 04 reading packet</span>
                       </div>
                       <div className="flex items-center gap-2 text-zinc-100">
                         <span className="w-3.5 h-3.5 rounded border border-zinc-600 shrink-0" />
-                        <span>Topological sort practice set</span>
+                        <span>Publish Term II internal assessment dates</span>
                         {!prefersReducedMotion && (
                           <motion.span
                             aria-hidden="true"

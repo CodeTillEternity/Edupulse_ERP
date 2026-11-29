@@ -21,9 +21,9 @@ export default function MarketingLayout({ children }: { children: ReactNode }) {
   const [theme, setTheme] = useState<MarketingTheme>(() => {
     try {
       const saved = localStorage.getItem('edupulse_marketing_theme');
-      return saved === 'light' ? 'light' : 'dark';
+      return saved === 'dark' ? 'dark' : 'light';
     } catch {
-      return 'dark';
+      return 'light';
     }
   });
   const { pathname, hash } = useLocation();

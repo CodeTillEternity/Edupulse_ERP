@@ -275,9 +275,9 @@ export default function OnboardingFlow() {
               {/* Included Capabilities */}
               <ul className="space-y-3 border-t border-zinc-800 pt-6">
                 {[
-                  'Dedicated PostgreSQL Row-Level Security (RLS) tenant boundary',
+                  'Private campus workspace — records are never shared across institutions',
                   'Full admissions, academics, examinations & INR fee ledgers',
-                  'Immediate SUPERADMIN workspace and role access',
+                  'Immediate Principal / Admin workspace and role access',
                   'Zero lock-in — export institutional records anytime',
                 ].map((item) => (
                   <li
@@ -379,8 +379,8 @@ export default function OnboardingFlow() {
                       <div className="rounded-lg border border-zinc-800 bg-[#09090B] p-4 flex items-center gap-3 text-xs text-zinc-400">
                         <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />
                         <span>
-                          Your institution&apos;s data is isolated in its own PostgreSQL RLS
-                          boundary from day one.
+                          Your institution&apos;s data stays in its own private campus
+                          workspace from day one.
                         </span>
                       </div>
 

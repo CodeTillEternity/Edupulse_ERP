@@ -27,23 +27,23 @@ const SCENARIOS: PulseScenario[] = [
     label: 'Mark Attendance',
     action: 'Faculty records section attendance',
     icon: ClipboardCheck,
-    outcomes: [
+      outcomes: [
       {
-        node: 'Student 360°',
+        node: 'Student Record',
         title: 'Attendance standing updated',
-        detail: 'Term percentage & lecture log synced immediately.',
+        detail: 'Term percentage and daily register synced immediately.',
         icon: UserCheck,
       },
       {
-        node: 'Department Oversight',
+        node: 'Department Desk',
         title: 'HOD register refreshed',
-        detail: 'Section coverage & shortage thresholds recalculated.',
+        detail: 'Class coverage and attendance alerts updated.',
         icon: ClipboardCheck,
       },
       {
-        node: 'Guardian Thread',
+        node: 'Parent & Student',
         title: 'Instant WhatsApp & portal alert',
-        detail: 'Verified attendance notice dispatched automatically.',
+        detail: 'Verified attendance notice delivered to guardians.',
         icon: Bell,
       },
     ],
@@ -56,20 +56,20 @@ const SCENARIOS: PulseScenario[] = [
     outcomes: [
       {
         node: 'Student Directory',
-        title: 'Enrollment profile provisioned',
-        detail: 'Roll number, batch, and guardian links created.',
+        title: 'Enrollment profile created',
+        detail: 'Roll number, class batch, and guardian contacts added.',
         icon: UserCheck,
       },
       {
-        node: 'Fee Ledger',
-        title: 'Term invoice generated',
-        detail: 'Applicable INR fee structure mapped to student.',
+        node: 'Accounts Office',
+        title: 'Term fee invoice ready',
+        detail: 'Applicable INR fee structure mapped to the student.',
         icon: Receipt,
       },
       {
         node: 'Campus Portal',
         title: 'Timetable & notes unlocked',
-        detail: 'Student gains instant access to live classes & Notion.',
+        detail: 'Student gains immediate access to classes & study notes.',
         icon: Bell,
       },
     ],
@@ -77,23 +77,23 @@ const SCENARIOS: PulseScenario[] = [
   {
     id: 'payment',
     label: 'Collect Fee',
-    action: 'Student pays via Razorpay UPI',
+    action: 'Parent pays via Razorpay UPI',
     icon: IndianRupee,
     outcomes: [
       {
         node: 'Student Ledger',
         title: 'Invoice marked settled',
-        detail: 'Pending dues cleared with zero manual matching.',
+        detail: 'Pending dues cleared with zero manual entry.',
         icon: Receipt,
       },
       {
         node: 'Finance Desk',
         title: 'Daily collection updated',
-        detail: 'Audit-ready transaction log posted in real time.',
+        detail: 'Audit-ready fee register posted in real time.',
         icon: IndianRupee,
       },
       {
-        node: 'Guardian Thread',
+        node: 'Parent & Student',
         title: 'PDF receipt delivered',
         detail: 'Official fee receipt sent on WhatsApp & portal.',
         icon: Bell,
@@ -128,14 +128,14 @@ export default function ConnectedPulseDemo() {
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
           <div className="max-w-2xl">
             <p className="text-xs font-mono uppercase tracking-[0.2em] text-amber-400 mb-3">
-              The EduPulse Effect
+              Connected Campus Workflows
             </p>
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-medium tracking-[-0.03em] text-white leading-[1.08]">
               One action. Synchronized everywhere.
             </h2>
             <p className="mt-3 text-base sm:text-lg text-zinc-400 leading-relaxed">
-              Trigger an everyday institutional event below to see how academic,
-              financial, and communication records update together in real time.
+              Select a daily campus task below to see how academic, accounts,
+              and parent records stay updated together.
             </p>
           </div>
 
@@ -183,7 +183,7 @@ export default function ConnectedPulseDemo() {
               </div>
               <div>
                 <p className="text-xs font-mono uppercase tracking-wider text-zinc-500">
-                  Source Event
+                  Campus Action
                 </p>
                 <p className="text-sm sm:text-base font-medium text-white">
                   {current.action}
@@ -206,8 +206,8 @@ export default function ConnectedPulseDemo() {
               </div>
             </div>
 
-            <span className="text-xs font-mono text-emerald-400">
-              3 modules synchronized
+            <span className="text-xs font-medium text-emerald-500">
+              Updated across Academics, Accounts &amp; Parent Portal
             </span>
           </div>
 

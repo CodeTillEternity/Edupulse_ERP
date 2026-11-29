@@ -194,8 +194,8 @@ const FAQ_ITEMS = [
     a: 'Pricing is in INR and tailored to your institution size and modules. Contact our team for a custom institutional quote.',
   },
   {
-    q: 'How is institutional data isolated?',
-    a: 'Every institution operates in its own isolated tenant context backed by PostgreSQL Row-Level Security (RLS). Your data is never shared with or visible to any other institution.',
+    q: 'How is institutional data kept private?',
+    a: 'Every institution operates in its own dedicated, private campus workspace. Student records, fee ledgers, and staff files are never shared with or visible to any other institution.',
   },
   {
     q: 'Can I import existing student data?',
@@ -339,22 +339,14 @@ export default function LandingPage() {
                   <div className="text-xs text-zinc-500 mt-0.5">Native fee ledgers</div>
                 </div>
                 <div>
-                  <div className="text-sm font-mono text-white">RLS</div>
-                  <div className="text-xs text-zinc-500 mt-0.5">Isolated per institution</div>
+                  <div className="text-sm font-mono text-white">Private</div>
+                  <div className="text-xs text-zinc-500 mt-0.5">Dedicated campus data</div>
                 </div>
               </div>
             </div>
 
             {/* Right: Genuine ERP Dashboard Stage */}
             <Reveal delay={0.1} className="lg:col-span-7 min-w-0 relative">
-              {!shouldReduceMotion && (
-                <motion.div
-                  aria-hidden="true"
-                  animate={{ opacity: [0.35, 0.72, 0.35], scale: [0.98, 1.03, 0.98] }}
-                  transition={{ duration: 4.8, repeat: Infinity, ease: 'easeInOut' }}
-                  className="pointer-events-none absolute -inset-4 rounded-2xl bg-gradient-to-tr from-amber-500/25 via-amber-400/10 to-sky-500/25 blur-2xl"
-                />
-              )}
               <motion.div
                 className="relative z-10"
                 animate={shouldReduceMotion ? undefined : { y: [0, -6, 0] }}
@@ -368,6 +360,45 @@ export default function LandingPage() {
                 />
               </motion.div>
             </Reveal>
+          </div>
+        </div>
+      </section>
+
+      {/* ────────────────── INSTITUTION TYPES BAND ───────────────────── */}
+      <section className="py-10 sm:py-12 border-t border-zinc-800 bg-zinc-950/60">
+        <div className="w-full max-w-[1680px] mx-auto px-5 sm:px-8 lg:px-12 xl:px-16">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
+            <h2 className="text-sm font-medium uppercase tracking-wider text-zinc-400">
+              Built for every type of campus
+            </h2>
+            <span className="text-xs text-zinc-500">
+              Configurable academic years, terms, fee heads &amp; role permissions
+            </span>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border border-zinc-800 bg-zinc-900/40 divide-y sm:divide-y-0 sm:divide-x divide-zinc-800">
+            {[
+              {
+                title: 'K-12 Schools',
+                desc: 'Classrooms, parent notices, transport passes, and term report cards.',
+              },
+              {
+                title: 'Colleges & Universities',
+                desc: 'Departments, semester credits, timetables, and examination desks.',
+              },
+              {
+                title: 'Multi-Campus Trusts',
+                desc: 'Unified leadership oversight with independent campus fee ledgers.',
+              },
+              {
+                title: 'Autonomous Institutes',
+                desc: 'Custom fee structures, hostel & library tracking, and alumni records.',
+              },
+            ].map((item) => (
+              <div key={item.title} className="p-5 sm:p-6">
+                <h3 className="text-base font-medium text-white mb-1.5">{item.title}</h3>
+                <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed">{item.desc}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
@@ -709,8 +740,8 @@ export default function LandingPage() {
             {[
               {
                 icon: Shield,
-                title: 'Tenant isolation',
-                body: 'Every institution runs in its own PostgreSQL RLS boundary — data is never shared across tenants.',
+                title: 'Private campus data',
+                body: 'Strict institutional privacy — every campus runs in its own dedicated workspace and records are never shared.',
               },
               {
                 icon: Database,
