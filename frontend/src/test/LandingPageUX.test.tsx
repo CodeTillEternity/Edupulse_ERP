@@ -224,7 +224,7 @@ describe('LandingPage Public Marketing Website', () => {
     expect(jitsiBtn).toHaveAttribute('aria-pressed', 'true');
   });
 
-  it('defaults to chalkboard theme and cycles through light and dark themes', () => {
+  it('defaults to green chalkboard light theme and toggles to charcoal dark theme', () => {
     render(
       <BrowserRouter>
         <LandingPage />
@@ -232,10 +232,6 @@ describe('LandingPage Public Marketing Website', () => {
     );
 
     const root = document.querySelector('.marketing');
-    expect(root).toHaveAttribute('data-marketing-theme', 'chalkboard');
-
-    const toLightBtns = screen.getAllByRole('button', { name: /Switch to light theme/i });
-    fireEvent.click(toLightBtns[0]);
     expect(root).toHaveAttribute('data-marketing-theme', 'light');
 
     const toDarkBtns = screen.getAllByRole('button', { name: /Switch to dark theme/i });

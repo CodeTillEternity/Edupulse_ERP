@@ -1,7 +1,7 @@
 import { useState, useEffect, type ReactNode } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { motion, useScroll, useSpring, useReducedMotion } from 'framer-motion';
-import { Menu, X, Sun, Moon, PenLine } from 'lucide-react';
+import { Menu, X, Sun, Moon } from 'lucide-react';
 import {
   MarketingThemeContext,
   type MarketingTheme,
@@ -20,13 +20,10 @@ export default function MarketingLayout({ children }: { children: ReactNode }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [theme, setTheme] = useState<MarketingTheme>(() => {
     try {
-      const saved = localStorage.getItem('edupulse_marketing_theme_v2');
-      if (saved === 'light' || saved === 'dark' || saved === 'chalkboard') {
-        return saved;
-      }
-      return 'chalkboard';
+      const saved = localStorage.getItem('edupulse_marketing_theme_v3');
+      return saved === 'dark' ? 'dark' : 'light';
     } catch {
-      return 'chalkboard';
+      return 'light';
     }
   });
   const { pathname, hash } = useLocation();
@@ -41,24 +38,18 @@ export default function MarketingLayout({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     try {
-      localStorage.setItem('edupulse_marketing_theme_v2', theme);
+      localStorage.setItem('edupulse_marketing_theme_v3', theme);
     } catch {
       // ignore storage errors
     }
   }, [theme]);
 
   const toggleTheme = () => {
-    setTheme((prev) =>
-      prev === 'chalkboard' ? 'light' : prev === 'light' ? 'dark' : 'chalkboard'
-    );
+    setTheme((prev) => (prev === 'light' ? 'dark' : 'light'));
   };
 
   const nextThemeLabel =
-    theme === 'chalkboard'
-      ? 'Switch to light theme'
-      : theme === 'light'
-        ? 'Switch to dark theme'
-        : 'Switch to chalkboard theme';
+    theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme';
 
   const handleNavClick = (item: (typeof NAV_ITEMS)[number], e: React.MouseEvent) => {
     setMobileMenuOpen(false);
@@ -141,12 +132,10 @@ export default function MarketingLayout({ children }: { children: ReactNode }) {
                 title={nextThemeLabel}
                 className="p-2.5 rounded-md border border-zinc-800 bg-zinc-900/80 text-zinc-300 hover:text-white hover:bg-zinc-800 transition-colors cursor-pointer"
               >
-                {theme === 'chalkboard' ? (
-                  <Sun className="w-[18px] h-[18px]" />
-                ) : theme === 'light' ? (
+                {theme === 'light' ? (
                   <Moon className="w-[18px] h-[18px]" />
                 ) : (
-                  <PenLine className="w-[18px] h-[18px]" />
+                  <Sun className="w-[18px] h-[18px]" />
                 )}
               </button>
               <Link
@@ -170,12 +159,10 @@ export default function MarketingLayout({ children }: { children: ReactNode }) {
                 aria-label={nextThemeLabel}
                 className="p-2 rounded-md border border-zinc-800 bg-zinc-900/80 text-zinc-300 hover:text-white transition-colors cursor-pointer"
               >
-                {theme === 'chalkboard' ? (
-                  <Sun className="w-4 h-4" />
-                ) : theme === 'light' ? (
+                {theme === 'light' ? (
                   <Moon className="w-4 h-4" />
                 ) : (
-                  <PenLine className="w-4 h-4" />
+                  <Sun className="w-4 h-4" />
                 )}
               </button>
               <button

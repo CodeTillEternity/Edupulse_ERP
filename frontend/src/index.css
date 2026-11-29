@@ -94,113 +94,18 @@
     letter-spacing: -0.025em;
   }
 
-  /* ── Marketing Light Theme Override (clean, high-contrast editorial light) ── */
+  /* ── Marketing Chalkboard Themes (Green Default + Charcoal Slate Dark) ── */
   .marketing[data-marketing-theme="light"] {
-    background-color: #ffffff !important;
-    color: #09090b !important;
-  }
-  .marketing[data-marketing-theme="light"] header {
-    background-color: rgba(255, 255, 255, 0.95) !important;
-    border-color: #d4d4d8 !important;
-  }
-  .marketing[data-marketing-theme="light"] footer {
-    background-color: #f4f4f5 !important;
-    border-color: #d4d4d8 !important;
-  }
-  .marketing[data-marketing-theme="light"] .bg-\[\#09090B\]:not(.marketing-keep-dark):not(.marketing-keep-dark *) {
-    background-color: #ffffff !important;
-  }
-  .marketing[data-marketing-theme="light"] [class*="bg-zinc-950"]:not(.marketing-keep-dark):not(.marketing-keep-dark *) {
-    background-color: #f4f4f5 !important;
-  }
-  .marketing[data-marketing-theme="light"] [class*="bg-zinc-900"]:not(.marketing-keep-dark):not(.marketing-keep-dark *) {
-    background-color: #ffffff !important;
-  }
-  .marketing[data-marketing-theme="light"] .text-white:not(.marketing-keep-dark):not(.marketing-keep-dark *) {
-    color: #09090b !important;
-  }
-  .marketing[data-marketing-theme="light"] .text-zinc-100:not(.marketing-keep-dark):not(.marketing-keep-dark *),
-  .marketing[data-marketing-theme="light"] .text-zinc-200:not(.marketing-keep-dark):not(.marketing-keep-dark *) {
-    color: #18181b !important;
-  }
-  .marketing[data-marketing-theme="light"] .text-zinc-300:not(.marketing-keep-dark):not(.marketing-keep-dark *) {
-    color: #27272a !important;
-  }
-  .marketing[data-marketing-theme="light"] .text-zinc-400:not(.marketing-keep-dark):not(.marketing-keep-dark *),
-  .marketing[data-marketing-theme="light"] .text-gray-400:not(.marketing-keep-dark):not(.marketing-keep-dark *) {
-    color: #3f3f46 !important;
-  }
-  .marketing[data-marketing-theme="light"] .text-zinc-500:not(.marketing-keep-dark):not(.marketing-keep-dark *),
-  .marketing[data-marketing-theme="light"] .text-zinc-600:not(.marketing-keep-dark):not(.marketing-keep-dark *) {
-    color: #52525b !important;
-  }
-  .marketing[data-marketing-theme="light"] [class*="border-zinc-"]:not(.marketing-keep-dark):not(.marketing-keep-dark *),
-  .marketing[data-marketing-theme="light"] .border-gray-800:not(.marketing-keep-dark):not(.marketing-keep-dark *),
-  .marketing[data-marketing-theme="light"] .border-white\/\[0\.07\]:not(.marketing-keep-dark):not(.marketing-keep-dark *),
-  .marketing[data-marketing-theme="light"] .divide-zinc-800:not(.marketing-keep-dark):not(.marketing-keep-dark *) > * + * {
-    border-color: #d4d4d8 !important;
-  }
-  /* Active lifecycle top border & showcase left border */
-  .marketing[data-marketing-theme="light"] .border-white:not(.marketing-keep-dark):not(.marketing-keep-dark *) {
-    border-color: #09090b !important;
-  }
-  .marketing[data-marketing-theme="light"] .border-l-white:not(.marketing-keep-dark):not(.marketing-keep-dark *) {
-    border-left-color: #09090b !important;
-  }
-  /* Showcase 3s progress bar inside active tab */
-  .marketing[data-marketing-theme="light"] [role="tab"][aria-selected="true"] {
-    background-color: #f4f4f5 !important;
-  }
-  .marketing[data-marketing-theme="light"] [role="tab"] .bg-white {
-    background-color: #09090b !important;
-  }
-  /* Primary CTA buttons (bg-white text-zinc-950 -> crisp dark button in light mode) */
-  .marketing[data-marketing-theme="light"] .bg-white.text-zinc-950 {
-    background-color: #09090b !important;
-    color: #ffffff !important;
-  }
-  .marketing[data-marketing-theme="light"] .bg-white.text-zinc-950:hover {
-    background-color: #27272a !important;
-  }
-  /* Active provider pill in light mode */
-  .marketing[data-marketing-theme="light"] button[aria-pressed="true"]:not(.marketing-keep-dark):not(.marketing-keep-dark *) {
-    background-color: #09090b !important;
-    border-color: #09090b !important;
-    color: #ffffff !important;
-  }
-  .marketing[data-marketing-theme="light"] button[aria-pressed="true"]:not(.marketing-keep-dark):not(.marketing-keep-dark *) span {
-    color: #ffffff !important;
-  }
-  /* Keep "one" paint-brush text dark */
-  .marketing[data-marketing-theme="light"] .marketing-brush-text {
-    color: #09090b !important;
-  }
-  /* Darken amber accents on light backgrounds for crisp contrast */
-  .marketing[data-marketing-theme="light"] .text-amber-400:not(.marketing-keep-dark):not(.marketing-keep-dark *) {
-    color: #d97706 !important;
-  }
-  /* Highlighted grid cells in light mode */
-  .marketing[data-marketing-theme="light"] .bg-gradient-to-b.from-zinc-800\/50 {
-    background: #f4f4f5 !important;
-  }
-  .marketing[data-marketing-theme="light"] .hover\:bg-zinc-900\/40:hover,
-  .marketing[data-marketing-theme="light"] .hover\:bg-zinc-900\/30:hover,
-  .marketing[data-marketing-theme="light"] .hover\:bg-zinc-800:hover {
-    background-color: #e4e4e7 !important;
-  }
-  .marketing[data-marketing-theme="light"] .hover\:text-white:hover:not(.bg-white) {
-    color: #09090b !important;
-  }
-
-  /* ── Handwritten Chalk Accent Utility ── */
-  .marketing .font-chalk {
-    font-family: 'Caveat', cursive;
-    letter-spacing: 0.01em;
-  }
-
-  /* ── Marketing Blackboard & Chalk Theme Override ── */
-  .marketing[data-marketing-theme="chalkboard"] {
-    background-color: #0f3823 !important;
+    --board-bg: #0f3823;
+    --board-header: rgba(11, 44, 27, 0.92);
+    --board-band: rgba(11, 44, 27, 0.78);
+    --board-footer: #0b2c1b;
+    --board-card: #14442c;
+    --board-active-tab: #1a3328;
+    --board-hover: #1d362b;
+    --board-muted: #b1c4b8;
+    --board-subtle: #8ca395;
+    --board-highlight-top: rgba(242, 208, 107, 0.12);
     background-image:
       radial-gradient(ellipse at 22% 18%, rgba(246, 243, 231, 0.07), transparent 55%),
       radial-gradient(ellipse at 82% 72%, rgba(242, 208, 107, 0.04), transparent 50%),
@@ -211,104 +116,137 @@
         transparent 1px,
         transparent 3px
       );
+  }
+  .marketing[data-marketing-theme="dark"] {
+    --board-bg: #26282a;
+    --board-header: rgba(30, 32, 34, 0.92);
+    --board-band: rgba(30, 32, 34, 0.78);
+    --board-footer: #1e2022;
+    --board-card: #2f3235;
+    --board-active-tab: #35383c;
+    --board-hover: #3a3d42;
+    --board-muted: #c2c5c8;
+    --board-subtle: #969a9f;
+    --board-highlight-top: rgba(242, 208, 107, 0.1);
+    background-image:
+      radial-gradient(ellipse at 25% 22%, rgba(255, 255, 255, 0.06), transparent 52%),
+      radial-gradient(ellipse at 74% 68%, rgba(255, 255, 255, 0.04), transparent 48%),
+      repeating-linear-gradient(
+        0deg,
+        rgba(255, 255, 255, 0.014) 0px,
+        rgba(255, 255, 255, 0.014) 1px,
+        transparent 1px,
+        transparent 3px
+      );
+  }
+
+  /* ── Handwritten Chalk Accent Utility ── */
+  .marketing .font-chalk {
+    font-family: 'Caveat', cursive;
+    letter-spacing: 0.01em;
+  }
+
+  /* ── Shared Chalkboard & Chalk Surface Rules (Light = Green, Dark = Charcoal) ── */
+  .marketing[data-marketing-theme] {
+    background-color: var(--board-bg) !important;
     color: #f6f3e7 !important;
   }
-  .marketing[data-marketing-theme="chalkboard"] header {
-    background-color: rgba(11, 44, 27, 0.92) !important;
+  .marketing[data-marketing-theme] header {
+    background-color: var(--board-header) !important;
     border-color: rgba(244, 241, 232, 0.18) !important;
   }
-  .marketing[data-marketing-theme="chalkboard"] footer {
-    background-color: #0b2c1b !important;
+  .marketing[data-marketing-theme] footer {
+    background-color: var(--board-footer) !important;
     border-color: rgba(244, 241, 232, 0.18) !important;
   }
-  .marketing[data-marketing-theme="chalkboard"] h1:not(.marketing-keep-dark):not(.marketing-keep-dark *),
-  .marketing[data-marketing-theme="chalkboard"] h2:is(.text-3xl, .text-4xl, .text-5xl, .text-6xl):not(.marketing-keep-dark):not(.marketing-keep-dark *) {
+  .marketing[data-marketing-theme] h1:not(.marketing-keep-dark):not(.marketing-keep-dark *),
+  .marketing[data-marketing-theme] h2:is(.text-3xl, .text-4xl, .text-5xl, .text-6xl):not(.marketing-keep-dark):not(.marketing-keep-dark *) {
     font-family: 'Kaushan Script', 'Caveat', cursive !important;
     font-weight: 400 !important;
     letter-spacing: 0.01em !important;
     filter: url(#chalk-grain);
     text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25), 0 0 1px rgba(246, 243, 231, 0.35);
   }
-  .marketing[data-marketing-theme="chalkboard"] h2:not(.text-3xl):not(.text-4xl):not(.text-5xl):not(.text-6xl):not(.marketing-keep-dark):not(.marketing-keep-dark *),
-  .marketing[data-marketing-theme="chalkboard"] h3:not(.marketing-keep-dark):not(.marketing-keep-dark *),
-  .marketing[data-marketing-theme="chalkboard"] h4:not(.marketing-keep-dark):not(.marketing-keep-dark *) {
+  .marketing[data-marketing-theme] h2:not(.text-3xl):not(.text-4xl):not(.text-5xl):not(.text-6xl):not(.marketing-keep-dark):not(.marketing-keep-dark *),
+  .marketing[data-marketing-theme] h3:not(.marketing-keep-dark):not(.marketing-keep-dark *),
+  .marketing[data-marketing-theme] h4:not(.marketing-keep-dark):not(.marketing-keep-dark *) {
     font-family: 'Inter', 'Geist', system-ui, sans-serif !important;
     font-weight: 600 !important;
     letter-spacing: -0.02em !important;
     text-shadow: 0 0 1px rgba(246, 243, 231, 0.28);
   }
-  .marketing[data-marketing-theme="chalkboard"] .bg-\[\#09090B\]:not(.marketing-keep-dark):not(.marketing-keep-dark *) {
+  .marketing[data-marketing-theme] .bg-\[\#09090B\]:not(.marketing-keep-dark):not(.marketing-keep-dark *) {
     background-color: transparent !important;
   }
-  .marketing[data-marketing-theme="chalkboard"] [class*="bg-zinc-950"]:not(.marketing-keep-dark):not(.marketing-keep-dark *) {
-    background-color: rgba(11, 44, 27, 0.78) !important;
+  .marketing[data-marketing-theme] [class*="bg-zinc-950"]:not(.marketing-keep-dark):not(.marketing-keep-dark *) {
+    background-color: var(--board-band) !important;
   }
-  .marketing[data-marketing-theme="chalkboard"] [class*="bg-zinc-900"]:not(.marketing-keep-dark):not(.marketing-keep-dark *) {
-    background-color: #14442c !important;
+  .marketing[data-marketing-theme] [class*="bg-zinc-900"]:not(.marketing-keep-dark):not(.marketing-keep-dark *) {
+    background-color: var(--board-card) !important;
   }
-  .marketing[data-marketing-theme="chalkboard"] .text-white:not(.marketing-keep-dark):not(.marketing-keep-dark *) {
+  .marketing[data-marketing-theme] .text-white:not(.marketing-keep-dark):not(.marketing-keep-dark *) {
     color: #f6f3e7 !important;
   }
-  .marketing[data-marketing-theme="chalkboard"] .text-zinc-100:not(.marketing-keep-dark):not(.marketing-keep-dark *),
-  .marketing[data-marketing-theme="chalkboard"] .text-zinc-200:not(.marketing-keep-dark):not(.marketing-keep-dark *) {
+  .marketing[data-marketing-theme] .text-zinc-100:not(.marketing-keep-dark):not(.marketing-keep-dark *),
+  .marketing[data-marketing-theme] .text-zinc-200:not(.marketing-keep-dark):not(.marketing-keep-dark *) {
     color: #eae6d7 !important;
   }
-  .marketing[data-marketing-theme="chalkboard"] .text-zinc-300:not(.marketing-keep-dark):not(.marketing-keep-dark *) {
+  .marketing[data-marketing-theme] .text-zinc-300:not(.marketing-keep-dark):not(.marketing-keep-dark *) {
     color: #d2ded6 !important;
   }
-  .marketing[data-marketing-theme="chalkboard"] .text-zinc-400:not(.marketing-keep-dark):not(.marketing-keep-dark *),
-  .marketing[data-marketing-theme="chalkboard"] .text-gray-400:not(.marketing-keep-dark):not(.marketing-keep-dark *) {
-    color: #b1c4b8 !important;
+  .marketing[data-marketing-theme] .text-zinc-400:not(.marketing-keep-dark):not(.marketing-keep-dark *),
+  .marketing[data-marketing-theme] .text-gray-400:not(.marketing-keep-dark):not(.marketing-keep-dark *) {
+    color: var(--board-muted) !important;
   }
-  .marketing[data-marketing-theme="chalkboard"] .text-zinc-500:not(.marketing-keep-dark):not(.marketing-keep-dark *),
-  .marketing[data-marketing-theme="chalkboard"] .text-zinc-600:not(.marketing-keep-dark):not(.marketing-keep-dark *) {
-    color: #8ca395 !important;
+  .marketing[data-marketing-theme] .text-zinc-500:not(.marketing-keep-dark):not(.marketing-keep-dark *),
+  .marketing[data-marketing-theme] .text-zinc-600:not(.marketing-keep-dark):not(.marketing-keep-dark *) {
+    color: var(--board-subtle) !important;
   }
-  .marketing[data-marketing-theme="chalkboard"] [class*="border-zinc-"]:not(.marketing-keep-dark):not(.marketing-keep-dark *),
-  .marketing[data-marketing-theme="chalkboard"] .border-gray-800:not(.marketing-keep-dark):not(.marketing-keep-dark *),
-  .marketing[data-marketing-theme="chalkboard"] .border-white\/\[0\.07\]:not(.marketing-keep-dark):not(.marketing-keep-dark *),
-  .marketing[data-marketing-theme="chalkboard"] .divide-zinc-800:not(.marketing-keep-dark):not(.marketing-keep-dark *) > * + * {
+  .marketing[data-marketing-theme] [class*="border-zinc-"]:not(.marketing-keep-dark):not(.marketing-keep-dark *),
+  .marketing[data-marketing-theme] .border-gray-800:not(.marketing-keep-dark):not(.marketing-keep-dark *),
+  .marketing[data-marketing-theme] .border-white\/\[0\.07\]:not(.marketing-keep-dark):not(.marketing-keep-dark *),
+  .marketing[data-marketing-theme] .divide-zinc-800:not(.marketing-keep-dark):not(.marketing-keep-dark *) > * + * {
     border-color: rgba(244, 241, 232, 0.16) !important;
   }
-  .marketing[data-marketing-theme="chalkboard"] .border-white:not(.marketing-keep-dark):not(.marketing-keep-dark *) {
+  .marketing[data-marketing-theme] .border-white:not(.marketing-keep-dark):not(.marketing-keep-dark *) {
     border-color: #f2d06b !important;
   }
-  .marketing[data-marketing-theme="chalkboard"] .border-l-white:not(.marketing-keep-dark):not(.marketing-keep-dark *) {
+  .marketing[data-marketing-theme] .border-l-white:not(.marketing-keep-dark):not(.marketing-keep-dark *) {
     border-left-color: #f2d06b !important;
   }
-  .marketing[data-marketing-theme="chalkboard"] [role="tab"][aria-selected="true"] {
-    background-color: #1a3328 !important;
+  .marketing[data-marketing-theme] [role="tab"][aria-selected="true"] {
+    background-color: var(--board-active-tab) !important;
   }
-  .marketing[data-marketing-theme="chalkboard"] [role="tab"] .bg-white {
+  .marketing[data-marketing-theme] [role="tab"] .bg-white {
     background-color: #f2d06b !important;
   }
   /* Warm yellow chalk primary CTA buttons */
-  .marketing[data-marketing-theme="chalkboard"] .bg-white.text-zinc-950 {
+  .marketing[data-marketing-theme] .bg-white.text-zinc-950 {
     background-color: #f2d06b !important;
-    color: #12221b !important;
+    color: #181a1b !important;
     box-shadow: 0 2px 12px rgba(242, 208, 107, 0.18);
   }
-  .marketing[data-marketing-theme="chalkboard"] .bg-white.text-zinc-950:hover {
+  .marketing[data-marketing-theme] .bg-white.text-zinc-950:hover {
     background-color: #f7de8e !important;
   }
-  .marketing[data-marketing-theme="chalkboard"] button[aria-pressed="true"]:not(.marketing-keep-dark):not(.marketing-keep-dark *) {
+  .marketing[data-marketing-theme] button[aria-pressed="true"]:not(.marketing-keep-dark):not(.marketing-keep-dark *) {
     background-color: #f2d06b !important;
     border-color: #f2d06b !important;
-    color: #12221b !important;
+    color: #181a1b !important;
   }
-  .marketing[data-marketing-theme="chalkboard"] button[aria-pressed="true"]:not(.marketing-keep-dark):not(.marketing-keep-dark *) span {
-    color: #12221b !important;
+  .marketing[data-marketing-theme] button[aria-pressed="true"]:not(.marketing-keep-dark):not(.marketing-keep-dark *) span {
+    color: #181a1b !important;
   }
-  .marketing[data-marketing-theme="chalkboard"] .text-amber-400:not(.marketing-keep-dark):not(.marketing-keep-dark *) {
+  .marketing[data-marketing-theme] .text-amber-400:not(.marketing-keep-dark):not(.marketing-keep-dark *) {
     color: #f2d06b !important;
   }
-  .marketing[data-marketing-theme="chalkboard"] .bg-gradient-to-b.from-zinc-800\/50 {
-    background: linear-gradient(to bottom, rgba(242, 208, 107, 0.12), #172b22) !important;
+  .marketing[data-marketing-theme] .bg-gradient-to-b.from-zinc-800\/50 {
+    background: linear-gradient(to bottom, var(--board-highlight-top), var(--board-card)) !important;
   }
-  .marketing[data-marketing-theme="chalkboard"] .hover\:bg-zinc-900\/40:hover,
-  .marketing[data-marketing-theme="chalkboard"] .hover\:bg-zinc-900\/30:hover,
-  .marketing[data-marketing-theme="chalkboard"] .hover\:bg-zinc-800:hover {
-    background-color: #1d362b !important;
+  .marketing[data-marketing-theme] .hover\:bg-zinc-900\/40:hover,
+  .marketing[data-marketing-theme] .hover\:bg-zinc-900\/30:hover,
+  .marketing[data-marketing-theme] .hover\:bg-zinc-800:hover {
+    background-color: var(--board-hover) !important;
   }
   * {
     @apply border-border;
