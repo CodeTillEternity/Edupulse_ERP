@@ -144,7 +144,7 @@ function LiveClassStage({ prefersReducedMotion }: { prefersReducedMotion: boolea
   return (
     <section
       id="integrations"
-      className="py-20 sm:py-28 border-t border-zinc-800 bg-zinc-950/60"
+      className="py-14 sm:py-20 border-t border-zinc-800 bg-zinc-950/60"
     >
       <div className="w-full max-w-[1680px] mx-auto px-5 sm:px-8 lg:px-12 xl:px-16">
         <div className="grid lg:grid-cols-12 gap-10 lg:gap-16 items-center">
@@ -258,7 +258,7 @@ function LiveClassStage({ prefersReducedMotion }: { prefersReducedMotion: boolea
 
 function FleetMapsStage({ prefersReducedMotion }: { prefersReducedMotion: boolean | null }) {
   return (
-    <section className="py-20 sm:py-28 border-t border-zinc-800 bg-[#09090B]">
+    <section className="py-14 sm:py-20 border-t border-zinc-800 bg-[#09090B]">
       <div className="w-full max-w-[1680px] mx-auto px-5 sm:px-8 lg:px-12 xl:px-16">
         <div className="grid lg:grid-cols-12 gap-10 lg:gap-16 items-center">
           {/* Left Realistic Dark-Mode Google Maps Visual */}
@@ -364,7 +364,7 @@ function NotionNotesStage({ prefersReducedMotion }: { prefersReducedMotion: bool
   ];
 
   return (
-    <section className="py-20 sm:py-28 border-t border-zinc-800 bg-zinc-950/60">
+    <section className="py-14 sm:py-20 border-t border-zinc-800 bg-zinc-950/60">
       <div className="w-full max-w-[1680px] mx-auto px-5 sm:px-8 lg:px-12 xl:px-16">
         <div className="grid lg:grid-cols-12 gap-10 lg:gap-16 items-center">
           {/* Left Copy */}
@@ -583,7 +583,7 @@ function RazorpayPaymentsStage({ prefersReducedMotion }: { prefersReducedMotion:
   }, [prefersReducedMotion, isInView]);
 
   return (
-    <section ref={sectionRef} className="py-20 sm:py-28 border-t border-zinc-800 bg-[#09090B]">
+    <section ref={sectionRef} className="py-14 sm:py-20 border-t border-zinc-800 bg-[#09090B]">
       <div className="w-full max-w-[1680px] mx-auto px-5 sm:px-8 lg:px-12 xl:px-16">
         <div className="grid lg:grid-cols-12 gap-10 lg:gap-16 items-center">
           {/* Left Authentic White Razorpay Checkout + Ledger Flow */}
@@ -806,7 +806,7 @@ function WhatsAppAlertsStage({ prefersReducedMotion }: { prefersReducedMotion: b
   const replyRead = prefersReducedMotion || tick >= 54;
 
   return (
-    <section ref={sectionRef} className="py-20 sm:py-28 border-t border-zinc-800 bg-zinc-950/60">
+    <section ref={sectionRef} className="py-14 sm:py-20 border-t border-zinc-800 bg-zinc-950/60">
       <div className="w-full max-w-[1680px] mx-auto px-5 sm:px-8 lg:px-12 xl:px-16">
         <div className="grid lg:grid-cols-12 gap-10 lg:gap-16 items-center">
           {/* Left Copy */}

@@ -19,6 +19,7 @@ import {
 import MarketingLayout from '../components/marketing/MarketingLayout';
 import ScreenshotFrame from '../components/marketing/ScreenshotFrame';
 import IntegrationsSection from '../components/marketing/IntegrationsSection';
+import ConnectedPulseDemo from '../components/marketing/ConnectedPulseDemo';
 import { Reveal, StaggerGrid, StaggerItem } from '../components/marketing/MotionPrimitives';
 
 /* ─── Data ────────────────────────────────────────────────────────── */
@@ -201,8 +202,8 @@ const FAQ_ITEMS = [
     a: 'Yes. EduPulse includes a bulk CSV data ingestion tool for students, faculty, departments, and fee records with pre-import validation.',
   },
   {
-    q: 'Does EduPulse work offline?',
-    a: 'The web application requires an internet connection. A native Windows Desktop application is currently in pre-release development.',
+    q: 'Does EduPulse have a Windows Desktop app?',
+    a: 'Yes. EduPulse Desktop for Windows (64-bit v1.0.0) is available on the Desktop page with a bundled local ERP runtime and built-in demo credentials, alongside the full web platform.',
   },
   {
     q: 'What payment methods are supported for student fees?',
@@ -611,6 +612,9 @@ export default function LandingPage() {
         </div>
       </section>
 
+      {/* ────────────── THE EDUPULSE EFFECT (INTERACTIVE) ────────────── */}
+      <ConnectedPulseDemo />
+
       {/* ────────────── ROLE-BASED EXPERIENCE (SPLIT) ────────────────── */}
       <section className="py-20 sm:py-28 border-t border-zinc-800 bg-zinc-950/60">
         <div className="w-full max-w-[1680px] mx-auto px-5 sm:px-8 lg:px-12 xl:px-16">
@@ -721,7 +725,7 @@ export default function LandingPage() {
               {
                 icon: Smartphone,
                 title: 'Web & desktop',
-                body: 'Access from any browser today. Windows Desktop client is currently in pre-release.',
+                body: 'Access from any browser today or install EduPulse Desktop for Windows (v1.0.0) with guided setup.',
               },
             ].map((item, idx) => {
               const highlighted = !shouldReduceMotion && activeTrust === idx;

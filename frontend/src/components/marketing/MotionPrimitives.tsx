@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { useState, type ReactNode, type MouseEvent } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 
 const EASE_OUT_EXPO: [number, number, number, number] = [0.22, 1, 0.36, 1];
@@ -78,9 +78,36 @@ export function StaggerItem({
   className?: string;
 }) {
   const prefersReducedMotion = useReducedMotion();
+  const [coords, setCoords] = useState<{ x: number; y: number } | null>(null);
+
+  const handleMouseMove = (e: MouseEvent<HTMLDivElement>) => {
+    if (prefersReducedMotion) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    setCoords({ x: e.clientX - rect.left, y: e.clientY - rect.top });
+  };
+
+  const spotlightOverlay =
+    coords && !prefersReducedMotion ? (
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 transition-opacity duration-300"
+        style={{
+          background: `radial-gradient(240px circle at ${coords.x}px ${coords.y}px, rgba(245, 158, 11, 0.11), transparent 70%)`,
+        }}
+      />
+    ) : null;
 
   if (prefersReducedMotion || !canObserveViewport()) {
-    return <div className={className}>{children}</div>;
+    return (
+      <div
+        className={`relative overflow-hidden ${className}`}
+        onMouseMove={handleMouseMove}
+        onMouseLeave={() => setCoords(null)}
+      >
+        {spotlightOverlay}
+        {children}
+      </div>
+    );
   }
 
   return (
@@ -93,8 +120,11 @@ export function StaggerItem({
           transition: { duration: 0.45, ease: EASE_OUT_EXPO },
         },
       }}
-      className={className}
+      onMouseMove={handleMouseMove}
+      onMouseLeave={() => setCoords(null)}
+      className={`relative overflow-hidden ${className}`}
     >
+      {spotlightOverlay}
       {children}
     </motion.div>
   );

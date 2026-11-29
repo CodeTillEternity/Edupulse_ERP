@@ -236,4 +236,18 @@ describe('LandingPage Public Marketing Website', () => {
     const root = document.querySelector('.marketing');
     expect(root).toHaveAttribute('data-marketing-theme', 'light');
   });
+
+  it('renders interactive EduPulse Effect connected workflow demo', () => {
+    render(
+      <BrowserRouter>
+        <LandingPage />
+      </BrowserRouter>
+    );
+
+    expect(screen.getByText('One action. Synchronized everywhere.')).toBeInTheDocument();
+    const collectFeeBtn = screen.getByRole('button', { name: 'Collect Fee' });
+    fireEvent.click(collectFeeBtn);
+    expect(collectFeeBtn).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByText('Invoice marked settled')).toBeInTheDocument();
+  });
 });
