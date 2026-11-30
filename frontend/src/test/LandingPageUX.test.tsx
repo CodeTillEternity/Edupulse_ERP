@@ -247,11 +247,20 @@ describe('LandingPage Public Marketing Website', () => {
     );
 
     expect(screen.getByText('One action. Synchronized everywhere.')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Mark Attendance' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Approve Admission' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Publish Examination Results' })).toBeInTheDocument();
+
     const collectFeeBtn = screen.getByRole('button', { name: 'Collect Fee' });
     fireEvent.click(collectFeeBtn);
     expect(collectFeeBtn).toHaveAttribute('aria-pressed', 'true');
-    const feePassBeat = screen.getByRole('button', { name: /Fee pass/i });
-    fireEvent.click(feePassBeat);
+
+    const feePassStage = screen.getByRole('button', { name: /4\. Student Fee Pass/i });
+    fireEvent.click(feePassStage);
     expect(screen.getByText('Invoice marked settled')).toBeInTheDocument();
+
+    const pauseBtn = screen.getByRole('button', { name: /Pause demonstration|Resume demonstration/i });
+    fireEvent.click(pauseBtn);
+    expect(screen.getByRole('button', { name: 'Replay demonstration' })).toBeInTheDocument();
   });
 });
