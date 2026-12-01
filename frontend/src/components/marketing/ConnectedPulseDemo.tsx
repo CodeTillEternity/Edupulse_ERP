@@ -1,333 +1,425 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useLayoutEffect, useRef, useCallback } from 'react';
 import { motion, useReducedMotion, useInView } from 'framer-motion';
 import {
   ClipboardCheck,
   UserPlus,
   IndianRupee,
   Award,
-  Check,
-  CheckCheck,
   Play,
   Pause,
   RotateCcw,
+  Check,
   Building2,
+  Users,
   GraduationCap,
-  MessageSquare,
-  ShieldCheck,
+  FileSpreadsheet,
 } from 'lucide-react';
 
 type ScenarioId = 'attendance' | 'admission' | 'payment' | 'results';
+type RoutingStyle = 'bezier' | 'cascade' | 'split' | 'orthogonal';
 
-interface PropagationStage {
+interface DestinationNode {
   id: string;
-  actor: string;
-  role: string;
-  pendingLabel: string;
-  doneLabel: string;
-  summaryTitle: string;
-  summaryDetail: string;
-  metricLabel: string;
-  metricBefore: string;
-  metricAfter: string;
+  title: string;
+  subtitle: string;
+  edgeLabel: string;
+  pendingState: string;
+  doneState: string;
+  artifactPending: string;
+  artifactDone: string;
+  kind: 'office' | 'parent' | 'student' | 'records';
 }
 
-interface ScenarioSpec {
+interface NetworkScenario {
   id: ScenarioId;
   label: string;
-  modulePath: string;
-  contextTitle: string;
-  contextMeta: string;
-  operatorName: string;
-  operatorAvatar: string;
-  ctaIdle: string;
-  ctaSaving: string;
-  ctaDone: string;
-  stages: [PropagationStage, PropagationStage, PropagationStage, PropagationStage];
+  journeyTag: string;
+  accentHex: string;
+  accentSoftBg: string;
+  accentBorder: string;
+  accentText: string;
+  routingStyle: RoutingStyle;
+  originActor: {
+    name: string;
+    role: string;
+    avatar: string;
+    action: string;
+    committed: string;
+  };
+  coreEngine: {
+    name: string;
+    subBadge: string;
+    incomingLabel: string;
+    processingLabel: string;
+    doneLabel: string;
+  };
+  destinations: [DestinationNode, DestinationNode, DestinationNode, DestinationNode];
 }
 
-const ROSTER_STUDENTS = [
-  { roll: '101', name: 'Aditi Deshmukh', initials: 'AD', standing: '96.4%', present: true },
-  { roll: '102', name: 'Kabir Malhotra', initials: 'KM', standing: '91.2%', present: true },
-  { roll: '103', name: 'Meera Iyer', initials: 'MI', standing: '98.0%', present: true },
-  { roll: '104', name: 'Aarav Sharma', initials: 'AS', standing: '94.2%', present: true, highlight: true },
-  { roll: '105', name: 'Rohan Kulkarni', initials: 'RK', standing: '82.5%', present: false },
-];
-
-const ADMISSION_CHECKS = [
-  { doc: '10th & 12th Academic Transcripts', ref: 'CBSE-2026-8841', status: 'Verified' },
-  { doc: 'Transfer & Migration Certificate', ref: 'TC-9042', status: 'Verified' },
-  { doc: 'Guardian Identity & Contact KYC', ref: 'KYC-VER-112', status: 'Verified' },
-  { doc: 'Program Fee Tier Assignment', ref: 'B.Sc. CS · Batch A', status: 'Mapped' },
-];
-
-const FEE_LINE_ITEMS = [
-  { head: 'Term II Tuition Fee', code: 'TUIT-2026-T2', mode: 'Razorpay UPI' },
-  { head: 'Laboratory & Library Access', code: 'LAB-2026-T2', mode: 'Razorpay UPI' },
-  { head: 'Hostel & Mess Settlement', code: 'HST-2026-T2', mode: 'Razorpay UPI' },
-  { head: 'End-Semester Examination Fee', code: 'EXM-2026-T2', mode: 'Razorpay UPI' },
-];
-
-const EXAM_RESULTS_ROWS = [
-  { code: 'PHY-201', subject: 'Applied Physics II', internal: '28 / 30', external: '64 / 70', grade: 'A+' },
-  { code: 'CSC-204', subject: 'Data Structures', internal: '27 / 30', external: '61 / 70', grade: 'A' },
-  { code: 'MTH-202', subject: 'Linear Algebra', internal: '26 / 30', external: '59 / 70', grade: 'A' },
-  { code: 'ENG-201', subject: 'Academic Writing', internal: '29 / 30', external: '63 / 70', grade: 'A+' },
-];
-
-const SCENARIOS: ScenarioSpec[] = [
+const SCENARIOS: NetworkScenario[] = [
   {
     id: 'attendance',
     label: 'Mark Attendance',
-    modulePath: 'Academics / Daily Attendance',
-    contextTitle: 'Class X-A · Physics (PHY-102)',
-    contextMeta: 'Period 02 · 10:15 AM · 40 Enrolled',
-    operatorName: 'Prof. Ananya Nair',
-    operatorAvatar: '/characters/faculty.jpg',
-    ctaIdle: 'Save Attendance',
-    ctaSaving: 'Saving Register…',
-    ctaDone: 'Attendance Saved',
-    stages: [
-      {
-        id: 'faculty',
-        actor: 'Faculty Desk',
-        role: 'Prof. Ananya Nair',
-        pendingLabel: 'Marking roster',
-        doneLabel: 'Register saved',
-        summaryTitle: 'Section register submitted',
-        summaryDetail: '38 present and 2 absent entries committed for Period 02.',
-        metricLabel: 'Session attendance',
-        metricBefore: 'Draft (Unsaved)',
-        metricAfter: '38 / 40 (95.0%)',
-      },
+    journeyTag: 'Classroom Broadcast · Class X-A (40 Students)',
+    accentHex: '#047857',
+    accentSoftBg: '#ECFDF5',
+    accentBorder: '#A7F3D0',
+    accentText: '#065F46',
+    routingStyle: 'bezier',
+    originActor: {
+      name: 'Prof. Ananya Nair',
+      role: 'Faculty Member · Class X-A',
+      avatar: '/characters/faculty.jpg',
+      action: 'Marks Period 02 Physics attendance',
+      committed: '38 Present · 2 Absent committed',
+    },
+    coreEngine: {
+      name: 'Attendance Sync',
+      subBadge: 'Period 02 · PHY-102',
+      incomingLabel: 'Roster delta',
+      processingLabel: 'Validating registers…',
+      doneLabel: 'Broadcast complete',
+    },
+    destinations: [
       {
         id: 'hod',
-        actor: 'HOD Dashboard',
-        role: 'Department of Sciences',
-        pendingLabel: 'Awaiting submission',
-        doneLabel: 'Register locked',
-        summaryTitle: 'Department attendance updated',
-        summaryDetail: 'Class X-A marked complete; 2 absentee follow-ups queued for counseling.',
-        metricLabel: 'Class status',
-        metricBefore: 'Pending Period 02',
-        metricAfter: 'Verified · 2 Flagged',
+        title: 'HOD / Principal',
+        subtitle: 'Department Dashboard',
+        edgeLabel: 'Class coverage',
+        pendingState: 'Awaiting Period 02…',
+        doneState: 'Register locked',
+        artifactPending: 'Draft',
+        artifactDone: '38 / 40',
+        kind: 'office',
       },
       {
         id: 'parent',
-        actor: 'Parent Notification',
-        role: 'Rajesh Sharma (Guardian)',
-        pendingLabel: 'Queued',
-        doneLabel: 'Delivered',
-        summaryTitle: 'Verified WhatsApp & SMS sent',
-        summaryDetail:
-          '“Aarav Sharma was marked Present for Physics (10:15 AM).”',
-        metricLabel: 'Delivery channel',
-        metricBefore: 'Preparing notice',
-        metricAfter: 'WhatsApp · Read',
+        title: 'Parent Portal',
+        subtitle: 'Guardian Notification',
+        edgeLabel: 'Verified notice',
+        pendingState: 'Preparing alert…',
+        doneState: 'Present at 10:15 AM',
+        artifactPending: 'Queued',
+        artifactDone: 'WhatsApp',
+        kind: 'parent',
       },
       {
         id: 'student',
-        actor: 'Student Portal',
-        role: 'Aarav Sharma (Roll #104)',
-        pendingLabel: 'Syncing standing',
-        doneLabel: 'Updated',
-        summaryTitle: 'Term standing recalculated',
-        summaryDetail: 'Attendance standing updated automatically on the student dashboard.',
-        metricLabel: 'Term standing',
-        metricBefore: '93.8%',
-        metricAfter: '94.2% · Eligible',
+        title: 'Student Portal',
+        subtitle: 'Aarav Sharma · #104',
+        edgeLabel: 'Term standing',
+        pendingState: 'Recalculating…',
+        doneState: 'Eligible for finals',
+        artifactPending: '93.8%',
+        artifactDone: '94.2%',
+        kind: 'student',
+      },
+      {
+        id: 'records',
+        title: 'Academic Records',
+        subtitle: 'Permanent Register',
+        edgeLabel: 'Audit entry',
+        pendingState: 'Queued for archive…',
+        doneState: 'Period 02 archived',
+        artifactPending: 'Pending',
+        artifactDone: 'Locked',
+        kind: 'records',
       },
     ],
   },
   {
     id: 'admission',
     label: 'Approve Admission',
-    modulePath: 'Admissions / Applicant Review',
-    contextTitle: 'Application #ADM-2026-418 · Aarav Sharma',
-    contextMeta: 'B.Sc. Computer Science · Intake 2026–27',
-    operatorName: 'Meera Kulkarni',
-    operatorAvatar: '/characters/registrar.jpg',
-    ctaIdle: 'Approve & Enroll',
-    ctaSaving: 'Enrolling Student…',
-    ctaDone: 'Student Enrolled',
-    stages: [
+    journeyTag: 'Enrollment Cascade · Intake 2026–27',
+    accentHex: '#4338CA',
+    accentSoftBg: '#EEF2FF',
+    accentBorder: '#C7D2FE',
+    accentText: '#3730A3',
+    routingStyle: 'cascade',
+    originActor: {
+      name: 'Meera Kulkarni',
+      role: 'Institutional Administrator',
+      avatar: '/characters/registrar.jpg',
+      action: 'Approves applicant #ADM-2026-418',
+      committed: 'Enrolled · B.Sc. Computer Science',
+    },
+    coreEngine: {
+      name: 'Admissions Sync',
+      subBadge: 'ID & Fee Provisioning',
+      incomingLabel: 'Verified dossier',
+      processingLabel: 'Assigning Roll #204…',
+      doneLabel: 'Student provisioned',
+    },
+    destinations: [
       {
-        id: 'registrar',
-        actor: 'Registrar Desk',
-        role: 'Meera Kulkarni',
-        pendingLabel: 'Reviewing dossier',
-        doneLabel: 'Approved',
-        summaryTitle: 'Admission file approved',
-        summaryDetail: 'All academic transcripts and guardian KYC verified.',
-        metricLabel: 'Application status',
-        metricBefore: 'Pending Review',
-        metricAfter: 'Approved · Roll #204',
-      },
-      {
-        id: 'accounts',
-        actor: 'Accounts Office',
-        role: 'Fee Structure Desk',
-        pendingLabel: 'Waiting for roll no.',
-        doneLabel: 'Invoice issued',
-        summaryTitle: 'Term I fee invoice generated',
-        summaryDetail: 'Applicable INR fee heads mapped to Batch A.',
-        metricLabel: 'Fee ledger',
-        metricBefore: 'Not mapped',
-        metricAfter: '#INV-2026-089 Ready',
+        id: 'principal',
+        title: 'HOD / Principal',
+        subtitle: 'Intake & Batch Roster',
+        edgeLabel: 'Seat allocation',
+        pendingState: 'Seat reserved…',
+        doneState: 'Batch A seat confirmed',
+        artifactPending: 'Pending',
+        artifactDone: 'Roll #204',
+        kind: 'office',
       },
       {
         id: 'parent',
-        actor: 'Parent Welcome',
-        role: 'Rajesh Sharma (Guardian)',
-        pendingLabel: 'Queued',
-        doneLabel: 'Sent',
-        summaryTitle: 'Enrollment confirmation delivered',
-        summaryDetail:
-          '“Welcome to EduPulse! Aarav is enrolled in B.Sc. CS (Roll #204).”',
-        metricLabel: 'Portal credentials',
-        metricBefore: 'Inactive',
-        metricAfter: 'Issued & Sent',
+        title: 'Parent Portal',
+        subtitle: 'Guardian Onboarding',
+        edgeLabel: 'Welcome packet',
+        pendingState: 'Drafting notice…',
+        doneState: 'Welcome & login sent',
+        artifactPending: 'Inactive',
+        artifactDone: 'Login Sent',
+        kind: 'parent',
       },
       {
         id: 'student',
-        actor: 'Student Portal',
-        role: 'Aarav Sharma (Roll #204)',
-        pendingLabel: 'Provisioning',
-        doneLabel: 'Unlocked',
-        summaryTitle: 'Timetable & study notes unlocked',
-        summaryDetail: 'Student receives digital ID, class timetable, and course spaces.',
-        metricLabel: 'Portal access',
-        metricBefore: 'Applicant view',
-        metricAfter: 'Active Student',
+        title: 'Student Portal',
+        subtitle: 'Aarav Sharma · #204',
+        edgeLabel: 'Portal access',
+        pendingState: 'Applicant view…',
+        doneState: 'Timetable & notes unlocked',
+        artifactPending: 'Locked',
+        artifactDone: 'Unlocked',
+        kind: 'student',
+      },
+      {
+        id: 'finance',
+        title: 'Finance Records',
+        subtitle: 'INR Fee Structure',
+        edgeLabel: 'Invoice mapping',
+        pendingState: 'Awaiting roll no…',
+        doneState: 'Term I fee schedule mapped',
+        artifactPending: 'Unmapped',
+        artifactDone: '#INV-089',
+        kind: 'records',
       },
     ],
   },
   {
     id: 'payment',
     label: 'Collect Fee',
-    modulePath: 'Finance / Fee Reconciliation',
-    contextTitle: 'Invoice #INV-2026-089 · Aarav Sharma',
-    contextMeta: 'Term II Settlement · Ref #RZP-98412',
-    operatorName: 'Rajesh Sharma',
-    operatorAvatar: '/characters/parent.jpg',
-    ctaIdle: 'Reconcile Payment',
-    ctaSaving: 'Settling Ledger…',
-    ctaDone: 'Invoice Settled',
-    stages: [
+    journeyTag: 'UPI Reconciliation · Term II Settlement',
+    accentHex: '#B45309',
+    accentSoftBg: '#FFFBEB',
+    accentBorder: '#FDE68A',
+    accentText: '#92400E',
+    routingStyle: 'split',
+    originActor: {
+      name: 'Rajesh Sharma',
+      role: 'Finance Operator / UPI',
+      avatar: '/characters/parent.jpg',
+      action: 'Records Term II settlement (#RZP-98412)',
+      committed: 'INR settlement captured',
+    },
+    coreEngine: {
+      name: 'Ledger Sync',
+      subBadge: '4 Fee Heads · UPI',
+      incomingLabel: 'UPI confirmation',
+      processingLabel: 'Reconciling fee heads…',
+      doneLabel: 'Ledger balanced',
+    },
+    destinations: [
       {
-        id: 'checkout',
-        actor: 'Razorpay UPI',
-        role: 'Rajesh Sharma (Parent)',
-        pendingLabel: 'Authorizing UPI',
-        doneLabel: 'Captured',
-        summaryTitle: 'UPI settlement confirmed',
-        summaryDetail: 'Gateway confirmation received with zero manual bank matching.',
-        metricLabel: 'Gateway status',
-        metricBefore: 'Awaiting UPI',
-        metricAfter: 'Captured · #RZP-98412',
+        id: 'accounts',
+        title: 'Accounts & Principal',
+        subtitle: 'Daily Collection Desk',
+        edgeLabel: 'Cashbook post',
+        pendingState: 'Awaiting settlement…',
+        doneState: 'Daybook reconciled',
+        artifactPending: 'Pending',
+        artifactDone: 'Matched',
+        kind: 'office',
       },
       {
-        id: 'finance',
-        actor: 'Finance Desk',
-        role: 'Institutional Accounts',
-        pendingLabel: 'Pending entry',
-        doneLabel: 'Reconciled',
-        summaryTitle: 'Daily collection register updated',
-        summaryDetail: 'All 4 fee heads posted to the audit-ready INR cashbook.',
-        metricLabel: 'Ledger sync',
-        metricBefore: 'Unreconciled',
-        metricAfter: 'Auto-reconciled',
-      },
-      {
-        id: 'receipt',
-        actor: 'Parent Receipt',
-        role: 'Rajesh Sharma (Guardian)',
-        pendingLabel: 'Generating PDF',
-        doneLabel: 'Delivered',
-        summaryTitle: 'Official PDF receipt delivered',
-        summaryDetail:
-          '“Thank you! Receipt_INV-089.pdf has been attached on WhatsApp & Portal.”',
-        metricLabel: 'Receipt file',
-        metricBefore: 'Pending',
-        metricAfter: 'PDF Verified',
+        id: 'parent',
+        title: 'Parent Portal',
+        subtitle: 'Digital Receipt',
+        edgeLabel: 'Signed PDF',
+        pendingState: 'Generating PDF…',
+        doneState: 'Receipt_INV-089.pdf sent',
+        artifactPending: 'Draft',
+        artifactDone: 'PDF Sent',
+        kind: 'parent',
       },
       {
         id: 'student',
-        actor: 'Student Fee Pass',
-        role: 'Aarav Sharma (Roll #204)',
-        pendingLabel: 'Checking dues',
-        doneLabel: 'Cleared',
-        summaryTitle: 'Invoice marked settled',
-        summaryDetail: 'Pending dues cleared; exam hall ticket eligibility unlocked.',
-        metricLabel: 'Balance standing',
-        metricBefore: 'Due',
-        metricAfter: 'Cleared · INR 0 Due',
+        title: 'Student Portal',
+        subtitle: 'Fee & Exam Pass',
+        edgeLabel: 'Dues clearance',
+        pendingState: 'Checking balance…',
+        doneState: 'Invoice marked settled',
+        artifactPending: 'Due',
+        artifactDone: 'INR 0 Due',
+        kind: 'student',
+      },
+      {
+        id: 'records',
+        title: 'Finance Records',
+        subtitle: 'Institutional Audit Trail',
+        edgeLabel: 'Ledger entry',
+        pendingState: 'Unreconciled…',
+        doneState: 'Audit ledger stamped',
+        artifactPending: 'Open',
+        artifactDone: 'Verified',
+        kind: 'records',
       },
     ],
   },
   {
     id: 'results',
     label: 'Publish Examination Results',
-    modulePath: 'Examinations / Term II Moderation',
-    contextTitle: 'B.Sc. Computer Science · Semester IV',
-    contextMeta: 'Controller of Examinations · 120 Candidates',
-    operatorName: 'Dr. Vikramaditya Rao',
-    operatorAvatar: '/characters/faculty.jpg',
-    ctaIdle: 'Publish Results',
-    ctaSaving: 'Signing Transcripts…',
-    ctaDone: 'Results Published',
-    stages: [
+    journeyTag: 'CBCS Moderation · Semester IV Transcripts',
+    accentHex: '#6D28D9',
+    accentSoftBg: '#F5F3FF',
+    accentBorder: '#DDD6FE',
+    accentText: '#5B21B6',
+    routingStyle: 'orthogonal',
+    originActor: {
+      name: 'Dr. Vikramaditya Rao',
+      role: 'Examination Coordinator',
+      avatar: '/characters/coordinator.svg',
+      action: 'Publishes Semester IV CBCS gradebook',
+      committed: '120 transcripts signed & locked',
+    },
+    coreEngine: {
+      name: 'Evaluation Sync',
+      subBadge: 'CBCS Grading · Sem IV',
+      incomingLabel: 'Locked marks',
+      processingLabel: 'Computing SGPA & ranks…',
+      doneLabel: 'Transcripts sealed',
+    },
+    destinations: [
       {
-        id: 'examcell',
-        actor: 'Exam Cell',
-        role: 'Moderation Board',
-        pendingLabel: 'Draft moderation',
-        doneLabel: 'Published',
-        summaryTitle: 'Semester IV gradebook locked',
-        summaryDetail: 'Internal and external marks finalized under CBCS grading rules.',
-        metricLabel: 'Moderation',
-        metricBefore: 'Draft Review',
-        metricAfter: 'Signed & Locked',
-      },
-      {
-        id: 'dean',
-        actor: 'Academic Dean Desk',
-        role: 'Result Analytics',
-        pendingLabel: 'Computing pass rate',
-        doneLabel: 'Updated',
-        summaryTitle: 'Department pass summary ready',
-        summaryDetail: 'Batch grade distribution and credit summaries updated live.',
-        metricLabel: 'Batch standing',
-        metricBefore: 'Awaiting lock',
-        metricAfter: '96.7% Pass · Verified',
+        id: 'hod',
+        title: 'HOD / Principal',
+        subtitle: 'Academic Analytics',
+        edgeLabel: 'Batch pass rate',
+        pendingState: 'Aggregating grades…',
+        doneState: 'Pass analytics published',
+        artifactPending: 'Draft',
+        artifactDone: '96.7% Pass',
+        kind: 'office',
       },
       {
         id: 'parent',
-        actor: 'Parent Alert',
-        role: 'Rajesh Sharma (Guardian)',
-        pendingLabel: 'Queued',
-        doneLabel: 'Delivered',
-        summaryTitle: 'Result summary sent to parents',
-        summaryDetail:
-          '“Term II Semester IV results are now published on the EduPulse Portal.”',
-        metricLabel: 'Notification',
-        metricBefore: 'Scheduled',
-        metricAfter: 'Delivered',
+        title: 'Parent Portal',
+        subtitle: 'Term II Summary',
+        edgeLabel: 'Result alert',
+        pendingState: 'Queued…',
+        doneState: 'Semester IV notice sent',
+        artifactPending: 'Hold',
+        artifactDone: 'Notified',
+        kind: 'parent',
       },
       {
         id: 'student',
-        actor: 'Student Portal',
-        role: 'Aarav Sharma (Roll #204)',
-        pendingLabel: 'Generating card',
-        doneLabel: 'Available',
-        summaryTitle: 'Digital grade card published',
-        summaryDetail: 'Subject-wise grades and SGPA 8.9 transcript ready to download.',
-        metricLabel: 'Term II SGPA',
-        metricBefore: 'Withheld',
-        metricAfter: '8.90 · Pass',
+        title: 'Student Portal',
+        subtitle: 'Aarav Sharma · #204',
+        edgeLabel: 'Grade card',
+        pendingState: 'Withheld…',
+        doneState: 'Digital grade card live',
+        artifactPending: 'Pending',
+        artifactDone: 'SGPA 8.90',
+        kind: 'student',
+      },
+      {
+        id: 'records',
+        title: 'Academic Records',
+        subtitle: 'Transcript Archive',
+        edgeLabel: 'Signed ledger',
+        pendingState: 'Draft moderation…',
+        doneState: 'CBCS archive sealed',
+        artifactPending: 'Unsigned',
+        artifactDone: 'Sealed',
+        kind: 'records',
       },
     ],
   },
 ];
+
+interface EdgeGeometry {
+  d: string;
+  mx: number;
+  my: number;
+}
+
+function buildEdgePath(
+  sx: number,
+  sy: number,
+  dx: number,
+  dy: number,
+  style: RoutingStyle,
+  index: number
+): EdgeGeometry {
+  if (style === 'orthogonal') {
+    const stepX = sx + (dx - sx) * (0.14 + index * 0.03);
+    const r = 10;
+    if (Math.abs(dy - sy) < 6) {
+      return { d: `M ${sx} ${sy} L ${dx} ${dy}`, mx: (sx + dx) / 2, my: sy };
+    }
+    const dir = dy > sy ? 1 : -1;
+    const d = `M ${sx} ${sy} L ${stepX - r} ${sy} Q ${stepX} ${sy}, ${stepX} ${sy + r * dir} L ${stepX} ${dy - r * dir} Q ${stepX} ${dy}, ${stepX + r} ${dy} L ${dx} ${dy}`;
+    return {
+      d,
+      mx: stepX + (dx - stepX) * 0.44,
+      my: dy,
+    };
+  }
+
+  if (style === 'cascade') {
+    const cx1 = sx + (dx - sx) * (0.65 - index * 0.08);
+    const cx2 = sx + (dx - sx) * 0.85;
+    return {
+      d: `M ${sx} ${sy} C ${cx1} ${sy}, ${cx2} ${dy}, ${dx} ${dy}`,
+      mx: sx + (dx - sx) * 0.56,
+      my: sy + (dy - sy) * 0.62,
+    };
+  }
+
+  if (style === 'split') {
+    const cx1 = sx + (dx - sx) * 0.25;
+    const cx2 = sx + (dx - sx) * 0.45;
+    return {
+      d: `M ${sx} ${sy} C ${cx1} ${sy}, ${cx2} ${dy}, ${dx} ${dy}`,
+      mx: sx + (dx - sx) * 0.54,
+      my: sy + (dy - sy) * 0.72,
+    };
+  }
+
+  // default smooth 'bezier'
+  const cx1 = sx + (dx - sx) * 0.48;
+  const cx2 = sx + (dx - sx) * 0.52;
+  return {
+    d: `M ${sx} ${sy} C ${cx1} ${sy}, ${cx2} ${dy}, ${dx} ${dy}`,
+    mx: sx + (dx - sx) * 0.54,
+    my: sy + (dy - sy) * 0.58,
+  };
+}
+
+function PortIndicator({
+  state,
+  accentHex,
+}: {
+  state: 'idle' | 'active' | 'done';
+  accentHex: string;
+}) {
+  const bg =
+    state === 'done' ? '#047857' : state === 'active' ? accentHex : '#CBD5E1';
+  const ring =
+    state === 'done'
+      ? '0 0 0 4px rgba(4, 120, 87, 0.14)'
+      : state === 'active'
+        ? `0 0 0 4px ${accentHex}28`
+        : 'none';
+  return (
+    <span
+      style={{ backgroundColor: bg, boxShadow: ring }}
+      className="w-2.5 h-2.5 rounded-full border-2 border-white transition-all duration-300 block shrink-0"
+    />
+  );
+}
 
 export default function ConnectedPulseDemo() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -335,46 +427,108 @@ export default function ConnectedPulseDemo() {
   const prefersReducedMotion = useReducedMotion();
 
   const [scenarioIdx, setScenarioIdx] = useState(0);
-  const [stageIdx, setStageIdx] = useState(0);
+  const [step, setStep] = useState(0);
   const [paused, setPaused] = useState(false);
+
+  const networkRef = useRef<HTMLDivElement>(null);
+  const originPortRef = useRef<HTMLDivElement>(null);
+  const coreInPortRef = useRef<HTMLDivElement>(null);
+  const coreOutPortRef = useRef<HTMLDivElement>(null);
+  const destPortRefs = useRef<(HTMLDivElement | null)[]>([null, null, null, null]);
+
+  const [inEdge, setInEdge] = useState<EdgeGeometry | null>(null);
+  const [outEdges, setOutEdges] = useState<EdgeGeometry[]>([]);
 
   const current = SCENARIOS[scenarioIdx];
 
-  // Propagate stages 0 -> 1 -> 2 -> 3 deterministically over time
+  const measureNetwork = useCallback(() => {
+    const container = networkRef.current;
+    const oPort = originPortRef.current;
+    const cIn = coreInPortRef.current;
+    const cOut = coreOutPortRef.current;
+    if (!container || !oPort || !cIn || !cOut) return;
+
+    const cRect = container.getBoundingClientRect();
+    if (cRect.width === 0) return;
+
+    const pt = (el: HTMLElement) => {
+      const r = el.getBoundingClientRect();
+      return {
+        x: r.left + r.width / 2 - cRect.left,
+        y: r.top + r.height / 2 - cRect.top,
+      };
+    };
+
+    const pO = pt(oPort);
+    const pCIn = pt(coreInPortRef.current!);
+    const pCOut = pt(cOut);
+
+    if (pO.x === 0 && pO.y === 0) return;
+
+    setInEdge(buildEdgePath(pO.x, pO.y, pCIn.x, pCIn.y, current.routingStyle, 0));
+
+    const computedOut = destPortRefs.current.map((dEl, idx) => {
+      if (!dEl) return null;
+      const pD = pt(dEl);
+      return buildEdgePath(pCOut.x, pCOut.y, pD.x, pD.y, current.routingStyle, idx);
+    });
+
+    if (computedOut.every((e): e is EdgeGeometry => e !== null)) {
+      setOutEdges(computedOut);
+    }
+  }, [current.routingStyle]);
+
+  useLayoutEffect(() => {
+    measureNetwork();
+    const container = networkRef.current;
+    if (!container || typeof ResizeObserver === 'undefined') return;
+    const ro = new ResizeObserver(() => measureNetwork());
+    ro.observe(container);
+    window.addEventListener('resize', measureNetwork);
+    return () => {
+      ro.disconnect();
+      window.removeEventListener('resize', measureNetwork);
+    };
+  }, [measureNetwork, scenarioIdx]);
+
   useEffect(() => {
     if (prefersReducedMotion) {
-      setStageIdx(3);
+      setStep(5);
       return;
     }
     if (!isInView || paused) return;
 
     const timer = setInterval(() => {
-      setStageIdx((prev) => {
-        if (prev < 3) return prev + 1;
+      setStep((prev) => {
+        if (prev < 5) return prev + 1;
         setScenarioIdx((s) => (s + 1) % SCENARIOS.length);
         return 0;
       });
-    }, 2000);
+    }, 1350);
 
     return () => clearInterval(timer);
   }, [prefersReducedMotion, isInView, paused]);
 
   const handleSelectScenario = (idx: number) => {
     setScenarioIdx(idx);
-    setStageIdx(prefersReducedMotion ? 3 : 0);
+    setStep(prefersReducedMotion ? 5 : 0);
   };
 
   const handleReplay = () => {
     if (prefersReducedMotion) {
-      setStageIdx(3);
+      setStep(5);
       return;
     }
-    setStageIdx(0);
+    setStep(0);
     setPaused(false);
   };
 
-  const isCommitted = stageIdx >= 1;
-  const activeStage = current.stages[stageIdx];
+  const renderDestIcon = (kind: DestinationNode['kind']) => {
+    if (kind === 'office') return <Building2 className="w-4 h-4" />;
+    if (kind === 'parent') return <Users className="w-4 h-4" />;
+    if (kind === 'student') return <GraduationCap className="w-4 h-4" />;
+    return <FileSpreadsheet className="w-4 h-4" />;
+  };
 
   return (
     <section
@@ -392,12 +546,11 @@ export default function ConnectedPulseDemo() {
               One action. Synchronized everywhere.
             </h2>
             <p className="mt-3 text-base sm:text-lg text-zinc-400 leading-relaxed">
-              Select a campus workflow to watch one real action propagate across
-              department desks, parent notifications, and student portals.
+              Each institutional workflow follows its own routing, engine rules,
+              and downstream artifacts across campus.
             </p>
           </div>
 
-          {/* Four Selectable Workflow Scenarios */}
           <div
             role="group"
             aria-label="Select campus workflow scenario"
@@ -433,33 +586,34 @@ export default function ConnectedPulseDemo() {
           </div>
         </div>
 
-        {/* High-Fidelity Enterprise Product Surface */}
+        {/* Warm White Spatial Network Canvas */}
         <div
-          style={{ backgroundColor: '#FAFAF9', color: '#0F172A' }}
-          className="rounded-lg border border-slate-300/90 shadow-2xl overflow-hidden"
+          style={{
+            backgroundColor: '#FAFAF9',
+            backgroundImage: 'radial-gradient(#E2E8F0 1px, transparent 1px)',
+            backgroundSize: '22px 22px',
+            color: '#0F172A',
+          }}
+          className="rounded-lg border border-slate-300/80 shadow-2xl overflow-hidden"
         >
-          {/* Top Enterprise Application Bar */}
-          <div className="px-5 sm:px-6 py-3.5 bg-white border-b border-slate-200 flex flex-wrap items-center justify-between gap-3">
-            <div className="flex flex-wrap items-center gap-3 min-w-0">
-              <div className="flex items-center gap-2">
-                <span className="w-2.5 h-2.5 rounded-sm bg-emerald-700" />
-                <span
-                  style={{ color: '#0F172A' }}
-                  className="text-xs sm:text-sm font-semibold tracking-tight"
-                >
-                  EduPulse ERP
-                </span>
-              </div>
-              <span className="text-slate-300">/</span>
-              <span className="text-xs sm:text-sm font-medium text-slate-600 truncate">
-                {current.modulePath}
+          {/* Minimalist Top Bar with Scenario Journey Signature */}
+          <div className="px-5 sm:px-7 py-3 bg-white/95 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3">
+            <div className="flex flex-wrap items-center gap-2.5 text-xs">
+              <span
+                style={{
+                  backgroundColor: current.accentSoftBg,
+                  borderColor: current.accentBorder,
+                  color: current.accentText,
+                }}
+                className="px-2.5 py-0.5 rounded border font-semibold"
+              >
+                {current.journeyTag}
               </span>
-              <span className="hidden md:inline-flex items-center px-2 py-0.5 rounded border border-slate-200 bg-slate-50 text-[11px] font-medium text-slate-500">
-                Interactive workflow preview · Deterministic sample data
+              <span className="text-slate-400 hidden sm:inline">
+                Simulated workflow preview
               </span>
             </div>
 
-            {/* Playback Controls */}
             <div className="flex items-center gap-2">
               <button
                 type="button"
@@ -492,388 +646,310 @@ export default function ConnectedPulseDemo() {
             </div>
           </div>
 
-          {/* Main 12-Col Master-Detail Workbench */}
-          <div className="grid lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-slate-200">
-            {/* LEFT (7 cols): Primary EduPulse Enterprise Interface */}
-            <div className="lg:col-span-7 bg-white p-5 sm:p-7 flex flex-col justify-between gap-6">
-              <div>
-                {/* Context Header & Save Action */}
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-slate-200">
-                  <div className="flex items-center gap-3.5 min-w-0">
+          {/* Spatial Network Stage */}
+          <div ref={networkRef} className="relative px-5 py-8 sm:px-8 sm:py-12 lg:px-10 lg:py-14">
+            {/* Desktop SVG Connection Topology */}
+            <svg
+              aria-hidden="true"
+              className="hidden lg:block pointer-events-none absolute inset-0 w-full h-full overflow-visible z-0"
+            >
+              {inEdge && (
+                <g>
+                  <path
+                    d={inEdge.d}
+                    fill="none"
+                    stroke="#CBD5E1"
+                    strokeWidth="2"
+                    strokeDasharray="4 4"
+                  />
+                  {step >= 1 && (
+                    <motion.path
+                      key={`in-${current.id}`}
+                      d={inEdge.d}
+                      fill="none"
+                      stroke={current.accentHex}
+                      strokeWidth="2.5"
+                      initial={prefersReducedMotion ? false : { pathLength: 0 }}
+                      animate={{ pathLength: 1 }}
+                      transition={{ duration: 0.7, ease: 'easeOut' }}
+                    />
+                  )}
+                  {step === 1 && !prefersReducedMotion && (
+                    <circle r="4.5" fill={current.accentHex}>
+                      <animateMotion dur="0.9s" repeatCount="1" fill="freeze" path={inEdge.d} />
+                    </circle>
+                  )}
+                </g>
+              )}
+
+              {outEdges.map((edge, idx) => {
+                const targetStep = idx + 2;
+                const completed = step >= targetStep;
+                const firing = step === targetStep;
+                return (
+                  <g key={`out-g-${current.id}-${idx}`}>
+                    <path
+                      d={edge.d}
+                      fill="none"
+                      stroke="#CBD5E1"
+                      strokeWidth="2"
+                      strokeDasharray="4 4"
+                    />
+                    {completed && (
+                      <motion.path
+                        key={`out-${current.id}-${idx}`}
+                        d={edge.d}
+                        fill="none"
+                        stroke={current.accentHex}
+                        strokeWidth="2.5"
+                        initial={prefersReducedMotion ? false : { pathLength: 0 }}
+                        animate={{ pathLength: 1 }}
+                        transition={{ duration: 0.75, ease: 'easeOut' }}
+                      />
+                    )}
+                    {firing && !prefersReducedMotion && (
+                      <circle r="4.5" fill={current.accentHex}>
+                        <animateMotion dur="0.95s" repeatCount="1" fill="freeze" path={edge.d} />
+                      </circle>
+                    )}
+                  </g>
+                );
+              })}
+            </svg>
+
+            {/* Minimalist Typographic Path Labels */}
+            <div className="hidden lg:block pointer-events-none absolute inset-0 z-10" aria-hidden="true">
+              {inEdge && (
+                <span
+                  style={{
+                    left: inEdge.mx,
+                    top: inEdge.my,
+                    backgroundColor: '#FAFAF9',
+                    color: step >= 1 ? current.accentText : '#94A3B8',
+                  }}
+                  className="absolute -translate-x-1/2 -translate-y-1/2 px-2 py-0.5 text-[11px] font-mono font-medium tracking-tight transition-colors"
+                >
+                  {current.coreEngine.incomingLabel}
+                </span>
+              )}
+              {outEdges.map((edge, idx) => {
+                const active = step >= idx + 2;
+                return (
+                  <span
+                    key={`lbl-${current.id}-${idx}`}
+                    style={{
+                      left: edge.mx,
+                      top: edge.my,
+                      backgroundColor: '#FAFAF9',
+                      color: active ? current.accentText : '#94A3B8',
+                    }}
+                    className="absolute -translate-x-1/2 -translate-y-1/2 px-2 py-0.5 text-[11px] font-mono font-medium tracking-tight transition-colors"
+                  >
+                    {current.destinations[idx].edgeLabel}
+                  </span>
+                );
+              })}
+            </div>
+
+            {/* 3-Zone Spatial Layout */}
+            <div className="grid grid-cols-1 lg:grid-cols-[230px_1fr_200px_1fr_340px] gap-8 lg:gap-0 items-center relative z-20">
+              {/* LEFT ZONE: ORIGIN ACTOR */}
+              <div className="flex lg:justify-start">
+                <div
+                  style={{ borderColor: current.accentBorder }}
+                  className="relative w-full bg-white rounded-lg border-2 p-4 shadow-sm transition-colors duration-300"
+                >
+                  <div
+                    ref={originPortRef}
+                    className="hidden lg:block absolute -right-1.5 top-1/2 -translate-y-1/2"
+                  >
+                    <PortIndicator
+                      state={step >= 1 ? 'done' : 'active'}
+                      accentHex={current.accentHex}
+                    />
+                  </div>
+
+                  <p
+                    style={{ color: current.accentText }}
+                    className="text-[11px] font-mono uppercase tracking-wider mb-3 font-semibold"
+                  >
+                    Origin Actor
+                  </p>
+                  <div className="flex items-center gap-3 mb-3">
                     <img
-                      src={current.operatorAvatar}
-                      alt={current.operatorName}
+                      src={current.originActor.avatar}
+                      alt={current.originActor.name}
                       className="w-11 h-11 rounded-md object-cover border border-slate-200 shrink-0"
                     />
                     <div className="min-w-0">
                       <p
                         style={{ color: '#0F172A', textShadow: 'none' }}
-                        className="text-base sm:text-lg font-semibold tracking-tight truncate"
+                        className="text-sm font-semibold truncate"
                       >
-                        {current.contextTitle}
+                        {current.originActor.name}
                       </p>
-                      <p className="text-xs sm:text-sm text-slate-500 truncate">
-                        {current.contextMeta} · {current.operatorName}
+                      <p className="text-xs text-slate-500 truncate">
+                        {current.originActor.role}
                       </p>
                     </div>
                   </div>
-
-                  {/* Primary Action Button (Pending Amber -> Saved Emerald) */}
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setStageIdx(1);
-                      setPaused(true);
-                    }}
-                    style={{
-                      backgroundColor: isCommitted ? '#047857' : '#0F172A',
-                      color: '#FFFFFF',
-                    }}
-                    className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-md text-xs sm:text-sm font-medium transition-colors cursor-pointer shrink-0"
-                  >
-                    {isCommitted ? (
-                      <Check className="w-4 h-4" />
-                    ) : (
-                      <span className="w-2 h-2 rounded-full bg-amber-400" />
-                    )}
-                    <span>
-                      {isCommitted
-                        ? current.ctaDone
-                        : stageIdx === 0
-                          ? current.ctaIdle
-                          : current.ctaSaving}
-                    </span>
-                  </button>
-                </div>
-
-                {/* Scenario-Specific High-Fidelity Interface Table */}
-                <motion.div
-                  key={current.id}
-                  initial={prefersReducedMotion ? false : { opacity: 0, y: 6 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.2 }}
-                  className="mt-5"
-                >
-                    {/* 1. ATTENDANCE ROSTER TABLE */}
-                    {current.id === 'attendance' && (
-                      <div>
-                        <div className="grid grid-cols-3 gap-3 mb-4">
-                          <div className="px-3.5 py-2.5 rounded-md bg-slate-50 border border-slate-200">
-                            <p className="text-[11px] font-medium uppercase tracking-wider text-slate-500">
-                              Present
-                            </p>
-                            <p className="text-lg font-semibold text-slate-900 tabular-nums mt-0.5">
-                              38 / 40
-                            </p>
-                          </div>
-                          <div className="px-3.5 py-2.5 rounded-md bg-slate-50 border border-slate-200">
-                            <p className="text-[11px] font-medium uppercase tracking-wider text-slate-500">
-                              Session Rate
-                            </p>
-                            <p className="text-lg font-semibold text-emerald-700 tabular-nums mt-0.5">
-                              95.0%
-                            </p>
-                          </div>
-                          <div className="px-3.5 py-2.5 rounded-md bg-slate-50 border border-slate-200">
-                            <p className="text-[11px] font-medium uppercase tracking-wider text-slate-500">
-                              Register Status
-                            </p>
-                            <p
-                              className={`text-sm font-semibold mt-1 ${
-                                isCommitted ? 'text-emerald-700' : 'text-amber-700'
-                              }`}
-                            >
-                              {isCommitted ? 'Saved & Locked' : 'Unsaved Draft'}
-                            </p>
-                          </div>
-                        </div>
-
-                        <div className="border border-slate-200 rounded-md overflow-hidden">
-                          <div className="grid grid-cols-12 px-4 py-2.5 bg-slate-50 border-b border-slate-200 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
-                            <div className="col-span-2">Roll</div>
-                            <div className="col-span-5">Student</div>
-                            <div className="col-span-2 text-right">Term %</div>
-                            <div className="col-span-3 text-right">Status</div>
-                          </div>
-                          <div className="divide-y divide-slate-200">
-                            {ROSTER_STUDENTS.map((s) => (
-                              <div
-                                key={s.roll}
-                                className={`grid grid-cols-12 items-center px-4 py-2.5 text-sm transition-colors ${
-                                  s.highlight && stageIdx === 3
-                                    ? 'bg-emerald-50/70'
-                                    : 'bg-white'
-                                }`}
-                              >
-                                <div className="col-span-2 font-mono text-xs text-slate-500">
-                                  #{s.roll}
-                                </div>
-                                <div className="col-span-5 flex items-center gap-2.5 min-w-0">
-                                  {s.highlight ? (
-                                    <img
-                                      src="/characters/student.svg"
-                                      alt={s.name}
-                                      className="w-7 h-7 rounded-md object-cover border border-slate-200 shrink-0"
-                                    />
-                                  ) : (
-                                    <span className="w-7 h-7 rounded-md bg-slate-100 border border-slate-200 text-[11px] font-semibold text-slate-700 flex items-center justify-center shrink-0">
-                                      {s.initials}
-                                    </span>
-                                  )}
-                                  <span className="font-medium text-slate-900 truncate">
-                                    {s.name}
-                                  </span>
-                                </div>
-                                <div className="col-span-2 text-right font-mono text-xs text-slate-600 tabular-nums">
-                                  {s.standing}
-                                </div>
-                                <div className="col-span-3 flex justify-end">
-                                  <span
-                                    className={`inline-flex items-center px-2 py-0.5 rounded text-xs font-medium ${
-                                      s.present
-                                        ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
-                                        : 'bg-amber-50 text-amber-800 border border-amber-200'
-                                    }`}
-                                  >
-                                    {s.present ? 'Present' : 'Absent'}
-                                  </span>
-                                </div>
-                              </div>
-                            ))}
-                          </div>
-                        </div>
-                      </div>
-                    )}
-
-                    {/* 2. ADMISSIONS VERIFICATION WORKBENCH */}
-                    {current.id === 'admission' && (
-                      <div className="border border-slate-200 rounded-md overflow-hidden">
-                        <div className="px-4 py-3 bg-slate-50 border-b border-slate-200 flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-slate-500">
-                          <span>Applicant Verification Checklist</span>
-                          <span className={isCommitted ? 'text-emerald-700' : 'text-amber-700'}>
-                            {isCommitted ? 'Enrolled · Roll #204' : 'Ready for Approval'}
-                          </span>
-                        </div>
-                        <div className="divide-y divide-slate-200">
-                          {ADMISSION_CHECKS.map((item) => (
-                            <div
-                              key={item.ref}
-                              className="px-4 py-3 flex items-center justify-between gap-4 bg-white text-sm"
-                            >
-                              <div>
-                                <p className="font-medium text-slate-900">{item.doc}</p>
-                                <p className="text-xs font-mono text-slate-500">{item.ref}</p>
-                              </div>
-                              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded bg-emerald-50 border border-emerald-200 text-xs font-medium text-emerald-700">
-                                <Check className="w-3.5 h-3.5" />
-                                {item.status}
-                              </span>
-                            </div>
-                          ))}
-                        </div>
-                      </div>
-                    )}
-
-                    {/* 3. FEE COLLECTION & LEDGER RECONCILIATION */}
-                    {current.id === 'payment' && (
-                      <div className="border border-slate-200 rounded-md overflow-hidden">
-                        <div className="grid grid-cols-12 px-4 py-2.5 bg-slate-50 border-b border-slate-200 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
-                          <div className="col-span-6">Fee Head</div>
-                          <div className="col-span-3">Channel</div>
-                          <div className="col-span-3 text-right">Ledger</div>
-                        </div>
-                        <div className="divide-y divide-slate-200">
-                          {FEE_LINE_ITEMS.map((item) => (
-                            <div
-                              key={item.code}
-                              className="grid grid-cols-12 items-center px-4 py-3 bg-white text-sm"
-                            >
-                              <div className="col-span-6">
-                                <p className="font-medium text-slate-900">{item.head}</p>
-                                <p className="text-xs font-mono text-slate-500">{item.code}</p>
-                              </div>
-                              <div className="col-span-3 text-xs text-slate-600">
-                                {item.mode}
-                              </div>
-                              <div className="col-span-3 flex justify-end">
-                                <span
-                                  className={`px-2 py-0.5 rounded text-xs font-medium border ${
-                                    isCommitted
-                                      ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
-                                      : 'bg-amber-50 text-amber-800 border-amber-200'
-                                  }`}
-                                >
-                                  {isCommitted ? 'Settled' : 'Pending'}
-                                </span>
-                              </div>
-                            </div>
-                          ))}
-                        </div>
-                      </div>
-                    )}
-
-                    {/* 4. EXAMINATION RESULTS GRADEBOOK */}
-                    {current.id === 'results' && (
-                      <div className="border border-slate-200 rounded-md overflow-hidden">
-                        <div className="grid grid-cols-12 px-4 py-2.5 bg-slate-50 border-b border-slate-200 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
-                          <div className="col-span-6">Course</div>
-                          <div className="col-span-2 text-right">Internal</div>
-                          <div className="col-span-2 text-right">External</div>
-                          <div className="col-span-2 text-right">Grade</div>
-                        </div>
-                        <div className="divide-y divide-slate-200">
-                          {EXAM_RESULTS_ROWS.map((row) => (
-                            <div
-                              key={row.code}
-                              className="grid grid-cols-12 items-center px-4 py-3 bg-white text-sm"
-                            >
-                              <div className="col-span-6">
-                                <p className="font-medium text-slate-900">{row.subject}</p>
-                                <p className="text-xs font-mono text-slate-500">{row.code}</p>
-                              </div>
-                              <div className="col-span-2 text-right font-mono text-xs text-slate-600 tabular-nums">
-                                {row.internal}
-                              </div>
-                              <div className="col-span-2 text-right font-mono text-xs text-slate-600 tabular-nums">
-                                {row.external}
-                              </div>
-                              <div className="col-span-2 flex justify-end">
-                                <span
-                                  className={`px-2 py-0.5 rounded text-xs font-semibold border ${
-                                    isCommitted
-                                      ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
-                                      : 'bg-slate-100 text-slate-700 border-slate-200'
-                                  }`}
-                                >
-                                  {row.grade}
-                                </span>
-                              </div>
-                            </div>
-                          ))}
-                        </div>
-                      </div>
-                    )}
-                  </motion.div>
-              </div>
-            </div>
-
-            {/* RIGHT (5 cols): Sequential Propagation Timeline & Live State */}
-            <div className="lg:col-span-5 bg-slate-50/70 p-5 sm:p-7 flex flex-col justify-between gap-6">
-              <div>
-                <div className="flex items-center justify-between mb-4">
-                  <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
-                    Downstream Propagation
+                  <p className="text-xs sm:text-sm font-medium text-slate-700 leading-snug pt-3 border-t border-slate-100">
+                    {step >= 1 ? current.originActor.committed : current.originActor.action}
                   </p>
-                  <span className="text-xs font-mono text-slate-500">
-                    Stage {stageIdx + 1} of 4
-                  </span>
                 </div>
+              </div>
 
-                {/* 4-Stage Interactive Stepper */}
-                <div className="space-y-2.5">
-                  {current.stages.map((stage, idx) => {
-                    const reached = stageIdx >= idx;
-                    const active = stageIdx === idx;
-                    const StageIcon =
-                      idx === 0
-                        ? ShieldCheck
-                        : idx === 1
-                          ? Building2
-                          : idx === 2
-                            ? MessageSquare
-                            : GraduationCap;
+              <div className="hidden lg:block" aria-hidden="true" />
 
-                    return (
-                      <button
-                        key={stage.id}
-                        type="button"
-                        onClick={() => {
-                          setStageIdx(idx);
-                          setPaused(true);
+              {/* CENTER ZONE: EDUPULSE PROCESSING HUB */}
+              <div className="flex flex-col items-center justify-center py-2 lg:py-0">
+                <div
+                  style={{
+                    borderColor: step >= 1 ? current.accentHex : '#CBD5E1',
+                  }}
+                  className="relative bg-white rounded-lg border-2 px-4 py-4 shadow-sm w-full text-center transition-colors duration-300"
+                >
+                  <div
+                    ref={coreInPortRef}
+                    className="hidden lg:block absolute -left-1.5 top-1/2 -translate-y-1/2"
+                  >
+                    <PortIndicator
+                      state={step >= 2 ? 'done' : step === 1 ? 'active' : 'idle'}
+                      accentHex={current.accentHex}
+                    />
+                  </div>
+                  <div
+                    ref={coreOutPortRef}
+                    className="hidden lg:block absolute -right-1.5 top-1/2 -translate-y-1/2"
+                  >
+                    <PortIndicator
+                      state={step >= 5 ? 'done' : step >= 2 ? 'active' : 'idle'}
+                      accentHex={current.accentHex}
+                    />
+                  </div>
+
+                  <p className="text-[10px] font-mono uppercase tracking-[0.18em] text-slate-400">
+                    EduPulse Core
+                  </p>
+                  <p
+                    style={{ color: '#0F172A', textShadow: 'none' }}
+                    className="text-sm font-semibold mt-0.5"
+                  >
+                    {current.coreEngine.name}
+                  </p>
+                  <span
+                    style={{
+                      backgroundColor: current.accentSoftBg,
+                      color: current.accentText,
+                    }}
+                    className="inline-block mt-1.5 px-2 py-0.5 rounded text-[11px] font-mono font-medium"
+                  >
+                    {current.coreEngine.subBadge}
+                  </span>
+                  <p
+                    style={{
+                      color: step >= 2 ? '#047857' : step === 1 ? current.accentText : '#94A3B8',
+                    }}
+                    className="text-xs font-medium mt-2"
+                  >
+                    {step >= 2
+                      ? current.coreEngine.doneLabel
+                      : step === 1
+                        ? current.coreEngine.processingLabel
+                        : 'Ready'}
+                  </p>
+                </div>
+              </div>
+
+              <div className="hidden lg:block" aria-hidden="true" />
+
+              {/* RIGHT ZONE: 4 DESTINATION ACTORS WITH DISTINCT ARTIFACTS */}
+              <div className="space-y-6">
+                {current.destinations.map((dest, idx) => {
+                  const targetStep = idx + 2;
+                  const completed = step >= targetStep;
+                  const active = step === targetStep;
+                  return (
+                    <div
+                      key={`${current.id}-${dest.id}`}
+                      style={{
+                        borderColor: completed ? current.accentBorder : '#E2E8F0',
+                      }}
+                      className={`relative bg-white rounded-lg border px-4 py-3 transition-all duration-300 ${
+                        completed ? 'opacity-100' : 'opacity-75'
+                      }`}
+                    >
+                      <div
+                        ref={(el) => {
+                          destPortRefs.current[idx] = el;
                         }}
-                        style={{
-                          backgroundColor: active ? '#FFFFFF' : reached ? '#F8FAFC' : '#F1F5F9',
-                          borderColor: active ? '#0F172A' : reached ? '#CBD5E1' : '#E2E8F0',
-                        }}
-                        className="w-full text-left p-3.5 rounded-md border transition-all cursor-pointer"
+                        className="hidden lg:block absolute -left-1.5 top-1/2 -translate-y-1/2"
                       >
-                        <div className="flex items-center justify-between gap-3">
-                          <div className="flex items-center gap-3 min-w-0">
-                            <span
-                              className={`w-7 h-7 rounded-md flex items-center justify-center shrink-0 ${
-                                reached
-                                  ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
-                                  : 'bg-white text-slate-400 border border-slate-200'
-                              }`}
-                            >
-                              <StageIcon className="w-4 h-4" />
-                            </span>
-                            <div className="min-w-0">
-                              <p
-                                style={{ color: '#0F172A' }}
-                                className="text-sm font-semibold truncate"
-                              >
-                                {idx + 1}. {stage.actor}
-                              </p>
-                              <p className="text-xs text-slate-500 truncate">{stage.role}</p>
-                            </div>
-                          </div>
+                        <PortIndicator
+                          state={completed ? 'done' : active ? 'active' : 'idle'}
+                          accentHex={current.accentHex}
+                        />
+                      </div>
 
+                      <div className="flex items-center justify-between gap-3">
+                        <div className="flex items-center gap-3 min-w-0">
                           <span
-                            className={`inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-medium shrink-0 ${
-                              reached
-                                ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
-                                : 'bg-amber-50 text-amber-800 border border-amber-200'
+                            style={
+                              completed
+                                ? {
+                                    backgroundColor: current.accentSoftBg,
+                                    color: current.accentText,
+                                  }
+                                : undefined
+                            }
+                            className={`w-7 h-7 rounded-md flex items-center justify-center shrink-0 transition-colors ${
+                              completed ? '' : 'bg-slate-100 text-slate-400'
                             }`}
                           >
-                            {reached ? (
-                              <>
-                                <CheckCheck className="w-3 h-3" />
-                                {stage.doneLabel}
-                              </>
-                            ) : (
-                              stage.pendingLabel
-                            )}
+                            {renderDestIcon(dest.kind)}
                           </span>
+                          <div className="min-w-0">
+                            <h3
+                              style={{ color: '#0F172A', textShadow: 'none' }}
+                              className="text-sm font-semibold truncate"
+                            >
+                              {dest.title}
+                            </h3>
+                            <p
+                              className={`text-xs mt-0.5 truncate transition-colors ${
+                                completed ? 'text-slate-800 font-medium' : 'text-slate-500'
+                              }`}
+                            >
+                              {completed ? dest.doneState : dest.pendingState}
+                            </p>
+                          </div>
                         </div>
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
 
-              {/* Active Stage Detail Inspector */}
-              <motion.div
-                key={`${current.id}-${activeStage.id}`}
-                initial={prefersReducedMotion ? false : { opacity: 0, y: 5 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.18 }}
-                className="rounded-md border border-slate-200 bg-white p-4"
-              >
-                  <div className="flex items-center justify-between gap-2 mb-1.5">
-                    <span className="text-[11px] font-mono uppercase tracking-wider text-slate-400">
-                      {activeStage.actor} State
-                    </span>
-                    <span className="text-xs font-semibold text-emerald-700">
-                      {activeStage.metricAfter}
-                    </span>
-                  </div>
-                  <h3
-                    style={{ color: '#0F172A', textShadow: 'none' }}
-                    className="text-base font-semibold"
-                  >
-                    {activeStage.summaryTitle}
-                  </h3>
-                  <p className="text-sm text-slate-600 mt-1 leading-relaxed">
-                    {activeStage.summaryDetail}
-                  </p>
-                  <div className="mt-3 pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
-                    <span className="text-slate-500">{activeStage.metricLabel}</span>
-                    <span className="font-mono text-slate-400 line-through">
-                      {activeStage.metricBefore}
-                    </span>
-                  </div>
-                </motion.div>
+                        {/* Distinct Scenario Artifact Badge */}
+                        <span
+                          style={
+                            completed
+                              ? {
+                                  backgroundColor: current.accentSoftBg,
+                                  borderColor: current.accentBorder,
+                                  color: current.accentText,
+                                }
+                              : undefined
+                          }
+                          className={`inline-flex items-center gap-1 px-2 py-0.5 rounded border text-[11px] font-mono font-semibold shrink-0 transition-colors ${
+                            completed
+                              ? ''
+                              : 'bg-slate-50 border-slate-200 text-slate-400'
+                          }`}
+                        >
+                          {completed && <Check className="w-3 h-3 shrink-0" />}
+                          <span>{completed ? dest.artifactDone : dest.artifactPending}</span>
+                        </span>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
             </div>
           </div>
         </div>
