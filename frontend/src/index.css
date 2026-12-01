@@ -94,18 +94,20 @@
     letter-spacing: -0.025em;
   }
 
-  /* ── Marketing Chalkboard Themes (Green Default + Charcoal Slate Dark) ── */
-  .marketing[data-marketing-theme="light"] {
-    --board-bg: #0f3823;
-    --board-header: rgba(11, 44, 27, 0.92);
-    --board-band: rgba(11, 44, 27, 0.78);
-    --board-footer: #0b2c1b;
-    --board-card: #14442c;
-    --board-active-tab: #1a3328;
-    --board-hover: #1d362b;
+  /* ── Single Deep Midnight-Green Chalkboard Theme ── */
+  .marketing[data-marketing-theme] {
+    --board-bg: #061a10;
+    --board-header: rgba(5, 20, 12, 0.94);
+    --board-band: rgba(5, 20, 12, 0.82);
+    --board-footer: #05140c;
+    --board-card: #092215;
+    --board-active-tab: #0c2b1b;
+    --board-hover: #0f3320;
     --board-muted: #b1c4b8;
     --board-subtle: #8ca395;
     --board-highlight-top: rgba(242, 208, 107, 0.12);
+    background-color: var(--board-bg) !important;
+    color: #f6f3e7 !important;
     background-image:
       radial-gradient(ellipse at 22% 18%, rgba(246, 243, 231, 0.07), transparent 55%),
       radial-gradient(ellipse at 82% 72%, rgba(242, 208, 107, 0.04), transparent 50%),
@@ -117,39 +119,11 @@
         transparent 3px
       );
   }
-  .marketing[data-marketing-theme="dark"] {
-    --board-bg: #26282a;
-    --board-header: rgba(30, 32, 34, 0.92);
-    --board-band: rgba(30, 32, 34, 0.78);
-    --board-footer: #1e2022;
-    --board-card: #2f3235;
-    --board-active-tab: #35383c;
-    --board-hover: #3a3d42;
-    --board-muted: #c2c5c8;
-    --board-subtle: #969a9f;
-    --board-highlight-top: rgba(242, 208, 107, 0.1);
-    background-image:
-      radial-gradient(ellipse at 25% 22%, rgba(255, 255, 255, 0.06), transparent 52%),
-      radial-gradient(ellipse at 74% 68%, rgba(255, 255, 255, 0.04), transparent 48%),
-      repeating-linear-gradient(
-        0deg,
-        rgba(255, 255, 255, 0.014) 0px,
-        rgba(255, 255, 255, 0.014) 1px,
-        transparent 1px,
-        transparent 3px
-      );
-  }
 
   /* ── Handwritten Chalk Accent Utility ── */
   .marketing .font-chalk {
     font-family: 'Caveat', cursive;
     letter-spacing: 0.01em;
-  }
-
-  /* ── Shared Chalkboard & Chalk Surface Rules (Light = Green, Dark = Charcoal) ── */
-  .marketing[data-marketing-theme] {
-    background-color: var(--board-bg) !important;
-    color: #f6f3e7 !important;
   }
   .marketing[data-marketing-theme] header {
     background-color: var(--board-header) !important;
