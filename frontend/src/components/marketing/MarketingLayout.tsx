@@ -168,7 +168,7 @@ export default function MarketingLayout({ children }: { children: ReactNode }) {
       <main className="flex-1">{children}</main>
 
       {/* Footer */}
-      <footer className="border-t border-white/[0.07] bg-[#060608]">
+      <footer className="relative overflow-hidden border-t border-white/[0.07] bg-[#060608]">
         <div className="w-full max-w-[1680px] mx-auto px-5 sm:px-8 lg:px-12 xl:px-16 py-14">
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-8">
             <div className="col-span-2 sm:col-span-1">
@@ -292,6 +292,16 @@ export default function MarketingLayout({ children }: { children: ReactNode }) {
               Built for Indian educational institutions.
             </p>
           </div>
+        </div>
+
+        {/* Giant full-width footer watermark with top-to-bottom fade */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none select-none w-full flex justify-center overflow-hidden pt-2"
+        >
+          <span className="font-black tracking-[-0.03em] leading-[0.76] text-[23vw] sm:text-[21.5vw] whitespace-nowrap translate-y-[10%] bg-gradient-to-b from-white/[0.01] via-white/[0.06] to-white/[0.13] bg-clip-text text-transparent">
+            EduPulse
+          </span>
         </div>
       </footer>
       </div>

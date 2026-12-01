@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="25 20 104 104" width="128" height="128">
-  <!-- Sweeping 'E' Upper Arch + Spine (Transparent Background) -->
-  <path d="M36 86 V56 C36 37 51 26 70 26 H104 L97 44 H70 C60 44 54 49 54 58 V66 C45 71 39 78 36 86 Z" fill="#f6f3e7"/>
+  <!-- Sweeping 'E' Upper Arch + Spine -->
+  <path d="M36 78 V56 C36 37 51 26 70 26 H104 L97 44 H70 C60 44 54 49 54 58 V64 C46 67 40 72 36 78 Z" fill="#f6f3e7"/>
   <!-- Lower 'E' Spine + Base -->
-  <path d="M36 96 C39 89 45 83 54 79 V118 H36 Z" fill="#f6f3e7"/>
+  <path d="M36 101 C40 94 46 89 54 86 V118 H36 Z" fill="#f6f3e7"/>
   <path d="M59 102 H108 C104 113 94 118 82 118 H59 Z" fill="#f6f3e7"/>
-  <!-- Aligned Golden Chalk Pulse (centered on y=72, uniform stroke weight) -->
-  <path d="M37 89 C44 77 55 72 67 72 H72 L78 58 L84 84 L92 48 L100 94 L106 72 H115" fill="none" stroke="#f2d06b" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Sharp Golden Chalk Pulse (miter tips stay strictly inside y=48..97, zero overlap) -->
+  <path d="M35 90 C42 79 54 74 67 74 H71 L76 62 L82 82 L91 59 L100 86 L106 74 H116" fill="none" stroke="#f2d06b" stroke-width="7" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="10"/>
 </svg>
