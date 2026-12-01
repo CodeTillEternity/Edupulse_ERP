@@ -1,11 +1,8 @@
-import { useState, useEffect, type ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { motion, useScroll, useSpring, useReducedMotion } from 'framer-motion';
-import { Menu, X, Sun, Moon } from 'lucide-react';
-import {
-  MarketingThemeContext,
-  type MarketingTheme,
-} from '../../context/MarketingThemeContext';
+import { Menu, X } from 'lucide-react';
+import { MarketingThemeContext } from '../../context/MarketingThemeContext';
 
 const NAV_ITEMS = [
   { label: 'Platform', to: '/platform' },
@@ -18,14 +15,6 @@ const NAV_ITEMS = [
 
 export default function MarketingLayout({ children }: { children: ReactNode }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [theme, setTheme] = useState<MarketingTheme>(() => {
-    try {
-      const saved = localStorage.getItem('edupulse_marketing_theme_v3');
-      return saved === 'dark' ? 'dark' : 'light';
-    } catch {
-      return 'light';
-    }
-  });
   const { pathname, hash } = useLocation();
   const navigate = useNavigate();
   const prefersReducedMotion = useReducedMotion();
@@ -35,21 +24,6 @@ export default function MarketingLayout({ children }: { children: ReactNode }) {
     damping: 30,
     restDelta: 0.001,
   });
-
-  useEffect(() => {
-    try {
-      localStorage.setItem('edupulse_marketing_theme_v3', theme);
-    } catch {
-      // ignore storage errors
-    }
-  }, [theme]);
-
-  const toggleTheme = () => {
-    setTheme((prev) => (prev === 'light' ? 'dark' : 'light'));
-  };
-
-  const nextThemeLabel =
-    theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme';
 
   const handleNavClick = (item: (typeof NAV_ITEMS)[number], e: React.MouseEvent) => {
     setMobileMenuOpen(false);
@@ -64,9 +38,9 @@ export default function MarketingLayout({ children }: { children: ReactNode }) {
   };
 
   return (
-    <MarketingThemeContext.Provider value={{ theme, toggleTheme }}>
+    <MarketingThemeContext.Provider value={{ theme: 'chalkboard', toggleTheme: () => {} }}>
       <div
-        data-marketing-theme={theme}
+        data-marketing-theme="chalkboard"
         className="marketing min-h-screen flex flex-col bg-[#09090B] text-zinc-100 font-sans antialiased selection:bg-zinc-700 selection:text-white transition-colors duration-300"
       >
       {/* Subtle SVG chalk-edge & interior porosity filter for chalkboard headings */}
@@ -92,9 +66,9 @@ export default function MarketingLayout({ children }: { children: ReactNode }) {
           <div className="flex items-center justify-between h-[72px]">
             <Link to="/" className="flex items-center gap-3 shrink-0">
               <img
-                src="/logo.jpg"
+                src="/logo.svg"
                 alt="EduPulse"
-                className="h-8 w-8 rounded-md object-cover"
+                className="h-11 w-11 object-contain"
               />
               <span className="font-semibold text-lg tracking-tight text-white">
                 EduPulse
@@ -125,19 +99,6 @@ export default function MarketingLayout({ children }: { children: ReactNode }) {
             </nav>
 
             <div className="hidden md:flex items-center gap-3">
-              <button
-                type="button"
-                onClick={toggleTheme}
-                aria-label={nextThemeLabel}
-                title={nextThemeLabel}
-                className="p-2.5 rounded-md border border-zinc-800 bg-zinc-900/80 text-zinc-300 hover:text-white hover:bg-zinc-800 transition-colors cursor-pointer"
-              >
-                {theme === 'light' ? (
-                  <Moon className="w-[18px] h-[18px]" />
-                ) : (
-                  <Sun className="w-[18px] h-[18px]" />
-                )}
-              </button>
               <Link
                 to="/login"
                 className="text-[15px] font-medium text-zinc-400 hover:text-white transition-colors px-3.5 py-2"
@@ -153,18 +114,6 @@ export default function MarketingLayout({ children }: { children: ReactNode }) {
             </div>
 
             <div className="md:hidden flex items-center gap-2">
-              <button
-                type="button"
-                onClick={toggleTheme}
-                aria-label={nextThemeLabel}
-                className="p-2 rounded-md border border-zinc-800 bg-zinc-900/80 text-zinc-300 hover:text-white transition-colors cursor-pointer"
-              >
-                {theme === 'light' ? (
-                  <Moon className="w-4 h-4" />
-                ) : (
-                  <Sun className="w-4 h-4" />
-                )}
-              </button>
               <button
                 className="p-2 text-zinc-400 hover:text-white"
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
@@ -225,9 +174,9 @@ export default function MarketingLayout({ children }: { children: ReactNode }) {
             <div className="col-span-2 sm:col-span-1">
               <Link to="/" className="flex items-center gap-2 mb-3">
                 <img
-                  src="/logo.jpg"
+                  src="/logo.svg"
                   alt="EduPulse"
-                  className="h-7 w-7 rounded-lg object-cover"
+                  className="h-10 w-10 object-contain"
                 />
                 <span className="font-semibold text-base text-white">
                   EduPulse
