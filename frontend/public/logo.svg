@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="28 20 98 104" width="128" height="128">
+  <!-- Sweeping 'E' Upper Arch + Spine (Transparent Background) -->
+  <path d="M36 92 V56 C36 37 51 26 70 26 H104 L97 44 H70 C60 44 54 49 54 58 V70 C44 76 38 83 36 92 Z" fill="#f6f3e7"/>
+  <!-- Lower 'E' Spine + Base -->
+  <path d="M36 101 C39 94 45 87 54 83 V118 H36 Z" fill="#f6f3e7"/>
+  <path d="M59 102 H108 C104 113 94 118 82 118 H59 Z" fill="#f6f3e7"/>
+  <!-- Golden Chalk Sculpted Pulse Surge -->
+  <path d="M36 95 C43 79 56 71 71 71 H75 L82 54 L91 84 L99 36 L109 73 H118 V85 H103 L98 66 L90 105 L81 74 L76 85 H69 C56 85 45 90 36 95 Z" fill="#f2d06b"/>
+</svg>
