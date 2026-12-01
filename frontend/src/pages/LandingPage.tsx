@@ -21,6 +21,7 @@ import ScreenshotFrame from '../components/marketing/ScreenshotFrame';
 import IntegrationsSection from '../components/marketing/IntegrationsSection';
 import ConnectedPulseDemo from '../components/marketing/ConnectedPulseDemo';
 import { Reveal, StaggerGrid, StaggerItem } from '../components/marketing/MotionPrimitives';
+import { PRICING_TIERS } from '../data/pricingTiers';
 
 /* ─── Data ────────────────────────────────────────────────────────── */
 
@@ -134,51 +135,6 @@ const SHOWCASE_TABS = [
 ] as const;
 
 type ShowcaseId = (typeof SHOWCASE_TABS)[number]['id'];
-
-const PRICING_TIERS: {
-  name: string;
-  audience: string;
-  highlight?: boolean;
-  features: string[];
-}[] = [
-  {
-    name: 'Starter',
-    audience: 'For schools and single-campus institutions',
-    features: [
-      'Student directory & 360° profiles',
-      'Admissions pipeline',
-      'Academic catalog & timetables',
-      'Attendance tracking',
-      'INR fee structures & invoicing',
-      'CSV data import',
-    ],
-  },
-  {
-    name: 'Professional',
-    audience: 'For growing colleges and multi-department institutes',
-    highlight: true,
-    features: [
-      'Everything in Starter',
-      'Examinations, GPA & transcripts',
-      'Student & guardian self-service portal',
-      'Library & transport management',
-      'HR leave & payroll management',
-      'Role-based access & audit logs',
-    ],
-  },
-  {
-    name: 'Enterprise',
-    audience: 'For universities and multi-campus trusts',
-    features: [
-      'Everything in Professional',
-      'Multi-campus governance',
-      'Custom onboarding & data migration',
-      'Dedicated implementation support',
-      'Compliance & audit reporting',
-      'Custom institutional agreements',
-    ],
-  },
-];
 
 const FAQ_ITEMS = [
   {
@@ -811,8 +767,9 @@ export default function LandingPage() {
                 Transparent institutional pricing
               </h2>
               <p className="mt-3 text-base sm:text-lg text-zinc-400 max-w-2xl leading-relaxed">
-                Every plan starts with a 14-day full-featured trial. No credit
-                card required. Pricing is in INR and tailored to your institution.
+                Start with our default 14-day full-featured trial — no credit card
+                required. Upgrade anytime to Starter, Professional, or Enterprise
+                in INR.
               </p>
             </div>
             <a
@@ -824,46 +781,96 @@ export default function LandingPage() {
           </div>
 
           <Reveal>
-            <div className="grid lg:grid-cols-3 border border-zinc-800 divide-y lg:divide-y-0 lg:divide-x divide-zinc-800">
+            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5 items-stretch">
             {PRICING_TIERS.map((tier) => (
               <div
-                key={tier.name}
-                className={`p-7 sm:p-9 flex flex-col justify-between ${
-                  tier.highlight ? 'bg-zinc-900/60' : 'bg-transparent'
+                key={tier.id}
+                className={`rounded-xl p-6 sm:p-7 flex flex-col justify-between transition-all ${
+                  tier.highlight
+                    ? 'border-2 border-amber-400/70 bg-zinc-900 shadow-2xl xl:-translate-y-2'
+                    : tier.enterpriseAccent
+                      ? 'border border-emerald-400/40 bg-zinc-900/70'
+                      : tier.id === 'trial'
+                        ? 'border border-zinc-800 bg-zinc-950/50'
+                        : 'border border-zinc-800 bg-zinc-900/40'
                 }`}
               >
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-2">
-                    <h3 className="text-xl font-medium text-white">
+                    <h3 className="text-lg font-semibold text-white">
                       {tier.name}
                     </h3>
-                    {tier.highlight && (
-                      <span className="text-xs font-mono uppercase tracking-wider text-white px-2 py-0.5 border border-zinc-700 rounded">
-                        Most popular
+                    {tier.badge && (
+                      <span
+                        className={`text-[11px] font-mono uppercase tracking-wider px-2 py-0.5 rounded border ${
+                          tier.highlight
+                            ? 'border-amber-400/60 text-amber-300 bg-amber-400/10'
+                            : tier.enterpriseAccent
+                              ? 'border-emerald-400/40 text-emerald-300 bg-emerald-500/10'
+                              : 'border-zinc-700 text-zinc-300 bg-zinc-900'
+                        }`}
+                      >
+                        {tier.badge}
                       </span>
                     )}
                   </div>
-                  <p className="text-sm sm:text-base text-zinc-400 mb-6 pb-6 border-b border-zinc-800">
+
+                  <div className="mt-4 mb-4 pb-4 border-b border-zinc-800">
+                    <div className="flex items-baseline gap-2">
+                      <span className="text-3xl sm:text-4xl font-semibold tracking-tight text-white">
+                        {tier.priceLabel}
+                      </span>
+                    </div>
+                    <p className="text-xs font-mono text-zinc-400 mt-1">
+                      {tier.periodLabel}
+                    </p>
+                  </div>
+
+                  <p className="text-sm text-zinc-400 mb-5 leading-relaxed">
                     {tier.audience}
                   </p>
-                  <ul className="space-y-3 mb-8">
+
+                  {tier.inheritedLabel && (
+                    <p
+                      className={`text-xs font-semibold uppercase tracking-wider mb-3 ${
+                        tier.highlight
+                          ? 'text-amber-300'
+                          : tier.enterpriseAccent
+                            ? 'text-emerald-300'
+                            : 'text-zinc-400'
+                      }`}
+                    >
+                      {tier.inheritedLabel}
+                    </p>
+                  )}
+
+                  <ul className="space-y-2.5 mb-8">
                     {tier.features.map((f) => (
-                      <li key={f} className="flex items-start gap-2.5 text-sm sm:text-base text-zinc-300">
-                        <Check className="w-4 h-4 text-zinc-400 shrink-0 mt-1" />
-                        {f}
+                      <li key={f} className="flex items-start gap-2.5 text-sm text-zinc-300">
+                        <Check
+                          className={`w-4 h-4 shrink-0 mt-0.5 ${
+                            tier.highlight
+                              ? 'text-amber-400'
+                              : tier.enterpriseAccent
+                                ? 'text-emerald-400'
+                                : 'text-zinc-400'
+                          }`}
+                        />
+                        <span>{f}</span>
                       </li>
                     ))}
                   </ul>
                 </div>
+
                 <Link
-                  to="/onboard"
-                  className={`block w-full text-center px-4 py-3 rounded-md text-sm sm:text-base font-medium transition-colors ${
-                    tier.highlight
+                  to={tier.ctaTo}
+                  className={`block w-full text-center px-4 py-3 rounded-md text-sm font-medium transition-colors ${
+                    tier.highlight || tier.id === 'trial'
                       ? 'bg-white text-zinc-950 hover:bg-zinc-200'
                       : 'bg-zinc-900 text-white border border-zinc-800 hover:bg-zinc-800'
                   }`}
                 >
-                  Start 14-day trial
+                  {tier.ctaLabel}
                 </Link>
               </div>
             ))}
