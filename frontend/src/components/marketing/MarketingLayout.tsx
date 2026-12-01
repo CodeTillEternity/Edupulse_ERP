@@ -265,6 +265,21 @@ export default function MarketingLayout({ children }: { children: ReactNode }) {
                     contact@edupulseerp.in
                   </a>
                 </li>
+                <li>
+                  <Link to="/privacy-policy" className="text-sm text-gray-400 hover:text-white transition-colors">
+                    Privacy Policy
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/terms-of-service" className="text-sm text-gray-400 hover:text-white transition-colors">
+                    Terms of Service
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/refund-policy" className="text-sm text-gray-400 hover:text-white transition-colors">
+                    Refund Policy
+                  </Link>
+                </li>
               </ul>
             </div>
           </div>

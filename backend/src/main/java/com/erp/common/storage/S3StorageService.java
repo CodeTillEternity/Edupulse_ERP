@@ -33,16 +33,16 @@ public class S3StorageService implements StorageService {
 
     private static final Logger log = LoggerFactory.getLogger(S3StorageService.class);
 
-    @Value("${AWS_ACCESS_KEY:${aws.access-key:}}")
+    @Value("${AWS_ACCESS_KEY_ID:${AWS_ACCESS_KEY:${aws.access-key:}}}")
     private String accessKey;
 
-    @Value("${AWS_SECRET_KEY:${aws.secret-key:}}")
+    @Value("${AWS_SECRET_ACCESS_KEY:${AWS_SECRET_KEY:${aws.secret-key:}}}")
     private String secretKey;
 
     @Value("${AWS_REGION:${aws.region:us-east-1}}")
     private String region;
 
-    @Value("${AWS_BUCKET_NAME:${aws.s3.bucket-name:edupulse-saas-storage}}")
+    @Value("${AWS_S3_BUCKET:${AWS_BUCKET_NAME:${aws.s3.bucket-name:edupulse-saas-storage}}}")
     private String bucketName;
 
     private AmazonS3 s3Client;

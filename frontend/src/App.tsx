@@ -22,6 +22,9 @@ const PricingPage = lazy(() => import('./pages/marketing/PricingPage'));
 const SecurityPage = lazy(() => import('./pages/marketing/SecurityPage'));
 const ContactPage = lazy(() => import('./pages/marketing/ContactPage'));
 const DesktopPage = lazy(() => import('./pages/marketing/DesktopPage'));
+const PrivacyPolicyPage = lazy(() => import('./pages/marketing/PrivacyPolicyPage'));
+const TermsOfServicePage = lazy(() => import('./pages/marketing/TermsOfServicePage'));
+const RefundPolicyPage = lazy(() => import('./pages/marketing/RefundPolicyPage'));
 
 // Lazy-loaded ERP & Portal routes so public visitors don't pay full ERP bundle cost
 const Dashboard = lazy(() => import('./pages/Dashboard'));
@@ -188,6 +191,9 @@ function App() {
             <Route path="/security" element={<SecurityPage />} />
             <Route path="/contact" element={<ContactPage />} />
             <Route path="/desktop" element={<DesktopPage />} />
+            <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
+            <Route path="/terms-of-service" element={<TermsOfServicePage />} />
+            <Route path="/refund-policy" element={<RefundPolicyPage />} />
             <Route path="/forgot-password" element={<ForgotPassword />} />
             <Route path="/reset-password" element={<ResetPassword />} />
             <Route path="/register" element={<RegisterInstitution />} />
@@ -199,25 +205,25 @@ function App() {
             <Route path="/payment-success" element={<PaymentSuccess />} />
             <Route path="/payment-cancelled" element={<PaymentCancelled />} />
             <Route path="/admissions" element={<PublicAdmissions />} />
-            <Route path="/admissions/enroll" element={<EnrollStudent />} />
-            <Route path="/academic/courses" element={<CourseManager />} />
-            <Route path="/academic/course-manager" element={<CourseManager />} />
-            <Route path="/academic/exams" element={<ExamManager />} />
-            <Route path="/academic/transcripts" element={<TranscriptViewer />} />
-            <Route path="/academic/classroom" element={<VirtualClassroom />} />
-            <Route path="/academic/materials" element={<AcademicMaterialView />} />
-            <Route path="/operations/timetable" element={<TimetableManager />} />
-            <Route path="/operations/attendance" element={<AttendanceTracker />} />
-            <Route path="/operations/library" element={<LibraryManager />} />
-            <Route path="/operations/transport" element={<TransportManager />} />
-            <Route path="/finance/fees" element={<FeeManager />} />
-            <Route path="/finance/ledger" element={<StudentLedger />} />
-            <Route path="/finance/tuition-collection" element={<StudentFeeLedger />} />
-            <Route path="/hr/leaves" element={<LeaveManager />} />
-            <Route path="/hr/payroll" element={<PayrollDashboard />} />
-            <Route path="/billing" element={<SaaSBillingDashboard />} />
-            <Route path="/billing/success" element={<CheckoutSuccess />} />
-            <Route path="/billing/cancel" element={<CheckoutCancel />} />
+            <Route path="/admissions/enroll" element={<ProtectedRoute><EnrollStudent /></ProtectedRoute>} />
+            <Route path="/academic/courses" element={<ProtectedRoute><CourseManager /></ProtectedRoute>} />
+            <Route path="/academic/course-manager" element={<ProtectedRoute><CourseManager /></ProtectedRoute>} />
+            <Route path="/academic/exams" element={<ProtectedRoute><ExamManager /></ProtectedRoute>} />
+            <Route path="/academic/transcripts" element={<ProtectedRoute><TranscriptViewer /></ProtectedRoute>} />
+            <Route path="/academic/classroom" element={<ProtectedRoute><VirtualClassroom /></ProtectedRoute>} />
+            <Route path="/academic/materials" element={<ProtectedRoute><AcademicMaterialView /></ProtectedRoute>} />
+            <Route path="/operations/timetable" element={<ProtectedRoute><TimetableManager /></ProtectedRoute>} />
+            <Route path="/operations/attendance" element={<ProtectedRoute><AttendanceTracker /></ProtectedRoute>} />
+            <Route path="/operations/library" element={<ProtectedRoute><LibraryManager /></ProtectedRoute>} />
+            <Route path="/operations/transport" element={<ProtectedRoute><TransportManager /></ProtectedRoute>} />
+            <Route path="/finance/fees" element={<ProtectedRoute><FeeManager /></ProtectedRoute>} />
+            <Route path="/finance/ledger" element={<ProtectedRoute><StudentLedger /></ProtectedRoute>} />
+            <Route path="/finance/tuition-collection" element={<ProtectedRoute><StudentFeeLedger /></ProtectedRoute>} />
+            <Route path="/hr/leaves" element={<ProtectedRoute><LeaveManager /></ProtectedRoute>} />
+            <Route path="/hr/payroll" element={<ProtectedRoute><PayrollDashboard /></ProtectedRoute>} />
+            <Route path="/billing" element={<ProtectedRoute><SaaSBillingDashboard /></ProtectedRoute>} />
+            <Route path="/billing/success" element={<ProtectedRoute><CheckoutSuccess /></ProtectedRoute>} />
+            <Route path="/billing/cancel" element={<ProtectedRoute><CheckoutCancel /></ProtectedRoute>} />
             <Route path="/403" element={<Forbidden />} />
             <Route
               path="/dashboard"

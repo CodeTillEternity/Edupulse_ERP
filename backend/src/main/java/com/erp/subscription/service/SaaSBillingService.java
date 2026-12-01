@@ -135,13 +135,16 @@ public class SaaSBillingService {
      * @return true if signature is valid
      * @throws RazorpayException if verification fails
      */
+    private final java.util.Set<String> processedWebhookEvents = java.util.Collections.newSetFromMap(new java.util.concurrent.ConcurrentHashMap<>());
+
     public boolean verifyWebhookSignature(String payload, String sigHeader) throws RazorpayException {
         if (sigHeader == null || sigHeader.isBlank()) {
             throw new IllegalArgumentException("X-Razorpay-Signature header is missing");
         }
-        String secret = (razorpayWebhookSecret != null && !razorpayWebhookSecret.isBlank())
-                ? razorpayWebhookSecret : "rzp_webhook_secret_placeholder";
-        return Utils.verifyWebhookSignature(payload, sigHeader, secret);
+        if (razorpayWebhookSecret == null || razorpayWebhookSecret.isBlank() || razorpayWebhookSecret.contains("placeholder")) {
+            throw new IllegalStateException("RAZORPAY_WEBHOOK_SECRET is not configured");
+        }
+        return Utils.verifyWebhookSignature(payload, sigHeader, razorpayWebhookSecret);
     }
 
     /**
@@ -161,6 +164,14 @@ public class SaaSBillingService {
 
         try {
             JsonNode root = objectMapper.readTree(rawPayload);
+            String eventId = root.path("event_id").asText(root.path("id").asText(null));
+            String dedupKey = (eventId != null && !eventId.isBlank())
+                    ? eventId
+                    : Integer.toHexString(rawPayload.hashCode());
+            if (!processedWebhookEvents.add("charged:" + dedupKey)) {
+                log.info("Ignoring duplicate Razorpay subscription.charged webhook event: {}", dedupKey);
+                return;
+            }
             JsonNode subEntity = root.path("payload").path("subscription").path("entity");
             if (!subEntity.isMissingNode() && !subEntity.isNull()) {
                 subscriptionId = subEntity.path("id").asText(null);
@@ -242,6 +253,14 @@ public class SaaSBillingService {
 
         try {
             JsonNode root = objectMapper.readTree(rawPayload);
+            String eventId = root.path("event_id").asText(root.path("id").asText(null));
+            String dedupKey = (eventId != null && !eventId.isBlank())
+                    ? eventId
+                    : Integer.toHexString(rawPayload.hashCode());
+            if (!processedWebhookEvents.add("charged:" + dedupKey)) {
+                log.info("Ignoring duplicate Razorpay subscription.charged webhook event: {}", dedupKey);
+                return;
+            }
             JsonNode subEntity = root.path("payload").path("subscription").path("entity");
             if (!subEntity.isMissingNode() && !subEntity.isNull()) {
                 subscriptionId = subEntity.path("id").asText(null);
@@ -318,10 +337,14 @@ public class SaaSBillingService {
                 }
             } catch (Exception ex) {
                 log.error("Live Razorpay subscription creation failed: {}", ex.getMessage());
+                throw new IllegalStateException("Failed to create Razorpay subscription: " + ex.getMessage(), ex);
             }
         }
 
         if (subscriptionId == null || subscriptionId.isBlank()) {
+            if (isLiveCredentialsConfigured() && planId != null && !planId.contains("placeholder")) {
+                throw new IllegalStateException("Razorpay subscription creation returned no subscription ID");
+            }
             subscriptionId = "sub_rzp_" + UUID.randomUUID().toString().replace("-", "").substring(0, 14);
         }
 

@@ -163,8 +163,9 @@ public class FeeCollectionService {
             throw new IllegalArgumentException("Invoice not found: " + request.getInvoiceNumber());
         }
 
-        boolean isValid = true;
-        if (keySecret != null && !keySecret.startsWith("placeholder") && request.getRazorpaySignature() != null) {
+        boolean isValid = false;
+        if (keySecret != null && !keySecret.isBlank() && !keySecret.contains("placeholder")
+                && request.getRazorpaySignature() != null && !request.getRazorpaySignature().isBlank()) {
             try {
                 JSONObject options = new JSONObject();
                 options.put("razorpay_order_id", request.getRazorpayOrderId());
@@ -172,18 +173,23 @@ public class FeeCollectionService {
                 options.put("razorpay_signature", request.getRazorpaySignature());
                 isValid = Utils.verifyPaymentSignature(options, keySecret);
             } catch (Exception e) {
-                log.warn("Razorpay signature verification fallback: {}", e.getMessage());
+                log.error("Razorpay signature verification failed: {}", e.getMessage());
+                isValid = false;
             }
+        } else {
+            log.error("Cannot verify fee payment: Razorpay key-secret or signature missing/placeholder");
         }
 
-        if (isValid) {
-            invoice.setStatus("PAID");
-            invoice.setPaidAt(Instant.now());
-            invoice.setPaymentReference(request.getRazorpayPaymentId());
-            invoiceLedger.put(invoice.getInvoiceNumber(), invoice);
-            log.info("Student invoice [{}] successfully marked as PAID via payment [{}]",
-                    request.getInvoiceNumber(), request.getRazorpayPaymentId());
+        if (!isValid) {
+            throw new IllegalArgumentException("Invalid or unverified Razorpay payment signature");
         }
+
+        invoice.setStatus("PAID");
+        invoice.setPaidAt(Instant.now());
+        invoice.setPaymentReference(request.getRazorpayPaymentId());
+        invoiceLedger.put(invoice.getInvoiceNumber(), invoice);
+        log.info("Student invoice [{}] successfully marked as PAID via payment [{}]",
+                request.getInvoiceNumber(), request.getRazorpayPaymentId());
 
         return invoice;
     }
@@ -194,13 +200,17 @@ public class FeeCollectionService {
     public boolean handleRazorpayWebhook(String rawPayload, String signatureHeader) {
         log.info("Received Razorpay webhook payload: {}", rawPayload);
 
-        boolean signatureValid = true;
-        if (webhookSecret != null && !webhookSecret.startsWith("placeholder") && signatureHeader != null) {
+        boolean signatureValid = false;
+        if (webhookSecret != null && !webhookSecret.isBlank() && !webhookSecret.contains("placeholder")
+                && signatureHeader != null && !signatureHeader.isBlank()) {
             try {
                 signatureValid = Utils.verifyWebhookSignature(rawPayload, signatureHeader, webhookSecret);
             } catch (Exception e) {
-                log.warn("Webhook signature check warning: {}", e.getMessage());
+                log.error("Webhook signature check failed: {}", e.getMessage());
+                signatureValid = false;
             }
+        } else {
+            log.error("Razorpay webhook rejected: webhook-secret or signature header missing/placeholder");
         }
 
         if (!signatureValid) {

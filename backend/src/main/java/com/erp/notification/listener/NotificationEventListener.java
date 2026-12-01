@@ -62,7 +62,7 @@ public class NotificationEventListener {
         String subdomain = resolveSubdomain(tenantId);
         String institutionName = resolveInstitutionName(tenantId);
 
-        String recoveryLink = String.format("https://%s.edupulse.com/reset-password?token=%s", subdomain, token);
+        String recoveryLink = String.format("https://%s.edupulseerp.in/reset-password?token=%s", subdomain, token);
         log.info("Processing async password reset dispatch for user ID {} on subdomain '{}'", user.getId(), subdomain);
 
         // Record persistent in-app audit notification
@@ -80,8 +80,7 @@ public class NotificationEventListener {
 
         // Dispatch transactional email via JavaMailSender
         if (mailSender == null) {
-            log.warn("JavaMailSender is not configured. Password recovery link for user {} [PROTECTED]: {}",
-                    user.getId(), recoveryLink);
+            log.warn("JavaMailSender is not configured; password recovery email skipped for user ID {}", user.getId());
             return;
         }
 
@@ -90,7 +89,7 @@ public class NotificationEventListener {
             MimeMessageHelper helper = new MimeMessageHelper(message, true, "UTF-8");
 
             helper.setTo(recipientEmail);
-            helper.setFrom("security@edupulse.com", "EduPulse Security");
+            helper.setFrom("security@edupulseerp.in", "EduPulse Security");
             helper.setSubject(String.format("[%s] Password Reset Request", institutionName));
 
             String htmlBody = buildHtmlEmailTemplate(user.getUsername(), institutionName, recoveryLink);

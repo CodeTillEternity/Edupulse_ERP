@@ -123,12 +123,12 @@ public class CommunicationServiceImpl implements CommunicationService {
             Student student = studentOpt.get();
             String studentName = student.getFirstName() + " " + student.getLastName();
             String enrollment = student.getEnrollmentNumber();
-            String phone = "+919829012345"; // Canonical demo guardian phone
+            String phone = "";
             String parentName = "Parent/Guardian of " + studentName;
             String refCode = "ABS-" + UUID.randomUUID().toString().substring(0, 8).toUpperCase();
 
             String message = String.format(
-                    "🏛️ *Arya College of Engineering & IT*\n" +
+                    "🏛️ *EduPulse Institutional ERP*\n" +
                     "🚨 *Daily Attendance Alert*\n\n" +
                     "Dear %s,\n" +
                     "This is an official notice from the Office of the Dean.\n" +
@@ -163,17 +163,17 @@ public class CommunicationServiceImpl implements CommunicationService {
         String tenantId = getActiveTenantId();
         String invoiceNumber = request.getInvoiceNumber();
         String studentName = (request.getStudentName() != null && !request.getStudentName().isBlank())
-                ? request.getStudentName() : "Aarav Sharma";
+                ? request.getStudentName() : "Student";
         String enrollment = (request.getStudentEnrollment() != null && !request.getStudentEnrollment().isBlank())
-                ? request.getStudentEnrollment() : "23CSM001";
+                ? request.getStudentEnrollment() : "N/A";
         String amountStr = (request.getAmount() != null)
-                ? String.format("₹%,.2f", request.getAmount()) : "₹15,000.00";
+                ? String.format("₹%,.2f", request.getAmount()) : "₹0.00";
         String dueDate = (request.getDueDate() != null && !request.getDueDate().isBlank())
-                ? request.getDueDate() : "Dec 20, 2026";
+                ? request.getDueDate() : "Due on receipt";
         String feeTitle = (request.getTitle() != null && !request.getTitle().isBlank())
                 ? request.getTitle() : "Academic Fee Assessment";
         String phone = (request.getRecipientPhone() != null && !request.getRecipientPhone().isBlank())
-                ? request.getRecipientPhone() : "+919829012345";
+                ? request.getRecipientPhone() : "";
 
         if (invoiceNumber != null && !invoiceNumber.isBlank()) {
             Optional<StudentInvoice> invOpt = invoiceRepository.findByInvoiceNumberAndTenantId(invoiceNumber, tenantId);
@@ -194,10 +194,10 @@ public class CommunicationServiceImpl implements CommunicationService {
         }
 
         String refCode = "FEE-" + UUID.randomUUID().toString().substring(0, 8).toUpperCase();
-        String paymentLink = "https://pay.edupulse.org/rzp/" + (invoiceNumber != null ? invoiceNumber : "INV-DEMO");
+        String paymentLink = "https://edupulseerp.in/portal/fees?invoice=" + (invoiceNumber != null ? invoiceNumber : "PENDING");
 
         String message = String.format(
-                "🏛️ *Arya College of Engineering & IT*\n" +
+                "🏛️ *EduPulse Institutional ERP*\n" +
                 "💳 *Tuition & Fee Assessment Notice*\n\n" +
                 "Dear Parent/Guardian of *%s* (Roll: *%s*),\n" +
                 "Institutional fee invoice *#%s* for *%s* is pending clearance.\n\n" +
@@ -228,12 +228,12 @@ public class CommunicationServiceImpl implements CommunicationService {
     @Transactional
     public CommunicationResponseDTO dispatchFeeReceipt(String invoiceNumber) {
         String tenantId = getActiveTenantId();
-        String studentName = "Aarav Sharma";
-        String enrollment = "23CSM001";
-        String amountStr = "₹45,000.00";
+        String studentName = "Student";
+        String enrollment = "N/A";
+        String amountStr = "₹0.00";
         String paymentMethod = "Razorpay Online (UPI Rail)";
         String transactionRef = "PAY_RZP_" + System.currentTimeMillis();
-        String phone = "+919829012345";
+        String phone = "";
 
         if (invoiceNumber != null && !invoiceNumber.isBlank()) {
             Optional<StudentInvoice> invOpt = invoiceRepository.findByInvoiceNumberAndTenantId(invoiceNumber, tenantId);
@@ -249,7 +249,7 @@ public class CommunicationServiceImpl implements CommunicationService {
 
         String refCode = "REC-" + UUID.randomUUID().toString().substring(0, 8).toUpperCase();
         String message = String.format(
-                "🏛️ *Arya College of Engineering & IT*\n" +
+                "🏛️ *EduPulse Institutional ERP*\n" +
                 "✅ *Institutional Fee Clearance Receipt*\n\n" +
                 "Dear Parent/Student,\n" +
                 "Your payment for invoice *#%s* has been reconciled and approved by the Bursar Office.\n\n" +
@@ -313,11 +313,11 @@ public class CommunicationServiceImpl implements CommunicationService {
         for (Student s : students) {
             String studentName = s.getFirstName() + " " + s.getLastName();
             String enrollment = s.getEnrollmentNumber();
-            String phone = "+919829012345";
+            String phone = "";
             String refCode = "ADMIT-" + UUID.randomUUID().toString().substring(0, 8).toUpperCase();
 
             String message = String.format(
-                    "🏛️ *Arya College of Engineering & IT*\n" +
+                    "🏛️ *EduPulse Institutional ERP*\n" +
                     "🎟️ *Examination Admit Card & Hall Ticket*\n\n" +
                     "Dear *%s* (Roll: *%s*),\n" +
                     "Your admit card for *%s* has been generated and validated by the Controller of Examinations.\n\n" +
