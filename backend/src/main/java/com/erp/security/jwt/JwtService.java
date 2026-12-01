@@ -122,7 +122,9 @@ public class JwtService {
 
     public boolean isTokenValid(String token, String username) {
         final String extractedUser = extractUsername(token);
-        return (extractedUser.equals(username) && !isTokenExpired(token));
+        final String tokenType = extractTokenType(token);
+        final boolean isAccessToken = (tokenType == null || "ACCESS".equalsIgnoreCase(tokenType));
+        return (extractedUser.equals(username) && isAccessToken && !isTokenExpired(token));
     }
 
     public boolean isTokenExpired(String token) {

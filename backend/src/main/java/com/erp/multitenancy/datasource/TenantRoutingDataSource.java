@@ -145,4 +145,34 @@ public class TenantRoutingDataSource extends AbstractRoutingDataSource {
     public DataSource determineTargetDataSource() {
         return super.determineTargetDataSource();
     }
+
+    @Override
+    public java.sql.Connection getConnection() throws java.sql.SQLException {
+        java.sql.Connection connection = super.getConnection();
+        applyPostgresTenantRlsContext(connection);
+        return connection;
+    }
+
+    @Override
+    public java.sql.Connection getConnection(String username, String password) throws java.sql.SQLException {
+        java.sql.Connection connection = super.getConnection(username, password);
+        applyPostgresTenantRlsContext(connection);
+        return connection;
+    }
+
+    private void applyPostgresTenantRlsContext(java.sql.Connection connection) throws java.sql.SQLException {
+        if (connection == null) {
+            return;
+        }
+        String dbProduct = connection.getMetaData().getDatabaseProductName();
+        if (dbProduct == null || !"PostgreSQL".equalsIgnoreCase(dbProduct)) {
+            return;
+        }
+        String tenantId = TenantContext.getTenantId();
+        String effectiveTenant = (tenantId != null && !tenantId.isBlank()) ? tenantId.trim() : "";
+        try (java.sql.PreparedStatement stmt = connection.prepareStatement("SELECT set_config('app.current_tenant', ?, false)")) {
+            stmt.setString(1, effectiveTenant);
+            stmt.execute();
+        }
+    }
 }

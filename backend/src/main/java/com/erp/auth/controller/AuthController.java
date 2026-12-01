@@ -216,22 +216,30 @@ public class AuthController {
     }
 
     @GetMapping("/session")
+    @PreAuthorize("isAuthenticated()")
     @Operation(summary = "Validate active session", description = "Verifies active session status and token validity for current user")
     @SecurityRequirement(name = "BearerAuth")
     public ResponseEntity<SessionResponse> validateSession(
             @RequestHeader(value = "Authorization", required = false) String bearerToken,
             Authentication authentication) {
 
-        String username = authentication != null ? authentication.getName() : null;
+        if (authentication == null || !authentication.isAuthenticated() || "anonymousUser".equals(authentication.getPrincipal())) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
+        }
+        String username = authentication.getName();
         SessionResponse response = authService.validateSession(username, bearerToken);
         return ResponseEntity.ok(response);
     }
 
     @GetMapping("/me")
+    @PreAuthorize("isAuthenticated()")
     @Operation(summary = "Get current authenticated user profile", description = "Returns username and granted authorities from security context")
     @SecurityRequirement(name = "BearerAuth")
     public ResponseEntity<Map<String, Object>> getCurrentUser() {
         Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+        if (auth == null || !auth.isAuthenticated() || "anonymousUser".equals(auth.getPrincipal())) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
+        }
         return ResponseEntity.ok(Map.of(
                 "username", auth.getName(),
                 "authorities", auth.getAuthorities().stream().map(Object::toString).toList(),

@@ -58,7 +58,10 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
                path.equals("/auth/refresh") ||
                path.startsWith("/v3/api-docs") ||
                path.startsWith("/swagger-ui") ||
-               path.startsWith("/api/v1/saas");
+               path.equals("/api/v1/saas/register") ||
+               path.equals("/api/v1/saas/onboard") ||
+               path.startsWith("/api/v1/saas/public/") ||
+               path.startsWith("/api/v1/saas/webhooks/");
     }
 
     @Override

@@ -28,10 +28,18 @@ public class TenantContextFilter extends OncePerRequestFilter {
                                     HttpServletResponse response,
                                     FilterChain filterChain) throws ServletException, IOException {
         try {
-            String tenantHeader = request.getHeader("X-Tenant-ID");
-            if (tenantHeader != null && !tenantHeader.isBlank()) {
-                TenantContext.setTenantId(tenantHeader.trim());
-                log.debug("TenantContext bound from X-Tenant-ID header: [{}]", tenantHeader);
+            // Never trust X-Tenant-ID when a Bearer token is supplied; TenantFilter/JwtAuthenticationFilter
+            // must derive the tenant strictly from verified JWT claims.
+            String authHeader = request.getHeader("Authorization");
+            if (authHeader == null || authHeader.isBlank()) {
+                String path = request.getRequestURI();
+                if (path != null && (path.startsWith("/auth/") || path.startsWith("/api/auth/") || path.startsWith("/api/public/") || path.startsWith("/api/v1/public/"))) {
+                    String tenantHeader = request.getHeader("X-Tenant-ID");
+                    if (tenantHeader != null && !tenantHeader.isBlank()) {
+                        TenantContext.setTenantId(tenantHeader.trim());
+                        log.debug("TenantContext bound from X-Tenant-ID header on public/auth path: [{}]", tenantHeader);
+                    }
+                }
             }
             filterChain.doFilter(request, response);
         } finally {

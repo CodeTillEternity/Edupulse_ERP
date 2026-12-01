@@ -10,6 +10,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.util.HtmlUtils;
 
 @RestController
 @RequestMapping("/api/v1/verify")
@@ -43,13 +44,18 @@ public class VerificationController {
             @PathVariable String identifier,
             @RequestParam(required = false) String instName,
             @RequestParam(required = false) String instCode) {
-        log.info("[Public Portal Web Request] Rendering official certificate verification portal for: {}, instName: {}", identifier, instName);
+        log.info("[Public Portal Web Request] Rendering official certificate verification portal for: {}", identifier);
         VerifiedCredentialDTO cred = verificationService.verifyCredential(identifier);
-        if (instName != null && !instName.trim().isEmpty()) {
+        if ((cred.getInstitutionName() == null || cred.getInstitutionName().isBlank())
+                && instName != null && !instName.trim().isEmpty()) {
             cred.setInstitutionName(instName.trim());
         }
         String html = buildVerificationHtml(cred);
         return ResponseEntity.ok(html);
+    }
+
+    private static String esc(Object value) {
+        return value == null ? "" : HtmlUtils.htmlEscape(String.valueOf(value));
     }
 
     private String buildVerificationHtml(VerifiedCredentialDTO c) {
@@ -66,12 +72,12 @@ public class VerificationController {
                         <td class="py-3 px-4 text-right text-xs"><span class="inline-flex items-center gap-1 font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">✓ Sealed</span></td>
                     </tr>
                 """,
-                r.getCourseCode(),
-                r.getCourseName(),
-                r.getExamName(),
-                r.getGradeLabel(),
+                esc(r.getCourseCode()),
+                esc(r.getCourseName()),
+                esc(r.getExamName()),
+                esc(r.getGradeLabel()),
                 r.getGradePoint(),
-                r.getStatus()));
+                esc(r.getStatus())));
             }
         }
 
@@ -314,19 +320,19 @@ public class VerificationController {
 </body>
 </html>
         """,
-        c.getVerificationToken(),
-        c.getInstitutionName(),
-        c.getVerificationToken(),
-        c.getIssueDate(),
-        c.getStudentName(),
-        c.getEnrollmentNumber(),
-        c.getProgramDegree(),
-        c.getBatchName(),
-        c.getDivision(),
+        esc(c.getVerificationToken()),
+        esc(c.getInstitutionName()),
+        esc(c.getVerificationToken()),
+        esc(c.getIssueDate()),
+        esc(c.getStudentName()),
+        esc(c.getEnrollmentNumber()),
+        esc(c.getProgramDegree()),
+        esc(c.getBatchName()),
+        esc(c.getDivision()),
         c.getCumulativeGpa() != null ? c.getCumulativeGpa().doubleValue() : 0.0,
         c.getTotalEvaluations(),
         courseRows.toString(),
-        c.getDigitalSignatureSha256() != null ? c.getDigitalSignatureSha256() : "");
+        esc(c.getDigitalSignatureSha256()));
     }
 }
 

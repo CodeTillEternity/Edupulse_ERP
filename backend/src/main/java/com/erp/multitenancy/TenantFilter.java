@@ -92,7 +92,8 @@ public class TenantFilter extends OncePerRequestFilter {
                     }
                 }
             } catch (Exception ex) {
-                log.debug("Token parsing skipped in TenantFilter: {}", ex.getMessage());
+                TenantContext.clear();
+                log.debug("Token parsing failed in TenantFilter, cleared TenantContext: {}", ex.getMessage());
             }
         }
 
