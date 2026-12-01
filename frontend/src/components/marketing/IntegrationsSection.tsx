@@ -1,6 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
 import { motion, useReducedMotion, useInView } from 'framer-motion';
-import { useMarketingTheme } from '../../context/MarketingThemeContext';
 import {
   Check,
   Navigation,
@@ -260,26 +259,30 @@ function FleetMapsStage({ prefersReducedMotion }: { prefersReducedMotion: boolea
     <section className="py-14 sm:py-20 border-t border-zinc-800 bg-[#09090B]">
       <div className="w-full max-w-[1680px] mx-auto px-5 sm:px-8 lg:px-12 xl:px-16">
         <div className="grid lg:grid-cols-12 gap-10 lg:gap-16 items-center">
-          {/* Left Realistic Dark-Mode Google Maps Visual */}
+          {/* Left Realistic Light-Mode Google Maps Visual */}
           <div className="lg:col-span-7 order-2 lg:order-1 min-w-0">
-            <div className="marketing-keep-dark rounded-xl border border-zinc-800 bg-zinc-950 overflow-hidden shadow-2xl">
-              <div className="flex items-center justify-between px-4 sm:px-5 py-3 border-b border-zinc-800 bg-zinc-950">
+            <div className="rounded-xl border border-slate-200 bg-white overflow-hidden shadow-2xl">
+              <div className="flex items-center justify-between px-4 sm:px-5 py-3 border-b border-slate-200 bg-white">
                 <div className="flex items-center gap-2.5">
                   <GoogleMapsLogo className="w-5 h-5" />
-                  <span className="text-sm font-medium text-white">
+                  <span
+                    style={{ color: '#0F172A' }}
+                    className="text-sm font-semibold"
+                  >
                     Google Maps
                   </span>
                 </div>
-                <span className="inline-flex items-center gap-1.5 text-xs text-sky-400">
+                <span className="inline-flex items-center gap-1.5 text-xs font-medium text-blue-600">
                   <Navigation className="w-3.5 h-3.5" />
                   Live routing
                 </span>
               </div>
 
-              <div className="relative bg-[#0B0F17] overflow-hidden">
+              <div className="relative bg-[#F1F5F9] overflow-hidden">
                 <img
                   src="/integrations/fleet-map.jpg"
-                  alt="Google Maps dark-mode campus bus route tracking showing active route and vehicle position"
+                  alt="Google Maps campus bus route tracking showing active route and vehicle position"
+                  style={{ filter: 'invert(0.93) hue-rotate(180deg) saturate(1.15) contrast(0.96)' }}
                   className="w-full h-auto block object-cover"
                   loading="lazy"
                 />
@@ -291,7 +294,7 @@ function FleetMapsStage({ prefersReducedMotion }: { prefersReducedMotion: boolea
                       className="pointer-events-none absolute left-[62.3%] top-[50%] -translate-x-1/2 -translate-y-1/2"
                     >
                       <motion.span
-                        className="block w-16 h-16 rounded-full border-2 border-white/85 bg-sky-400/25 shadow-[0_0_24px_rgba(56,189,248,0.65)]"
+                        className="block w-16 h-16 rounded-full border-2 border-blue-600/80 bg-blue-500/20 shadow-[0_0_20px_rgba(37,99,235,0.45)]"
                         animate={{ scale: [0.75, 2.3], opacity: [0.9, 0] }}
                         transition={{ duration: 2, repeat: Infinity, ease: 'easeOut' }}
                       />
@@ -302,7 +305,7 @@ function FleetMapsStage({ prefersReducedMotion }: { prefersReducedMotion: boolea
                       className="pointer-events-none absolute left-[80.5%] top-[18.5%] -translate-x-1/2 -translate-y-1/2"
                     >
                       <motion.span
-                        className="block w-10 h-10 rounded-full border border-red-400/80 bg-red-500/20"
+                        className="block w-10 h-10 rounded-full border border-red-600/80 bg-red-500/20"
                         animate={{ scale: [0.8, 2.0], opacity: [0.8, 0] }}
                         transition={{ duration: 2.4, repeat: Infinity, ease: 'easeOut', delay: 0.6 }}
                       />
@@ -770,8 +773,7 @@ const SENDER_REPLY = 'Received, thank you!';
 function WhatsAppAlertsStage({ prefersReducedMotion }: { prefersReducedMotion: boolean | null }) {
   const sectionRef = useRef<HTMLElement>(null);
   const isInView = useInView(sectionRef, { amount: 0.2 });
-  const { theme } = useMarketingTheme();
-  const isDarkChat = theme === 'light';
+  const isDarkChat = false;
 
   // Timeline ticks (every 100ms across an 8.5s cycle):
   // 0..8:    Msg 1 (EduPulse automated) visible
@@ -852,7 +854,7 @@ function WhatsAppAlertsStage({ prefersReducedMotion }: { prefersReducedMotion: b
               >
                 <div className="flex items-center gap-3 min-w-0">
                   <img
-                    src="/logo.jpg"
+                    src="/logo.svg"
                     alt="EduPulse Campus Desk"
                     className={`w-10 h-10 rounded-full object-cover border shrink-0 ${
                       isDarkChat ? 'border-zinc-700' : 'border-[#D1D7DB]'
