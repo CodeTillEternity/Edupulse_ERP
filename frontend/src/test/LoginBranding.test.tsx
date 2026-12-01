@@ -28,7 +28,7 @@ describe('White-Labeled Login Page', () => {
     
     const logoImg = screen.getByAltText('EduPulse Logo') as HTMLImageElement;
     expect(logoImg).toBeInTheDocument();
-    expect(logoImg.src).toContain('/logo.jpg');
+    expect(logoImg.src).toContain('/logo.svg');
     expect(screen.queryByText(/edupulse\.com/i)).not.toBeInTheDocument();
   });
 

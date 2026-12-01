@@ -116,7 +116,7 @@ describe('LandingPage Public Marketing Website', () => {
     expect(heroImg?.getAttribute('alt')).toBeTruthy();
   });
 
-  it('renders pricing section with 3 tiers and no invented INR amounts', () => {
+  it('renders pricing section with default 14-day trial and 3 INR tiers', () => {
     render(
       <BrowserRouter>
         <LandingPage />
@@ -124,14 +124,18 @@ describe('LandingPage Public Marketing Website', () => {
     );
 
     expect(screen.getByText('Transparent institutional pricing')).toBeInTheDocument();
+    expect(screen.getByText('14-Day Free Trial')).toBeInTheDocument();
     expect(screen.getByText('Starter')).toBeInTheDocument();
     expect(screen.getByText('Professional')).toBeInTheDocument();
     expect(screen.getByText('Enterprise')).toBeInTheDocument();
     expect(screen.getByText('Most popular')).toBeInTheDocument();
 
-    // No invented rupee amounts should appear
-    const container = document.body.textContent || '';
-    expect(container).not.toMatch(/₹\d+,\d+/);
+    expect(screen.getByText('₹0')).toBeInTheDocument();
+    expect(screen.getByText('₹5,000')).toBeInTheDocument();
+    expect(screen.getByText('₹15,000')).toBeInTheDocument();
+    expect(screen.getByText('₹25,000')).toBeInTheDocument();
+    expect(screen.getByText('Everything in Starter, plus:')).toBeInTheDocument();
+    expect(screen.getByText('Everything in Professional, plus:')).toBeInTheDocument();
   });
 
   it('renders FAQ section with expandable questions', () => {
@@ -224,7 +228,7 @@ describe('LandingPage Public Marketing Website', () => {
     expect(jitsiBtn).toHaveAttribute('aria-pressed', 'true');
   });
 
-  it('defaults to green chalkboard light theme and toggles to charcoal dark theme', () => {
+  it('uses the single deep green chalkboard theme with no theme toggle', () => {
     render(
       <BrowserRouter>
         <LandingPage />
@@ -232,14 +236,11 @@ describe('LandingPage Public Marketing Website', () => {
     );
 
     const root = document.querySelector('.marketing');
-    expect(root).toHaveAttribute('data-marketing-theme', 'light');
-
-    const toDarkBtns = screen.getAllByRole('button', { name: /Switch to dark theme/i });
-    fireEvent.click(toDarkBtns[0]);
-    expect(root).toHaveAttribute('data-marketing-theme', 'dark');
+    expect(root).toHaveAttribute('data-marketing-theme', 'chalkboard');
+    expect(screen.queryByRole('button', { name: /Switch to (light|dark) theme/i })).not.toBeInTheDocument();
   });
 
-  it('renders interactive EduPulse Effect connected workflow demo', () => {
+  it('renders interactive EduPulse Effect connected workflow demo', async () => {
     render(
       <BrowserRouter>
         <LandingPage />
@@ -254,10 +255,7 @@ describe('LandingPage Public Marketing Website', () => {
     const collectFeeBtn = screen.getByRole('button', { name: 'Collect Fee' });
     fireEvent.click(collectFeeBtn);
     expect(collectFeeBtn).toHaveAttribute('aria-pressed', 'true');
-
-    const feePassStage = screen.getByRole('button', { name: /4\. Student Fee Pass/i });
-    fireEvent.click(feePassStage);
-    expect(screen.getByText('Invoice marked settled')).toBeInTheDocument();
+    expect(screen.getByText('Ledger Sync')).toBeInTheDocument();
 
     const pauseBtn = screen.getByRole('button', { name: /Pause demonstration|Resume demonstration/i });
     fireEvent.click(pauseBtn);
