@@ -212,7 +212,7 @@ export default function Login() {
         <div className="relative z-10 flex items-center justify-between">
           <Link to="/" className="flex items-center space-x-4 group">
             <img
-              src="/logo.jpg"
+              src="/logo.svg"
               alt="EduPulse Logo"
               className="w-12 h-12 rounded-xl object-cover shadow-lg border border-white/20"
             />
@@ -262,7 +262,7 @@ export default function Login() {
         {/* Top Navigation Row (Mobile brand + Back to website) */}
         <div className="flex items-center justify-between mb-6">
           <Link to="/" className="lg:hidden flex items-center space-x-3">
-            <img src="/logo.jpg" alt="EduPulse Logo" className="w-9 h-9 rounded-lg shadow-sm" />
+            <img src="/logo.svg" alt="EduPulse Logo" className="w-9 h-9 rounded-lg shadow-sm" />
             <div>
               <h1 className="text-base font-bold text-slate-900">EduPulse ERP</h1>
               <p className="text-[11px] text-slate-500">Institutional Workspace</p>

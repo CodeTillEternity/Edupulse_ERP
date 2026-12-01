@@ -403,7 +403,7 @@ export default function Layout() {
             {institution.logoUrl ? (
               <img src={institution.logoUrl} alt={institution.name} className="w-full h-full object-contain" />
             ) : (
-              <img src="/logo.jpg" alt="EduPulse Logo" className="w-full h-full object-cover" />
+              <img src="/logo.svg" alt="EduPulse Logo" className="w-full h-full object-cover" />
             )}
           </div>
           <span className="font-bold text-slate-900 tracking-tight text-base truncate">{institution.name || 'EduPulse ERP'}</span>
@@ -428,7 +428,7 @@ export default function Layout() {
             {institution.logoUrl ? (
               <img src={institution.logoUrl} alt={institution.name} className="w-full h-full object-contain p-1" />
             ) : (
-              <img src="/logo.jpg" alt="EduPulse Logo" className="w-full h-full object-cover" />
+              <img src="/logo.svg" alt="EduPulse Logo" className="w-full h-full object-cover" />
             )}
           </div>
           <div className="min-w-0 flex-1">

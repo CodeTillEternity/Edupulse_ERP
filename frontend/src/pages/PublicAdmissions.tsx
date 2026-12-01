@@ -360,7 +360,7 @@ export default function PublicAdmissions() {
             <div className="h-4 w-px bg-slate-200 hidden sm:block" />
             <div className="flex items-center gap-2">
               <img 
-                src="/logo.jpg" 
+                src="/logo.svg" 
                 alt="EduPulse Logo" 
                 className="h-8 w-8 rounded-lg object-cover shadow-xs border border-slate-200" 
               />
