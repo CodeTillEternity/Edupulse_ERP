@@ -20,16 +20,16 @@ public class FlywayMigrationPostgresIT extends AbstractPostgresIT {
     private JdbcTemplate jdbcTemplate;
 
     @Test
-    @DisplayName("A.1: Flyway migrations V1 through V9 apply cleanly and schema is at version 9")
+    @DisplayName("A.1: Flyway migrations V1 through V19 apply cleanly and schema is at version 19")
     void testFlywayVersionIsCurrent() {
         MigrationInfo current = flyway.info().current();
         assertNotNull(current, "Current migration info should not be null");
-        assertEquals("9", current.getVersion().getVersion(), "Flyway schema should be migrated to version 9");
-        assertTrue(current.getState().isApplied(), "Version 9 migration must be in APPLIED state");
+        assertEquals("19", current.getVersion().getVersion(), "Flyway schema should be migrated to version 19");
+        assertTrue(current.getState().isApplied(), "Version 19 migration must be in APPLIED state");
     }
 
     @Test
-    @DisplayName("A.2: All essential ERP domain tables exist in PostgreSQL schema")
+    @DisplayName("A.2: All essential ERP and SaaS domain tables exist in PostgreSQL schema")
     void testEssentialTablesExist() {
         List<String> requiredTables = List.of(
                 "users",
@@ -42,7 +42,11 @@ public class FlywayMigrationPostgresIT extends AbstractPostgresIT {
                 "semester",
                 "academic_year",
                 "notifications",
-                "student_photos"
+                "student_photos",
+                "tenant_registry",
+                "tenant_branding",
+                "subscription_plans",
+                "tenant_subscriptions"
         );
 
         for (String table : requiredTables) {
