@@ -95,6 +95,18 @@ fn resolve_log_path(filename: &str) -> PathBuf {
     PathBuf::from(filename)
 }
 
+fn resolve_data_dir() -> PathBuf {
+    if let Ok(local_app_data) = std::env::var("LOCALAPPDATA") {
+        let data_dir = PathBuf::from(local_app_data).join("EduPulseERP").join("data");
+        if std::fs::create_dir_all(&data_dir).is_ok() {
+            return data_dir;
+        }
+    }
+    let fallback = PathBuf::from("data");
+    let _ = std::fs::create_dir_all(&fallback);
+    fallback
+}
+
 fn start_backend_if_needed() -> Option<Child> {
     if is_backend_alive() {
         println!("[Desktop Shell] Backend is already running on port 8081.");
@@ -131,10 +143,22 @@ fn start_backend_if_needed() -> Option<Child> {
         .map(std::process::Stdio::from)
         .unwrap_or_else(|_| std::process::Stdio::null());
 
+    let data_dir = resolve_data_dir();
+    let db_path = data_dir.join("edupulse_db").to_string_lossy().replace('\\', "/");
+    let uploads_dir = data_dir.join("uploads");
+    let _ = std::fs::create_dir_all(&uploads_dir);
+    let uploads_arg = format!("--app.storage.document-dir={}", uploads_dir.to_string_lossy());
+    let ds_url_arg = format!(
+        "--spring.datasource.url=jdbc:h2:file:{};DB_CLOSE_ON_EXIT=FALSE;AUTO_SERVER=TRUE;NON_KEYWORDS=VALUE",
+        db_path
+    );
+
     let mut cmd = Command::new(&java_bin);
     cmd.arg("-jar")
        .arg(&jar_path)
        .arg("--spring.profiles.active=dev")
+       .arg(&ds_url_arg)
+       .arg(&uploads_arg)
        .stdout(log_file)
        .stderr(err_file);
 

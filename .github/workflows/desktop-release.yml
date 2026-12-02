@@ -31,11 +31,13 @@ jobs:
         working-directory: backend
         run: mvn clean package -DskipTests -B
 
-      - name: Stage Backend JAR for Desktop Bundle
+      - name: Stage Backend JAR and Bundled JRE for Desktop Bundle
         shell: pwsh
         run: |
           New-Item -ItemType Directory -Force -Path src-tauri/resources/backend | Out-Null
           Copy-Item "backend/target/institutional-erp-backend-1.0.0-SNAPSHOT.jar" "src-tauri/resources/backend/institutional-erp-backend.jar" -Force
+          if (Test-Path "src-tauri/resources/jre") { Remove-Item "src-tauri/resources/jre" -Recurse -Force }
+          & "$env:JAVA_HOME/bin/jlink.exe" --add-modules ALL-MODULE-PATH --output src-tauri/resources/jre --strip-debug --no-header-files --no-man-pages --compress=zip-6
 
       - name: Install & Build Frontend
         working-directory: frontend

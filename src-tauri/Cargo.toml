@@ -1,6 +1,6 @@
 [package]
 name = "edupulse-desktop"
-version = "0.1.0"
+version = "1.0.0"
 description = "EduPulse ERP Windows Desktop Edition"
 edition = "2021"
 
