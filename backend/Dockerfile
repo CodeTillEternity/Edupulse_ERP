@@ -19,8 +19,8 @@ RUN mvn clean package -DskipTests -B
 # ==============================================================================
 FROM eclipse-temurin:21-jre-alpine AS runtime
 
-# Install curl for container health check probes and tzdata for accurate scheduling
-RUN apk add --no-cache curl tzdata
+# Install curl for health checks, tzdata for scheduling, and postgresql-client for pg_dump backups
+RUN apk add --no-cache curl tzdata postgresql-client
 
 # Security hardening: Create non-root unprivileged service account
 RUN addgroup -g 1001 -S edupulse && \

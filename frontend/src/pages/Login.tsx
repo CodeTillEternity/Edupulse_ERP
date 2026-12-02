@@ -326,13 +326,15 @@ export default function Login() {
                 <Label htmlFor="erp-username" className="text-xs font-bold text-slate-700 uppercase tracking-wider">
                   Username or Email
                 </Label>
-                <button
-                  type="button"
-                  onClick={handleDemoFill}
-                  className="text-xs font-bold text-amber-600 hover:text-amber-700 cursor-pointer"
-                >
-                  Use Demo Login
-                </button>
+                {import.meta.env.DEV && (
+                  <button
+                    type="button"
+                    onClick={handleDemoFill}
+                    className="text-xs font-bold text-amber-600 hover:text-amber-700 cursor-pointer"
+                  >
+                    Use Demo Login
+                  </button>
+                )}
               </div>
               <Input
                 id="erp-username"

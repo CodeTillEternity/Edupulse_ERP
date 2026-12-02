@@ -55,7 +55,7 @@ export const resolveBaseUrl = (): string => {
   if (envUrl && envUrl.trim()) {
     return envUrl.trim().replace(/\/$/, '');
   }
-  return isTauriDesktop() || import.meta.env.DEV ? 'http://localhost:8081' : '/api';
+  return isTauriDesktop() || import.meta.env.DEV ? 'http://localhost:8081' : '';
 };
 
 export const getBaseURL = resolveBaseUrl;
@@ -65,12 +65,21 @@ export const getBaseURL = resolveBaseUrl;
  */
 export const resolveTenantId = (): string => {
   if (typeof window !== 'undefined') {
-    const tenant = localStorage.getItem('edupulse_tenant_id');
+    const tenant = localStorage.getItem('edupulse_tenant_id') || localStorage.getItem('tenantId');
     if (tenant && tenant.trim()) {
       return tenant.trim();
     }
+    try {
+      const persisted = JSON.parse(localStorage.getItem('auth-storage') || 'null');
+      const storedTenant = persisted?.state?.tenantId || persisted?.state?.user?.tenantId;
+      if (storedTenant && String(storedTenant).trim()) {
+        return String(storedTenant).trim();
+      }
+    } catch {
+      // ignore malformed auth-storage
+    }
   }
-  return 'default';
+  return '';
 };
 
 /**
@@ -195,7 +204,7 @@ axiosClient.interceptors.request.use(
         token = await invoke<string>('get_secure_token');
       } else {
         // Fallback for non-Tauri web development environment
-        token = localStorage.getItem('auth_token');
+        token = localStorage.getItem('auth_token') || localStorage.getItem('token');
         if (!token) {
           try {
             const persisted = JSON.parse(localStorage.getItem('auth-storage') || 'null');
@@ -215,8 +224,8 @@ axiosClient.interceptors.request.use(
         }
 
         const tenantId = resolveTenantId();
-        if (tenantId && !config.headers['X-Tenant-Id']) {
-          config.headers['X-Tenant-Id'] = tenantId;
+        if (tenantId && !config.headers['X-Tenant-ID'] && !config.headers['X-Tenant-Id']) {
+          config.headers['X-Tenant-ID'] = tenantId;
         }
 
         if (token) {
@@ -272,7 +281,7 @@ axiosClient.interceptors.response.use(
             if (token && originalRequest.headers) {
               originalRequest.headers.Authorization = `Bearer ${token}`;
             }
-            return axiosClient(originalRequest);
+            return axiosClient.request(originalRequest);
           })
           .catch((err) => Promise.reject(err));
       }
@@ -297,18 +306,21 @@ axiosClient.interceptors.response.use(
           }
         }
 
-        if (!refreshToken) {
+        if (isTauriDesktop() && !refreshToken) {
           throw new Error('No refresh token available');
         }
 
-        const { data } = await axios.post(`${axiosClient.defaults.baseURL}/auth/refresh`, {
-          refreshToken,
-        });
+        const refreshUrl = `${resolveBaseUrl()}/api/auth/refresh`;
+        const { data } = await axios.post(
+          refreshUrl,
+          refreshToken ? { refreshToken } : {},
+          { withCredentials: true }
+        );
 
         const newAccessToken = data.accessToken || data.token;
         const newRefreshToken = data.refreshToken;
 
-        // Persist rotated credentials into native Windows Credential Manager
+        // Persist rotated credentials into native Windows Credential Manager or web storage
         if (isTauriDesktop()) {
           await invoke('store_account_tokens', {
             account: data.username || 'default_user',
@@ -319,21 +331,41 @@ axiosClient.interceptors.response.use(
           });
         } else {
           localStorage.setItem('auth_token', newAccessToken);
+          localStorage.setItem('token', newAccessToken);
           if (newRefreshToken) localStorage.setItem('refresh_token', newRefreshToken);
+          try {
+            const persisted = JSON.parse(localStorage.getItem('auth-storage') || '{}');
+            if (persisted && typeof persisted === 'object') {
+              persisted.state = { ...(persisted.state || {}), token: newAccessToken };
+              localStorage.setItem('auth-storage', JSON.stringify(persisted));
+            }
+          } catch {
+            // ignore storage parse errors
+          }
         }
 
         processQueue(null, newAccessToken);
         if (originalRequest.headers) {
           originalRequest.headers.Authorization = `Bearer ${newAccessToken}`;
         }
-        return axiosClient(originalRequest);
+        return axiosClient.request(originalRequest);
       } catch (refreshErr) {
         processQueue(refreshErr, null);
         if (isTauriDesktop()) {
           await invoke('clear_account_tokens');
         } else {
           localStorage.removeItem('auth_token');
+          localStorage.removeItem('token');
           localStorage.removeItem('refresh_token');
+          try {
+            const persisted = JSON.parse(localStorage.getItem('auth-storage') || '{}');
+            if (persisted && typeof persisted === 'object') {
+              persisted.state = { ...(persisted.state || {}), token: null, isAuthenticated: false };
+              localStorage.setItem('auth-storage', JSON.stringify(persisted));
+            }
+          } catch {
+            // ignore storage parse errors
+          }
         }
         return Promise.reject(refreshErr);
       } finally {

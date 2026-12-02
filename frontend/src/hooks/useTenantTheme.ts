@@ -138,11 +138,9 @@ export const applyTenantTheme = (branding: TenantBranding | null) => {
     root.style.removeProperty('--color-secondary');
   }
 
-  // Update <title>
+  // Update <title> only when institution branding is present so public marketing titles stay intact
   if (branding?.institutionName) {
     document.title = `${branding.institutionName} | EduPulse ERP`;
-  } else {
-    document.title = 'EduPulse Institutional ERP & SaaS';
   }
 
   // Update <link rel="icon">

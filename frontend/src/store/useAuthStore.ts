@@ -59,7 +59,11 @@ export const useAuthStore = create<AuthState>()(
       isAuthenticated: false,
       isInitializing: isTauriDesktop(), // Desktop starts in initializing state to query DPAPI vault
 
-      setTenantStatus: (status) => set({ tenantStatus: status }),
+      setTenantStatus: (status) =>
+        set((state) => ({
+          tenantStatus: status,
+          user: state.user ? { ...state.user, tenantStatus: status || undefined } : null,
+        })),
 
       login: (token, refreshToken, user, explicitTenantId, explicitTenantStatus) => {
         const claims = parseJwtClaims(token);
@@ -107,37 +111,41 @@ export const useAuthStore = create<AuthState>()(
       },
 
       logout: async () => {
-        const state = get();
+        const prevToken = get().token;
+
+        // 1. Clear in-memory & web fallback storage immediately so UI/store state is logged out synchronously
+        if (!isTauriDesktop() && typeof window !== 'undefined') {
+          localStorage.removeItem('auth_token');
+          localStorage.removeItem('refresh_token');
+          localStorage.removeItem('edupulse_tenant_id');
+        }
+        set({
+          token: null,
+          refreshToken: null,
+          user: null,
+          tenantId: null,
+          tenantStatus: null,
+          isAuthenticated: false,
+          isInitializing: false,
+        });
+
+        // 2. Notify backend server to invalidate active session
         try {
-          // 1. Notify backend server to invalidate active session
-          if (state.token) {
+          if (prevToken) {
             await axiosClient.post('/auth/logout', {}).catch(() => {});
           }
         } catch {
-          // Offline logout fallback: continue local teardown
+          // Offline logout fallback: local teardown already complete
         }
 
-        // 2. Clear credentials from Windows Credential Manager in desktop mode
+        // 3. Clear credentials from Windows Credential Manager in desktop mode
         if (isTauriDesktop()) {
           try {
             await invoke('clear_account_tokens');
           } catch (err) {
             console.error('[useAuthStore] Failed to clear native vault tokens:', err);
           }
-        } else {
-          // Clear web fallback storage
-          localStorage.removeItem('auth_token');
-          localStorage.removeItem('refresh_token');
         }
-
-        // 3. Clear in-memory state
-        set({
-          token: null,
-          refreshToken: null,
-          user: null,
-          isAuthenticated: false,
-          isInitializing: false,
-        });
       },
 
       bootstrapSession: async () => {
@@ -281,6 +289,8 @@ export const useAuthStore = create<AuthState>()(
           token: state.token,
           refreshToken: state.refreshToken,
           user: state.user,
+          tenantId: state.tenantId,
+          tenantStatus: state.tenantStatus,
           isAuthenticated: state.isAuthenticated,
         };
       },

@@ -1,8 +1,21 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
+import { MemoryRouter } from 'react-router-dom';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import EnrollStudent from '../pages/Admissions/EnrollStudent.jsx';
 import * as studentService from '../services/studentService.js';
 import { toast } from 'sonner';
+
+const renderWithProviders = (ui: React.ReactElement) => {
+  const queryClient = new QueryClient({
+    defaultOptions: { queries: { retry: false } },
+  });
+  return render(
+    <QueryClientProvider client={queryClient}>
+      <MemoryRouter>{ui}</MemoryRouter>
+    </QueryClientProvider>
+  );
+};
 
 vi.mock('../services/studentService.js', () => ({
   enrollStudent: vi.fn(),
@@ -21,7 +34,7 @@ describe('EnrollStudent Component', () => {
   });
 
   it('renders enrollment form inputs correctly', () => {
-    render(<EnrollStudent />);
+    renderWithProviders(<EnrollStudent />);
 
     expect(screen.getByLabelText(/Enrollment \/ Roll Number/i)).toBeInTheDocument();
     expect(screen.getByLabelText(/First Name/i)).toBeInTheDocument();
@@ -43,7 +56,7 @@ describe('EnrollStudent Component', () => {
 
     (studentService.enrollStudent as any).mockResolvedValue(mockStudent);
 
-    render(<EnrollStudent />);
+    renderWithProviders(<EnrollStudent />);
 
     fireEvent.change(screen.getByLabelText(/Enrollment \/ Roll Number/i), {
       target: { value: 'ENR-2026-001' },
@@ -89,7 +102,7 @@ describe('EnrollStudent Component', () => {
       },
     });
 
-    render(<EnrollStudent />);
+    renderWithProviders(<EnrollStudent />);
 
     fireEvent.change(screen.getByLabelText(/Enrollment \/ Roll Number/i), {
       target: { value: 'ENR-2026-001' },

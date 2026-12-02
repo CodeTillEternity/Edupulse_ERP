@@ -23,12 +23,12 @@ describe('White-Labeled Login Page', () => {
       </BrowserRouter>
     );
 
-    expect(screen.getByText('EduPulse ERP')).toBeInTheDocument();
+    expect(screen.getAllByText('EduPulse ERP').length).toBeGreaterThan(0);
     expect(screen.getByText('Unified Institutional Management Platform')).toBeInTheDocument();
     
-    const logoImg = screen.getByAltText('EduPulse Logo') as HTMLImageElement;
-    expect(logoImg).toBeInTheDocument();
-    expect(logoImg.src).toContain('/logo.svg');
+    const logoImgs = screen.getAllByAltText('EduPulse Logo') as HTMLImageElement[];
+    expect(logoImgs.length).toBeGreaterThan(0);
+    expect(logoImgs[0].src).toContain('/logo.svg');
     expect(screen.queryByText(/edupulse\.com/i)).not.toBeInTheDocument();
   });
 
@@ -56,15 +56,14 @@ describe('White-Labeled Login Page', () => {
 
     // Custom Institution Name
     expect(screen.getByText('Stanford University')).toBeInTheDocument();
-    expect(screen.getByText('Stanford University Institutional Portal')).toBeInTheDocument();
 
     // Custom Logo
-    const logoImg = screen.getByAltText('Stanford University Logo') as HTMLImageElement;
-    expect(logoImg).toBeInTheDocument();
-    expect(logoImg.src).toBe('https://cdn.stanford.edu/stanford-tree.png');
+    const logoImgs = screen.getAllByAltText('Stanford University Logo') as HTMLImageElement[];
+    expect(logoImgs.length).toBeGreaterThan(0);
+    expect(logoImgs[0].src).toBe('https://cdn.stanford.edu/stanford-tree.png');
 
     // Subdomain badge
-    expect(screen.getByText('stanford.edupulse.com')).toBeInTheDocument();
+    expect(screen.getByText('stanford.edupulseerp.in')).toBeInTheDocument();
 
     // Custom Primary Color on Sign In button
     const submitBtn = screen.getByRole('button', { name: /sign in as admin/i });

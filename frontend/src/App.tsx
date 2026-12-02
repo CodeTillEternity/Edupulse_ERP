@@ -148,7 +148,7 @@ const NotFound = () => (
   <div className="flex min-h-screen flex-col items-center justify-center bg-slate-50 text-center space-y-4">
     <h1 className="text-4xl font-bold text-slate-900">404 - Page Not Found</h1>
     <p className="text-slate-600">The page you are looking for doesn't exist or has been moved.</p>
-    <Button onClick={() => window.location.href = '/dashboard'}>Go to Dashboard</Button>
+    <Button onClick={() => window.location.href = '/'}>Go to Home</Button>
   </div>
 );
 
@@ -156,7 +156,7 @@ const Forbidden = () => (
   <div className="flex min-h-screen flex-col items-center justify-center bg-slate-50 text-center space-y-4">
     <h1 className="text-4xl font-bold text-slate-900">403 - Access Denied</h1>
     <p className="text-slate-600">You do not have permission to access this page.</p>
-    <Button onClick={() => window.location.href = '/dashboard'}>Go to Dashboard</Button>
+    <Button onClick={() => window.location.href = '/'}>Go to Home</Button>
   </div>
 );
 

@@ -72,7 +72,7 @@ export default function PublicVerification() {
   const { data: credential, isLoading, isError } = useQuery<VerifiedCredential>({
     queryKey: ['publicVerify', activeIdentifier],
     queryFn: async () => {
-      const baseURL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8081';
+      const baseURL = (import.meta.env.VITE_API_BASE_URL || (import.meta.env.DEV ? 'http://localhost:8081' : '')).replace(/\/$/, '');
       const res = await axios.get(`${baseURL}/api/v1/verify/${encodeURIComponent(activeIdentifier)}`);
       return res.data;
     },
@@ -80,7 +80,7 @@ export default function PublicVerification() {
     retry: false,
   });
 
-  const effectiveInstitutionName = institution?.name || credential?.institutionName || 'University of OXFORD';
+  const effectiveInstitutionName = institution?.name || credential?.institutionName || 'Verified Institution';
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
@@ -98,7 +98,8 @@ export default function PublicVerification() {
 
   const handleOpenInSystemBrowser = () => {
     const targetToken = credential?.verificationToken || activeIdentifier;
-    const url = `http://localhost:8081/api/v1/verify/portal/${encodeURIComponent(targetToken)}?instName=${encodeURIComponent(institution?.name || '')}&instCode=${encodeURIComponent(institution?.code || '')}`;
+    const baseURL = (import.meta.env.VITE_API_BASE_URL || (import.meta.env.DEV ? 'http://localhost:8081' : window.location.origin)).replace(/\/$/, '');
+    const url = `${baseURL}/api/v1/verify/portal/${encodeURIComponent(targetToken)}?instName=${encodeURIComponent(institution?.name || '')}&instCode=${encodeURIComponent(institution?.code || '')}`;
     openExternalUrl(url);
     toast.success('Launching official verification portal in your system web browser...');
   };

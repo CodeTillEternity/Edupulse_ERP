@@ -29,10 +29,11 @@ jobs:
           cache-dependency-path: frontend/package-lock.json
       - run: npm ci
       - run: npx tsc -b
+      - run: npx vitest run --configLoader native src/test/useAuthStore.test.ts src/test/axiosClient.test.ts src/test/LoginBranding.test.tsx
       - run: npm run build
 
   backend-ci:
-    name: Backend Maven Package
+    name: Backend Maven Test & Package
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -44,4 +45,5 @@ jobs:
           distribution: 'temurin'
           java-version: '21'
           cache: 'maven'
-      - run: mvn clean package -DskipTests -B
+      - run: mvn test -Dtest="!*IT,!*IntegrationTest" -B
+      - run: mvn package -DskipTests -B

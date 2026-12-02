@@ -153,7 +153,7 @@ export default function RegistrationSuccess() {
 
           <CardFooter className="pt-2 pb-6 flex flex-col gap-3">
             <Button
-              onClick={() => navigate('/login?tab=erp')}
+              onClick={() => navigate('/login?role=erp')}
               className="w-full bg-indigo-600 hover:bg-indigo-500 text-white font-medium py-2.5 rounded-lg transition-all shadow-lg shadow-indigo-600/30 flex items-center justify-center gap-2"
             >
               <LogIn className="w-4 h-4" /> Proceed to Login <ArrowRight className="w-4 h-4" />

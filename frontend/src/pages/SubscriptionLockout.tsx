@@ -90,7 +90,7 @@ export default function SubscriptionLockout() {
 
           <CardFooter className="flex flex-col gap-2.5 pt-2 pb-6">
             <Button
-              onClick={() => window.open('mailto:support@edupulse.io?subject=Reactivate%20Tenant%20' + (tenantId || ''), '_blank')}
+              onClick={() => window.open('mailto:contact@edupulseerp.in?subject=Reactivate%20Tenant%20' + (tenantId || ''), '_blank')}
               className="w-full bg-rose-600 hover:bg-rose-500 text-white font-medium py-2.5 rounded-lg transition-all shadow-lg shadow-rose-900/30 flex items-center justify-center gap-2"
             >
               <Headphones className="w-4 h-4" /> Contact Platform Support to Reactivate

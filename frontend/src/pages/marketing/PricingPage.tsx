@@ -121,14 +121,12 @@ export default function PricingPage() {
                       <ArrowRight className="w-4 h-4" />
                     </Link>
                     {tier.id !== 'trial' && (
-                      <a
-                        href={`mailto:contact@edupulseerp.in?subject=${encodeURIComponent(
-                          `EduPulse ${tier.name} Plan (${tier.priceLabel}) Enquiry`
-                        )}`}
+                      <Link
+                        to={`/contact?plan=${encodeURIComponent(`${tier.name} (${tier.priceLabel})`)}`}
                         className="w-full inline-flex items-center justify-center px-4 py-2.5 rounded-md text-xs font-medium text-zinc-400 hover:text-white transition-colors"
                       >
                         Request institutional quote
-                      </a>
+                      </Link>
                     )}
                   </div>
                 </div>

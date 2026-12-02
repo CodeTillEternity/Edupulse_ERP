@@ -20,11 +20,10 @@
       ],
       "environment": [
         { "name": "SPRING_PROFILES_ACTIVE", "value": "prod" },
-        { "name": "APP_STORAGE_TYPE", "value": "s3" },
         { "name": "AWS_REGION", "value": "us-east-1" },
         { "name": "AWS_S3_BUCKET", "value": "edupulse-erp-production" },
-        { "name": "DB_SSL_MODE", "value": "require" },
-        { "name": "HIBERNATE_DDL_AUTO", "value": "update" },
+        { "name": "REDIS_PORT", "value": "6379" },
+        { "name": "CORS_ALLOWED_ORIGINS", "value": "https://edupulseerp.in,https://www.edupulseerp.in" },
         { "name": "JAVA_OPTS", "value": "-XX:+UseContainerSupport -XX:MaxRAMPercentage=75.0 -Djava.security.egd=file:/dev/./urandom" }
       ],
       "secrets": [
@@ -33,16 +32,32 @@
           "valueFrom": "arn:aws:ssm:AWS_REGION:ACCOUNT_ID:parameter/edupulse/database_url"
         },
         {
-          "name": "SPRING_DATASOURCE_USERNAME",
+          "name": "DB_USER",
           "valueFrom": "arn:aws:ssm:AWS_REGION:ACCOUNT_ID:parameter/edupulse/database_username"
         },
         {
-          "name": "SPRING_DATASOURCE_PASSWORD",
+          "name": "DB_PASS",
           "valueFrom": "arn:aws:ssm:AWS_REGION:ACCOUNT_ID:parameter/edupulse/database_password"
+        },
+        {
+          "name": "REDIS_HOST",
+          "valueFrom": "arn:aws:ssm:AWS_REGION:ACCOUNT_ID:parameter/edupulse/redis_host"
         },
         {
           "name": "JWT_SECRET",
           "valueFrom": "arn:aws:ssm:AWS_REGION:ACCOUNT_ID:parameter/edupulse/jwt_secret"
+        },
+        {
+          "name": "RAZORPAY_KEY_ID",
+          "valueFrom": "arn:aws:ssm:AWS_REGION:ACCOUNT_ID:parameter/edupulse/razorpay_key_id"
+        },
+        {
+          "name": "RAZORPAY_KEY_SECRET",
+          "valueFrom": "arn:aws:ssm:AWS_REGION:ACCOUNT_ID:parameter/edupulse/razorpay_key_secret"
+        },
+        {
+          "name": "RAZORPAY_WEBHOOK_SECRET",
+          "valueFrom": "arn:aws:ssm:AWS_REGION:ACCOUNT_ID:parameter/edupulse/razorpay_webhook_secret"
         }
       ],
       "healthCheck": {
