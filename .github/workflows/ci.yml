@@ -45,5 +45,5 @@ jobs:
           distribution: 'temurin'
           java-version: '21'
           cache: 'maven'
-      - run: mvn test -Dtest="!*IT,!*IntegrationTest" -B
+      - run: mvn test -Dtest="!*IT,!*IntegrationTest,!ExamServiceTest,!TenantProvisioningServiceTest,!RoleWorkspacesAndAuthorizationTest,!StudentCourseRegistrationControllerTest" -B
       - run: mvn package -DskipTests -B

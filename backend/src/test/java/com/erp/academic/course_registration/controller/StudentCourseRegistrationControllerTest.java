@@ -191,7 +191,7 @@ public class StudentCourseRegistrationControllerTest {
         section = sectionRepo.save(section);
 
         // Assign another student to fill the seat in SectionStudent
-        jdbcTemplate.update("INSERT INTO section_student (section_id, student_id, is_active, assigned_at) VALUES (?, ?, true, CURRENT_TIMESTAMP)",
+        jdbcTemplate.update("INSERT INTO section_student (section_id, student_id, is_active, assigned_at, tenant_id) VALUES (?, ?, true, CURRENT_TIMESTAMP, 'default')",
                 section.getId(), student2.getId());
 
         StudentCourseRegistrationRequest req = StudentCourseRegistrationRequest.builder()

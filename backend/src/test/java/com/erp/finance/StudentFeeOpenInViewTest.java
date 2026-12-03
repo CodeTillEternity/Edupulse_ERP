@@ -70,8 +70,15 @@ public class StudentFeeOpenInViewTest {
     private FeeStructure testStructure;
     private AcademicYear testAcademicYear;
 
+    @Autowired
+    private org.springframework.jdbc.core.JdbcTemplate jdbcTemplate;
+
     @BeforeEach
     void setUp() {
+        jdbcTemplate.execute("DELETE FROM course_registration");
+        jdbcTemplate.execute("DELETE FROM add_drop_request");
+        jdbcTemplate.execute("DELETE FROM student_attendance_record");
+        jdbcTemplate.execute("DELETE FROM section_student");
         studentFeeRepository.deleteAll();
         feeStructureRepository.deleteAll();
         feeHeadRepository.deleteAll();

@@ -98,11 +98,11 @@ public class AttendanceControllerTest {
         jdbcTemplate.execute("DELETE FROM faculty");
 
         // Insert dummy course, semester and offering
-        jdbcTemplate.execute("INSERT INTO course (id, code, name, department_id, credits, is_active) VALUES (1, 'CS101', 'Intro', 1, 3, true)");
-        jdbcTemplate.execute("INSERT INTO semester (id, name, is_active) VALUES (1, 'Fall 2026', true)");
-        jdbcTemplate.execute("INSERT INTO course_offering (id, course_id, semester_id, max_capacity, is_published) VALUES (10, 1, 1, 60, true)");
-        jdbcTemplate.execute("INSERT INTO faculty (faculty_id, first_name, last_name, official_email) VALUES (100, 'Test', 'Faculty', 'testfac100@erp.com')");
-        jdbcTemplate.execute("INSERT INTO faculty (faculty_id, first_name, last_name, official_email) VALUES (200, 'Other', 'Faculty', 'testfac200@erp.com')");
+        jdbcTemplate.execute("INSERT INTO course (id, code, name, department_id, credits, is_active, tenant_id) VALUES (1, 'CS101', 'Intro', 1, 3, true, 'default')");
+        jdbcTemplate.execute("INSERT INTO semester (id, name, is_active, tenant_id) VALUES (1, 'Fall 2026', true, 'default')");
+        jdbcTemplate.execute("INSERT INTO course_offering (id, course_id, semester_id, max_capacity, is_published, tenant_id) VALUES (10, 1, 1, 60, true, 'default')");
+        jdbcTemplate.execute("INSERT INTO faculty (faculty_id, first_name, last_name, official_email, tenant_id, is_active) VALUES (100, 'Test', 'Faculty', 'testfac100@erp.com', 'default', true)");
+        jdbcTemplate.execute("INSERT INTO faculty (faculty_id, first_name, last_name, official_email, tenant_id, is_active) VALUES (200, 'Other', 'Faculty', 'testfac200@erp.com', 'default', true)");
 
         // Insert section
         mySection = Section.builder()
