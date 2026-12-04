@@ -85,6 +85,7 @@ const PlacementManager = lazy(() => import('./pages/Enterprise/PlacementManager'
 const AlumniManager = lazy(() => import('./pages/Enterprise/AlumniManager'));
 const GovernanceOpsManager = lazy(() => import('./pages/Enterprise/GovernanceOpsManager'));
 const AccountingScholarshipsManager = lazy(() => import('./pages/Enterprise/AccountingScholarshipsManager'));
+const ExamOpsManager = lazy(() => import('./pages/Enterprise/ExamOpsManager'));
 
 const RouteFallback = () => (
   <div className="flex min-h-screen items-center justify-center bg-white">
@@ -266,6 +267,7 @@ function App() {
               <Route path="enterprise/alumni" element={<RoleProtectedRoute allowedRoles={['SUPER_ADMIN', 'ADMIN', 'FACULTY']}><AlumniManager /></RoleProtectedRoute>} />
               <Route path="enterprise/governance" element={<RoleProtectedRoute allowedRoles={['SUPER_ADMIN', 'ADMIN', 'FACULTY', 'FINANCE', 'HR_MANAGER']}><GovernanceOpsManager /></RoleProtectedRoute>} />
               <Route path="enterprise/accounting" element={<RoleProtectedRoute allowedRoles={['SUPER_ADMIN', 'ADMIN', 'FINANCE', 'FINANCE_MANAGER']}><AccountingScholarshipsManager /></RoleProtectedRoute>} />
+              <Route path="enterprise/exam-ops" element={<RoleProtectedRoute allowedRoles={['SUPER_ADMIN', 'ADMIN', 'ACADEMIC_ADMIN', 'FACULTY']}><ExamOpsManager /></RoleProtectedRoute>} />
               <Route path="institutions" element={<RoleProtectedRoute allowedRoles={['SUPER_ADMIN']}><InstitutionsList /></RoleProtectedRoute>} />
               <Route path="institution-profile" element={<RoleProtectedRoute allowedRoles={['SUPER_ADMIN', 'ADMIN']}><InstitutionProfile /></RoleProtectedRoute>} />
               <Route path="migration" element={<RoleProtectedRoute allowedRoles={['SUPER_ADMIN', 'ADMIN']}><DataMigration /></RoleProtectedRoute>} />
