@@ -26,7 +26,7 @@ public class CorsConfig {
                 .filter(s -> !s.isEmpty())
                 .collect(Collectors.toList());
         config.setAllowedOriginPatterns(origins);
-        config.setAllowedHeaders(Arrays.asList("Origin", "Content-Type", "Accept", "Authorization", "X-Requested-With", "Idempotency-Key", "idempotency-key", "X-Tenant-ID", "X-Tenant-Id", "X-Correlation-Id", "x-correlation-id"));
+        config.setAllowedHeaders(Arrays.asList("Origin", "Content-Type", "Accept", "Authorization", "X-Requested-With", "Idempotency-Key", "idempotency-key", "X-Tenant-ID", "X-Tenant-Id", "X-Correlation-Id", "x-correlation-id", "Cache-Control", "cache-control", "Pragma"));
         config.setAllowedMethods(Arrays.asList("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"));
         config.setExposedHeaders(Arrays.asList("Authorization", "Content-Disposition", "X-Correlation-Id"));
 
