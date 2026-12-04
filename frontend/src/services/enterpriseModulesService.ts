@@ -95,4 +95,13 @@ export const enterpriseModulesService = {
   listGraduationAudits: () => axiosClient.get('/api/v1/enterprise/exam-ops/graduation-audits').then((r) => r.data),
   runGraduationAudit: (data: any) => axiosClient.post('/api/v1/enterprise/exam-ops/graduation-audits', data).then((r) => r.data),
   examOpsAnalytics: () => axiosClient.get('/api/v1/enterprise/exam-ops/analytics').then((r) => r.data),
+
+  // Security & Access Ops
+  listApiKeys: () => axiosClient.get('/api/v1/enterprise/security-ops/api-keys').then((r) => r.data),
+  generateApiKey: (data: any) => axiosClient.post('/api/v1/enterprise/security-ops/api-keys', data).then((r) => r.data),
+  revokeApiKey: (id: number) => axiosClient.post(`/api/v1/enterprise/security-ops/api-keys/${id}/revoke`).then((r) => r.data),
+  listLoginActivity: () => axiosClient.get('/api/v1/enterprise/security-ops/login-activity').then((r) => r.data),
+  listDelegations: () => axiosClient.get('/api/v1/enterprise/security-ops/delegations').then((r) => r.data),
+  createDelegation: (data: any) => axiosClient.post('/api/v1/enterprise/security-ops/delegations', data).then((r) => r.data),
+  revokeDelegation: (id: number) => axiosClient.post(`/api/v1/enterprise/security-ops/delegations/${id}/revoke`).then((r) => r.data),
 };
