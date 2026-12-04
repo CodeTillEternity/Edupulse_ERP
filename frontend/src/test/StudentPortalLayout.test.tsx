@@ -11,6 +11,14 @@ vi.mock('sonner', () => ({
   },
 }));
 
+vi.mock('../components/classroom/ClassroomCallOverlay', () => ({
+  ClassroomCallOverlay: () => null,
+}));
+
+vi.mock('../components/communication/CommunicationOutboxDrawer', () => ({
+  CommunicationOutboxDrawer: () => null,
+}));
+
 describe('StudentPortalLayout Component', () => {
   beforeEach(() => {
     vi.clearAllMocks();

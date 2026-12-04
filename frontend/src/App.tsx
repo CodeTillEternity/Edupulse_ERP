@@ -331,6 +331,7 @@ function App() {
               <Route path="academics" element={<TranscriptViewer />} />
               <Route path="fees" element={<FeeCenter />} />
               <Route path="fee-ledger" element={<StudentFeeLedger />} />
+              <Route path="placements" element={<PlacementManager />} />
             </Route>
             <Route
               path="/super-admin"
