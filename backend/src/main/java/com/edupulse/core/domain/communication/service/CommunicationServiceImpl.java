@@ -19,12 +19,14 @@ import com.edupulse.core.domain.student.Student;
 import com.edupulse.core.domain.student.repository.StudentRepository;
 import com.edupulse.core.domain.base.TenantContext;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpEntity;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.client.RestTemplate;
@@ -50,6 +52,7 @@ public class CommunicationServiceImpl implements CommunicationService {
     private final StudentInvoiceRepository invoiceRepository;
     private final ExamRepository examRepository;
     private final TimetableRepository timetableRepository;
+    private final JdbcTemplate jdbcTemplate;
     private final RestTemplate restTemplate = new RestTemplate();
 
     @Value("${WHATSAPP_PHONE_NUMBER_ID:${app.communication.whatsapp.phone-number-id:}}")
@@ -61,17 +64,77 @@ public class CommunicationServiceImpl implements CommunicationService {
     @Value("${SMS_API_KEY:${app.communication.sms.api-key:}}")
     private String smsApiKey;
 
+    @Autowired
     public CommunicationServiceImpl(
             @Qualifier("coreCommunicationLogRepository") CommunicationLogRepository communicationLogRepository,
             @Qualifier("coreStudentRepository") StudentRepository studentRepository,
             @Qualifier("coreStudentInvoiceRepository") StudentInvoiceRepository invoiceRepository,
             @Qualifier("coreExamRepository") ExamRepository examRepository,
-            @Qualifier("coreTimetableRepository") TimetableRepository timetableRepository) {
+            @Qualifier("coreTimetableRepository") TimetableRepository timetableRepository,
+            @Autowired(required = false) JdbcTemplate jdbcTemplate) {
         this.communicationLogRepository = communicationLogRepository;
         this.studentRepository = studentRepository;
         this.invoiceRepository = invoiceRepository;
         this.examRepository = examRepository;
         this.timetableRepository = timetableRepository;
+        this.jdbcTemplate = jdbcTemplate;
+    }
+
+    public CommunicationServiceImpl(
+            CommunicationLogRepository communicationLogRepository,
+            StudentRepository studentRepository,
+            StudentInvoiceRepository invoiceRepository,
+            ExamRepository examRepository,
+            TimetableRepository timetableRepository) {
+        this(communicationLogRepository, studentRepository, invoiceRepository, examRepository, timetableRepository, null);
+    }
+
+    private String resolveRecipientPhone(String enrollment, String email, String tenantId) {
+        if (jdbcTemplate == null) {
+            return "";
+        }
+        String effectiveTenant = (tenantId != null && !tenantId.isBlank()) ? tenantId : "default";
+        String enrollParam = enrollment != null ? enrollment.trim() : "";
+        String emailParam = email != null ? email.trim() : "";
+        if (enrollParam.isEmpty() && emailParam.isEmpty()) {
+            return "";
+        }
+        try {
+            List<String> guardianPhones = jdbcTemplate.queryForList(
+                    "SELECT g.phone FROM guardians g JOIN students s ON g.student_id = s.id " +
+                            "WHERE (s.roll_number = ? OR s.enrollment_number = ? OR LOWER(s.email) = LOWER(?)) " +
+                            "AND s.tenant_id = ? AND g.phone IS NOT NULL AND g.phone <> '' " +
+                            "ORDER BY g.is_emergency_contact DESC, g.id ASC",
+                    String.class, enrollParam, enrollParam, emailParam, effectiveTenant);
+            if (!guardianPhones.isEmpty()) {
+                return guardianPhones.get(0);
+            }
+            List<String> studentPhones = jdbcTemplate.queryForList(
+                    "SELECT s.phone FROM students s " +
+                            "WHERE (s.roll_number = ? OR s.enrollment_number = ? OR LOWER(s.email) = LOWER(?)) " +
+                            "AND s.tenant_id = ? AND s.phone IS NOT NULL AND s.phone <> ''",
+                    String.class, enrollParam, enrollParam, emailParam, effectiveTenant);
+            if (!studentPhones.isEmpty()) {
+                return studentPhones.get(0);
+            }
+        } catch (Exception ex) {
+            log.debug("Phone lookup skipped for enrollment [{}]: {}", enrollParam, ex.getMessage());
+        }
+        return "";
+    }
+
+    static String normalizeWhatsAppPhone(String rawPhone) {
+        if (rawPhone == null) {
+            return "";
+        }
+        String digits = rawPhone.replaceAll("[^0-9]", "");
+        if (digits.length() == 10) {
+            return "91" + digits;
+        }
+        if (digits.length() == 11 && digits.startsWith("0")) {
+            return "91" + digits.substring(1);
+        }
+        return digits;
     }
 
     private String getActiveTenantId() {
@@ -123,7 +186,7 @@ public class CommunicationServiceImpl implements CommunicationService {
             Student student = studentOpt.get();
             String studentName = student.getFirstName() + " " + student.getLastName();
             String enrollment = student.getEnrollmentNumber();
-            String phone = "";
+            String phone = resolveRecipientPhone(enrollment, student.getEmail(), tenantId);
             String parentName = "Parent/Guardian of " + studentName;
             String refCode = "ABS-" + UUID.randomUUID().toString().substring(0, 8).toUpperCase();
 
@@ -182,6 +245,9 @@ public class CommunicationServiceImpl implements CommunicationService {
                 if (inv.getStudent() != null) {
                     studentName = inv.getStudent().getFirstName() + " " + inv.getStudent().getLastName();
                     enrollment = inv.getStudent().getEnrollmentNumber();
+                    if (phone.isBlank()) {
+                        phone = resolveRecipientPhone(enrollment, inv.getStudent().getEmail(), tenantId);
+                    }
                 }
                 amountStr = String.format("₹%,.2f", inv.getNetAmount() != null ? inv.getNetAmount() : BigDecimal.ZERO);
                 if (inv.getDueDate() != null) {
@@ -242,6 +308,9 @@ public class CommunicationServiceImpl implements CommunicationService {
                 if (inv.getStudent() != null) {
                     studentName = inv.getStudent().getFirstName() + " " + inv.getStudent().getLastName();
                     enrollment = inv.getStudent().getEnrollmentNumber();
+                    if (phone.isBlank()) {
+                        phone = resolveRecipientPhone(enrollment, inv.getStudent().getEmail(), tenantId);
+                    }
                 }
                 amountStr = String.format("₹%,.2f", inv.getNetAmount() != null ? inv.getNetAmount() : BigDecimal.ZERO);
             }
@@ -313,7 +382,7 @@ public class CommunicationServiceImpl implements CommunicationService {
         for (Student s : students) {
             String studentName = s.getFirstName() + " " + s.getLastName();
             String enrollment = s.getEnrollmentNumber();
-            String phone = "";
+            String phone = resolveRecipientPhone(enrollment, s.getEmail(), tenantId);
             String refCode = "ADMIT-" + UUID.randomUUID().toString().substring(0, 8).toUpperCase();
 
             String message = String.format(
@@ -380,14 +449,19 @@ public class CommunicationServiceImpl implements CommunicationService {
             String message,
             String refCode) {
 
-        String cleanPhone = phone.replaceAll("[^0-9]", "");
+        String cleanPhone = normalizeWhatsAppPhone(phone);
         String encodedMsg = URLEncoder.encode(message, StandardCharsets.UTF_8);
-        String directChatLink = "https://wa.me/" + cleanPhone + "?text=" + encodedMsg;
+        String directChatLink = cleanPhone.isEmpty() ? "" : ("https://wa.me/" + cleanPhone + "?text=" + encodedMsg);
         DeliveryStatus deliveryStatus = DeliveryStatus.SIMULATED;
         String gatewayRef = "SIM-WA-" + refCode;
 
         if (isLiveWhatsAppMode() && channel == CommunicationChannel.WHATSAPP) {
-            try {
+            if (cleanPhone.isEmpty()) {
+                log.warn("Skipping live WhatsApp dispatch for [{}] ({}): no guardian or student phone found", studentName, enrollment);
+                deliveryStatus = DeliveryStatus.FAILED;
+                gatewayRef = "NO-PHONE-" + refCode;
+            } else {
+                try {
                 String metaUrl = "https://graph.facebook.com/v21.0/" + whatsappPhoneNumberId + "/messages";
                 HttpHeaders headers = new HttpHeaders();
                 headers.setContentType(MediaType.APPLICATION_JSON);
@@ -410,6 +484,7 @@ public class CommunicationServiceImpl implements CommunicationService {
             } catch (Exception e) {
                 log.warn("Meta Cloud API dispatch fallback to simulated log: {}", e.getMessage());
                 deliveryStatus = DeliveryStatus.SIMULATED;
+            }
             }
         }
 
