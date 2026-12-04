@@ -83,4 +83,16 @@ export const enterpriseModulesService = {
   listScholarshipAwards: () => axiosClient.get('/api/v1/enterprise/accounting/awards').then((r) => r.data),
   awardScholarship: (data: any) => axiosClient.post('/api/v1/enterprise/accounting/awards', data).then((r) => r.data),
   accountingAnalytics: () => axiosClient.get('/api/v1/enterprise/accounting/analytics').then((r) => r.data),
+
+  // Exam Operations & Graduation Audit
+  listHallTickets: () => axiosClient.get('/api/v1/enterprise/exam-ops/hall-tickets').then((r) => r.data),
+  issueHallTicket: (data: any) => axiosClient.post('/api/v1/enterprise/exam-ops/hall-tickets', data).then((r) => r.data),
+  listInvigilators: () => axiosClient.get('/api/v1/enterprise/exam-ops/invigilators').then((r) => r.data),
+  assignInvigilator: (data: any) => axiosClient.post('/api/v1/enterprise/exam-ops/invigilators', data).then((r) => r.data),
+  listRevaluations: () => axiosClient.get('/api/v1/enterprise/exam-ops/revaluations').then((r) => r.data),
+  requestRevaluation: (data: any) => axiosClient.post('/api/v1/enterprise/exam-ops/revaluations', data).then((r) => r.data),
+  resolveRevaluation: (id: number, data: any) => axiosClient.patch(`/api/v1/enterprise/exam-ops/revaluations/${id}`, data).then((r) => r.data),
+  listGraduationAudits: () => axiosClient.get('/api/v1/enterprise/exam-ops/graduation-audits').then((r) => r.data),
+  runGraduationAudit: (data: any) => axiosClient.post('/api/v1/enterprise/exam-ops/graduation-audits', data).then((r) => r.data),
+  examOpsAnalytics: () => axiosClient.get('/api/v1/enterprise/exam-ops/analytics').then((r) => r.data),
 };
