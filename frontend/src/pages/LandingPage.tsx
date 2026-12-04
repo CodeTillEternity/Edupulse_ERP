@@ -449,7 +449,7 @@ export default function LandingPage() {
                     onClick={() => setActiveShowcase(tab.id)}
                     className={`relative w-full text-left py-4 px-4 border-b border-zinc-800 border-l-2 transition-colors cursor-pointer overflow-hidden ${
                       isActive
-                        ? 'border-l-white bg-zinc-900/60'
+                        ? 'border-l-amber-400 bg-zinc-900/60'
                         : 'border-l-transparent hover:bg-zinc-900/30'
                     }`}
                   >
@@ -468,7 +468,7 @@ export default function LandingPage() {
                         animate={{ scaleX: 1 }}
                         transition={{ duration: 3, ease: 'linear' }}
                         style={{ transformOrigin: 'left' }}
-                        className="absolute bottom-0 left-0 right-0 h-[2px] bg-indigo-400"
+                        className="absolute bottom-0 left-0 right-0 h-[2px] bg-amber-400"
                       />
                     )}
                   </button>

@@ -46,14 +46,14 @@ export default function MarketingLayout({ children }: { children: ReactNode }) {
       {/* Subtle SVG chalk-edge & interior porosity filter for chalkboard headings */}
       <svg aria-hidden="true" className="absolute w-0 h-0 overflow-hidden pointer-events-none">
         <defs>
-          <filter id="chalk-grain" x="-6%" y="-6%" width="112%" height="112%">
-            <feTurbulence type="fractalNoise" baseFrequency="0.32" numOctaves="3" seed="7" result="edgeNoise" />
-            <feDisplacementMap in="SourceGraphic" in2="edgeNoise" scale="2.6" xChannelSelector="R" yChannelSelector="G" result="roughened" />
-            <feTurbulence type="fractalNoise" baseFrequency="0.55" numOctaves="2" seed="19" result="dustNoise" />
+          <filter id="chalk-grain" x="-4%" y="-4%" width="108%" height="108%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.28" numOctaves="2" seed="7" result="edgeNoise" />
+            <feDisplacementMap in="SourceGraphic" in2="edgeNoise" scale="1.25" xChannelSelector="R" yChannelSelector="G" result="roughened" />
+            <feTurbulence type="fractalNoise" baseFrequency="0.5" numOctaves="2" seed="19" result="dustNoise" />
             <feColorMatrix
               in="dustNoise"
               type="matrix"
-              values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 2.6 -1.55"
+              values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1.5 -1.15"
               result="dustMask"
             />
             <feComposite in="roughened" in2="dustMask" operator="out" />
