@@ -77,6 +77,13 @@ const StudentFeeLedger = lazy(() => import('./pages/Portal/StudentFeeLedger'));
 const VirtualClassroom = lazy(() => import('./components/classroom/VirtualClassroom'));
 const AcademicMaterialView = lazy(() => import('./components/materials/AcademicMaterialView'));
 const ProfileRedirect = lazy(() => import('./components/ProfileRedirect').then((m) => ({ default: m.ProfileRedirect })));
+const HostelManager = lazy(() => import('./pages/Enterprise/HostelManager'));
+const ProcurementManager = lazy(() => import('./pages/Enterprise/ProcurementManager'));
+const AssetManager = lazy(() => import('./pages/Enterprise/AssetManager'));
+const ResearchManager = lazy(() => import('./pages/Enterprise/ResearchManager'));
+const PlacementManager = lazy(() => import('./pages/Enterprise/PlacementManager'));
+const AlumniManager = lazy(() => import('./pages/Enterprise/AlumniManager'));
+const GovernanceOpsManager = lazy(() => import('./pages/Enterprise/GovernanceOpsManager'));
 
 const RouteFallback = () => (
   <div className="flex min-h-screen items-center justify-center bg-white">
@@ -250,6 +257,13 @@ function App() {
               <Route path="fees/ledger" element={<RoleProtectedRoute allowedRoles={['SUPER_ADMIN', 'ADMIN', 'FINANCE', 'FINANCE_MANAGER']}><StudentLedger /></RoleProtectedRoute>} />
               <Route path="hr/leaves" element={<RoleProtectedRoute allowedRoles={['SUPER_ADMIN', 'ADMIN', 'FACULTY', 'HR_MANAGER']}><LeaveManager /></RoleProtectedRoute>} />
               <Route path="hr/payroll" element={<RoleProtectedRoute allowedRoles={['SUPER_ADMIN', 'ADMIN', 'FINANCE', 'HR_MANAGER']}><PayrollDashboard /></RoleProtectedRoute>} />
+              <Route path="enterprise/hostels" element={<RoleProtectedRoute allowedRoles={['SUPER_ADMIN', 'ADMIN', 'FACULTY']}><HostelManager /></RoleProtectedRoute>} />
+              <Route path="enterprise/procurement" element={<RoleProtectedRoute allowedRoles={['SUPER_ADMIN', 'ADMIN', 'FINANCE']}><ProcurementManager /></RoleProtectedRoute>} />
+              <Route path="enterprise/assets" element={<RoleProtectedRoute allowedRoles={['SUPER_ADMIN', 'ADMIN', 'FINANCE']}><AssetManager /></RoleProtectedRoute>} />
+              <Route path="enterprise/research" element={<RoleProtectedRoute allowedRoles={['SUPER_ADMIN', 'ADMIN', 'FACULTY']}><ResearchManager /></RoleProtectedRoute>} />
+              <Route path="enterprise/placements" element={<RoleProtectedRoute allowedRoles={['SUPER_ADMIN', 'ADMIN', 'FACULTY', 'STUDENT']}><PlacementManager /></RoleProtectedRoute>} />
+              <Route path="enterprise/alumni" element={<RoleProtectedRoute allowedRoles={['SUPER_ADMIN', 'ADMIN', 'FACULTY']}><AlumniManager /></RoleProtectedRoute>} />
+              <Route path="enterprise/governance" element={<RoleProtectedRoute allowedRoles={['SUPER_ADMIN', 'ADMIN', 'FACULTY', 'FINANCE', 'HR_MANAGER']}><GovernanceOpsManager /></RoleProtectedRoute>} />
               <Route path="institutions" element={<RoleProtectedRoute allowedRoles={['SUPER_ADMIN']}><InstitutionsList /></RoleProtectedRoute>} />
               <Route path="institution-profile" element={<RoleProtectedRoute allowedRoles={['SUPER_ADMIN', 'ADMIN']}><InstitutionProfile /></RoleProtectedRoute>} />
               <Route path="migration" element={<RoleProtectedRoute allowedRoles={['SUPER_ADMIN', 'ADMIN']}><DataMigration /></RoleProtectedRoute>} />
