@@ -12,7 +12,7 @@ import {
   Menu, X, LogOut, ChevronDown, UserCircle, Bell,
   Check, KeyRound, ZoomIn, ZoomOut, Building2,
   BookOpen, FileText, Bus, CreditCard, Video, Award, Receipt, Briefcase, UserPlus, Clock,
-  Server, Settings, MessageSquare, UploadCloud, BedDouble, Package, FlaskConical, ShieldCheck
+  Server, Settings, MessageSquare, UploadCloud, BedDouble, Package, FlaskConical, ShieldCheck, Landmark
 } from 'lucide-react';
 import { cn } from '../lib/utils';
 import { ChangePasswordModal } from './ChangePasswordModal';
@@ -220,6 +220,7 @@ export default function Layout() {
               <NavItem path="/dashboard/enterprise/placements" icon={Briefcase} label="Placements & Careers" />
               <NavItem path="/dashboard/enterprise/alumni" icon={GraduationCap} label="Alumni Network" />
               <NavItem path="/dashboard/enterprise/governance" icon={ShieldCheck} label="Governance & Ops" />
+              <NavItem path="/dashboard/enterprise/accounting" icon={Landmark} label="GL, Budgets & Aid" />
             </NavGroup>
 
             <NavGroup title="System Setup">
@@ -387,6 +388,7 @@ export default function Layout() {
               <NavItem path="/dashboard/enterprise/placements" icon={Briefcase} label="Placements & Careers" />
               <NavItem path="/dashboard/enterprise/alumni" icon={GraduationCap} label="Alumni Network" />
               <NavItem path="/dashboard/enterprise/governance" icon={ShieldCheck} label="Governance & Ops" />
+              <NavItem path="/dashboard/enterprise/accounting" icon={Landmark} label="GL, Budgets & Aid" />
             </NavGroup>
 
             <NavGroup title="System Setup">
