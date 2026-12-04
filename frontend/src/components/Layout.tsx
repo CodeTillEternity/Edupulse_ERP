@@ -12,7 +12,7 @@ import {
   Menu, X, LogOut, ChevronDown, UserCircle, Bell,
   Check, KeyRound, ZoomIn, ZoomOut, Building2,
   BookOpen, FileText, Bus, CreditCard, Video, Award, Receipt, Briefcase, UserPlus, Clock,
-  Server, Settings, MessageSquare, UploadCloud
+  Server, Settings, MessageSquare, UploadCloud, BedDouble, Package, FlaskConical, ShieldCheck
 } from 'lucide-react';
 import { cn } from '../lib/utils';
 import { ChangePasswordModal } from './ChangePasswordModal';
@@ -212,6 +212,16 @@ export default function Layout() {
               <NavItem path="/dashboard/hr/payroll" icon={Briefcase} label="Payroll Dashboard" />
             </NavGroup>
 
+            <NavGroup title="Enterprise Suite">
+              <NavItem path="/dashboard/enterprise/hostels" icon={BedDouble} label="Hostels & Mess" />
+              <NavItem path="/dashboard/enterprise/procurement" icon={Package} label="Procurement & Stock" />
+              <NavItem path="/dashboard/enterprise/assets" icon={Building2} label="Asset Registry" />
+              <NavItem path="/dashboard/enterprise/research" icon={FlaskConical} label="Research & Grants" />
+              <NavItem path="/dashboard/enterprise/placements" icon={Briefcase} label="Placements & Careers" />
+              <NavItem path="/dashboard/enterprise/alumni" icon={GraduationCap} label="Alumni Network" />
+              <NavItem path="/dashboard/enterprise/governance" icon={ShieldCheck} label="Governance & Ops" />
+            </NavGroup>
+
             <NavGroup title="System Setup">
               <NavItem path="/dashboard/institution-profile" icon={Building2} label="Institution Profile" />
               <NavItem path="/dashboard/admin/users" icon={ShieldAlert} label="Access Control" />
@@ -367,6 +377,16 @@ export default function Layout() {
               <NavItem path="/dashboard/finance/ledger" icon={Receipt} label="Student Fee Ledger" />
               <NavItem path="/dashboard/hr/leaves" icon={CalendarCheck} label="Staff Leave Requests" />
               <NavItem path="/dashboard/hr/payroll" icon={Briefcase} label="Payroll Dashboard" />
+            </NavGroup>
+
+            <NavGroup title="Enterprise Suite">
+              <NavItem path="/dashboard/enterprise/hostels" icon={BedDouble} label="Hostels & Mess" />
+              <NavItem path="/dashboard/enterprise/procurement" icon={Package} label="Procurement & Stock" />
+              <NavItem path="/dashboard/enterprise/assets" icon={Building2} label="Asset Registry" />
+              <NavItem path="/dashboard/enterprise/research" icon={FlaskConical} label="Research & Grants" />
+              <NavItem path="/dashboard/enterprise/placements" icon={Briefcase} label="Placements & Careers" />
+              <NavItem path="/dashboard/enterprise/alumni" icon={GraduationCap} label="Alumni Network" />
+              <NavItem path="/dashboard/enterprise/governance" icon={ShieldCheck} label="Governance & Ops" />
             </NavGroup>
 
             <NavGroup title="System Setup">
