@@ -67,4 +67,20 @@ export const enterpriseModulesService = {
   addQuestion: (data: any) => axiosClient.post('/api/v1/enterprise/ops/question-bank', data).then((r) => r.data),
   listOpenings: () => axiosClient.get('/api/v1/enterprise/ops/hr/openings').then((r) => r.data),
   saveOpening: (data: any) => axiosClient.post('/api/v1/enterprise/ops/hr/openings', data).then((r) => r.data),
+
+  // Accounting, Budgets, Accounts Payable & Scholarships
+  listGlAccounts: () => axiosClient.get('/api/v1/enterprise/accounting/accounts').then((r) => r.data),
+  createGlAccount: (data: any) => axiosClient.post('/api/v1/enterprise/accounting/accounts', data).then((r) => r.data),
+  listJournals: () => axiosClient.get('/api/v1/enterprise/accounting/journals').then((r) => r.data),
+  postJournal: (data: any) => axiosClient.post('/api/v1/enterprise/accounting/journals', data).then((r) => r.data),
+  listBudgets: () => axiosClient.get('/api/v1/enterprise/accounting/budgets').then((r) => r.data),
+  saveBudget: (data: any) => axiosClient.post('/api/v1/enterprise/accounting/budgets', data).then((r) => r.data),
+  listPayables: () => axiosClient.get('/api/v1/enterprise/accounting/payables').then((r) => r.data),
+  createPayable: (data: any) => axiosClient.post('/api/v1/enterprise/accounting/payables', data).then((r) => r.data),
+  markPayablePaid: (id: number) => axiosClient.post(`/api/v1/enterprise/accounting/payables/${id}/pay`).then((r) => r.data),
+  listScholarships: () => axiosClient.get('/api/v1/enterprise/accounting/scholarships').then((r) => r.data),
+  createScholarship: (data: any) => axiosClient.post('/api/v1/enterprise/accounting/scholarships', data).then((r) => r.data),
+  listScholarshipAwards: () => axiosClient.get('/api/v1/enterprise/accounting/awards').then((r) => r.data),
+  awardScholarship: (data: any) => axiosClient.post('/api/v1/enterprise/accounting/awards', data).then((r) => r.data),
+  accountingAnalytics: () => axiosClient.get('/api/v1/enterprise/accounting/analytics').then((r) => r.data),
 };
