@@ -55,6 +55,9 @@ public class SaaSBillingService {
     @Value("${razorpay.webhook-secret:rzp_webhook_secret_placeholder}")
     private String razorpayWebhookSecret;
 
+    @Value("${razorpay.starter-plan-id:plan_starter_placeholder}")
+    private String starterPlanId;
+
     @Value("${razorpay.pro-plan-id:plan_pro_placeholder}")
     private String proPlanId;
 
@@ -308,9 +311,19 @@ public class SaaSBillingService {
         TenantRegistry tenant = tenantRegistryRepository.findById(tenantId)
                 .orElseThrow(() -> new ResourceNotFoundException("Tenant not found: " + tenantId));
 
-        String targetTier = (tier != null && !tier.isBlank()) ? tier.trim().toUpperCase() : "PRO";
-        String planId = "ENTERPRISE".equalsIgnoreCase(targetTier) ? enterprisePlanId : proPlanId;
-        long amountPaise = "ENTERPRISE".equalsIgnoreCase(targetTier) ? 4999900L : 1999900L;
+        String targetTier = (tier != null && !tier.isBlank()) ? tier.trim().toUpperCase() : "PROFESSIONAL";
+        String planId;
+        long amountPaise;
+        if ("STARTER".equalsIgnoreCase(targetTier)) {
+            planId = starterPlanId;
+            amountPaise = 500000L; // ₹5,000 INR
+        } else if ("ENTERPRISE".equalsIgnoreCase(targetTier)) {
+            planId = enterprisePlanId;
+            amountPaise = 2500000L; // ₹25,000 INR
+        } else {
+            planId = proPlanId;
+            amountPaise = 1500000L; // ₹15,000 INR
+        }
 
         String subscriptionId = null;
         if (isLiveCredentialsConfigured() && planId != null && !planId.contains("placeholder")) {
