@@ -92,6 +92,9 @@ razorpay:
   key-id: ${RAZORPAY_KEY_ID}
   key-secret: ${RAZORPAY_KEY_SECRET}
   webhook-secret: ${RAZORPAY_WEBHOOK_SECRET}
+  starter-plan-id: ${RAZORPAY_STARTER_PLAN_ID:plan_starter_placeholder}
+  pro-plan-id: ${RAZORPAY_PRO_PLAN_ID:plan_pro_placeholder}
+  enterprise-plan-id: ${RAZORPAY_ENTERPRISE_PLAN_ID:plan_enterprise_placeholder}
 
 # Persistent File Storage Directory & CORS
 app:
