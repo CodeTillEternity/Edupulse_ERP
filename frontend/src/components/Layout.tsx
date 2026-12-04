@@ -222,6 +222,7 @@ export default function Layout() {
               <NavItem path="/dashboard/enterprise/governance" icon={ShieldCheck} label="Governance & Ops" />
               <NavItem path="/dashboard/enterprise/accounting" icon={Landmark} label="GL, Budgets & Aid" />
               <NavItem path="/dashboard/enterprise/exam-ops" icon={Ticket} label="Exam Ops & Graduation" />
+              <NavItem path="/dashboard/enterprise/security-ops" icon={KeyRound} label="API Keys & Delegations" />
             </NavGroup>
 
             <NavGroup title="System Setup">
@@ -391,6 +392,7 @@ export default function Layout() {
               <NavItem path="/dashboard/enterprise/governance" icon={ShieldCheck} label="Governance & Ops" />
               <NavItem path="/dashboard/enterprise/accounting" icon={Landmark} label="GL, Budgets & Aid" />
               <NavItem path="/dashboard/enterprise/exam-ops" icon={Ticket} label="Exam Ops & Graduation" />
+              <NavItem path="/dashboard/enterprise/security-ops" icon={KeyRound} label="API Keys & Delegations" />
             </NavGroup>
 
             <NavGroup title="System Setup">
