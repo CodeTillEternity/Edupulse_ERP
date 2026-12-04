@@ -58,25 +58,25 @@ export default function HostelManager() {
     <div className="p-6 space-y-6">
       <div>
         <h1 className="text-2xl font-bold text-slate-900 flex items-center gap-2">
-          <Building className="w-6 h-6 text-indigo-600" /> Hostel &amp; Mess Management
+          <Building className="w-6 h-6 text-slate-700" /> Hostel &amp; Mess Management
         </h1>
         <p className="text-sm text-slate-500">Manage hostels, rooms, bed capacity, mess plans, and student check-outs.</p>
       </div>
 
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-        <div className="bg-white border rounded-xl p-4"><div className="text-xs text-slate-500">Hostels</div><div className="text-2xl font-bold">{analytics?.totalHostels ?? hostels.length}</div></div>
-        <div className="bg-white border rounded-xl p-4"><div className="text-xs text-slate-500">Total Beds</div><div className="text-2xl font-bold">{analytics?.totalBeds ?? 0}</div></div>
-        <div className="bg-white border rounded-xl p-4"><div className="text-xs text-slate-500">Occupied</div><div className="text-2xl font-bold text-amber-600">{analytics?.occupiedBeds ?? 0}</div></div>
-        <div className="bg-white border rounded-xl p-4"><div className="text-xs text-slate-500">Vacant Beds</div><div className="text-2xl font-bold text-emerald-600">{analytics?.vacantBeds ?? 0}</div></div>
+        <div className="bg-white border rounded-md p-4"><div className="text-xs text-slate-500">Hostels</div><div className="text-2xl font-bold">{analytics?.totalHostels ?? hostels.length}</div></div>
+        <div className="bg-white border rounded-md p-4"><div className="text-xs text-slate-500">Total Beds</div><div className="text-2xl font-bold">{analytics?.totalBeds ?? 0}</div></div>
+        <div className="bg-white border rounded-md p-4"><div className="text-xs text-slate-500">Occupied</div><div className="text-2xl font-bold text-amber-600">{analytics?.occupiedBeds ?? 0}</div></div>
+        <div className="bg-white border rounded-md p-4"><div className="text-xs text-slate-500">Vacant Beds</div><div className="text-2xl font-bold text-emerald-600">{analytics?.vacantBeds ?? 0}</div></div>
       </div>
 
       <div className="grid md:grid-cols-2 gap-6">
-        <div className="bg-white border rounded-xl p-5 space-y-3">
+        <div className="bg-white border rounded-md p-5 space-y-3">
           <h2 className="font-semibold text-slate-800">Add Hostel Block</h2>
           <div className="flex gap-2">
-            <input value={hostelName} onChange={(e) => setHostelName(e.target.value)} placeholder="Hostel Name" className="border rounded-lg px-3 py-2 text-sm flex-1" />
-            <input value={hostelCode} onChange={(e) => setHostelCode(e.target.value)} placeholder="Code (e.g. BH-1)" className="border rounded-lg px-3 py-2 text-sm w-32" />
-            <button onClick={() => addHostel.mutate()} disabled={!hostelName || !hostelCode} className="bg-slate-900 text-white px-4 py-2 rounded-lg text-sm font-medium inline-flex items-center gap-1 disabled:opacity-50">
+            <input value={hostelName} onChange={(e) => setHostelName(e.target.value)} placeholder="Hostel Name" className="border rounded-md px-3 py-2 text-sm flex-1" />
+            <input value={hostelCode} onChange={(e) => setHostelCode(e.target.value)} placeholder="Code (e.g. BH-1)" className="border rounded-md px-3 py-2 text-sm w-32" />
+            <button onClick={() => addHostel.mutate()} disabled={!hostelName || !hostelCode} className="bg-slate-900 text-white px-4 py-2 rounded-md text-sm font-medium inline-flex items-center gap-1 disabled:opacity-50">
               <Plus className="w-4 h-4" /> Add
             </button>
           </div>
@@ -87,16 +87,16 @@ export default function HostelManager() {
           </div>
         </div>
 
-        <div className="bg-white border rounded-xl p-5 space-y-3">
+        <div className="bg-white border rounded-md p-5 space-y-3">
           <h2 className="font-semibold text-slate-800 flex items-center gap-2"><BedDouble className="w-4 h-4" /> Add Room</h2>
           <div className="flex gap-2">
-            <select value={roomHostelId} onChange={(e) => setRoomHostelId(e.target.value)} className="border rounded-lg px-3 py-2 text-sm flex-1">
+            <select value={roomHostelId} onChange={(e) => setRoomHostelId(e.target.value)} className="border rounded-md px-3 py-2 text-sm flex-1">
               <option value="">Select Hostel</option>
               {hostels.map((h: any) => <option key={h.id} value={h.id}>{h.name}</option>)}
             </select>
-            <input value={roomNo} onChange={(e) => setRoomNo(e.target.value)} placeholder="Room #" className="border rounded-lg px-3 py-2 text-sm w-24" />
-            <input value={bedCapacity} onChange={(e) => setBedCapacity(e.target.value)} type="number" min="1" placeholder="Beds" className="border rounded-lg px-3 py-2 text-sm w-20" />
-            <button onClick={() => addRoom.mutate()} disabled={!roomHostelId || !roomNo} className="bg-indigo-600 text-white px-4 py-2 rounded-lg text-sm font-medium disabled:opacity-50">Save</button>
+            <input value={roomNo} onChange={(e) => setRoomNo(e.target.value)} placeholder="Room #" className="border rounded-md px-3 py-2 text-sm w-24" />
+            <input value={bedCapacity} onChange={(e) => setBedCapacity(e.target.value)} type="number" min="1" placeholder="Beds" className="border rounded-md px-3 py-2 text-sm w-20" />
+            <button onClick={() => addRoom.mutate()} disabled={!roomHostelId || !roomNo} className="bg-slate-900 text-white px-4 py-2 rounded-md text-sm font-medium disabled:opacity-50">Save</button>
           </div>
           <div className="divide-y text-sm max-h-48 overflow-y-auto">
             {rooms.map((r: any) => (
@@ -109,7 +109,7 @@ export default function HostelManager() {
         </div>
       </div>
 
-      <div className="bg-white border rounded-xl p-5">
+      <div className="bg-white border rounded-md p-5">
         <h2 className="font-semibold text-slate-800 mb-3">Active Allocations</h2>
         <div className="divide-y text-sm">
           {allocations.length === 0 ? <p className="text-slate-400 py-4">No hostel bed allocations yet.</p> : allocations.map((a: any) => (

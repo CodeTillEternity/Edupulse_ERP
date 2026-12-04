@@ -140,22 +140,6 @@ export default function StudentDashboard() {
           </div>
 
           <div className="flex items-center flex-wrap gap-2">
-            <button
-              type="button"
-              onClick={() => window.print()}
-              className="inline-flex items-center space-x-1.5 px-3 py-2 rounded-md bg-white hover:bg-slate-50 text-slate-700 font-medium text-xs border border-slate-200 transition-colors cursor-pointer"
-            >
-              <Printer className="w-3.5 h-3.5 text-slate-500" />
-              <span>Print</span>
-            </button>
-            <button
-              type="button"
-              onClick={exportSemesterSummaryCsv}
-              className="inline-flex items-center space-x-1.5 px-3 py-2 rounded-md bg-white hover:bg-slate-50 text-slate-700 font-medium text-xs border border-slate-200 transition-colors cursor-pointer"
-            >
-              <Download className="w-3.5 h-3.5 text-slate-500" />
-              <span>Export CSV</span>
-            </button>
             <Link
               to="/portal/classroom"
               className="inline-flex items-center space-x-1.5 px-3.5 py-2 rounded-md bg-slate-900 hover:bg-slate-800 text-white font-medium text-xs transition-colors"

@@ -70,22 +70,22 @@ export default function GovernanceOpsManager() {
     <div className="p-6 space-y-6">
       <div>
         <h1 className="text-2xl font-bold text-slate-900 flex items-center gap-2">
-          <ShieldCheck className="h-6 w-6 text-indigo-600" />
+          <ShieldCheck className="h-6 w-6 text-slate-700" />
           Institutional Governance & Academic Operations
         </h1>
         <p className="text-sm text-slate-500">Committees & councils, student registration holds, exam question bank, and HR recruitment requisitions</p>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-sm space-y-3">
+        <div className="bg-white p-5 rounded-md border border-slate-200  space-y-3">
           <h2 className="font-semibold text-slate-800 flex items-center gap-2">
-            <ShieldCheck className="h-4 w-4 text-indigo-600" /> Committees & Governing Bodies
+            <ShieldCheck className="h-4 w-4 text-slate-700" /> Committees & Governing Bodies
           </h2>
           <div className="grid grid-cols-2 gap-2">
-            <input value={bodyName} onChange={(e) => setBodyName(e.target.value)} placeholder="Body Name (e.g. Academic Council)" className="border border-slate-300 rounded-lg px-3 py-2 text-sm" />
-            <input value={chairperson} onChange={(e) => setChairperson(e.target.value)} placeholder="Chairperson" className="border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+            <input value={bodyName} onChange={(e) => setBodyName(e.target.value)} placeholder="Body Name (e.g. Academic Council)" className="border border-slate-300 rounded-md px-3 py-2 text-sm" />
+            <input value={chairperson} onChange={(e) => setChairperson(e.target.value)} placeholder="Chairperson" className="border border-slate-300 rounded-md px-3 py-2 text-sm" />
           </div>
-          <button onClick={() => addBody.mutate()} disabled={!bodyName} className="inline-flex items-center gap-1.5 bg-indigo-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-indigo-700 disabled:opacity-50">
+          <button onClick={() => addBody.mutate()} disabled={!bodyName} className="inline-flex items-center gap-1.5 bg-slate-900 text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-slate-800 disabled:opacity-50">
             <Plus className="h-4 w-4" /> Add Body
           </button>
           <div className="divide-y divide-slate-100 max-h-48 overflow-y-auto">
@@ -98,15 +98,15 @@ export default function GovernanceOpsManager() {
           </div>
         </div>
 
-        <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-sm space-y-3">
+        <div className="bg-white p-5 rounded-md border border-slate-200  space-y-3">
           <h2 className="font-semibold text-slate-800 flex items-center gap-2">
             <Lock className="h-4 w-4 text-amber-600" /> Student Holds
           </h2>
           <div className="grid grid-cols-2 gap-2">
-            <input type="number" value={holdStudentId} onChange={(e) => setHoldStudentId(e.target.value)} placeholder="Student ID" className="border border-slate-300 rounded-lg px-3 py-2 text-sm" />
-            <input value={holdReason} onChange={(e) => setHoldReason(e.target.value)} placeholder="Hold Reason" className="border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+            <input type="number" value={holdStudentId} onChange={(e) => setHoldStudentId(e.target.value)} placeholder="Student ID" className="border border-slate-300 rounded-md px-3 py-2 text-sm" />
+            <input value={holdReason} onChange={(e) => setHoldReason(e.target.value)} placeholder="Hold Reason" className="border border-slate-300 rounded-md px-3 py-2 text-sm" />
           </div>
-          <button onClick={() => placeHold.mutate()} disabled={!holdStudentId || !holdReason} className="inline-flex items-center gap-1.5 bg-amber-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-amber-700 disabled:opacity-50">
+          <button onClick={() => placeHold.mutate()} disabled={!holdStudentId || !holdReason} className="inline-flex items-center gap-1.5 bg-amber-600 text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-amber-700 disabled:opacity-50">
             <Lock className="h-4 w-4" /> Place Hold
           </button>
           <div className="divide-y divide-slate-100 max-h-48 overflow-y-auto">
@@ -128,43 +128,43 @@ export default function GovernanceOpsManager() {
           </div>
         </div>
 
-        <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-sm space-y-3">
+        <div className="bg-white p-5 rounded-md border border-slate-200  space-y-3">
           <h2 className="font-semibold text-slate-800 flex items-center gap-2">
-            <BookOpenCheck className="h-4 w-4 text-indigo-600" /> Exam Question Bank
+            <BookOpenCheck className="h-4 w-4 text-slate-700" /> Exam Question Bank
           </h2>
           <div className="grid grid-cols-3 gap-2">
-            <input value={courseCode} onChange={(e) => setCourseCode(e.target.value)} placeholder="Course Code" className="border border-slate-300 rounded-lg px-3 py-2 text-sm" />
-            <input value={questionText} onChange={(e) => setQuestionText(e.target.value)} placeholder="Question prompt" className="col-span-2 border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+            <input value={courseCode} onChange={(e) => setCourseCode(e.target.value)} placeholder="Course Code" className="border border-slate-300 rounded-md px-3 py-2 text-sm" />
+            <input value={questionText} onChange={(e) => setQuestionText(e.target.value)} placeholder="Question prompt" className="col-span-2 border border-slate-300 rounded-md px-3 py-2 text-sm" />
           </div>
-          <button onClick={() => addQuestion.mutate()} disabled={!questionText} className="inline-flex items-center gap-1.5 bg-slate-900 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-slate-800 disabled:opacity-50">
+          <button onClick={() => addQuestion.mutate()} disabled={!questionText} className="inline-flex items-center gap-1.5 bg-slate-900 text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-slate-800 disabled:opacity-50">
             <Plus className="h-4 w-4" /> Add Question
           </button>
           <div className="divide-y divide-slate-100 max-h-48 overflow-y-auto">
             {questions.map((q: any) => (
               <div key={q.id} className="py-2 text-sm">
-                <span className="text-xs font-semibold text-indigo-600 mr-2">{q.courseCode}</span>
+                <span className="text-xs font-semibold text-slate-700 mr-2">{q.courseCode}</span>
                 <span className="text-slate-800">{q.questionText}</span>
               </div>
             ))}
           </div>
         </div>
 
-        <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-sm space-y-3">
+        <div className="bg-white p-5 rounded-md border border-slate-200  space-y-3">
           <h2 className="font-semibold text-slate-800 flex items-center gap-2">
-            <Briefcase className="h-4 w-4 text-indigo-600" /> HR Recruitment Requisitions
+            <Briefcase className="h-4 w-4 text-slate-700" /> HR Recruitment Requisitions
           </h2>
           <div className="grid grid-cols-2 gap-2">
-            <input value={jobTitle} onChange={(e) => setJobTitle(e.target.value)} placeholder="Position Title" className="border border-slate-300 rounded-lg px-3 py-2 text-sm" />
-            <input value={deptName} onChange={(e) => setDeptName(e.target.value)} placeholder="Department" className="border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+            <input value={jobTitle} onChange={(e) => setJobTitle(e.target.value)} placeholder="Position Title" className="border border-slate-300 rounded-md px-3 py-2 text-sm" />
+            <input value={deptName} onChange={(e) => setDeptName(e.target.value)} placeholder="Department" className="border border-slate-300 rounded-md px-3 py-2 text-sm" />
           </div>
-          <button onClick={() => addOpening.mutate()} disabled={!jobTitle} className="inline-flex items-center gap-1.5 bg-indigo-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-indigo-700 disabled:opacity-50">
+          <button onClick={() => addOpening.mutate()} disabled={!jobTitle} className="inline-flex items-center gap-1.5 bg-slate-900 text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-slate-800 disabled:opacity-50">
             <Plus className="h-4 w-4" /> Open Requisition
           </button>
           <div className="divide-y divide-slate-100 max-h-48 overflow-y-auto">
             {openings.map((o: any) => (
               <div key={o.id} className="py-2 text-sm flex justify-between">
                 <span className="font-medium text-slate-900">{o.title} ({o.departmentName})</span>
-                <span className="text-xs px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700">{o.status}</span>
+                <span className="text-xs px-2 py-0.5 rounded-full bg-slate-100 text-slate-800">{o.status}</span>
               </div>
             ))}
           </div>

@@ -114,7 +114,7 @@ export default function ExamOpsManager() {
     <div className="p-6 space-y-6">
       <div>
         <h1 className="text-2xl font-bold text-slate-900 flex items-center gap-2">
-          <Ticket className="h-6 w-6 text-indigo-600" />
+          <Ticket className="h-6 w-6 text-slate-700" />
           Exam Operations & Graduation Audit
         </h1>
         <p className="text-sm text-slate-500">Hall tickets & seating plans, invigilator duty rosters, revaluation workflows, and degree eligibility audits</p>
@@ -122,19 +122,19 @@ export default function ExamOpsManager() {
 
       {analytics && (
         <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-          <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+          <div className="bg-white p-4 rounded-md border border-slate-200 ">
             <div className="text-xs text-slate-500 uppercase font-semibold">Hall Tickets Issued</div>
             <div className="text-2xl font-bold text-slate-900 mt-1">{analytics.hallTicketsIssued ?? tickets.length}</div>
           </div>
-          <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+          <div className="bg-white p-4 rounded-md border border-slate-200 ">
             <div className="text-xs text-slate-500 uppercase font-semibold">Invigilators Assigned</div>
-            <div className="text-2xl font-bold text-indigo-600 mt-1">{analytics.invigilatorsAssigned ?? invigilators.length}</div>
+            <div className="text-2xl font-bold text-slate-700 mt-1">{analytics.invigilatorsAssigned ?? invigilators.length}</div>
           </div>
-          <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+          <div className="bg-white p-4 rounded-md border border-slate-200 ">
             <div className="text-xs text-slate-500 uppercase font-semibold">Pending Revaluations</div>
             <div className="text-2xl font-bold text-amber-600 mt-1">{analytics.pendingRevaluations ?? 0}</div>
           </div>
-          <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+          <div className="bg-white p-4 rounded-md border border-slate-200 ">
             <div className="text-xs text-slate-500 uppercase font-semibold">Eligible Graduates</div>
             <div className="text-2xl font-bold text-emerald-600 mt-1">{analytics.eligibleGraduates ?? 0}</div>
           </div>
@@ -142,61 +142,61 @@ export default function ExamOpsManager() {
       )}
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-sm space-y-3">
+        <div className="bg-white p-5 rounded-md border border-slate-200  space-y-3">
           <h2 className="font-semibold text-slate-800 flex items-center gap-2">
-            <Ticket className="h-4 w-4 text-indigo-600" /> Hall Tickets & Seating Plan
+            <Ticket className="h-4 w-4 text-slate-700" /> Hall Tickets & Seating Plan
           </h2>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-            <input value={studentName} onChange={(e) => setStudentName(e.target.value)} placeholder="Student Name" className="border border-slate-300 rounded-lg px-3 py-2 text-sm" />
-            <input value={rollNumber} onChange={(e) => setRollNumber(e.target.value)} placeholder="Roll #" className="border border-slate-300 rounded-lg px-3 py-2 text-sm" />
-            <input value={roomNumber} onChange={(e) => setRoomNumber(e.target.value)} placeholder="Room" className="border border-slate-300 rounded-lg px-3 py-2 text-sm" />
-            <input value={seatNumber} onChange={(e) => setSeatNumber(e.target.value)} placeholder="Seat" className="border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+            <input value={studentName} onChange={(e) => setStudentName(e.target.value)} placeholder="Student Name" className="border border-slate-300 rounded-md px-3 py-2 text-sm" />
+            <input value={rollNumber} onChange={(e) => setRollNumber(e.target.value)} placeholder="Roll #" className="border border-slate-300 rounded-md px-3 py-2 text-sm" />
+            <input value={roomNumber} onChange={(e) => setRoomNumber(e.target.value)} placeholder="Room" className="border border-slate-300 rounded-md px-3 py-2 text-sm" />
+            <input value={seatNumber} onChange={(e) => setSeatNumber(e.target.value)} placeholder="Seat" className="border border-slate-300 rounded-md px-3 py-2 text-sm" />
           </div>
-          <button onClick={() => issueTicket.mutate()} disabled={!studentName || !rollNumber} className="inline-flex items-center gap-1.5 bg-indigo-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-indigo-700 disabled:opacity-50">
+          <button onClick={() => issueTicket.mutate()} disabled={!studentName || !rollNumber} className="inline-flex items-center gap-1.5 bg-slate-900 text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-slate-800 disabled:opacity-50">
             <Plus className="h-4 w-4" /> Issue Hall Ticket
           </button>
           <div className="divide-y divide-slate-100 max-h-48 overflow-y-auto">
             {tickets.map((t: any) => (
               <div key={t.id} className="py-2 text-sm flex justify-between">
                 <span><strong>{t.studentName}</strong> ({t.rollNumber}) · Room {t.roomNumber} / {t.seatNumber}</span>
-                <span className="font-mono text-xs text-indigo-600">{t.ticketCode}</span>
+                <span className="font-mono text-xs text-slate-700">{t.ticketCode}</span>
               </div>
             ))}
           </div>
         </div>
 
-        <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-sm space-y-3">
+        <div className="bg-white p-5 rounded-md border border-slate-200  space-y-3">
           <h2 className="font-semibold text-slate-800 flex items-center gap-2">
-            <Users className="h-4 w-4 text-indigo-600" /> Invigilator Allocation
+            <Users className="h-4 w-4 text-slate-700" /> Invigilator Allocation
           </h2>
           <div className="grid grid-cols-3 gap-2">
-            <input value={examName} onChange={(e) => setExamName(e.target.value)} placeholder="Exam Name" className="border border-slate-300 rounded-lg px-3 py-2 text-sm" />
-            <input value={invFaculty} onChange={(e) => setInvFaculty(e.target.value)} placeholder="Faculty Name" className="border border-slate-300 rounded-lg px-3 py-2 text-sm" />
-            <input value={invRoom} onChange={(e) => setInvRoom(e.target.value)} placeholder="Room" className="border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+            <input value={examName} onChange={(e) => setExamName(e.target.value)} placeholder="Exam Name" className="border border-slate-300 rounded-md px-3 py-2 text-sm" />
+            <input value={invFaculty} onChange={(e) => setInvFaculty(e.target.value)} placeholder="Faculty Name" className="border border-slate-300 rounded-md px-3 py-2 text-sm" />
+            <input value={invRoom} onChange={(e) => setInvRoom(e.target.value)} placeholder="Room" className="border border-slate-300 rounded-md px-3 py-2 text-sm" />
           </div>
-          <button onClick={() => assignInv.mutate()} disabled={!invFaculty} className="inline-flex items-center gap-1.5 bg-slate-900 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-slate-800 disabled:opacity-50">
+          <button onClick={() => assignInv.mutate()} disabled={!invFaculty} className="inline-flex items-center gap-1.5 bg-slate-900 text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-slate-800 disabled:opacity-50">
             <Plus className="h-4 w-4" /> Assign Invigilator
           </button>
           <div className="divide-y divide-slate-100 max-h-48 overflow-y-auto">
             {invigilators.map((i: any) => (
               <div key={i.id} className="py-2 text-sm flex justify-between">
                 <span className="font-medium text-slate-900">{i.facultyName} · Room {i.roomNumber}</span>
-                <span className="text-xs px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700">{i.sessionSlot}</span>
+                <span className="text-xs px-2 py-0.5 rounded-full bg-slate-100 text-slate-800">{i.sessionSlot}</span>
               </div>
             ))}
           </div>
         </div>
 
-        <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-sm space-y-3">
+        <div className="bg-white p-5 rounded-md border border-slate-200  space-y-3">
           <h2 className="font-semibold text-slate-800 flex items-center gap-2">
             <FileCheck2 className="h-4 w-4 text-amber-600" /> Revaluation & Grace Marks
           </h2>
           <div className="grid grid-cols-3 gap-2">
-            <input value={revStudent} onChange={(e) => setRevStudent(e.target.value)} placeholder="Student Name" className="border border-slate-300 rounded-lg px-3 py-2 text-sm" />
-            <input value={revCourse} onChange={(e) => setRevCourse(e.target.value)} placeholder="Course Code" className="border border-slate-300 rounded-lg px-3 py-2 text-sm" />
-            <input type="number" value={origMarks} onChange={(e) => setOrigMarks(e.target.value)} placeholder="Original Marks" className="border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+            <input value={revStudent} onChange={(e) => setRevStudent(e.target.value)} placeholder="Student Name" className="border border-slate-300 rounded-md px-3 py-2 text-sm" />
+            <input value={revCourse} onChange={(e) => setRevCourse(e.target.value)} placeholder="Course Code" className="border border-slate-300 rounded-md px-3 py-2 text-sm" />
+            <input type="number" value={origMarks} onChange={(e) => setOrigMarks(e.target.value)} placeholder="Original Marks" className="border border-slate-300 rounded-md px-3 py-2 text-sm" />
           </div>
-          <button onClick={() => addReval.mutate()} disabled={!revStudent} className="inline-flex items-center gap-1.5 bg-amber-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-amber-700 disabled:opacity-50">
+          <button onClick={() => addReval.mutate()} disabled={!revStudent} className="inline-flex items-center gap-1.5 bg-amber-600 text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-amber-700 disabled:opacity-50">
             <Plus className="h-4 w-4" /> Log Revaluation
           </button>
           <div className="divide-y divide-slate-100 max-h-48 overflow-y-auto">
@@ -218,17 +218,17 @@ export default function ExamOpsManager() {
           </div>
         </div>
 
-        <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-sm space-y-3">
+        <div className="bg-white p-5 rounded-md border border-slate-200  space-y-3">
           <h2 className="font-semibold text-slate-800 flex items-center gap-2">
             <GraduationCap className="h-4 w-4 text-emerald-600" /> Graduation Eligibility Audit
           </h2>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-            <input value={gradStudent} onChange={(e) => setGradStudent(e.target.value)} placeholder="Student Name" className="border border-slate-300 rounded-lg px-3 py-2 text-sm" />
-            <input value={gradProgram} onChange={(e) => setGradProgram(e.target.value)} placeholder="Program" className="border border-slate-300 rounded-lg px-3 py-2 text-sm" />
-            <input type="number" value={completedCredits} onChange={(e) => setCompletedCredits(e.target.value)} placeholder="Credits" className="border border-slate-300 rounded-lg px-3 py-2 text-sm" />
-            <input type="number" step="0.1" value={cgpa} onChange={(e) => setCgpa(e.target.value)} placeholder="CGPA" className="border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+            <input value={gradStudent} onChange={(e) => setGradStudent(e.target.value)} placeholder="Student Name" className="border border-slate-300 rounded-md px-3 py-2 text-sm" />
+            <input value={gradProgram} onChange={(e) => setGradProgram(e.target.value)} placeholder="Program" className="border border-slate-300 rounded-md px-3 py-2 text-sm" />
+            <input type="number" value={completedCredits} onChange={(e) => setCompletedCredits(e.target.value)} placeholder="Credits" className="border border-slate-300 rounded-md px-3 py-2 text-sm" />
+            <input type="number" step="0.1" value={cgpa} onChange={(e) => setCgpa(e.target.value)} placeholder="CGPA" className="border border-slate-300 rounded-md px-3 py-2 text-sm" />
           </div>
-          <button onClick={() => runAudit.mutate()} disabled={!gradStudent} className="inline-flex items-center gap-1.5 bg-emerald-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-emerald-700 disabled:opacity-50">
+          <button onClick={() => runAudit.mutate()} disabled={!gradStudent} className="inline-flex items-center gap-1.5 bg-emerald-600 text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-emerald-700 disabled:opacity-50">
             <Plus className="h-4 w-4" /> Run Audit
           </button>
           <div className="divide-y divide-slate-100 max-h-48 overflow-y-auto">

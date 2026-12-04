@@ -52,7 +52,7 @@ export default function PlacementManager() {
     <div className="p-6 space-y-6">
       <div>
         <h1 className="text-2xl font-bold text-slate-900 flex items-center gap-2">
-          <Briefcase className="h-6 w-6 text-indigo-600" />
+          <Briefcase className="h-6 w-6 text-slate-700" />
           Placement & Career Services
         </h1>
         <p className="text-sm text-slate-500">Recruiter relationships, campus drives, job openings, and student placement tracking</p>
@@ -60,19 +60,19 @@ export default function PlacementManager() {
 
       {analytics && (
         <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-          <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+          <div className="bg-white p-4 rounded-md border border-slate-200 ">
             <div className="text-xs text-slate-500 uppercase font-semibold">Partner Companies</div>
             <div className="text-2xl font-bold text-slate-900 mt-1">{analytics.totalCompanies ?? companies.length}</div>
           </div>
-          <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+          <div className="bg-white p-4 rounded-md border border-slate-200 ">
             <div className="text-xs text-slate-500 uppercase font-semibold">Open Drives</div>
-            <div className="text-2xl font-bold text-indigo-600 mt-1">{analytics.openJobs ?? jobs.length}</div>
+            <div className="text-2xl font-bold text-slate-700 mt-1">{analytics.openJobs ?? jobs.length}</div>
           </div>
-          <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+          <div className="bg-white p-4 rounded-md border border-slate-200 ">
             <div className="text-xs text-slate-500 uppercase font-semibold">Applications</div>
             <div className="text-2xl font-bold text-slate-900 mt-1">{analytics.totalApplications ?? applications.length}</div>
           </div>
-          <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+          <div className="bg-white p-4 rounded-md border border-slate-200 ">
             <div className="text-xs text-slate-500 uppercase font-semibold">Offers Made</div>
             <div className="text-2xl font-bold text-emerald-600 mt-1">{analytics.offersCount ?? 0}</div>
           </div>
@@ -80,34 +80,34 @@ export default function PlacementManager() {
       )}
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-sm space-y-4">
+        <div className="bg-white p-5 rounded-md border border-slate-200  space-y-4">
           <h2 className="font-semibold text-slate-800 flex items-center gap-2">
-            <Building2 className="h-4 w-4 text-indigo-600" /> Add Recruiter Company
+            <Building2 className="h-4 w-4 text-slate-700" /> Add Recruiter Company
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
             <input
               value={companyName}
               onChange={(e) => setCompanyName(e.target.value)}
               placeholder="Company Name"
-              className="border border-slate-300 rounded-lg px-3 py-2 text-sm"
+              className="border border-slate-300 rounded-md px-3 py-2 text-sm"
             />
             <input
               value={industry}
               onChange={(e) => setIndustry(e.target.value)}
               placeholder="Industry (e.g. FinTech)"
-              className="border border-slate-300 rounded-lg px-3 py-2 text-sm"
+              className="border border-slate-300 rounded-md px-3 py-2 text-sm"
             />
             <input
               value={hrEmail}
               onChange={(e) => setHrEmail(e.target.value)}
               placeholder="HR Email"
-              className="border border-slate-300 rounded-lg px-3 py-2 text-sm"
+              className="border border-slate-300 rounded-md px-3 py-2 text-sm"
             />
           </div>
           <button
             onClick={() => addCompany.mutate()}
             disabled={!companyName}
-            className="inline-flex items-center gap-1.5 bg-indigo-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-indigo-700 disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 bg-slate-900 text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-slate-800 disabled:opacity-50"
           >
             <Plus className="h-4 w-4" /> Register Company
           </button>
@@ -125,15 +125,15 @@ export default function PlacementManager() {
           </div>
         </div>
 
-        <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-sm space-y-4">
+        <div className="bg-white p-5 rounded-md border border-slate-200  space-y-4">
           <h2 className="font-semibold text-slate-800 flex items-center gap-2">
-            <UserCheck className="h-4 w-4 text-indigo-600" /> Post Campus Placement Job
+            <UserCheck className="h-4 w-4 text-slate-700" /> Post Campus Placement Job
           </h2>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
             <select
               value={jobCompanyId}
               onChange={(e) => setJobCompanyId(e.target.value)}
-              className="border border-slate-300 rounded-lg px-3 py-2 text-sm"
+              className="border border-slate-300 rounded-md px-3 py-2 text-sm"
             >
               <option value="">Select Company</option>
               {companies.map((c: any) => (
@@ -144,14 +144,14 @@ export default function PlacementManager() {
               value={roleTitle}
               onChange={(e) => setRoleTitle(e.target.value)}
               placeholder="Role Title"
-              className="border border-slate-300 rounded-lg px-3 py-2 text-sm"
+              className="border border-slate-300 rounded-md px-3 py-2 text-sm"
             />
             <input
               type="number"
               value={ctcLpa}
               onChange={(e) => setCtcLpa(e.target.value)}
               placeholder="CTC (LPA)"
-              className="border border-slate-300 rounded-lg px-3 py-2 text-sm"
+              className="border border-slate-300 rounded-md px-3 py-2 text-sm"
             />
             <input
               type="number"
@@ -159,13 +159,13 @@ export default function PlacementManager() {
               value={minCgpa}
               onChange={(e) => setMinCgpa(e.target.value)}
               placeholder="Min CGPA"
-              className="border border-slate-300 rounded-lg px-3 py-2 text-sm"
+              className="border border-slate-300 rounded-md px-3 py-2 text-sm"
             />
           </div>
           <button
             onClick={() => addJob.mutate()}
             disabled={!jobCompanyId || !roleTitle}
-            className="inline-flex items-center gap-1.5 bg-slate-900 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-slate-800 disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 bg-slate-900 text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-slate-800 disabled:opacity-50"
           >
             <Plus className="h-4 w-4" /> Publish Drive
           </button>
@@ -177,7 +177,7 @@ export default function PlacementManager() {
                   <div className="font-medium text-slate-900">{j.roleTitle}</div>
                   <div className="text-xs text-slate-500">CTC: ₹{j.ctcLpa} LPA · Min CGPA: {j.minCgpa}</div>
                 </div>
-                <span className="text-xs px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 font-medium">{j.status}</span>
+                <span className="text-xs px-2 py-0.5 rounded-full bg-slate-100 text-slate-800 font-medium">{j.status}</span>
               </div>
             ))}
           </div>

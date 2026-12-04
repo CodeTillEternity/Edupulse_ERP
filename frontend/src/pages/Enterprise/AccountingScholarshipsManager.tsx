@@ -89,7 +89,7 @@ export default function AccountingScholarshipsManager() {
     <div className="p-6 space-y-6">
       <div>
         <h1 className="text-2xl font-bold text-slate-900 flex items-center gap-2">
-          <Landmark className="h-6 w-6 text-indigo-600" />
+          <Landmark className="h-6 w-6 text-slate-700" />
           General Ledger, Budgets & Scholarships
         </h1>
         <p className="text-sm text-slate-500">Chart of accounts, department budgets, accounts payable, and student financial aid programs</p>
@@ -97,19 +97,19 @@ export default function AccountingScholarshipsManager() {
 
       {analytics && (
         <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-          <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+          <div className="bg-white p-4 rounded-md border border-slate-200 ">
             <div className="text-xs text-slate-500 uppercase font-semibold">GL Accounts</div>
             <div className="text-2xl font-bold text-slate-900 mt-1">{analytics.totalAccounts ?? accounts.length}</div>
           </div>
-          <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+          <div className="bg-white p-4 rounded-md border border-slate-200 ">
             <div className="text-xs text-slate-500 uppercase font-semibold">Total Budget Allocated</div>
-            <div className="text-2xl font-bold text-indigo-600 mt-1">₹{Number(analytics.totalBudgetAllocated ?? 0).toLocaleString()}</div>
+            <div className="text-2xl font-bold text-slate-700 mt-1">₹{Number(analytics.totalBudgetAllocated ?? 0).toLocaleString()}</div>
           </div>
-          <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+          <div className="bg-white p-4 rounded-md border border-slate-200 ">
             <div className="text-xs text-slate-500 uppercase font-semibold">Pending Payables</div>
             <div className="text-2xl font-bold text-amber-600 mt-1">₹{Number(analytics.pendingPayablesAmount ?? 0).toLocaleString()}</div>
           </div>
-          <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+          <div className="bg-white p-4 rounded-md border border-slate-200 ">
             <div className="text-xs text-slate-500 uppercase font-semibold">Scholarships Awarded</div>
             <div className="text-2xl font-bold text-emerald-600 mt-1">₹{Number(analytics.totalScholarshipsAwarded ?? 0).toLocaleString()}</div>
           </div>
@@ -117,14 +117,14 @@ export default function AccountingScholarshipsManager() {
       )}
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-sm space-y-3">
+        <div className="bg-white p-5 rounded-md border border-slate-200  space-y-3">
           <h2 className="font-semibold text-slate-800 flex items-center gap-2">
-            <BookOpen className="h-4 w-4 text-indigo-600" /> Chart of Accounts
+            <BookOpen className="h-4 w-4 text-slate-700" /> Chart of Accounts
           </h2>
           <div className="grid grid-cols-3 gap-2">
-            <input value={accountCode} onChange={(e) => setAccountCode(e.target.value)} placeholder="Code (1001)" className="border border-slate-300 rounded-lg px-3 py-2 text-sm" />
-            <input value={accountName} onChange={(e) => setAccountName(e.target.value)} placeholder="Account Name" className="border border-slate-300 rounded-lg px-3 py-2 text-sm" />
-            <select value={accountType} onChange={(e) => setAccountType(e.target.value)} className="border border-slate-300 rounded-lg px-3 py-2 text-sm">
+            <input value={accountCode} onChange={(e) => setAccountCode(e.target.value)} placeholder="Code (1001)" className="border border-slate-300 rounded-md px-3 py-2 text-sm" />
+            <input value={accountName} onChange={(e) => setAccountName(e.target.value)} placeholder="Account Name" className="border border-slate-300 rounded-md px-3 py-2 text-sm" />
+            <select value={accountType} onChange={(e) => setAccountType(e.target.value)} className="border border-slate-300 rounded-md px-3 py-2 text-sm">
               <option value="ASSET">ASSET</option>
               <option value="LIABILITY">LIABILITY</option>
               <option value="EQUITY">EQUITY</option>
@@ -132,7 +132,7 @@ export default function AccountingScholarshipsManager() {
               <option value="EXPENSE">EXPENSE</option>
             </select>
           </div>
-          <button onClick={() => addAccount.mutate()} disabled={!accountCode || !accountName} className="inline-flex items-center gap-1.5 bg-indigo-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-indigo-700 disabled:opacity-50">
+          <button onClick={() => addAccount.mutate()} disabled={!accountCode || !accountName} className="inline-flex items-center gap-1.5 bg-slate-900 text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-slate-800 disabled:opacity-50">
             <Plus className="h-4 w-4" /> Add GL Account
           </button>
           <div className="divide-y divide-slate-100 max-h-48 overflow-y-auto">
@@ -145,16 +145,16 @@ export default function AccountingScholarshipsManager() {
           </div>
         </div>
 
-        <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-sm space-y-3">
+        <div className="bg-white p-5 rounded-md border border-slate-200  space-y-3">
           <h2 className="font-semibold text-slate-800 flex items-center gap-2">
-            <Landmark className="h-4 w-4 text-indigo-600" /> Department Budgets
+            <Landmark className="h-4 w-4 text-slate-700" /> Department Budgets
           </h2>
           <div className="grid grid-cols-3 gap-2">
-            <input value={deptName} onChange={(e) => setDeptName(e.target.value)} placeholder="Department" className="border border-slate-300 rounded-lg px-3 py-2 text-sm" />
-            <input value={fiscalYear} onChange={(e) => setFiscalYear(e.target.value)} placeholder="FY (2026-27)" className="border border-slate-300 rounded-lg px-3 py-2 text-sm" />
-            <input type="number" value={allocatedAmount} onChange={(e) => setAllocatedAmount(e.target.value)} placeholder="Allocation" className="border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+            <input value={deptName} onChange={(e) => setDeptName(e.target.value)} placeholder="Department" className="border border-slate-300 rounded-md px-3 py-2 text-sm" />
+            <input value={fiscalYear} onChange={(e) => setFiscalYear(e.target.value)} placeholder="FY (2026-27)" className="border border-slate-300 rounded-md px-3 py-2 text-sm" />
+            <input type="number" value={allocatedAmount} onChange={(e) => setAllocatedAmount(e.target.value)} placeholder="Allocation" className="border border-slate-300 rounded-md px-3 py-2 text-sm" />
           </div>
-          <button onClick={() => addBudget.mutate()} disabled={!deptName} className="inline-flex items-center gap-1.5 bg-slate-900 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-slate-800 disabled:opacity-50">
+          <button onClick={() => addBudget.mutate()} disabled={!deptName} className="inline-flex items-center gap-1.5 bg-slate-900 text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-slate-800 disabled:opacity-50">
             <Plus className="h-4 w-4" /> Allocate Budget
           </button>
           <div className="divide-y divide-slate-100 max-h-48 overflow-y-auto">
@@ -167,16 +167,16 @@ export default function AccountingScholarshipsManager() {
           </div>
         </div>
 
-        <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-sm space-y-3">
+        <div className="bg-white p-5 rounded-md border border-slate-200  space-y-3">
           <h2 className="font-semibold text-slate-800 flex items-center gap-2">
             <Receipt className="h-4 w-4 text-amber-600" /> Accounts Payable (Vendor Bills)
           </h2>
           <div className="grid grid-cols-3 gap-2">
-            <input value={vendorName} onChange={(e) => setVendorName(e.target.value)} placeholder="Vendor Name" className="border border-slate-300 rounded-lg px-3 py-2 text-sm" />
-            <input value={billNumber} onChange={(e) => setBillNumber(e.target.value)} placeholder="Bill #" className="border border-slate-300 rounded-lg px-3 py-2 text-sm" />
-            <input type="number" value={billAmount} onChange={(e) => setBillAmount(e.target.value)} placeholder="Amount" className="border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+            <input value={vendorName} onChange={(e) => setVendorName(e.target.value)} placeholder="Vendor Name" className="border border-slate-300 rounded-md px-3 py-2 text-sm" />
+            <input value={billNumber} onChange={(e) => setBillNumber(e.target.value)} placeholder="Bill #" className="border border-slate-300 rounded-md px-3 py-2 text-sm" />
+            <input type="number" value={billAmount} onChange={(e) => setBillAmount(e.target.value)} placeholder="Amount" className="border border-slate-300 rounded-md px-3 py-2 text-sm" />
           </div>
-          <button onClick={() => addPayable.mutate()} disabled={!vendorName || !billNumber} className="inline-flex items-center gap-1.5 bg-amber-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-amber-700 disabled:opacity-50">
+          <button onClick={() => addPayable.mutate()} disabled={!vendorName || !billNumber} className="inline-flex items-center gap-1.5 bg-amber-600 text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-amber-700 disabled:opacity-50">
             <Plus className="h-4 w-4" /> Record Bill
           </button>
           <div className="divide-y divide-slate-100 max-h-48 overflow-y-auto">
@@ -198,16 +198,16 @@ export default function AccountingScholarshipsManager() {
           </div>
         </div>
 
-        <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-sm space-y-3">
+        <div className="bg-white p-5 rounded-md border border-slate-200  space-y-3">
           <h2 className="font-semibold text-slate-800 flex items-center gap-2">
             <Award className="h-4 w-4 text-emerald-600" /> Scholarship & Waiver Programs
           </h2>
           <div className="grid grid-cols-3 gap-2">
-            <input value={schName} onChange={(e) => setSchName(e.target.value)} placeholder="Program Name" className="border border-slate-300 rounded-lg px-3 py-2 text-sm" />
-            <input value={schCode} onChange={(e) => setSchCode(e.target.value)} placeholder="Code (MERIT25)" className="border border-slate-300 rounded-lg px-3 py-2 text-sm" />
-            <input type="number" value={discountValue} onChange={(e) => setDiscountValue(e.target.value)} placeholder="% Discount" className="border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+            <input value={schName} onChange={(e) => setSchName(e.target.value)} placeholder="Program Name" className="border border-slate-300 rounded-md px-3 py-2 text-sm" />
+            <input value={schCode} onChange={(e) => setSchCode(e.target.value)} placeholder="Code (MERIT25)" className="border border-slate-300 rounded-md px-3 py-2 text-sm" />
+            <input type="number" value={discountValue} onChange={(e) => setDiscountValue(e.target.value)} placeholder="% Discount" className="border border-slate-300 rounded-md px-3 py-2 text-sm" />
           </div>
-          <button onClick={() => addScholarship.mutate()} disabled={!schName || !schCode} className="inline-flex items-center gap-1.5 bg-emerald-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-emerald-700 disabled:opacity-50">
+          <button onClick={() => addScholarship.mutate()} disabled={!schName || !schCode} className="inline-flex items-center gap-1.5 bg-emerald-600 text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-emerald-700 disabled:opacity-50">
             <Plus className="h-4 w-4" /> Create Scholarship
           </button>
           <div className="divide-y divide-slate-100 max-h-48 overflow-y-auto">
