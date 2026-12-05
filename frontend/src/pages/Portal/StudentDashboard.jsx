@@ -1,36 +1,19 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { Link } from 'react-router-dom';
 import { getPortalDashboard } from '../../api/portalService';
-import { enterpriseModulesService } from '../../services/enterpriseModulesService';
 import { useInstitutionStore } from '../../store/useInstitutionStore';
 import {
   Calendar,
-  Clock,
-  MapPin,
-  User,
   Award,
   AlertTriangle,
   CreditCard,
-  CheckCircle2,
-  BookOpen,
   ArrowUpRight,
-  Video,
-  Download,
-  Printer,
-  Briefcase,
-  CheckSquare,
-  Square
+  UserCheck
 } from 'lucide-react';
-import { toast } from 'sonner';
 
 export default function StudentDashboard() {
   const { institution } = useInstitutionStore();
-  const [studyTasks, setStudyTasks] = useState([
-    { id: 1, label: 'Review lecture notes & upcoming lab prep', done: false },
-    { id: 2, label: 'Verify semester fee ledger & receipts', done: false },
-    { id: 3, label: 'Check eligible campus placement drives', done: false },
-  ]);
 
   const { data: dashboard, isLoading, isError, error } = useQuery({
     queryKey: ['portal-dashboard'],
@@ -38,18 +21,12 @@ export default function StudentDashboard() {
     staleTime: 60000,
   });
 
-  const { data: openJobs = [] } = useQuery({
-    queryKey: ['student-portal-jobs'],
-    queryFn: enterpriseModulesService.listJobs,
-    retry: false,
-  });
-
   if (isLoading) {
     return (
       <div className="flex items-center justify-center min-h-[360px]">
         <div className="flex flex-col items-center space-y-3">
-          <div className="w-8 h-8 border-2 border-slate-900 border-t-transparent rounded-full animate-spin"></div>
-          <p className="text-xs font-medium text-slate-500">Loading academic workspace...</p>
+          <div className="w-7 h-7 border-2 border-neutral-900 border-t-transparent rounded-full animate-spin"></div>
+          <p className="text-xs font-medium text-neutral-500">Loading student ledger...</p>
         </div>
       </div>
     );
@@ -57,10 +34,10 @@ export default function StudentDashboard() {
 
   if (isError) {
     return (
-      <div className="bg-white border border-rose-200 rounded-md p-6 text-center max-w-xl mx-auto my-8">
-        <AlertTriangle className="w-8 h-8 text-rose-500 mx-auto mb-2" />
-        <h3 className="text-base font-semibold text-slate-900">Unable to load dashboard</h3>
-        <p className="text-xs text-rose-600 mt-1">
+      <div className="bg-white border border-neutral-300 p-6 text-center max-w-xl mx-auto my-8">
+        <AlertTriangle className="w-7 h-7 text-neutral-700 mx-auto mb-2" />
+        <h3 className="text-base font-semibold text-neutral-900">Unable to load dashboard</h3>
+        <p className="text-xs text-neutral-600 mt-1">
           {error?.response?.data?.message || error?.message || 'Could not retrieve your student metrics.'}
         </p>
       </div>
@@ -84,140 +61,93 @@ export default function StudentDashboard() {
     minimumFractionDigits: 2,
   });
 
-  const toggleTask = (id) => {
-    setStudyTasks((prev) => prev.map((t) => (t.id === id ? { ...t, done: !t.done } : t)));
-  };
-
-  const exportSemesterSummaryCsv = () => {
-    const rows = [
-      ['STUDENT ACADEMIC & TIMETABLE SNAPSHOT', '', '', ''],
-      ['Institution', institution.name || 'Central University System', '', ''],
-      ['Student Name', studentName, '', ''],
-      ['Enrollment Number', enrollmentNumber, '', ''],
-      ['Batch Cohort', batchName, '', ''],
-      ['Department', departmentName, '', ''],
-      ['Cumulative GPA', formattedGpa, '', ''],
-      ['Outstanding Dues', `INR ${formattedUnpaid}`, '', ''],
-      ['', '', '', ''],
-      ['Course Code', 'Course Title', 'Slot Time', 'Room & Faculty'],
-      ...todayClasses.map((c) => [
-        c.courseCode || 'CLS',
-        c.courseName || '',
-        `${c.startTime || ''} - ${c.endTime || ''}`,
-        `Room ${c.roomNumber || '-'} (${c.facultyName || 'Faculty'})`,
-      ]),
-    ];
-    const csvContent =
-      'data:text/csv;charset=utf-8,' +
-      rows.map((r) => r.map((cell) => `"${String(cell || '').replace(/"/g, '""')}"`).join(',')).join('\n');
-    const link = document.createElement('a');
-    link.setAttribute('href', encodeURI(csvContent));
-    link.setAttribute('download', `Student_Portal_Snapshot_${enrollmentNumber}_${new Date().toISOString().slice(0, 10)}.csv`);
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-    toast.success('Exported semester portal summary (CSV).');
-  };
-
   return (
     <div className="space-y-6">
-      {/* 1. Monochrome Enterprise Header (matches PageFrame) */}
-      <div className="bg-white border border-slate-200 rounded-md p-6">
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-          <div className="space-y-1.5">
-            <div className="flex items-center flex-wrap gap-2 text-xs font-medium text-slate-500">
-              <span>{institution.name || 'Central University System'}</span>
-              <span>•</span>
-              <span className="font-mono text-slate-700">{enrollmentNumber}</span>
-              <span>•</span>
-              <span>{batchName}</span>
-              <span>•</span>
-              <span>{departmentName}</span>
+      {/* 1. Monochrome Page Header */}
+      <div className="bg-white border border-neutral-200 p-6">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div className="space-y-1">
+            <div className="text-xs font-medium text-neutral-500">
+              {institution.name || 'Central University System'} • Student Self-Service Ledger
             </div>
-            <h1 className="text-2xl font-bold tracking-tight text-slate-900">
+            <h1 className="text-2xl font-bold tracking-tight text-neutral-900">
               Welcome back, {studentName}!
             </h1>
           </div>
 
           <div className="flex items-center flex-wrap gap-2">
             <Link
-              to="/portal/classroom"
-              className="inline-flex items-center space-x-1.5 px-3.5 py-2 rounded-md bg-slate-900 hover:bg-slate-800 text-white font-medium text-xs transition-colors"
+              to="/portal/academics"
+              className="inline-flex items-center space-x-1.5 px-3.5 py-2 bg-neutral-900 hover:bg-neutral-800 text-white font-medium text-xs transition-colors"
             >
-              <Video className="w-3.5 h-3.5" />
-              <span>Join Live Class</span>
+              <Award className="w-3.5 h-3.5" />
+              <span>Exams &amp; Transcripts</span>
             </Link>
             <Link
-              to="/portal/materials"
-              className="inline-flex items-center space-x-1.5 px-3.5 py-2 rounded-md bg-white hover:bg-slate-50 text-slate-800 font-medium text-xs border border-slate-200 transition-colors"
+              to="/portal/fee-ledger"
+              className="inline-flex items-center space-x-1.5 px-3.5 py-2 bg-white hover:bg-neutral-50 text-neutral-900 font-medium text-xs border border-neutral-300 transition-colors"
             >
-              <BookOpen className="w-3.5 h-3.5 text-slate-500" />
-              <span>Faculty Notes</span>
+              <CreditCard className="w-3.5 h-3.5 text-neutral-600" />
+              <span>Fee Ledger</span>
             </Link>
           </div>
         </div>
       </div>
 
-      {/* 2. Sharp Monochrome KPI Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-        {/* Academic Snapshot */}
-        <div className="bg-white border border-slate-200 rounded-md p-5 flex flex-col justify-between">
+      {/* 2. Architectural 3-Cell Ledger Grid (gap-px monochrome border grid) */}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-px bg-neutral-200 border border-neutral-200">
+        {/* Cell 1: Academic GPA */}
+        <div className="bg-white p-5 flex flex-col justify-between">
           <div>
             <div className="flex items-center justify-between">
-              <span className="text-xs font-semibold uppercase tracking-wider text-slate-500">Academic Snapshot</span>
-              <Award className="w-4 h-4 text-slate-400" />
+              <span className="text-[11px] font-bold uppercase tracking-wider text-neutral-500">Academic Snapshot</span>
+              <Award className="w-4 h-4 text-neutral-400" />
             </div>
             <div className="mt-3 flex items-baseline space-x-2">
-              <span className="text-3xl font-bold text-slate-900 font-mono tabular-nums">{formattedGpa}</span>
-              <span className="text-xs font-medium text-slate-500">/ 4.00 CGPA</span>
+              <span className="text-3xl font-bold text-neutral-900 font-mono tabular-nums">{formattedGpa}</span>
+              <span className="text-xs font-medium text-neutral-500">/ 4.00 CGPA</span>
             </div>
-            <p className="text-xs text-slate-500 mt-1.5">Cumulative grade point average across published results.</p>
+            <p className="text-xs text-neutral-500 mt-1.5">Cumulative grade point average across published exams.</p>
           </div>
-          <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
-            <span className="text-emerald-700 font-semibold">Good Standing</span>
-            <Link to="/portal/academics" className="inline-flex items-center gap-1 font-semibold text-slate-900 hover:underline">
-              <span>Transcripts</span>
+          <div className="mt-4 pt-3 border-t border-neutral-100 flex items-center justify-between text-xs">
+            <span className="text-neutral-700 font-semibold">Good Standing</span>
+            <Link to="/portal/academics" className="inline-flex items-center gap-1 font-semibold text-neutral-900 hover:underline">
+              <span>View Transcripts</span>
               <ArrowUpRight className="w-3.5 h-3.5" />
             </Link>
           </div>
         </div>
 
-        {/* Tuition & Fees */}
-        <div
-          className={`border rounded-md p-5 flex flex-col justify-between ${
-            unpaidInvoices.length > 0 ? 'bg-amber-50/40 border-amber-300' : 'bg-white border-slate-200'
-          }`}
-        >
+        {/* Cell 2: Fee Ledger Status */}
+        <div className="bg-white p-5 flex flex-col justify-between">
           <div>
             <div className="flex items-center justify-between">
-              <span className="text-xs font-semibold uppercase tracking-wider text-slate-500">
-                {unpaidInvoices.length > 0 ? 'Action Required' : 'Tuition & Fees'}
+              <span className="text-[11px] font-bold uppercase tracking-wider text-neutral-500">
+                {unpaidInvoices.length > 0 ? 'Action Required' : 'Fee Ledger'}
               </span>
-              <CreditCard className="w-4 h-4 text-slate-400" />
+              <CreditCard className="w-4 h-4 text-neutral-400" />
             </div>
             {unpaidInvoices.length > 0 ? (
               <>
-                <div className="mt-3 text-3xl font-bold text-slate-900 font-mono tabular-nums">₹{formattedUnpaid}</div>
-                <p className="text-xs text-amber-800 mt-1.5">
-                  {unpaidInvoices.length} unpaid invoice{unpaidInvoices.length > 1 ? 's' : ''} due this semester.
+                <div className="mt-3 text-3xl font-bold text-neutral-900 font-mono tabular-nums">₹{formattedUnpaid}</div>
+                <p className="text-xs text-neutral-600 mt-1.5">
+                  {unpaidInvoices.length} unpaid invoice{unpaidInvoices.length > 1 ? 's' : ''} pending settlement.
                 </p>
               </>
             ) : (
               <>
-                <div className="mt-3 text-2xl font-bold text-slate-900 flex items-center gap-2">
-                  <CheckCircle2 className="w-5 h-5 text-emerald-600" /> All Clear
-                </div>
-                <p className="text-xs text-slate-500 mt-1.5">No pending tuition invoices on your account.</p>
+                <div className="mt-3 text-2xl font-bold text-neutral-900 font-mono">₹0.00</div>
+                <p className="text-xs text-neutral-500 mt-1.5">All semester fee invoices are settled.</p>
               </>
             )}
           </div>
-          <div className="mt-4 pt-3 border-t border-slate-200/70 flex items-center justify-between text-xs">
+          <div className="mt-4 pt-3 border-t border-neutral-100 flex items-center justify-between text-xs">
             <Link
               to="/portal/fees"
               className={
                 unpaidInvoices.length > 0
-                  ? 'inline-flex items-center gap-1 px-3 py-1.5 rounded-md bg-slate-900 text-white font-semibold hover:bg-slate-800'
-                  : 'inline-flex items-center gap-1 font-semibold text-slate-900 hover:underline'
+                  ? 'inline-flex items-center gap-1 px-3 py-1.5 bg-neutral-900 text-white font-semibold hover:bg-neutral-800'
+                  : 'inline-flex items-center gap-1 font-semibold text-neutral-900 hover:underline'
               }
             >
               <span>{unpaidInvoices.length > 0 ? 'Pay Outstanding Now' : 'Open Fee Center'}</span>
@@ -226,122 +156,122 @@ export default function StudentDashboard() {
           </div>
         </div>
 
-        {/* Semester Checklist */}
-        <div className="bg-white border border-slate-200 rounded-md p-5 flex flex-col justify-between">
+        {/* Cell 3: Student Info Summary */}
+        <div className="bg-white p-5 flex flex-col justify-between">
           <div>
-            <div className="flex items-center justify-between mb-3">
-              <span className="text-xs font-semibold uppercase tracking-wider text-slate-500">Semester Checklist</span>
-              <span className="text-xs font-mono text-slate-400">
-                {studyTasks.filter((t) => t.done).length}/{studyTasks.length}
-              </span>
+            <div className="flex items-center justify-between">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-neutral-500">Student Record</span>
+              <UserCheck className="w-4 h-4 text-neutral-400" />
             </div>
-            <div className="space-y-2.5">
-              {studyTasks.map((task) => (
-                <button
-                  key={task.id}
-                  type="button"
-                  onClick={() => toggleTask(task.id)}
-                  className="w-full flex items-center gap-2.5 text-left text-xs font-medium text-slate-700 hover:text-slate-900 cursor-pointer"
-                >
-                  {task.done ? (
-                    <CheckSquare className="w-4 h-4 text-slate-900 shrink-0" />
-                  ) : (
-                    <Square className="w-4 h-4 text-slate-400 shrink-0" />
-                  )}
-                  <span className={task.done ? 'line-through text-slate-400' : ''}>{task.label}</span>
-                </button>
-              ))}
+            <div className="mt-3 space-y-1.5 text-xs">
+              <div className="flex justify-between py-1 border-b border-neutral-100">
+                <span className="text-neutral-500">Enrollment ID</span>
+                <span className="font-mono font-semibold text-neutral-900">{enrollmentNumber}</span>
+              </div>
+              <div className="flex justify-between py-1 border-b border-neutral-100">
+                <span className="text-neutral-500">Batch</span>
+                <span className="font-semibold text-neutral-900">{batchName}</span>
+              </div>
+              <div className="flex justify-between py-1">
+                <span className="text-neutral-500">Department</span>
+                <span className="font-semibold text-neutral-900">{departmentName}</span>
+              </div>
             </div>
           </div>
-          <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
-            <span className="text-slate-500">Personal tasks</span>
-            <Link to="/portal/schedule" className="font-semibold text-slate-900 hover:underline">
-              Full Schedule →
+          <div className="mt-4 pt-3 border-t border-neutral-100 flex items-center justify-between text-xs">
+            <span className="text-neutral-500">Active Enrollment</span>
+            <Link to="/portal/schedule" className="font-semibold text-neutral-900 hover:underline">
+              Timetable →
             </Link>
           </div>
         </div>
       </div>
 
-      {/* 3. Today's Schedule Table + Campus Placement Drives */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
-        <div className="lg:col-span-2 bg-white border border-slate-200 rounded-md p-5 space-y-4">
-          <div className="flex items-center justify-between border-b border-slate-100 pb-3">
-            <h2 className="text-sm font-bold text-slate-900 uppercase tracking-wider flex items-center gap-2">
-              <Calendar className="w-4 h-4 text-slate-500" />
-              Today&apos;s Classes
-            </h2>
-            <Link to="/portal/schedule" className="text-xs font-semibold text-slate-700 hover:text-slate-900">
-              Weekly Timetable →
-            </Link>
-          </div>
-
-          {todayClasses.length === 0 ? (
-            <div className="border border-dashed border-slate-200 rounded-md p-8 text-center">
-              <div className="text-sm font-semibold text-slate-700">No classes scheduled for today</div>
-              <p className="text-xs text-slate-500 mt-1">Review Faculty Notes or check upcoming campus placement drives.</p>
-            </div>
-          ) : (
-            <div className="divide-y divide-slate-100">
-              {todayClasses.map((cls, idx) => (
-                <div key={cls.id || idx} className="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                  <div>
-                    <div className="flex items-center gap-2">
-                      <span className="font-mono text-xs font-bold px-2 py-0.5 bg-slate-100 text-slate-800 border border-slate-200 rounded-sm">
-                        {cls.courseCode}
-                      </span>
-                      <span className="font-semibold text-slate-900 text-sm">{cls.courseName}</span>
-                    </div>
-                    <div className="flex flex-wrap items-center gap-4 mt-1 text-xs text-slate-500">
-                      <span className="inline-flex items-center gap-1">
-                        <Clock className="w-3.5 h-3.5" /> {cls.startTime} - {cls.endTime}
-                      </span>
-                      <span className="inline-flex items-center gap-1">
-                        <MapPin className="w-3.5 h-3.5" /> Room {cls.roomNumber}
-                      </span>
-                      <span className="inline-flex items-center gap-1">
-                        <User className="w-3.5 h-3.5" /> {cls.facultyName}
-                      </span>
-                    </div>
-                  </div>
-                  <Link
-                    to="/portal/classroom"
-                    className="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-md bg-slate-900 hover:bg-slate-800 text-white text-xs font-medium shrink-0"
-                  >
-                    <Video className="w-3.5 h-3.5" /> Join
-                  </Link>
-                </div>
-              ))}
-            </div>
-          )}
+      {/* 3. Pending Fee Invoices Ledger Table */}
+      <div className="bg-white border border-neutral-200">
+        <div className="px-5 py-3.5 border-b border-neutral-200 flex items-center justify-between">
+          <h2 className="text-xs font-bold text-neutral-900 uppercase tracking-wider">Fee Ledger Summary</h2>
+          <Link to="/portal/fee-ledger" className="text-xs font-semibold text-neutral-700 hover:text-neutral-900">
+            Full Ledger →
+          </Link>
         </div>
-
-        <div className="bg-white border border-slate-200 rounded-md p-5 space-y-4">
-          <div className="flex items-center justify-between border-b border-slate-100 pb-3">
-            <h2 className="text-sm font-bold text-slate-900 uppercase tracking-wider flex items-center gap-2">
-              <Briefcase className="w-4 h-4 text-slate-500" />
-              Campus Drives
-            </h2>
-            <Link to="/portal/placements" className="text-xs font-semibold text-slate-700 hover:text-slate-900">
-              Explore →
-            </Link>
+        {unpaidInvoices.length === 0 ? (
+          <div className="p-6 text-xs text-neutral-500 text-center">No pending invoices in your ledger.</div>
+        ) : (
+          <div className="overflow-x-auto">
+            <table className="w-full text-left text-xs">
+              <thead className="bg-neutral-50 border-b border-neutral-200 text-neutral-500 uppercase tracking-wider">
+                <tr>
+                  <th className="px-5 py-2.5 font-semibold">Invoice #</th>
+                  <th className="px-5 py-2.5 font-semibold">Amount</th>
+                  <th className="px-5 py-2.5 font-semibold">Status</th>
+                  <th className="px-5 py-2.5 font-semibold text-right">Action</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-neutral-100">
+                {unpaidInvoices.map((inv) => (
+                  <tr key={inv.id} className="hover:bg-neutral-50">
+                    <td className="px-5 py-3 font-mono font-semibold text-neutral-900">{inv.invoiceNumber}</td>
+                    <td className="px-5 py-3 font-mono text-neutral-900">
+                      ₹{Number(inv.outstandingBalance ?? inv.netAmount ?? 0).toLocaleString('en-IN')}
+                    </td>
+                    <td className="px-5 py-3">
+                      <span className="px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider border border-neutral-300 bg-neutral-100 text-neutral-800">
+                        {inv.status}
+                      </span>
+                    </td>
+                    <td className="px-5 py-3 text-right">
+                      <Link to="/portal/fees" className="font-semibold text-neutral-900 hover:underline">
+                        Pay →
+                      </Link>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
-          {Array.isArray(openJobs) && openJobs.length > 0 ? (
-            <div className="divide-y divide-slate-100">
-              {openJobs.slice(0, 4).map((job) => (
-                <div key={job.id} className="py-2.5">
-                  <div className="font-semibold text-sm text-slate-900">{job.roleTitle}</div>
-                  <div className="text-xs text-slate-500 mt-0.5 font-mono">
-                    CTC: ₹{job.ctcLpa} LPA · Min CGPA: {job.minCgpa}
-                  </div>
-                </div>
-              ))}
-            </div>
-          ) : (
-            <div className="border border-dashed border-slate-200 rounded-md p-6 text-center text-xs text-slate-500">
-              No active placement drives posted yet.
-            </div>
-          )}
+        )}
+      </div>
+
+      {/* 4. Today's Schedule Table */}
+      <div className="bg-white border border-neutral-200">
+        <div className="px-5 py-3.5 border-b border-neutral-200 flex items-center justify-between">
+          <h2 className="text-xs font-bold text-neutral-900 uppercase tracking-wider flex items-center gap-2">
+            <Calendar className="w-3.5 h-3.5 text-neutral-500" />
+            Today&apos;s Classes
+          </h2>
+          <Link to="/portal/schedule" className="text-xs font-semibold text-neutral-700 hover:text-neutral-900">
+            Weekly Timetable →
+          </Link>
         </div>
+        {todayClasses.length === 0 ? (
+          <div className="p-6 text-xs text-neutral-500 text-center">No classes scheduled for today.</div>
+        ) : (
+          <div className="overflow-x-auto">
+            <table className="w-full text-left text-xs">
+              <thead className="bg-neutral-50 border-b border-neutral-200 text-neutral-500 uppercase tracking-wider">
+                <tr>
+                  <th className="px-5 py-2.5 font-semibold">Code</th>
+                  <th className="px-5 py-2.5 font-semibold">Course</th>
+                  <th className="px-5 py-2.5 font-semibold">Time</th>
+                  <th className="px-5 py-2.5 font-semibold">Room</th>
+                  <th className="px-5 py-2.5 font-semibold">Faculty</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-neutral-100">
+                {todayClasses.map((cls, idx) => (
+                  <tr key={cls.id || idx} className="hover:bg-neutral-50">
+                    <td className="px-5 py-3 font-mono font-semibold text-neutral-900">{cls.courseCode}</td>
+                    <td className="px-5 py-3 font-medium text-neutral-900">{cls.courseName}</td>
+                    <td className="px-5 py-3 font-mono text-neutral-600">{cls.startTime} - {cls.endTime}</td>
+                    <td className="px-5 py-3 text-neutral-600">Room {cls.roomNumber}</td>
+                    <td className="px-5 py-3 text-neutral-600">{cls.facultyName}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
       </div>
     </div>
   );
