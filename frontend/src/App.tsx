@@ -87,6 +87,7 @@ const GovernanceOpsManager = lazy(() => import('./pages/Enterprise/GovernanceOps
 const AccountingScholarshipsManager = lazy(() => import('./pages/Enterprise/AccountingScholarshipsManager'));
 const ExamOpsManager = lazy(() => import('./pages/Enterprise/ExamOpsManager'));
 const SecurityOpsManager = lazy(() => import('./pages/Enterprise/SecurityOpsManager'));
+const StudentExamPortal = lazy(() => import('./pages/Portal/StudentExamPortal'));
 
 const RouteFallback = () => (
   <div className="flex min-h-screen items-center justify-center bg-white">
@@ -325,6 +326,7 @@ function App() {
               }
             >
               <Route index element={<StudentDashboard />} />
+              <Route path="exams" element={<StudentExamPortal />} />
               <Route path="schedule" element={<TimetableManager />} />
               <Route path="classroom" element={<VirtualClassroom />} />
               <Route path="materials" element={<AcademicMaterialView />} />
