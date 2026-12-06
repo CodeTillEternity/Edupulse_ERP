@@ -39,7 +39,7 @@ const NavItem = React.memo(({ path, icon: Icon, label, disabled = false }: NavIt
 
   if (disabled) {
     return (
-      <div className="flex items-center justify-between px-3.5 py-2.5 rounded-md text-slate-400 cursor-not-allowed opacity-75">
+      <div className="flex items-center justify-between px-3.5 py-2.5 rounded-none text-slate-400 cursor-not-allowed opacity-75">
         <div className="flex items-center space-x-3">
           <Icon className="w-4 h-4 lg:w-5 lg:h-5 shrink-0" />
           <span className="text-sm lg:text-base font-medium">{label}</span>
@@ -52,7 +52,7 @@ const NavItem = React.memo(({ path, icon: Icon, label, disabled = false }: NavIt
     <Link 
       to={path} 
       className={cn(
-        "flex items-center justify-between px-3.5 py-2.5 rounded-md transition-colors",
+        "flex items-center justify-between px-3.5 py-2.5 rounded-none transition-colors",
         isActive 
           ? "bg-primary/10 text-primary font-semibold" 
           : "text-slate-600 hover:bg-slate-100 hover:text-slate-900 font-medium"
@@ -425,7 +425,7 @@ export default function Layout() {
       {/* Mobile Header Overlay */}
       <div className="md:hidden bg-white border-b border-slate-200 px-4 py-3 flex items-center justify-between sticky top-0 z-20 print:hidden">
         <div className="flex items-center space-x-2.5 min-w-0">
-          <div className="w-8 h-8 rounded-lg shadow-sm border border-slate-200 overflow-hidden shrink-0 flex items-center justify-center bg-slate-50">
+          <div className="w-8 h-8 rounded-none shadow-sm border border-slate-200 overflow-hidden shrink-0 flex items-center justify-center bg-slate-50">
             {institution.logoUrl ? (
               <img src={institution.logoUrl} alt={institution.name} className="w-full h-full object-contain" />
             ) : (
@@ -438,7 +438,7 @@ export default function Layout() {
           type="button"
           aria-label={isMobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-          className="p-2 text-slate-600 hover:bg-slate-100 rounded-md"
+          className="p-2 text-slate-600 hover:bg-slate-100 rounded-none"
         >
           {isMobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
         </button>
@@ -450,7 +450,7 @@ export default function Layout() {
         isMobileMenuOpen ? "translate-x-0" : "-translate-x-full"
       )}>
         <div className="p-5 lg:p-6 border-b border-slate-200 hidden md:flex items-center space-x-3.5">
-          <div className="w-10 h-10 lg:w-12 lg:h-12 rounded-xl shadow-sm border border-slate-200 overflow-hidden shrink-0 flex items-center justify-center bg-slate-50">
+          <div className="w-10 h-10 lg:w-12 lg:h-12 rounded-none shadow-sm border border-slate-200 overflow-hidden shrink-0 flex items-center justify-center bg-slate-50">
             {institution.logoUrl ? (
               <img src={institution.logoUrl} alt={institution.name} className="w-full h-full object-contain p-1" />
             ) : (
@@ -549,14 +549,14 @@ export default function Layout() {
           <div className="flex items-center space-x-4 lg:space-x-6">
             {/* Desktop Zoom Control Widget */}
             <div 
-              className="flex items-center bg-slate-100 border border-slate-200 rounded-lg p-0.5 text-xs text-slate-700 shadow-sm"
+              className="flex items-center bg-slate-100 border border-slate-200 rounded-none p-0.5 text-xs text-slate-700 shadow-sm"
               title="Adjust Interface Scale (Shortcut: Ctrl + / Ctrl - / Ctrl 0)"
             >
               <button
                 type="button"
                 aria-label="Zoom out interface"
                 onClick={zoomOut}
-                className="w-7 h-7 flex items-center justify-center rounded-md hover:bg-white text-slate-600 hover:text-slate-900 transition-colors cursor-pointer"
+                className="w-7 h-7 flex items-center justify-center rounded-none hover:bg-white text-slate-600 hover:text-slate-900 transition-colors cursor-pointer"
                 title="Zoom Out (Ctrl -)"
               >
                 <ZoomOut className="w-3.5 h-3.5" />
@@ -565,7 +565,7 @@ export default function Layout() {
                 type="button"
                 aria-label="Reset interface zoom"
                 onClick={resetZoom}
-                className="px-2 h-7 flex items-center justify-center rounded-md hover:bg-white text-slate-800 hover:text-slate-950 font-semibold text-xs transition-colors cursor-pointer min-w-[48px]"
+                className="px-2 h-7 flex items-center justify-center rounded-none hover:bg-white text-slate-800 hover:text-slate-950 font-semibold text-xs transition-colors cursor-pointer min-w-[48px]"
                 title="Reset Zoom to 100% (Ctrl 0)"
               >
                 {zoomPercent}%
@@ -574,7 +574,7 @@ export default function Layout() {
                 type="button"
                 aria-label="Zoom in interface"
                 onClick={zoomIn}
-                className="w-7 h-7 flex items-center justify-center rounded-md hover:bg-white text-slate-600 hover:text-slate-900 transition-colors cursor-pointer"
+                className="w-7 h-7 flex items-center justify-center rounded-none hover:bg-white text-slate-600 hover:text-slate-900 transition-colors cursor-pointer"
                 title="Zoom In (Ctrl +)"
               >
                 <ZoomIn className="w-3.5 h-3.5" />
@@ -616,7 +616,7 @@ export default function Layout() {
               {isNotificationsOpen && (
                 <>
                   <div className="fixed inset-0 z-10" onClick={() => setIsNotificationsOpen(false)} />
-                  <div className="absolute right-0 mt-2 w-80 sm:w-96 bg-white rounded-xl shadow-xl border border-slate-200 z-20 overflow-hidden">
+                  <div className="absolute right-0 mt-2 w-80 sm:w-96 bg-white rounded-none shadow-xl border border-slate-200 z-20 overflow-hidden">
                     <div className="px-4 py-3 border-b border-slate-100 flex items-center justify-between bg-slate-50">
                       <div className="flex items-center space-x-2">
                         <span className="text-sm font-bold text-slate-900">Notifications</span>
@@ -725,7 +725,7 @@ export default function Layout() {
               {isProfileOpen && (
                 <>
                   <div className="fixed inset-0 z-10" onClick={() => setIsProfileOpen(false)} />
-                  <div className="absolute right-0 mt-2 w-48 bg-white rounded-md shadow-lg border border-slate-200 z-20 py-1 overflow-hidden">
+                  <div className="absolute right-0 mt-2 w-48 bg-white rounded-none shadow-lg border border-slate-200 z-20 py-1 overflow-hidden">
                     <div className="px-4 py-2 border-b border-slate-100 mb-1">
                       <p className="text-sm font-semibold text-slate-900">{user?.username}</p>
                       <p className="text-xs text-slate-500">{user?.role?.replace('_', ' ')}</p>

@@ -52,7 +52,7 @@ export function StudentTranscriptModal({ studentId, open, onOpenChange }: Studen
             <p className="text-xs text-slate-500">Querying institutional academic registry...</p>
           </div>
         ) : isError ? (
-          <div className="p-4 bg-amber-50 border border-amber-200 rounded-lg text-xs space-y-2">
+          <div className="p-4 bg-amber-50 border border-amber-200 rounded-none text-xs space-y-2">
             <div className="flex items-center text-amber-800 font-bold space-x-1.5">
               <AlertCircle className="w-4 h-4 shrink-0" />
               <span>Transcript Generation Notice</span>
@@ -67,7 +67,7 @@ export function StudentTranscriptModal({ studentId, open, onOpenChange }: Studen
         ) : data ? (
           <div className="space-y-4 text-xs">
             {/* Transcript Sheet */}
-            <div className="border border-slate-300 rounded-lg p-5 bg-white space-y-4">
+            <div className="border border-slate-300 rounded-none p-5 bg-white space-y-4">
               <div className="text-center pb-3 border-b border-slate-200">
                 <h3 className="font-extrabold text-sm uppercase tracking-wider text-slate-900">Institutional University System</h3>
                 <p className="text-[10px] text-slate-500 uppercase tracking-widest">Office of the Registrar & Controller of Examinations</p>

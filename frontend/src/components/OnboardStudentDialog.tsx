@@ -236,7 +236,7 @@ export function OnboardStudentDialog({
 
   return (
     <Dialog open={open} onOpenChange={handleClose}>
-      <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto bg-white p-6 rounded-2xl shadow-xl">
+      <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto bg-white p-6 rounded-none shadow-xl">
         {provisionedStudent ? (
           // STEP 6 & 7: Provisioned Credentials Confirmation Screen
           <div className="space-y-6 py-2">
@@ -253,7 +253,7 @@ export function OnboardStudentDialog({
             </div>
 
             {/* STUDENT ERP ACCOUNT CREDENTIALS */}
-            <div className="p-4 bg-slate-50 border border-slate-200 rounded-xl space-y-3">
+            <div className="p-4 bg-slate-50 border border-slate-200 rounded-none space-y-3">
               <div className="flex items-center space-x-2 pb-2 border-b border-slate-200/60">
                 <UserCheck className="w-4 h-4 text-emerald-600" />
                 <span className="text-xs font-bold uppercase tracking-wider text-slate-800">
@@ -330,7 +330,7 @@ export function OnboardStudentDialog({
 
             {/* LINKED GUARDIAN ERP ACCOUNT CREDENTIALS */}
             {provisionedStudent.guardians && provisionedStudent.guardians.length > 0 && (
-              <div className="p-4 bg-blue-50/50 border border-blue-200 rounded-xl space-y-3">
+              <div className="p-4 bg-blue-50/50 border border-blue-200 rounded-none space-y-3">
                 <div className="flex items-center space-x-2 pb-2 border-b border-blue-200/60">
                   <Users className="w-4 h-4 text-blue-700" />
                   <span className="text-xs font-bold uppercase tracking-wider text-blue-900">
@@ -382,7 +382,7 @@ export function OnboardStudentDialog({
               </div>
             )}
 
-            <div className="p-3 bg-blue-50 border border-blue-200 rounded-lg text-xs text-blue-900 space-y-1">
+            <div className="p-3 bg-blue-50 border border-blue-200 rounded-none text-xs text-blue-900 space-y-1">
               <p className="font-bold flex items-center">
                 <FileCheck className="w-4 h-4 mr-1.5 text-blue-700" />
                 Access & Sign-in Instructions:
@@ -393,7 +393,7 @@ export function OnboardStudentDialog({
             </div>
 
             <DialogFooter>
-              <Button onClick={handleClose} className="w-full bg-slate-900 text-white hover:bg-slate-800 rounded-xl">
+              <Button onClick={handleClose} className="w-full bg-slate-900 text-white hover:bg-slate-800 rounded-none">
                 Done & Return to Onboarding List
               </Button>
             </DialogFooter>
@@ -401,7 +401,7 @@ export function OnboardStudentDialog({
         ) : isConfirming ? (
           // STEP 5: Explicit Confirmation Screen
           <div className="space-y-5 py-2">
-            <div className="flex items-start space-x-3 p-4 bg-amber-50 border border-amber-200 rounded-xl">
+            <div className="flex items-start space-x-3 p-4 bg-amber-50 border border-amber-200 rounded-none">
               <ShieldAlert className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
               <div className="space-y-1 text-xs text-amber-900">
                 <h4 className="font-bold text-sm">Confirm Final Student Onboarding</h4>
@@ -420,7 +420,7 @@ export function OnboardStudentDialog({
               </div>
             </div>
 
-            <div className="p-4 bg-slate-50 border border-slate-200 rounded-xl text-xs space-y-2">
+            <div className="p-4 bg-slate-50 border border-slate-200 rounded-none text-xs space-y-2">
               <div className="flex justify-between">
                 <span className="text-slate-500">Applicant:</span>
                 <span className="font-semibold text-slate-800">{firstName} {lastName}</span>
@@ -456,14 +456,14 @@ export function OnboardStudentDialog({
                 variant="outline"
                 onClick={() => setIsConfirming(false)}
                 disabled={onboardMutation.isPending}
-                className="rounded-xl text-xs"
+                className="rounded-none text-xs"
               >
                 Back to Review
               </Button>
               <Button
                 onClick={() => onboardMutation.mutate()}
                 disabled={onboardMutation.isPending}
-                className="bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs flex items-center space-x-1.5"
+                className="bg-emerald-600 hover:bg-emerald-700 text-white rounded-none text-xs flex items-center space-x-1.5"
               >
                 {onboardMutation.isPending && <Loader2 className="w-3.5 h-3.5 animate-spin mr-1.5" />}
                 <span>Confirm & Onboard Student</span>
@@ -571,7 +571,7 @@ export function OnboardStudentDialog({
                   <select
                     value={guardianRelation}
                     onChange={(e) => setGuardianRelation(e.target.value)}
-                    className="w-full h-9 px-3 bg-white border border-slate-200 rounded-lg text-xs font-medium"
+                    className="w-full h-9 px-3 bg-white border border-slate-200 rounded-none text-xs font-medium"
                   >
                     <option value="FATHER">Father</option>
                     <option value="MOTHER">Mother</option>
@@ -610,7 +610,7 @@ export function OnboardStudentDialog({
                   <select
                     value={selectedDeptId}
                     onChange={(e) => setSelectedDeptId(e.target.value)}
-                    className="w-full h-9 px-3 bg-white border border-slate-200 rounded-lg text-xs font-medium"
+                    className="w-full h-9 px-3 bg-white border border-slate-200 rounded-none text-xs font-medium"
                     required
                   >
                     <option value="">Select Department</option>
@@ -627,7 +627,7 @@ export function OnboardStudentDialog({
                   <select
                     value={selectedProgramId}
                     onChange={(e) => setSelectedProgramId(e.target.value)}
-                    className="w-full h-9 px-3 bg-white border border-slate-200 rounded-lg text-xs font-medium"
+                    className="w-full h-9 px-3 bg-white border border-slate-200 rounded-none text-xs font-medium"
                     required
                   >
                     <option value="">Select Program</option>
@@ -644,7 +644,7 @@ export function OnboardStudentDialog({
                   <select
                     value={selectedBatchId}
                     onChange={(e) => setSelectedBatchId(e.target.value)}
-                    className="w-full h-9 px-3 bg-white border border-slate-200 rounded-lg text-xs font-medium"
+                    className="w-full h-9 px-3 bg-white border border-slate-200 rounded-none text-xs font-medium"
                     required
                   >
                     <option value="">Select Batch</option>
@@ -661,7 +661,7 @@ export function OnboardStudentDialog({
                   <select
                     value={selectedSemesterId}
                     onChange={(e) => setSelectedSemesterId(e.target.value)}
-                    className="w-full h-9 px-3 bg-white border border-slate-200 rounded-lg text-xs font-medium"
+                    className="w-full h-9 px-3 bg-white border border-slate-200 rounded-none text-xs font-medium"
                   >
                     {semesters.map((sem: any) => (
                       <option key={sem.id} value={sem.id}>
@@ -686,7 +686,7 @@ export function OnboardStudentDialog({
                   No documents were uploaded with this application. Additional documents may be uploaded directly to the student profile later.
                 </p>
               ) : (
-                <div className="divide-y divide-slate-100 border border-slate-200 rounded-lg overflow-hidden">
+                <div className="divide-y divide-slate-100 border border-slate-200 rounded-none overflow-hidden">
                   {applicantDocs.map((doc: any) => (
                     <div key={doc.id} className="p-2.5 bg-slate-50 flex items-center justify-between text-xs">
                       <div className="flex items-center space-x-2">
@@ -727,13 +727,13 @@ export function OnboardStudentDialog({
                 type="button"
                 variant="outline"
                 onClick={handleClose}
-                className="rounded-xl text-xs"
+                className="rounded-none text-xs"
               >
                 Cancel
               </Button>
               <Button
                 type="submit"
-                className="bg-slate-900 text-white hover:bg-slate-800 rounded-xl text-xs flex items-center space-x-1.5"
+                className="bg-slate-900 text-white hover:bg-slate-800 rounded-none text-xs flex items-center space-x-1.5"
               >
                 <UserCheck className="w-3.5 h-3.5 mr-1" />
                 <span>Review & Confirm Onboarding</span>

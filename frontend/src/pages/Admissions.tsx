@@ -437,7 +437,7 @@ export default function Admissions() {
               placeholder={`Search...`}
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="pl-9 pr-4 py-2 bg-white border-slate-200 rounded-lg text-sm w-full sm:w-72 h-10"
+              className="pl-9 pr-4 py-2 bg-white border-slate-200 rounded-none text-sm w-full sm:w-72 h-10"
             />
           </div>
         </div>
@@ -511,7 +511,7 @@ export default function Admissions() {
             ) : (
               <div className="space-y-4 max-h-[60vh] overflow-y-auto pr-2">
                 {documents.map(doc => (
-                  <div key={doc.id} className="border border-slate-200 p-4 rounded-lg flex items-center justify-between bg-slate-50">
+                  <div key={doc.id} className="border border-slate-200 p-4 rounded-none flex items-center justify-between bg-slate-50">
                     <div>
                       <h4 className="font-bold text-slate-900 text-sm">{doc.documentType}</h4>
                       <div className="flex items-center space-x-2 mt-1.5">

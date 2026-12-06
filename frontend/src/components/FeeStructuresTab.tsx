@@ -254,7 +254,7 @@ export function FeeStructuresTab() {
   return (
     <div className="space-y-6">
       {/* Action Bar */}
-      <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-3 bg-white p-4 rounded-xl border border-slate-200 shadow-xs">
+      <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-3 bg-white p-4 rounded-none border border-slate-200 shadow-xs">
         <div>
           <h2 className="text-sm font-bold uppercase tracking-wider text-slate-800">
             {activeSubTab === 'structures' ? 'Fee Structures & Components' : 'Institutional Fee Heads'}
@@ -333,7 +333,7 @@ export function FeeStructuresTab() {
 
       {/* Sub-Tab 1: Fee Structures Table */}
       {activeSubTab === 'structures' && (
-        <div className="bg-white rounded-xl border border-slate-200 overflow-hidden shadow-xs">
+        <div className="bg-white rounded-none border border-slate-200 overflow-hidden shadow-xs">
           <Table>
             <TableHeader className="bg-slate-50">
               <TableRow>
@@ -460,7 +460,7 @@ export function FeeStructuresTab() {
 
       {/* Sub-Tab 2: Fee Heads Table */}
       {activeSubTab === 'fee-heads' && (
-        <div className="bg-white rounded-xl border border-slate-200 overflow-hidden shadow-xs">
+        <div className="bg-white rounded-none border border-slate-200 overflow-hidden shadow-xs">
           <Table>
             <TableHeader className="bg-slate-50">
               <TableRow>
@@ -550,7 +550,7 @@ export function FeeStructuresTab() {
 
       {/* Modal 1: Create Fee Structure */}
       <Dialog open={isCreateOpen} onOpenChange={setIsCreateOpen}>
-        <DialogContent className="sm:max-w-md bg-white rounded-xl shadow-2xl p-6">
+        <DialogContent className="sm:max-w-md bg-white rounded-none shadow-2xl p-6">
           <DialogHeader>
             <DialogTitle className="text-base font-bold text-slate-900">Create Fee Structure</DialogTitle>
             <DialogDescription className="text-xs text-slate-500">
@@ -629,7 +629,7 @@ export function FeeStructuresTab() {
 
       {/* Modal 2: Add Component */}
       <Dialog open={!!activeStructureForComp} onOpenChange={(open) => !open && setActiveStructureForComp(null)}>
-        <DialogContent className="sm:max-w-md bg-white rounded-xl shadow-2xl p-6">
+        <DialogContent className="sm:max-w-md bg-white rounded-none shadow-2xl p-6">
           <DialogHeader>
             <DialogTitle className="text-base font-bold text-slate-900">
               Add Component to {activeStructureForComp?.name}
@@ -684,7 +684,7 @@ export function FeeStructuresTab() {
 
       {/* Modal 3: Create Fee Head */}
       <Dialog open={isHeadModalOpen} onOpenChange={setIsHeadModalOpen}>
-        <DialogContent className="sm:max-w-md bg-white rounded-xl shadow-2xl p-6">
+        <DialogContent className="sm:max-w-md bg-white rounded-none shadow-2xl p-6">
           <DialogHeader>
             <DialogTitle className="text-base font-bold text-slate-900">Define New Fee Head</DialogTitle>
             <DialogDescription className="text-xs text-slate-500">

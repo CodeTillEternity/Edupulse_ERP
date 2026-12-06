@@ -142,7 +142,7 @@ export const DataMigration: React.FC = () => {
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-200 pb-6">
         <div>
-          <div className="flex items-center gap-2 text-indigo-600 font-semibold text-xs tracking-wider uppercase mb-1">
+          <div className="flex items-center gap-2 text-slate-800 font-semibold text-xs tracking-wider uppercase mb-1">
             <Database className="w-4 h-4" /> Institutional Onboarding &amp; Migration
             <span className="text-slate-300">•</span>
             <span className="text-slate-600 font-medium normal-case flex items-center gap-1">
@@ -159,10 +159,10 @@ export const DataMigration: React.FC = () => {
         <div className="flex items-center gap-3">
           <button
             onClick={() => generateClientTemplate(activeTab)}
-            className="flex items-center gap-2 px-4 py-2.5 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold rounded-xl border border-slate-300 shadow-2xs transition-all"
+            className="flex items-center gap-2 px-4 py-2.5 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold rounded-none border border-slate-300 shadow-2xs transition-all"
             title="Download CSV template format"
           >
-            <Download className="w-4 h-4 text-indigo-600" />
+            <Download className="w-4 h-4 text-slate-800" />
             Download Sample {activeTab === 'STUDENTS' ? 'Students' : 'Fee Invoices'} Template
           </button>
         </div>
@@ -178,7 +178,7 @@ export const DataMigration: React.FC = () => {
             setCommitSummary(null);
           }}
           className={`flex items-center gap-2 pb-4 text-sm font-semibold transition-all relative ${
-            activeTab === 'STUDENTS' ? 'text-indigo-600 border-b-2 border-indigo-600' : 'text-slate-500 hover:text-slate-800'
+            activeTab === 'STUDENTS' ? 'text-slate-800 border-b-2 border-slate-300' : 'text-slate-500 hover:text-slate-800'
           }`}
         >
           <Users className="w-4 h-4" />
@@ -193,7 +193,7 @@ export const DataMigration: React.FC = () => {
             setCommitSummary(null);
           }}
           className={`flex items-center gap-2 pb-4 text-sm font-semibold transition-all relative ${
-            activeTab === 'FEES' ? 'text-indigo-600 border-b-2 border-indigo-600' : 'text-slate-500 hover:text-slate-800'
+            activeTab === 'FEES' ? 'text-slate-800 border-b-2 border-slate-300' : 'text-slate-500 hover:text-slate-800'
           }`}
         >
           <CreditCard className="w-4 h-4" />
@@ -202,9 +202,9 @@ export const DataMigration: React.FC = () => {
       </div>
 
       {/* Upload Zone */}
-      <div className="bg-white border-2 border-dashed border-slate-300 hover:border-indigo-400 rounded-3xl p-10 transition-colors relative overflow-hidden shadow-sm">
+      <div className="bg-white border-2 border-dashed border-slate-300 hover:border-slate-300 rounded-none p-10 transition-colors relative overflow-hidden shadow-sm">
         <div className="max-w-xl mx-auto text-center space-y-4">
-          <div className="w-16 h-16 bg-indigo-50 border border-indigo-200 text-indigo-600 rounded-2xl flex items-center justify-center mx-auto shadow-inner">
+          <div className="w-16 h-16 bg-slate-100 border border-slate-300 text-slate-800 rounded-none flex items-center justify-center mx-auto shadow-inner">
             <UploadCloud className="w-8 h-8" />
           </div>
 
@@ -225,7 +225,7 @@ export const DataMigration: React.FC = () => {
               disabled={loading || committing}
               className="hidden"
             />
-            <span className="inline-flex items-center gap-2 px-6 py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-medium text-xs rounded-xl shadow-md transition-all">
+            <span className="inline-flex items-center gap-2 px-6 py-3 bg-slate-900 hover:bg-slate-900 text-white font-medium text-xs rounded-none shadow-md transition-all">
               {loading ? (
                 <>
                   <RefreshCw className="w-4 h-4 animate-spin" />
@@ -241,7 +241,7 @@ export const DataMigration: React.FC = () => {
           </label>
 
           {selectedFile && (
-            <p className="text-xs text-indigo-700 font-mono font-semibold mt-2">
+            <p className="text-xs text-slate-800 font-mono font-semibold mt-2">
               Selected: {selectedFile.name} ({(selectedFile.size / 1024).toFixed(1)} KB)
             </p>
           )}
@@ -250,9 +250,9 @@ export const DataMigration: React.FC = () => {
 
       {/* Success Commitment Banner */}
       {commitSummary && (
-        <div className="bg-emerald-50 border border-emerald-200 rounded-2xl p-6 text-emerald-950 space-y-3 shadow-sm">
+        <div className="bg-emerald-50 border border-emerald-200 rounded-none p-6 text-emerald-950 space-y-3 shadow-sm">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 bg-emerald-100 border border-emerald-200 rounded-xl flex items-center justify-center text-emerald-700">
+            <div className="w-10 h-10 bg-emerald-100 border border-emerald-200 rounded-none flex items-center justify-center text-emerald-700">
               <ShieldCheck className="w-6 h-6" />
             </div>
             <div>
@@ -283,18 +283,18 @@ export const DataMigration: React.FC = () => {
 
       {/* Student Validation Preview Table */}
       {studentResult && (
-        <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm space-y-4 p-6">
+        <div className="bg-white border border-slate-200 rounded-none overflow-hidden shadow-sm space-y-4 p-6">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="flex flex-wrap items-center gap-3">
               <span className="text-xs font-bold uppercase tracking-wider text-slate-600">Pre-Flight Report:</span>
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-slate-100 text-slate-700 text-xs rounded-lg font-mono font-medium">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-slate-100 text-slate-700 text-xs rounded-none font-mono font-medium">
                 Total: {studentResult.totalRows}
               </span>
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs rounded-lg font-mono font-semibold">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs rounded-none font-mono font-semibold">
                 <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" /> Valid: {studentResult.validRows}
               </span>
               {studentResult.errorRows > 0 && (
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-rose-50 text-rose-700 border border-rose-200 text-xs rounded-lg font-mono font-semibold">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-rose-50 text-rose-700 border border-rose-200 text-xs rounded-none font-mono font-semibold">
                   <AlertTriangle className="w-3.5 h-3.5 text-rose-600" /> Errors: {studentResult.errorRows}
                 </span>
               )}
@@ -303,7 +303,7 @@ export const DataMigration: React.FC = () => {
             <button
               onClick={handleCommit}
               disabled={committing || studentResult.validRows === 0}
-              className="inline-flex items-center gap-2 px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 text-white font-semibold text-xs rounded-xl shadow-sm transition-all self-start sm:self-auto"
+              className="inline-flex items-center gap-2 px-5 py-2.5 bg-slate-900 hover:bg-slate-900 disabled:opacity-50 text-white font-semibold text-xs rounded-none shadow-sm transition-all self-start sm:self-auto"
             >
               {committing ? (
                 <>
@@ -317,7 +317,7 @@ export const DataMigration: React.FC = () => {
             </button>
           </div>
 
-          <div className="overflow-x-auto max-h-96 border border-slate-200 rounded-xl">
+          <div className="overflow-x-auto max-h-96 border border-slate-200 rounded-none">
             <table className="w-full text-left text-xs text-slate-700">
               <thead className="bg-slate-50 uppercase tracking-wider text-[11px] text-slate-600 border-b border-slate-200 sticky top-0">
                 <tr>
@@ -341,7 +341,7 @@ export const DataMigration: React.FC = () => {
                       {row.firstName} {row.lastName}
                     </td>
                     <td className="p-3 text-slate-600">{row.email}</td>
-                    <td className="p-3 text-indigo-700 font-semibold">{row.departmentCode}</td>
+                    <td className="p-3 text-slate-800 font-semibold">{row.departmentCode}</td>
                     <td className="p-3 text-slate-700">{row.batchName}</td>
                     <td className="p-3 text-slate-600">{row.category || 'GENERAL'}</td>
                     <td className="p-3 text-slate-600">{row.status}</td>
@@ -366,18 +366,18 @@ export const DataMigration: React.FC = () => {
 
       {/* Invoice Validation Preview Table */}
       {invoiceResult && (
-        <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm space-y-4 p-6">
+        <div className="bg-white border border-slate-200 rounded-none overflow-hidden shadow-sm space-y-4 p-6">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="flex flex-wrap items-center gap-3">
               <span className="text-xs font-bold uppercase tracking-wider text-slate-600">Pre-Flight Report:</span>
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-slate-100 text-slate-700 text-xs rounded-lg font-mono font-medium">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-slate-100 text-slate-700 text-xs rounded-none font-mono font-medium">
                 Total: {invoiceResult.totalRows}
               </span>
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs rounded-lg font-mono font-semibold">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs rounded-none font-mono font-semibold">
                 <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" /> Valid: {invoiceResult.validRows}
               </span>
               {invoiceResult.errorRows > 0 && (
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-rose-50 text-rose-700 border border-rose-200 text-xs rounded-lg font-mono font-semibold">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-rose-50 text-rose-700 border border-rose-200 text-xs rounded-none font-mono font-semibold">
                   <AlertTriangle className="w-3.5 h-3.5 text-rose-600" /> Errors: {invoiceResult.errorRows}
                 </span>
               )}
@@ -386,7 +386,7 @@ export const DataMigration: React.FC = () => {
             <button
               onClick={handleCommit}
               disabled={committing || invoiceResult.validRows === 0}
-              className="inline-flex items-center gap-2 px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 text-white font-semibold text-xs rounded-xl shadow-sm transition-all self-start sm:self-auto"
+              className="inline-flex items-center gap-2 px-5 py-2.5 bg-slate-900 hover:bg-slate-900 disabled:opacity-50 text-white font-semibold text-xs rounded-none shadow-sm transition-all self-start sm:self-auto"
             >
               {committing ? (
                 <>
@@ -400,7 +400,7 @@ export const DataMigration: React.FC = () => {
             </button>
           </div>
 
-          <div className="overflow-x-auto max-h-96 border border-slate-200 rounded-xl">
+          <div className="overflow-x-auto max-h-96 border border-slate-200 rounded-none">
             <table className="w-full text-left text-xs text-slate-700">
               <thead className="bg-slate-50 uppercase tracking-wider text-[11px] text-slate-600 border-b border-slate-200 sticky top-0">
                 <tr>
@@ -419,7 +419,7 @@ export const DataMigration: React.FC = () => {
                   <tr key={row.rowNumber} className={row.valid ? 'hover:bg-slate-50/80' : 'bg-rose-50/50'}>
                     <td className="p-3 text-slate-400">{row.rowNumber}</td>
                     <td className="p-3 font-bold text-slate-900">{row.invoiceNumber}</td>
-                    <td className="p-3 text-indigo-700 font-semibold">{row.enrollmentNumber}</td>
+                    <td className="p-3 text-slate-800 font-semibold">{row.enrollmentNumber}</td>
                     <td className="p-3 font-sans text-slate-800 font-medium">{row.feeStructureName}</td>
                     <td className="p-3 text-slate-700">₹{row.grossAmount?.toLocaleString('en-IN') || '0.00'}</td>
                     <td className="p-3 text-emerald-700 font-semibold">₹{row.amountPaid?.toLocaleString('en-IN') || '0.00'}</td>

@@ -281,7 +281,7 @@ export function CreateStudentDialog() {
       if (!val) setCreatedCredentials(null);
     }}>
       <DialogTrigger asChild>
-        <Button className="flex items-center space-x-2 bg-slate-900 text-white hover:bg-slate-800 rounded-xl" aria-label="Add New Student">
+        <Button className="flex items-center space-x-2 bg-slate-900 text-white hover:bg-slate-800 rounded-none" aria-label="Add New Student">
           <PlusCircle className="w-4 h-4 mr-1.5" />
           <span>Enroll New Student</span>
         </Button>
@@ -309,7 +309,7 @@ export function CreateStudentDialog() {
               </p>
             </div>
 
-            <div className="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3">
+            <div className="bg-slate-50 border border-slate-200 rounded-none p-4 space-y-3">
               <div className="flex items-center justify-between py-1 border-b border-slate-200/60 pb-2">
                 <div>
                   <span className="text-[11px] font-medium text-slate-400 block uppercase tracking-wider">Enrollment Number (Canonical ENR)</span>
@@ -353,7 +353,7 @@ export function CreateStudentDialog() {
                 <div>
                   <span className="text-[11px] font-medium text-slate-400 block uppercase tracking-wider">Temporary Password</span>
                   {createdCredentials.temporaryPassword ? (
-                    <span className="font-mono font-bold text-sm text-indigo-700 bg-indigo-50 px-2.5 py-0.5 rounded border border-indigo-100">
+                    <span className="font-mono font-bold text-sm text-slate-800 bg-slate-100 px-2.5 py-0.5 rounded border border-slate-300">
                       {createdCredentials.temporaryPassword}
                     </span>
                   ) : (
@@ -373,7 +373,7 @@ export function CreateStudentDialog() {
               </div>
             </div>
 
-            <div className="bg-amber-50/60 border border-amber-200/80 rounded-xl p-3.5 text-xs text-amber-900 space-y-1.5">
+            <div className="bg-amber-50/60 border border-amber-200/80 rounded-none p-3.5 text-xs text-amber-900 space-y-1.5">
               <div className="font-bold flex items-center gap-1.5 text-amber-950">
                 <Info className="w-4 h-4 text-amber-600 shrink-0" />
                 Next Steps for Student:
@@ -401,7 +401,7 @@ export function CreateStudentDialog() {
           <Form {...form}>
             <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-5 pt-2">
             {/* Personal Details */}
-            <div className="border border-slate-200 rounded-lg p-4 bg-slate-50/50 space-y-3">
+            <div className="border border-slate-200 rounded-none p-4 bg-slate-50/50 space-y-3">
               <h4 className="text-xs font-bold uppercase tracking-wider text-slate-700">1. Personal Details</h4>
               <div className="grid grid-cols-2 gap-3">
                 <FormField control={form.control} name="firstName" render={({ field }) => (
@@ -532,7 +532,7 @@ export function CreateStudentDialog() {
             </div>
 
             {/* Academic Placement */}
-            <div className="border border-slate-200 rounded-lg p-4 bg-slate-50/50 space-y-3">
+            <div className="border border-slate-200 rounded-none p-4 bg-slate-50/50 space-y-3">
               <h4 className="text-xs font-bold uppercase tracking-wider text-slate-700 flex items-center">
                 <Building2 className="w-3.5 h-3.5 mr-1.5 text-slate-500" />
                 2. Academic Program & Batch Assignment
@@ -685,7 +685,7 @@ export function CreateStudentDialog() {
             </div>
 
             {/* Guardian Linkage */}
-            <div className="border border-slate-200 rounded-lg p-4 bg-slate-50/50 space-y-3">
+            <div className="border border-slate-200 rounded-none p-4 bg-slate-50/50 space-y-3">
               <h4 className="text-xs font-bold uppercase tracking-wider text-slate-700 flex items-center">
                 <Users className="w-3.5 h-3.5 mr-1.5 text-slate-500" />
                 3. Parent / Guardian Association

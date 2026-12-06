@@ -364,7 +364,7 @@ export const VirtualClassroom: React.FC = () => {
         <div className="flex items-center gap-2 flex-wrap">
           <button
             onClick={() => window.print()}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold hover:bg-slate-50 transition-colors shadow-xs"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-none bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold hover:bg-slate-50 transition-colors shadow-xs"
           >
             <Printer className="w-3.5 h-3.5 text-slate-500" />
             <span>Print Register</span>
@@ -372,7 +372,7 @@ export const VirtualClassroom: React.FC = () => {
 
           <button
             onClick={exportLectureRegistry}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold hover:bg-slate-50 transition-colors shadow-xs"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-none bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold hover:bg-slate-50 transition-colors shadow-xs"
           >
             <Download className="w-3.5 h-3.5 text-slate-500" />
             <span>Export Roster (CSV)</span>
@@ -382,7 +382,7 @@ export const VirtualClassroom: React.FC = () => {
           <select
             value={selectedFilter}
             onChange={(e) => setSelectedFilter(e.target.value)}
-            className="bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-200 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-1.5 text-xs font-medium focus:ring-1 focus:ring-indigo-500 focus:outline-none"
+            className="bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-200 border border-slate-300 dark:border-slate-700 rounded-none px-3 py-1.5 text-xs font-medium focus:ring-1 focus:ring-slate-900 focus:outline-none"
           >
             <option value="ALL">All Departments</option>
             <option value="CS">Computer Science (CS)</option>
@@ -395,7 +395,7 @@ export const VirtualClassroom: React.FC = () => {
           {/* Primary "Start New Lecture" Button */}
           <button
             onClick={() => setIsCreateModalOpen(true)}
-            className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold shadow-xs transition-colors"
+            className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-none bg-slate-900 hover:bg-slate-900 text-white text-xs font-semibold shadow-xs transition-colors"
           >
             <Plus className="w-3.5 h-3.5" />
             <span>Start New Lecture</span>
@@ -406,7 +406,7 @@ export const VirtualClassroom: React.FC = () => {
       <div className="space-y-6">
         {/* Statutory Blended Learning Metric Strip */}
         <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 shadow-xs">
+          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-none p-4 shadow-xs">
             <div className="flex items-center justify-between text-slate-500 text-xs font-medium">
               <span>Active Live Streams</span>
               <Video className="w-4 h-4 text-rose-500" />
@@ -419,10 +419,10 @@ export const VirtualClassroom: React.FC = () => {
             </p>
           </div>
 
-          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 shadow-xs">
+          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-none p-4 shadow-xs">
             <div className="flex items-center justify-between text-slate-500 text-xs font-medium">
               <span>Concurrent Attendees</span>
-              <Users className="w-4 h-4 text-indigo-500" />
+              <Users className="w-4 h-4 text-slate-800" />
             </div>
             <div className="text-2xl font-black text-slate-900 dark:text-white mt-1">
               {totalLiveParticipants}
@@ -432,7 +432,7 @@ export const VirtualClassroom: React.FC = () => {
             </p>
           </div>
 
-          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 shadow-xs">
+          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-none p-4 shadow-xs">
             <div className="flex items-center justify-between text-slate-500 text-xs font-medium">
               <span>Archived LMS Lectures</span>
               <FileVideo className="w-4 h-4 text-emerald-500" />
@@ -445,7 +445,7 @@ export const VirtualClassroom: React.FC = () => {
             </p>
           </div>
 
-          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 shadow-xs">
+          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-none p-4 shadow-xs">
             <div className="flex items-center justify-between text-slate-500 text-xs font-medium">
               <span>UGC Blended Compliance</span>
               <CheckCircle2 className="w-4 h-4 text-cyan-600" />
@@ -465,9 +465,9 @@ export const VirtualClassroom: React.FC = () => {
             <button
               onClick={() => setActiveTab('live')}
               className={cn(
-                "px-3.5 py-1.5 text-xs font-semibold rounded-lg transition-all flex items-center gap-2",
+                "px-3.5 py-1.5 text-xs font-semibold rounded-none transition-all flex items-center gap-2",
                 activeTab === 'live'
-                  ? "bg-indigo-600 text-white shadow-xs"
+                  ? "bg-slate-900 text-white shadow-xs"
                   : "bg-transparent text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800"
               )}
             >
@@ -477,9 +477,9 @@ export const VirtualClassroom: React.FC = () => {
             <button
               onClick={() => setActiveTab('archives')}
               className={cn(
-                "px-3.5 py-1.5 text-xs font-semibold rounded-lg transition-all flex items-center gap-2",
+                "px-3.5 py-1.5 text-xs font-semibold rounded-none transition-all flex items-center gap-2",
                 activeTab === 'archives'
-                  ? "bg-indigo-600 text-white shadow-xs"
+                  ? "bg-slate-900 text-white shadow-xs"
                   : "bg-transparent text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800"
               )}
             >
@@ -495,7 +495,7 @@ export const VirtualClassroom: React.FC = () => {
               placeholder="Search by course code, title, instructor..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-9 pr-3 py-1.5 text-xs bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg text-slate-800 dark:text-slate-200 placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-indigo-500"
+              className="w-full pl-9 pr-3 py-1.5 text-xs bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-none text-slate-800 dark:text-slate-200 placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-slate-900"
             />
           </div>
         </div>
@@ -524,7 +524,7 @@ export const VirtualClassroom: React.FC = () => {
                     key={session.id}
                     data-testid={`session-card-${session.courseCode}`}
                     className={cn(
-                      "relative bg-white dark:bg-slate-900 border rounded-xl p-5 shadow-xs transition-all hover:shadow-md flex flex-col justify-between border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700"
+                      "relative bg-white dark:bg-slate-900 border rounded-none p-5 shadow-xs transition-all hover:shadow-md flex flex-col justify-between border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700"
                     )}
                   >
                     <div>
@@ -575,7 +575,7 @@ export const VirtualClassroom: React.FC = () => {
                           toast.success(`Joining ${session.courseCode}: ${session.title || session.courseName}`);
                           navigate('/dashboard/classroom');
                         }}
-                        className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 hover:bg-slate-800 text-white dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-white shadow-xs transition-all hover:scale-[1.02]"
+                        className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-none text-xs font-semibold bg-slate-900 hover:bg-slate-800 text-white dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-white shadow-xs transition-all hover:scale-[1.02]"
                       >
                         <Play className="w-3.5 h-3.5 fill-current" />
                         <span>Join Session</span>
@@ -585,7 +585,7 @@ export const VirtualClassroom: React.FC = () => {
                 ))}
               </div>
             ) : (
-              <div className="py-16 flex flex-col items-center justify-center text-center space-y-2 text-slate-400 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-8 shadow-xs">
+              <div className="py-16 flex flex-col items-center justify-center text-center space-y-2 text-slate-400 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-none p-8 shadow-xs">
                 <VideoOff className="w-8 h-8 text-slate-300 dark:text-slate-600" />
                 <p className="text-sm font-medium text-slate-600 dark:text-slate-400">
                   No live lectures match your filter
@@ -612,7 +612,7 @@ export const VirtualClassroom: React.FC = () => {
               </div>
             </div>
 
-            <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl shadow-xs overflow-hidden">
+            <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-none shadow-xs overflow-hidden">
               <table className="w-full text-left text-xs">
                 <thead className="bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400 font-semibold uppercase tracking-wider">
                   <tr>
@@ -659,7 +659,7 @@ export const VirtualClassroom: React.FC = () => {
                       <td className="px-4 py-3 text-right">
                         <button
                           onClick={() => toast.info(`Accessing LMS recorded lecture stream: ${session.courseCode}`)}
-                          className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:text-indigo-700 hover:bg-indigo-50 dark:hover:bg-indigo-950/40 rounded-lg transition-colors"
+                          className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-semibold text-slate-800 dark:text-indigo-400 hover:text-slate-800 hover:bg-slate-100 dark:hover:bg-indigo-950/40 rounded-none transition-colors"
                         >
                           <span>Review</span>
                           <ExternalLink className="w-3 h-3" />
@@ -702,7 +702,7 @@ export const VirtualClassroom: React.FC = () => {
                 placeholder="e.g. CS-401"
                 value={newCourseCode}
                 onChange={(e) => setNewCourseCode(e.target.value)}
-                className="w-full px-3 py-2 text-xs border border-slate-300 dark:border-slate-700 rounded-lg bg-white dark:bg-slate-900 text-slate-900 dark:text-white focus:outline-none focus:ring-1 focus:ring-indigo-500"
+                className="w-full px-3 py-2 text-xs border border-slate-300 dark:border-slate-700 rounded-none bg-white dark:bg-slate-900 text-slate-900 dark:text-white focus:outline-none focus:ring-1 focus:ring-slate-900"
               />
             </div>
 
@@ -716,7 +716,7 @@ export const VirtualClassroom: React.FC = () => {
                 placeholder="e.g. Distributed Consensus & Raft Protocol"
                 value={newCourseTitle}
                 onChange={(e) => setNewCourseTitle(e.target.value)}
-                className="w-full px-3 py-2 text-xs border border-slate-300 dark:border-slate-700 rounded-lg bg-white dark:bg-slate-900 text-slate-900 dark:text-white focus:outline-none focus:ring-1 focus:ring-indigo-500"
+                className="w-full px-3 py-2 text-xs border border-slate-300 dark:border-slate-700 rounded-none bg-white dark:bg-slate-900 text-slate-900 dark:text-white focus:outline-none focus:ring-1 focus:ring-slate-900"
               />
             </div>
 
@@ -729,7 +729,7 @@ export const VirtualClassroom: React.FC = () => {
                 placeholder="Instructor Name"
                 value={newInstructor}
                 onChange={(e) => setNewInstructor(e.target.value)}
-                className="w-full px-3 py-2 text-xs border border-slate-300 dark:border-slate-700 rounded-lg bg-white dark:bg-slate-900 text-slate-900 dark:text-white focus:outline-none focus:ring-1 focus:ring-indigo-500"
+                className="w-full px-3 py-2 text-xs border border-slate-300 dark:border-slate-700 rounded-none bg-white dark:bg-slate-900 text-slate-900 dark:text-white focus:outline-none focus:ring-1 focus:ring-slate-900"
               />
             </div>
 
@@ -737,14 +737,14 @@ export const VirtualClassroom: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setIsCreateModalOpen(false)}
-                className="px-4 py-2 text-xs font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg"
+                className="px-4 py-2 text-xs font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-none"
               >
                 Cancel
               </button>
               <button
                 type="submit"
                 disabled={isCreating}
-                className="px-4 py-2 text-xs font-semibold bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg disabled:opacity-50 shadow-xs"
+                className="px-4 py-2 text-xs font-semibold bg-slate-900 hover:bg-slate-900 text-white rounded-none disabled:opacity-50 shadow-xs"
               >
                 {isCreating ? 'Provisioning...' : 'Launch Lecture'}
               </button>

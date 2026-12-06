@@ -161,14 +161,14 @@ export const ServerSettingsModal: React.FC<ServerSettingsModalProps> = ({
       }}
     >
       <div 
-        className="w-full max-w-xl bg-slate-900 border border-slate-700/80 rounded-2xl shadow-2xl overflow-hidden flex flex-col text-slate-100"
+        className="w-full max-w-xl bg-slate-900 border border-slate-700/80 rounded-none shadow-2xl overflow-hidden flex flex-col text-slate-100"
         role="dialog"
         aria-modal="true"
       >
         {/* Modal Header */}
         <div className="flex items-center justify-between px-6 py-4 border-b border-slate-800 bg-slate-950/40">
           <div className="flex items-center space-x-3">
-            <div className="p-2 rounded-xl bg-blue-500/10 border border-blue-500/20 text-blue-400">
+            <div className="p-2 rounded-none bg-blue-500/10 border border-blue-500/20 text-blue-400">
               <Server className="w-5 h-5" />
             </div>
             <div>
@@ -182,7 +182,7 @@ export const ServerSettingsModal: React.FC<ServerSettingsModalProps> = ({
           </div>
           <button
             onClick={onClose}
-            className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer"
+            className="p-1.5 rounded-none text-slate-400 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
@@ -204,14 +204,14 @@ export const ServerSettingsModal: React.FC<ServerSettingsModalProps> = ({
                     key={preset.id}
                     type="button"
                     onClick={() => handleSelectPreset(preset)}
-                    className={`flex items-start justify-between p-3 rounded-xl border text-left transition-all cursor-pointer ${
+                    className={`flex items-start justify-between p-3 rounded-none border text-left transition-all cursor-pointer ${
                       isSelected
                         ? 'bg-blue-600/15 border-blue-500/60 ring-1 ring-blue-500/40'
                         : 'bg-slate-800/50 border-slate-700/60 hover:bg-slate-800 hover:border-slate-600'
                     }`}
                   >
                     <div className="flex items-start space-x-3">
-                      <div className={`p-2 rounded-lg mt-0.5 ${isSelected ? 'bg-blue-500 text-white' : 'bg-slate-700/60 text-slate-300'}`}>
+                      <div className={`p-2 rounded-none mt-0.5 ${isSelected ? 'bg-blue-500 text-white' : 'bg-slate-700/60 text-slate-300'}`}>
                         <Icon className="w-4 h-4" />
                       </div>
                       <div>
@@ -251,7 +251,7 @@ export const ServerSettingsModal: React.FC<ServerSettingsModalProps> = ({
                 setServerUrl(e.target.value);
                 setTestResult(null);
               }}
-              className="h-10 bg-slate-950/80 border-slate-700 text-white placeholder-slate-500 font-mono text-xs rounded-xl focus:border-blue-500"
+              className="h-10 bg-slate-950/80 border-slate-700 text-white placeholder-slate-500 font-mono text-xs rounded-none focus:border-blue-500"
             />
           </div>
 
@@ -269,14 +269,14 @@ export const ServerSettingsModal: React.FC<ServerSettingsModalProps> = ({
               placeholder="default or campus identifier (e.g. arya-main)"
               value={tenantId}
               onChange={(e) => setTenantId(e.target.value)}
-              className="h-10 bg-slate-950/80 border-slate-700 text-white placeholder-slate-500 text-xs rounded-xl focus:border-blue-500"
+              className="h-10 bg-slate-950/80 border-slate-700 text-white placeholder-slate-500 text-xs rounded-none focus:border-blue-500"
             />
           </div>
 
           {/* Connection Test Output */}
           {testResult && (
             <div
-              className={`p-3.5 rounded-xl border flex items-center justify-between text-xs transition-all ${
+              className={`p-3.5 rounded-none border flex items-center justify-between text-xs transition-all ${
                 testResult.ok
                   ? 'bg-emerald-950/40 border-emerald-500/50 text-emerald-200'
                   : 'bg-rose-950/40 border-rose-500/50 text-rose-200'
@@ -302,7 +302,7 @@ export const ServerSettingsModal: React.FC<ServerSettingsModalProps> = ({
           )}
 
           {/* Security Notice */}
-          <div className="flex items-start space-x-2.5 p-3 rounded-xl bg-slate-800/40 border border-slate-700/50 text-slate-400 text-xs">
+          <div className="flex items-start space-x-2.5 p-3 rounded-none bg-slate-800/40 border border-slate-700/50 text-slate-400 text-xs">
             <ShieldCheck className="w-4 h-4 text-blue-400 shrink-0 mt-0.5" />
             <p>
               Hardware-secured credentials (DPAPI) are strictly scoped per backend domain. Switching servers requires re-authenticating on that environment.
@@ -318,7 +318,7 @@ export const ServerSettingsModal: React.FC<ServerSettingsModalProps> = ({
               variant="outline"
               size="sm"
               onClick={handleReset}
-              className="h-9 px-3 border-slate-700 hover:bg-slate-800 text-slate-300 text-xs rounded-xl cursor-pointer"
+              className="h-9 px-3 border-slate-700 hover:bg-slate-800 text-slate-300 text-xs rounded-none cursor-pointer"
             >
               <RotateCcw className="w-3.5 h-3.5 mr-1.5" />
               Reset
@@ -329,7 +329,7 @@ export const ServerSettingsModal: React.FC<ServerSettingsModalProps> = ({
               size="sm"
               onClick={handleTestConnection}
               disabled={isTesting || !serverUrl.trim()}
-              className="h-9 px-3 border-blue-500/40 hover:bg-blue-900/30 text-blue-300 text-xs rounded-xl cursor-pointer"
+              className="h-9 px-3 border-blue-500/40 hover:bg-blue-900/30 text-blue-300 text-xs rounded-none cursor-pointer"
             >
               {isTesting ? (
                 <>
@@ -348,7 +348,7 @@ export const ServerSettingsModal: React.FC<ServerSettingsModalProps> = ({
               variant="ghost"
               size="sm"
               onClick={onClose}
-              className="h-9 px-4 text-slate-400 hover:text-white hover:bg-slate-800 text-xs rounded-xl cursor-pointer"
+              className="h-9 px-4 text-slate-400 hover:text-white hover:bg-slate-800 text-xs rounded-none cursor-pointer"
             >
               Cancel
             </Button>
@@ -356,7 +356,7 @@ export const ServerSettingsModal: React.FC<ServerSettingsModalProps> = ({
               type="button"
               size="sm"
               onClick={handleSave}
-              className="h-9 px-5 bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs rounded-xl shadow-lg shadow-blue-600/20 cursor-pointer"
+              className="h-9 px-5 bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs rounded-none shadow-lg shadow-blue-600/20 cursor-pointer"
             >
               Save & Apply
             </Button>

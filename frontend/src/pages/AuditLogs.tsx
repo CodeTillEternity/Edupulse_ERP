@@ -128,21 +128,21 @@ export const AuditLogs: React.FC = () => {
         <div className="flex items-center gap-2 flex-wrap">
           <button
             onClick={() => window.print()}
-            className="flex items-center gap-1.5 px-3.5 py-2 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold rounded-xl border border-slate-300 shadow-sm transition-all"
+            className="flex items-center gap-1.5 px-3.5 py-2 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold rounded-none border border-slate-300 shadow-sm transition-all"
           >
             <Printer className="w-3.5 h-3.5 text-slate-500" /> Print Security Log
           </button>
           <button
             onClick={fetchLogs}
             disabled={loading}
-            className="flex items-center gap-2 px-3.5 py-2 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold rounded-xl border border-slate-300 shadow-sm transition-all"
+            className="flex items-center gap-2 px-3.5 py-2 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold rounded-none border border-slate-300 shadow-sm transition-all"
           >
             <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} /> Refresh
           </button>
           <button
             onClick={exportAuditCsv}
             disabled={filteredLogs.length === 0}
-            className="flex items-center gap-2 px-4 py-2 bg-rose-600 hover:bg-rose-700 text-white font-semibold text-xs rounded-xl shadow-sm transition-all"
+            className="flex items-center gap-2 px-4 py-2 bg-rose-600 hover:bg-rose-700 text-white font-semibold text-xs rounded-none shadow-sm transition-all"
           >
             <Download className="w-4 h-4" /> Export Immutable Ledger (CSV)
           </button>
@@ -151,7 +151,7 @@ export const AuditLogs: React.FC = () => {
 
       {/* Security Overview Strip */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="bg-white border border-slate-200 rounded-xl p-4 shadow-sm">
+        <div className="bg-white border border-slate-200 rounded-none p-4 shadow-sm">
           <div className="flex items-center justify-between text-slate-500 text-xs font-medium">
             <span>Logged Audit Events</span>
             <Activity className="w-4 h-4 text-rose-600" />
@@ -160,16 +160,16 @@ export const AuditLogs: React.FC = () => {
           <p className="text-[11px] text-slate-500 mt-0.5">Chronologically ordered</p>
         </div>
 
-        <div className="bg-white border border-slate-200 rounded-xl p-4 shadow-sm">
+        <div className="bg-white border border-slate-200 rounded-none p-4 shadow-sm">
           <div className="flex items-center justify-between text-slate-500 text-xs font-medium">
             <span>Active Operators</span>
-            <Users className="w-4 h-4 text-indigo-600" />
+            <Users className="w-4 h-4 text-slate-800" />
           </div>
           <div className="text-2xl font-black text-slate-900 mt-1">{distinctActors} Operators</div>
           <p className="text-[11px] text-slate-500 mt-0.5">Distinct user accounts active</p>
         </div>
 
-        <div className="bg-white border border-slate-200 rounded-xl p-4 shadow-sm">
+        <div className="bg-white border border-slate-200 rounded-none p-4 shadow-sm">
           <div className="flex items-center justify-between text-slate-500 text-xs font-medium">
             <span>Privileged Critical Events</span>
             <Lock className="w-4 h-4 text-amber-600" />
@@ -178,7 +178,7 @@ export const AuditLogs: React.FC = () => {
           <p className="text-[11px] text-amber-700 font-medium mt-0.5">Grades &amp; financial operations</p>
         </div>
 
-        <div className="bg-white border border-slate-200 rounded-xl p-4 shadow-sm">
+        <div className="bg-white border border-slate-200 rounded-none p-4 shadow-sm">
           <div className="flex items-center justify-between text-slate-500 text-xs font-medium">
             <span>Integrity Non-Repudiation</span>
             <ShieldCheck className="w-4 h-4 text-emerald-600" />
@@ -189,7 +189,7 @@ export const AuditLogs: React.FC = () => {
       </div>
 
       {/* Filter and Search Bar */}
-      <div className="flex flex-col sm:flex-row gap-3 items-center justify-between bg-white border border-slate-200 p-4 rounded-2xl shadow-sm">
+      <div className="flex flex-col sm:flex-row gap-3 items-center justify-between bg-white border border-slate-200 p-4 rounded-none shadow-sm">
         <div className="relative w-full sm:w-96">
           <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
           <input
@@ -197,7 +197,7 @@ export const AuditLogs: React.FC = () => {
             placeholder="Search by actor, entity ID, or description..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full pl-10 pr-4 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:border-indigo-500 focus:bg-white transition-all"
+            className="w-full pl-10 pr-4 py-2 bg-slate-50 border border-slate-200 rounded-none text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:border-slate-300 focus:bg-white transition-all"
           />
         </div>
 
@@ -206,7 +206,7 @@ export const AuditLogs: React.FC = () => {
           <select
             value={filterAction}
             onChange={(e) => setFilterAction(e.target.value)}
-            className="bg-slate-50 border border-slate-200 text-slate-700 text-xs rounded-xl px-3 py-2 focus:outline-none focus:border-indigo-500 focus:bg-white transition-all"
+            className="bg-slate-50 border border-slate-200 text-slate-700 text-xs rounded-none px-3 py-2 focus:outline-none focus:border-slate-300 focus:bg-white transition-all"
           >
             <option value="ALL">All Event Actions</option>
             <option value="GRADE_CHANGE">Grade Changes</option>
@@ -219,7 +219,7 @@ export const AuditLogs: React.FC = () => {
           <select
             value={filterRole}
             onChange={(e) => setFilterRole(e.target.value)}
-            className="bg-slate-50 border border-slate-200 text-slate-700 text-xs rounded-xl px-3 py-2 focus:outline-none focus:border-indigo-500 focus:bg-white transition-all"
+            className="bg-slate-50 border border-slate-200 text-slate-700 text-xs rounded-none px-3 py-2 focus:outline-none focus:border-slate-300 focus:bg-white transition-all"
           >
             <option value="ALL">All User Roles</option>
             <option value="SUPER_ADMIN">SUPER_ADMIN</option>
@@ -231,7 +231,7 @@ export const AuditLogs: React.FC = () => {
       </div>
 
       {/* Audit Log Table */}
-      <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm">
+      <div className="bg-white border border-slate-200 rounded-none overflow-hidden shadow-sm">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs text-slate-700">
             <thead className="bg-slate-50 uppercase tracking-wider text-[11px] text-slate-600 border-b border-slate-200 sticky top-0 font-semibold">
@@ -265,13 +265,13 @@ export const AuditLogs: React.FC = () => {
                       </td>
                       <td className="p-3.5">
                         <span
-                          className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md font-bold text-[10px] ${
+                          className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-none font-bold text-[10px] ${
                             isGrade
                               ? 'bg-amber-50 text-amber-700 border border-amber-200'
                               : isPayment
                               ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
                               : isImport
-                              ? 'bg-indigo-50 text-indigo-700 border border-indigo-200'
+                              ? 'bg-slate-100 text-slate-800 border border-slate-300'
                               : 'bg-slate-100 text-slate-700 border border-slate-200'
                           }`}
                         >

@@ -58,7 +58,7 @@ export default function SubscriptionLockout() {
 
           <CardContent className="space-y-4 pt-2">
             {/* Status Information Box */}
-            <div className="rounded-lg bg-rose-950/30 border border-rose-800/40 p-4 space-y-2 text-xs text-rose-200">
+            <div className="rounded-none bg-rose-950/30 border border-rose-800/40 p-4 space-y-2 text-xs text-rose-200">
               <div className="font-semibold flex items-center gap-2 text-rose-300">
                 <FileWarning className="w-4 h-4" />
                 Administrative Lockout Notice
@@ -70,7 +70,7 @@ export default function SubscriptionLockout() {
             </div>
 
             {/* Retention Assurance */}
-            <div className="rounded-lg bg-slate-950/70 border border-slate-800 p-4 space-y-2 text-xs">
+            <div className="rounded-none bg-slate-950/70 border border-slate-800 p-4 space-y-2 text-xs">
               <div className="font-semibold text-slate-300 flex items-center gap-2">
                 <Database className="w-4 h-4 text-indigo-400" />
                 Data Preservation Status
@@ -91,7 +91,7 @@ export default function SubscriptionLockout() {
           <CardFooter className="flex flex-col gap-2.5 pt-2 pb-6">
             <Button
               onClick={() => window.open('mailto:contact@edupulseerp.in?subject=Reactivate%20Tenant%20' + (tenantId || ''), '_blank')}
-              className="w-full bg-rose-600 hover:bg-rose-500 text-white font-medium py-2.5 rounded-lg transition-all shadow-lg shadow-rose-900/30 flex items-center justify-center gap-2"
+              className="w-full bg-rose-600 hover:bg-rose-500 text-white font-medium py-2.5 rounded-none transition-all shadow-lg shadow-rose-900/30 flex items-center justify-center gap-2"
             >
               <Headphones className="w-4 h-4" /> Contact Platform Support to Reactivate
             </Button>
@@ -99,7 +99,7 @@ export default function SubscriptionLockout() {
             <Button
               variant="outline"
               onClick={handleLogout}
-              className="w-full bg-slate-900 border-slate-800 hover:bg-slate-800 text-slate-300 font-medium py-2.5 rounded-lg flex items-center justify-center gap-2"
+              className="w-full bg-slate-900 border-slate-800 hover:bg-slate-800 text-slate-300 font-medium py-2.5 rounded-none flex items-center justify-center gap-2"
             >
               <LogOut className="w-4 h-4" /> Sign Out
             </Button>

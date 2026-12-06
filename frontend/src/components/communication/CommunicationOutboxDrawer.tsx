@@ -141,7 +141,7 @@ export const CommunicationOutboxDrawer: React.FC<CommunicationOutboxDrawerProps>
         return {
           label: 'Exam Hall Ticket',
           icon: UserCheck,
-          bg: 'bg-indigo-50 text-indigo-700 border-indigo-200'
+          bg: 'bg-slate-100 text-slate-800 border-slate-300'
         };
       default:
         return {
@@ -158,7 +158,7 @@ export const CommunicationOutboxDrawer: React.FC<CommunicationOutboxDrawerProps>
         {/* Drawer Header */}
         <div className="px-6 py-4 border-b border-slate-200 bg-slate-50 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xl bg-emerald-600 flex items-center justify-center text-white shadow-xs">
+            <div className="w-9 h-9 rounded-none bg-emerald-600 flex items-center justify-center text-white shadow-xs">
               <MessageSquare className="w-5 h-5" />
             </div>
             <div>
@@ -172,7 +172,7 @@ export const CommunicationOutboxDrawer: React.FC<CommunicationOutboxDrawerProps>
           </div>
           <button
             onClick={onClose}
-            className="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-200/60 transition-colors cursor-pointer"
+            className="p-1.5 rounded-none text-slate-400 hover:text-slate-600 hover:bg-slate-200/60 transition-colors cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
@@ -184,11 +184,11 @@ export const CommunicationOutboxDrawer: React.FC<CommunicationOutboxDrawerProps>
             <Radio className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
             <span className="font-semibold text-slate-600 whitespace-nowrap">Gateway:</span>
             {gatewayStatus?.mode === 'LIVE_META_CLOUD' ? (
-              <span className="inline-flex items-center px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-800 font-semibold border border-emerald-200 whitespace-nowrap">
+              <span className="inline-flex items-center px-2 py-0.5 rounded-none bg-emerald-50 text-emerald-800 font-semibold border border-emerald-200 whitespace-nowrap">
                 Meta Cloud API v21.0
               </span>
             ) : (
-              <span className="inline-flex items-center px-2 py-0.5 rounded-md bg-slate-200/70 text-slate-800 font-semibold border border-slate-300 whitespace-nowrap">
+              <span className="inline-flex items-center px-2 py-0.5 rounded-none bg-slate-200/70 text-slate-800 font-semibold border border-slate-300 whitespace-nowrap">
                 Simulator (wa.me)
               </span>
             )}
@@ -219,7 +219,7 @@ export const CommunicationOutboxDrawer: React.FC<CommunicationOutboxDrawerProps>
         <div className="px-6 py-2 border-b border-slate-200 flex items-center gap-1.5 overflow-x-auto bg-white text-xs">
           <button
             onClick={() => setActiveTab('ALL')}
-            className={`px-3 py-1.5 rounded-lg font-semibold transition-colors cursor-pointer ${
+            className={`px-3 py-1.5 rounded-none font-semibold transition-colors cursor-pointer ${
               activeTab === 'ALL'
                 ? 'bg-slate-900 text-white shadow-xs'
                 : 'text-slate-600 hover:bg-slate-100'
@@ -229,7 +229,7 @@ export const CommunicationOutboxDrawer: React.FC<CommunicationOutboxDrawerProps>
           </button>
           <button
             onClick={() => setActiveTab('ABSENCE_ALERT')}
-            className={`px-3 py-1.5 rounded-lg font-semibold transition-colors cursor-pointer ${
+            className={`px-3 py-1.5 rounded-none font-semibold transition-colors cursor-pointer ${
               activeTab === 'ABSENCE_ALERT'
                 ? 'bg-rose-600 text-white shadow-xs'
                 : 'text-slate-600 hover:bg-slate-100'
@@ -239,7 +239,7 @@ export const CommunicationOutboxDrawer: React.FC<CommunicationOutboxDrawerProps>
           </button>
           <button
             onClick={() => setActiveTab('FEE_DUE_NOTICE')}
-            className={`px-3 py-1.5 rounded-lg font-semibold transition-colors cursor-pointer ${
+            className={`px-3 py-1.5 rounded-none font-semibold transition-colors cursor-pointer ${
               activeTab === 'FEE_DUE_NOTICE'
                 ? 'bg-amber-600 text-white shadow-xs'
                 : 'text-slate-600 hover:bg-slate-100'
@@ -249,7 +249,7 @@ export const CommunicationOutboxDrawer: React.FC<CommunicationOutboxDrawerProps>
           </button>
           <button
             onClick={() => setActiveTab('FEE_PAYMENT_RECEIPT')}
-            className={`px-3 py-1.5 rounded-lg font-semibold transition-colors cursor-pointer ${
+            className={`px-3 py-1.5 rounded-none font-semibold transition-colors cursor-pointer ${
               activeTab === 'FEE_PAYMENT_RECEIPT'
                 ? 'bg-emerald-600 text-white shadow-xs'
                 : 'text-slate-600 hover:bg-slate-100'
@@ -259,9 +259,9 @@ export const CommunicationOutboxDrawer: React.FC<CommunicationOutboxDrawerProps>
           </button>
           <button
             onClick={() => setActiveTab('EXAM_HALL_TICKET')}
-            className={`px-3 py-1.5 rounded-lg font-semibold transition-colors cursor-pointer ${
+            className={`px-3 py-1.5 rounded-none font-semibold transition-colors cursor-pointer ${
               activeTab === 'EXAM_HALL_TICKET'
-                ? 'bg-indigo-600 text-white shadow-xs'
+                ? 'bg-slate-900 text-white shadow-xs'
                 : 'text-slate-600 hover:bg-slate-100'
             }`}
           >
@@ -286,7 +286,7 @@ export const CommunicationOutboxDrawer: React.FC<CommunicationOutboxDrawerProps>
               return (
                 <div
                   key={log.id}
-                  className="rounded-xl border border-slate-200 bg-white p-4 shadow-xs hover:border-slate-300 transition-all space-y-3"
+                  className="rounded-none border border-slate-200 bg-white p-4 shadow-xs hover:border-slate-300 transition-all space-y-3"
                 >
                   {/* Item Header */}
                   <div className="flex items-start justify-between gap-2">
@@ -304,15 +304,15 @@ export const CommunicationOutboxDrawer: React.FC<CommunicationOutboxDrawerProps>
 
                     <div className="flex items-center gap-2">
                       {log.deliveryStatus === 'DELIVERED' ? (
-                        <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-200">
+                        <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-none border border-emerald-200">
                           <CheckCircle2 className="w-3 h-3" /> Delivered
                         </span>
                       ) : log.deliveryStatus === 'SIMULATED' ? (
-                        <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-sky-700 bg-sky-50 px-2 py-0.5 rounded-md border border-sky-200">
+                        <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-sky-700 bg-sky-50 px-2 py-0.5 rounded-none border border-sky-200">
                           <Check className="w-3 h-3" /> Simulated
                         </span>
                       ) : (
-                        <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-rose-700 bg-rose-50 px-2 py-0.5 rounded-md border border-rose-200">
+                        <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-rose-700 bg-rose-50 px-2 py-0.5 rounded-none border border-rose-200">
                           <AlertTriangle className="w-3 h-3" /> Failed
                         </span>
                       )}
@@ -320,7 +320,7 @@ export const CommunicationOutboxDrawer: React.FC<CommunicationOutboxDrawerProps>
                   </div>
 
                   {/* Recipient & Target Details */}
-                  <div className="bg-slate-50 rounded-lg p-2.5 text-xs grid grid-cols-2 gap-2 border border-slate-100">
+                  <div className="bg-slate-50 rounded-none p-2.5 text-xs grid grid-cols-2 gap-2 border border-slate-100">
                     <div>
                       <span className="text-slate-400 block text-[10px] uppercase font-bold tracking-wider">
                         Recipient (Guardian / Student)
@@ -346,7 +346,7 @@ export const CommunicationOutboxDrawer: React.FC<CommunicationOutboxDrawerProps>
                   </div>
 
                   {/* Message Content Bubble */}
-                  <div className="relative rounded-lg bg-emerald-50/50 border border-emerald-100 p-3 text-xs text-slate-800 font-sans whitespace-pre-line leading-relaxed">
+                  <div className="relative rounded-none bg-emerald-50/50 border border-emerald-100 p-3 text-xs text-slate-800 font-sans whitespace-pre-line leading-relaxed">
                     {log.messageContent}
                   </div>
 
@@ -364,7 +364,7 @@ export const CommunicationOutboxDrawer: React.FC<CommunicationOutboxDrawerProps>
                     <div className="flex items-center gap-2">
                       <button
                         onClick={() => handleCopyMessage(log.id, log.messageContent)}
-                        className="flex items-center gap-1 px-2.5 py-1 rounded-md text-slate-600 hover:text-slate-900 hover:bg-slate-100 font-medium transition-colors cursor-pointer"
+                        className="flex items-center gap-1 px-2.5 py-1 rounded-none text-slate-600 hover:text-slate-900 hover:bg-slate-100 font-medium transition-colors cursor-pointer"
                         title="Copy message content"
                       >
                         {copiedId === log.id ? (
@@ -385,7 +385,7 @@ export const CommunicationOutboxDrawer: React.FC<CommunicationOutboxDrawerProps>
                           href={log.directChatLink}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="flex items-center gap-1.5 px-3 py-1 rounded-md bg-emerald-600 hover:bg-emerald-700 text-white font-semibold shadow-2xs transition-colors cursor-pointer"
+                          className="flex items-center gap-1.5 px-3 py-1 rounded-none bg-emerald-600 hover:bg-emerald-700 text-white font-semibold shadow-2xs transition-colors cursor-pointer"
                           title="Open direct WhatsApp conversation with prefilled text"
                         >
                           <Send className="w-3 h-3" />

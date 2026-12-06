@@ -79,19 +79,19 @@ export default function ManagementDashboard() {
     >
       {/* Quick Operational Workspaces */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6">
-        <Link to="/dashboard/admissions/enroll" className="bg-white border border-slate-200 hover:border-slate-400 hover:bg-slate-50 p-3.5 rounded-md flex items-center gap-3 transition-colors">
+        <Link to="/dashboard/admissions/enroll" className="bg-white border border-slate-200 hover:border-slate-400 hover:bg-slate-50 p-3.5 rounded-none flex items-center gap-3 transition-colors">
           <UserPlus className="w-4 h-4 text-slate-700 shrink-0" />
           <span className="text-xs font-semibold text-slate-800">Enroll Student</span>
         </Link>
-        <Link to="/dashboard/attendance" className="bg-white border border-slate-200 hover:border-slate-400 hover:bg-slate-50 p-3.5 rounded-md flex items-center gap-3 transition-colors">
+        <Link to="/dashboard/attendance" className="bg-white border border-slate-200 hover:border-slate-400 hover:bg-slate-50 p-3.5 rounded-none flex items-center gap-3 transition-colors">
           <CalendarCheck className="w-4 h-4 text-slate-700 shrink-0" />
           <span className="text-xs font-semibold text-slate-800">Attendance Oversight</span>
         </Link>
-        <Link to="/dashboard/finance/ledger" className="bg-white border border-slate-200 hover:border-slate-400 hover:bg-slate-50 p-3.5 rounded-md flex items-center gap-3 transition-colors">
+        <Link to="/dashboard/finance/ledger" className="bg-white border border-slate-200 hover:border-slate-400 hover:bg-slate-50 p-3.5 rounded-none flex items-center gap-3 transition-colors">
           <Wallet className="w-4 h-4 text-slate-700 shrink-0" />
           <span className="text-xs font-semibold text-slate-800">Student Fee Ledger</span>
         </Link>
-        <Link to="/dashboard/compliance" className="bg-white border border-slate-200 hover:border-slate-400 hover:bg-slate-50 p-3.5 rounded-md flex items-center gap-3 transition-colors">
+        <Link to="/dashboard/compliance" className="bg-white border border-slate-200 hover:border-slate-400 hover:bg-slate-50 p-3.5 rounded-none flex items-center gap-3 transition-colors">
           <Award className="w-4 h-4 text-slate-700 shrink-0" />
           <span className="text-xs font-semibold text-slate-800">NAAC / NIRF Hub</span>
         </Link>

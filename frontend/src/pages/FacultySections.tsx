@@ -180,7 +180,7 @@ export default function FacultySections() {
           <button
             type="button"
             onClick={() => window.print()}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold rounded-lg border border-slate-300 shadow-2xs transition-colors"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold rounded-none border border-slate-300 shadow-2xs transition-colors"
           >
             <Printer className="w-3.5 h-3.5 text-slate-500" /> Print View
           </button>
@@ -188,7 +188,7 @@ export default function FacultySections() {
             type="button"
             onClick={exportRosterCsv}
             disabled={!roster || roster.length === 0}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold rounded-lg border border-slate-300 shadow-2xs transition-colors disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold rounded-none border border-slate-300 shadow-2xs transition-colors disabled:opacity-50"
           >
             <Download className="w-3.5 h-3.5 text-slate-500" /> Export Roster (CSV)
           </button>
@@ -234,7 +234,7 @@ export default function FacultySections() {
                         <span className="font-mono text-[11px] font-bold text-slate-700">{pct}%</span>
                       </div>
                       <div className="w-full bg-slate-100 h-1.5 rounded-full overflow-hidden">
-                        <div className="bg-indigo-600 h-1.5 rounded-full transition-all" style={{ width: `${pct}%` }} />
+                        <div className="bg-slate-900 h-1.5 rounded-full transition-all" style={{ width: `${pct}%` }} />
                       </div>
                     </button>
                   );
@@ -287,7 +287,7 @@ export default function FacultySections() {
                       </div>
                       <div>
                         <p className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Seat Occupancy</p>
-                        <p className="font-bold text-indigo-700 font-mono">{utilizationPct}% Utilized</p>
+                        <p className="font-bold text-slate-800 font-mono">{utilizationPct}% Utilized</p>
                       </div>
                     </div>
                   ) : (
@@ -374,7 +374,7 @@ export default function FacultySections() {
                           value={rosterQuery}
                           onChange={(e) => setRosterQuery(e.target.value)}
                           placeholder="Filter by roll # or name..."
-                          className="w-full pl-8 pr-3 py-1 text-xs bg-white border border-slate-300 rounded-md focus:outline-none focus:ring-1 focus:ring-indigo-500"
+                          className="w-full pl-8 pr-3 py-1 text-xs bg-white border border-slate-300 rounded-none focus:outline-none focus:ring-1 focus:ring-slate-900"
                         />
                       </div>
                     )}
@@ -407,7 +407,7 @@ export default function FacultySections() {
                               <td className="px-4 py-3 text-right">
                                 <Link
                                   to={`/dashboard/students/${student.studentId}`}
-                                  className="inline-flex items-center gap-1 text-xs font-semibold text-indigo-600 hover:text-indigo-800"
+                                  className="inline-flex items-center gap-1 text-xs font-semibold text-slate-800 hover:text-slate-800"
                                 >
                                   <span>View</span>
                                   <ExternalLink className="w-3 h-3" />

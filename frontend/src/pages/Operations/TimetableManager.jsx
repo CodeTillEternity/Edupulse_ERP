@@ -207,7 +207,7 @@ export default function TimetableManager() {
         {/* Top Header */}
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 border-b border-slate-200 pb-6">
           <div>
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200/60 mb-2">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-800 border border-slate-300/60 mb-2">
               <CalendarDays className="w-3.5 h-3.5" /> Operations &amp; Academic Scheduling
               <span className="text-slate-300">•</span>
               <span className="text-slate-600 font-medium">{institution.name || 'Main Campus'}</span>
@@ -222,7 +222,7 @@ export default function TimetableManager() {
 
           <div className="flex items-center gap-2 flex-wrap">
             {/* Batch Selector */}
-            <div className="flex items-center gap-2 bg-white px-3 py-2 border border-slate-300 rounded-lg shadow-sm">
+            <div className="flex items-center gap-2 bg-white px-3 py-2 border border-slate-300 rounded-none shadow-sm">
               <Filter className="w-4 h-4 text-slate-400" />
               <label htmlFor="batchSelect" className="text-xs font-medium text-slate-600">
                 Batch:
@@ -243,7 +243,7 @@ export default function TimetableManager() {
             <button
               type="button"
               onClick={() => window.print()}
-              className="inline-flex items-center gap-1.5 px-3 py-2 bg-white hover:bg-slate-50 text-slate-700 text-xs font-medium rounded-lg border border-slate-300 shadow-sm transition-all"
+              className="inline-flex items-center gap-1.5 px-3 py-2 bg-white hover:bg-slate-50 text-slate-700 text-xs font-medium rounded-none border border-slate-300 shadow-sm transition-all"
             >
               <Printer className="w-3.5 h-3.5 text-slate-500" /> Print Schedule
             </button>
@@ -251,7 +251,7 @@ export default function TimetableManager() {
             <button
               type="button"
               onClick={exportTimetableCsv}
-              className="inline-flex items-center gap-1.5 px-3 py-2 bg-white hover:bg-slate-50 text-slate-700 text-xs font-medium rounded-lg border border-slate-300 shadow-sm transition-all"
+              className="inline-flex items-center gap-1.5 px-3 py-2 bg-white hover:bg-slate-50 text-slate-700 text-xs font-medium rounded-none border border-slate-300 shadow-sm transition-all"
             >
               <Download className="w-3.5 h-3.5 text-slate-500" /> Export CSV
             </button>
@@ -259,16 +259,16 @@ export default function TimetableManager() {
             <button
               type="button"
               onClick={() => setShowWorkloadMatrix(!showWorkloadMatrix)}
-              className="inline-flex items-center gap-1.5 px-3 py-2 bg-white hover:bg-slate-50 text-slate-700 text-xs font-medium rounded-lg border border-slate-300 shadow-sm transition-all"
+              className="inline-flex items-center gap-1.5 px-3 py-2 bg-white hover:bg-slate-50 text-slate-700 text-xs font-medium rounded-none border border-slate-300 shadow-sm transition-all"
             >
-              <Award className="w-3.5 h-3.5 text-indigo-600" />
+              <Award className="w-3.5 h-3.5 text-slate-800" />
               {showWorkloadMatrix ? 'Hide Faculty Workload' : 'AICTE Workload Audit'}
             </button>
 
             <button
               type="button"
               onClick={() => setShowScheduleModal(true)}
-              className="inline-flex items-center gap-2 px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold rounded-lg shadow-sm transition-all focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500"
+              className="inline-flex items-center gap-2 px-4 py-2 bg-slate-900 hover:bg-slate-900 text-white text-xs font-semibold rounded-none shadow-sm transition-all focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-slate-900"
             >
               <Plus className="w-4 h-4" /> Schedule Class
             </button>
@@ -277,16 +277,16 @@ export default function TimetableManager() {
 
         {/* Top Operational Metrics */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <div className="bg-white border border-slate-200 rounded-xl p-4 shadow-sm">
+          <div className="bg-white border border-slate-200 rounded-none p-4 shadow-sm">
             <div className="flex items-center justify-between text-slate-500 text-xs font-medium">
               <span>Weekly Scheduled Sessions</span>
-              <Calendar className="w-4 h-4 text-indigo-600" />
+              <Calendar className="w-4 h-4 text-slate-800" />
             </div>
             <div className="text-2xl font-black text-slate-900 mt-1">{totalWeeklySessions} Slots</div>
             <p className="text-[11px] text-slate-500 mt-0.5">Across {DAYS_OF_WEEK.length} academic days</p>
           </div>
 
-          <div className="bg-white border border-slate-200 rounded-xl p-4 shadow-sm">
+          <div className="bg-white border border-slate-200 rounded-none p-4 shadow-sm">
             <div className="flex items-center justify-between text-slate-500 text-xs font-medium">
               <span>Classrooms / Labs Deployed</span>
               <MapPin className="w-4 h-4 text-emerald-600" />
@@ -297,7 +297,7 @@ export default function TimetableManager() {
             </p>
           </div>
 
-          <div className="bg-white border border-slate-200 rounded-xl p-4 shadow-sm">
+          <div className="bg-white border border-slate-200 rounded-none p-4 shadow-sm">
             <div className="flex items-center justify-between text-slate-500 text-xs font-medium">
               <span>Teaching Faculty Engaged</span>
               <Users className="w-4 h-4 text-amber-600" />
@@ -306,7 +306,7 @@ export default function TimetableManager() {
             <p className="text-[11px] text-slate-500 mt-0.5">Instructors active in Batch {selectedBatchId}</p>
           </div>
 
-          <div className="bg-white border border-slate-200 rounded-xl p-4 shadow-sm">
+          <div className="bg-white border border-slate-200 rounded-none p-4 shadow-sm">
             <div className="flex items-center justify-between text-slate-500 text-xs font-medium">
               <span>AICTE Workload Ceiling</span>
               <Layers className="w-4 h-4 text-cyan-600" />
@@ -318,10 +318,10 @@ export default function TimetableManager() {
 
         {/* AICTE Faculty Workload Matrix Drawer / Table */}
         {showWorkloadMatrix && (
-          <div className="bg-white border border-slate-200 rounded-xl p-5 shadow-sm space-y-3">
+          <div className="bg-white border border-slate-200 rounded-none p-5 shadow-sm space-y-3">
             <div className="flex items-center justify-between border-b border-slate-100 pb-3">
               <div className="flex items-center gap-2">
-                <Award className="w-4 h-4 text-indigo-600" />
+                <Award className="w-4 h-4 text-slate-800" />
                 <h3 className="text-sm font-bold text-slate-900 uppercase tracking-wide">
                   AICTE / UGC Faculty Teaching Load Audit (Batch {selectedBatchId})
                 </h3>
@@ -387,10 +387,10 @@ export default function TimetableManager() {
         {/* Schedule Form Modal */}
         {showScheduleModal && (
           <div className="fixed inset-0 z-50 overflow-y-auto bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
-            <div className="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-slate-100">
+            <div className="bg-white rounded-none max-w-lg w-full p-6 shadow-2xl border border-slate-100">
               <div className="flex items-center justify-between border-b border-slate-100 pb-4 mb-5">
                 <div className="flex items-center gap-2">
-                  <div className="p-2 bg-indigo-50 text-indigo-600 rounded-lg">
+                  <div className="p-2 bg-slate-100 text-slate-800 rounded-none">
                     <Calendar className="w-5 h-5" />
                   </div>
                   <div>
@@ -401,7 +401,7 @@ export default function TimetableManager() {
                 <button
                   type="button"
                   onClick={() => setShowScheduleModal(false)}
-                  className="text-slate-400 hover:text-slate-600 p-1 rounded-lg"
+                  className="text-slate-400 hover:text-slate-600 p-1 rounded-none"
                 >
                   &times;
                 </button>
@@ -416,7 +416,7 @@ export default function TimetableManager() {
                     id="courseOfferingSelect"
                     value={formData.courseOfferingId}
                     onChange={(e) => setFormData({ ...formData, courseOfferingId: e.target.value })}
-                    className="w-full text-sm border border-slate-300 rounded-lg p-2.5 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+                    className="w-full text-sm border border-slate-300 rounded-none p-2.5 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-slate-900 focus:outline-none"
                     required
                   >
                     <option value="">-- Select Course Offering --</option>
@@ -439,7 +439,7 @@ export default function TimetableManager() {
                     id="dayOfWeekSelect"
                     value={formData.dayOfWeek}
                     onChange={(e) => setFormData({ ...formData, dayOfWeek: e.target.value })}
-                    className="w-full text-sm border border-slate-300 rounded-lg p-2.5 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+                    className="w-full text-sm border border-slate-300 rounded-none p-2.5 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-slate-900 focus:outline-none"
                     required
                   >
                     {DAYS_OF_WEEK.map((day) => (
@@ -460,7 +460,7 @@ export default function TimetableManager() {
                       type="time"
                       value={formData.startTime}
                       onChange={(e) => setFormData({ ...formData, startTime: e.target.value })}
-                      className="w-full text-sm border border-slate-300 rounded-lg p-2.5 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+                      className="w-full text-sm border border-slate-300 rounded-none p-2.5 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-slate-900 focus:outline-none"
                       required
                     />
                   </div>
@@ -473,7 +473,7 @@ export default function TimetableManager() {
                       type="time"
                       value={formData.endTime}
                       onChange={(e) => setFormData({ ...formData, endTime: e.target.value })}
-                      className="w-full text-sm border border-slate-300 rounded-lg p-2.5 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+                      className="w-full text-sm border border-slate-300 rounded-none p-2.5 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-slate-900 focus:outline-none"
                       required
                     />
                   </div>
@@ -489,7 +489,7 @@ export default function TimetableManager() {
                     placeholder="e.g. Hall 301, Lab 4B"
                     value={formData.roomNumber}
                     onChange={(e) => setFormData({ ...formData, roomNumber: e.target.value })}
-                    className="w-full text-sm border border-slate-300 rounded-lg p-2.5 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+                    className="w-full text-sm border border-slate-300 rounded-none p-2.5 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-slate-900 focus:outline-none"
                     required
                   />
                 </div>
@@ -498,14 +498,14 @@ export default function TimetableManager() {
                   <button
                     type="button"
                     onClick={() => setShowScheduleModal(false)}
-                    className="px-4 py-2 border border-slate-300 rounded-lg text-sm text-slate-600 hover:bg-slate-50"
+                    className="px-4 py-2 border border-slate-300 rounded-none text-sm text-slate-600 hover:bg-slate-50"
                   >
                     Cancel
                   </button>
                   <button
                     type="submit"
                     disabled={scheduleMutation.isPending}
-                    className="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold rounded-lg shadow-sm disabled:opacity-50 flex items-center gap-1.5"
+                    className="px-4 py-2 bg-slate-900 hover:bg-slate-900 text-white text-sm font-semibold rounded-none shadow-sm disabled:opacity-50 flex items-center gap-1.5"
                   >
                     {scheduleMutation.isPending ? 'Scheduling...' : 'Save Schedule'}
                   </button>
@@ -522,7 +522,7 @@ export default function TimetableManager() {
             return (
               <div
                 key={day}
-                className="bg-white border border-slate-200 rounded-xl shadow-sm overflow-hidden flex flex-col min-h-[360px]"
+                className="bg-white border border-slate-200 rounded-none shadow-sm overflow-hidden flex flex-col min-h-[360px]"
               >
                 {/* Day Header */}
                 <div className="bg-slate-100/80 px-4 py-3 border-b border-slate-200 flex items-center justify-between">
@@ -545,9 +545,9 @@ export default function TimetableManager() {
                     entries.map((entry) => (
                       <div
                         key={entry.id}
-                        className="bg-indigo-50/50 hover:bg-indigo-50 border border-indigo-100/80 rounded-xl p-3 text-xs transition-all shadow-sm"
+                        className="bg-slate-100/50 hover:bg-slate-100 border border-slate-300/80 rounded-none p-3 text-xs transition-all shadow-sm"
                       >
-                        <div className="flex items-center justify-between mb-1 text-indigo-700 font-bold">
+                        <div className="flex items-center justify-between mb-1 text-slate-800 font-bold">
                           <span className="flex items-center gap-1">
                             <Clock className="w-3.5 h-3.5" />
                             {entry.startTime?.substring(0, 5)} - {entry.endTime?.substring(0, 5)}
@@ -566,7 +566,7 @@ export default function TimetableManager() {
                           <span className="truncate">{entry.facultyName || 'Faculty Assigned'}</span>
                         </div>
 
-                        <div className="flex items-center justify-between pt-1 border-t border-indigo-100/60 text-[11px] text-slate-500">
+                        <div className="flex items-center justify-between pt-1 border-t border-slate-300/60 text-[11px] text-slate-500">
                           <span className="flex items-center gap-1 font-medium text-emerald-700">
                             <MapPin className="w-3 h-3 text-emerald-600" /> {entry.roomNumber}
                           </span>

@@ -118,8 +118,8 @@ export default function SuperAdminDashboard() {
     const isDedicated = mode?.toUpperCase() === 'DEDICATED';
     if (isDedicated) {
       return (
-        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-purple-100 text-purple-900 border border-purple-300 shadow-sm">
-          <Database className="w-3.5 h-3.5 text-purple-600" />
+        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-slate-100 text-purple-900 border border-slate-300 shadow-sm">
+          <Database className="w-3.5 h-3.5 text-slate-800" />
           Dedicated DB
         </span>
       );
@@ -137,7 +137,7 @@ export default function SuperAdminDashboard() {
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-200 pb-5">
         <div>
-          <div className="flex items-center gap-2 text-indigo-600 font-semibold text-xs tracking-wider uppercase">
+          <div className="flex items-center gap-2 text-slate-800 font-semibold text-xs tracking-wider uppercase">
             <ShieldCheck className="w-4 h-4" /> SaaS Control Plane
           </div>
           <h1 className="text-2xl md:text-3xl font-extrabold text-slate-900 tracking-tight">
@@ -170,7 +170,7 @@ export default function SuperAdminDashboard() {
               <p className="text-xs font-medium text-slate-500 uppercase tracking-wider">Total Institutions</p>
               <p className="text-2xl font-bold text-slate-900 mt-1">{totalTenants}</p>
             </div>
-            <div className="p-3 bg-indigo-50 text-indigo-600 rounded-xl">
+            <div className="p-3 bg-slate-100 text-slate-800 rounded-none">
               <Building2 className="w-6 h-6" />
             </div>
           </CardContent>
@@ -182,7 +182,7 @@ export default function SuperAdminDashboard() {
               <p className="text-xs font-medium text-slate-500 uppercase tracking-wider">Active / In Trial</p>
               <p className="text-2xl font-bold text-emerald-600 mt-1">{activeTenants}</p>
             </div>
-            <div className="p-3 bg-emerald-50 text-emerald-600 rounded-xl">
+            <div className="p-3 bg-emerald-50 text-emerald-600 rounded-none">
               <CheckCircle2 className="w-6 h-6" />
             </div>
           </CardContent>
@@ -194,7 +194,7 @@ export default function SuperAdminDashboard() {
               <p className="text-xs font-medium text-slate-500 uppercase tracking-wider">In Grace Period</p>
               <p className="text-2xl font-bold text-amber-600 mt-1">{graceTenants}</p>
             </div>
-            <div className="p-3 bg-amber-50 text-amber-600 rounded-xl">
+            <div className="p-3 bg-amber-50 text-amber-600 rounded-none">
               <AlertTriangle className="w-6 h-6" />
             </div>
           </CardContent>
@@ -206,7 +206,7 @@ export default function SuperAdminDashboard() {
               <p className="text-xs font-medium text-slate-500 uppercase tracking-wider">Suspended / Deletion</p>
               <p className="text-2xl font-bold text-rose-600 mt-1">{suspendedTenants}</p>
             </div>
-            <div className="p-3 bg-rose-50 text-rose-600 rounded-xl">
+            <div className="p-3 bg-rose-50 text-rose-600 rounded-none">
               <Ban className="w-6 h-6" />
             </div>
           </CardContent>
@@ -230,7 +230,7 @@ export default function SuperAdminDashboard() {
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
-            className="h-10 px-3 rounded-md border border-slate-200 bg-white text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            className="h-10 px-3 rounded-none border border-slate-200 bg-white text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-slate-900"
           >
             <option value="ALL">All Statuses</option>
             <option value="TRIAL_ACTIVE">Trial Active</option>
@@ -247,7 +247,7 @@ export default function SuperAdminDashboard() {
         <CardContent className="p-0 overflow-x-auto">
           {isLoading ? (
             <div className="p-12 text-center text-slate-500">
-              <RefreshCw className="w-6 h-6 animate-spin mx-auto mb-2 text-indigo-600" />
+              <RefreshCw className="w-6 h-6 animate-spin mx-auto mb-2 text-slate-800" />
               Loading SaaS tenant partitions...
             </div>
           ) : error ? (
@@ -278,7 +278,7 @@ export default function SuperAdminDashboard() {
                 {filteredTenants.map((tenant) => (
                   <tr key={tenant.tenantId} className="hover:bg-slate-50/80 transition-colors">
                     <td className="px-6 py-4 font-medium text-slate-900 flex items-center gap-2">
-                      <Building2 className="w-4 h-4 text-indigo-500 shrink-0" />
+                      <Building2 className="w-4 h-4 text-slate-800 shrink-0" />
                       {tenant.institutionName}
                     </td>
                     <td className="px-6 py-4 font-mono text-xs text-slate-600">
@@ -314,7 +314,7 @@ export default function SuperAdminDashboard() {
                           size="sm"
                           disabled={upgradeDbMutation.isPending && upgradeDbMutation.variables === tenant.tenantId}
                           onClick={() => upgradeDbMutation.mutate(tenant.tenantId)}
-                          className="text-xs border-purple-200 text-purple-700 hover:bg-purple-50 hover:text-purple-800 flex items-center gap-1.5 ml-auto"
+                          className="text-xs border-slate-300 text-slate-800 hover:bg-slate-100 hover:text-slate-800 flex items-center gap-1.5 ml-auto"
                         >
                           {upgradeDbMutation.isPending && upgradeDbMutation.variables === tenant.tenantId ? (
                             <>

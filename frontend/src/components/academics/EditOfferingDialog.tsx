@@ -67,14 +67,14 @@ export function EditOfferingDialog({ offering, open, onOpenChange, onSuccess }: 
         <form onSubmit={handleSubmit} className="space-y-4 py-2">
           <div>
             <label className="block text-xs font-bold text-slate-700 mb-1">Course</label>
-            <div className="p-2.5 bg-slate-50 border border-slate-200 rounded-md text-xs font-semibold text-slate-800">
+            <div className="p-2.5 bg-slate-50 border border-slate-200 rounded-none text-xs font-semibold text-slate-800">
               {offering?.course?.code} — {offering?.course?.name}
             </div>
           </div>
 
           <div>
             <label className="block text-xs font-bold text-slate-700 mb-1">Semester</label>
-            <div className="p-2.5 bg-slate-50 border border-slate-200 rounded-md text-xs font-semibold text-slate-800">
+            <div className="p-2.5 bg-slate-50 border border-slate-200 rounded-none text-xs font-semibold text-slate-800">
               {offering?.semester?.name}
             </div>
           </div>
@@ -95,7 +95,7 @@ export function EditOfferingDialog({ offering, open, onOpenChange, onSuccess }: 
           <div>
             <label className="block text-xs font-bold text-slate-700 mb-1">Publishing Status</label>
             <select
-              className="flex h-10 w-full rounded-md border border-slate-200 bg-white px-3 py-2 text-sm"
+              className="flex h-10 w-full rounded-none border border-slate-200 bg-white px-3 py-2 text-sm"
               value={isPublished ? 'true' : 'false'}
               onChange={(e) => setIsPublished(e.target.value === 'true')}
             >

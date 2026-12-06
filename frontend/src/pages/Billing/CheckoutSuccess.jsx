@@ -8,7 +8,7 @@ export default function CheckoutSuccess() {
   return (
     <div className="min-h-screen bg-slate-50 flex flex-col justify-center py-12 sm:px-6 lg:px-8">
       <div className="sm:mx-auto sm:w-full sm:max-w-md">
-        <div className="bg-white py-10 px-6 shadow-xl rounded-2xl sm:px-10 border border-slate-100 text-center">
+        <div className="bg-white py-10 px-6 shadow-xl rounded-none sm:px-10 border border-slate-100 text-center">
           {/* Success Badge */}
           <div className="mx-auto flex items-center justify-center h-16 w-16 rounded-full bg-emerald-100 mb-6">
             <CheckCircle2 className="h-10 w-10 text-emerald-600" />
@@ -26,9 +26,9 @@ export default function CheckoutSuccess() {
             Thank you for upgrading. Your institutional subscription plan is now active. All core ERP modules, admissions registries, and enterprise limits are unlocked.
           </p>
 
-          <div className="rounded-lg bg-slate-50 p-4 border border-slate-100 mb-8 text-left">
+          <div className="rounded-none bg-slate-50 p-4 border border-slate-100 mb-8 text-left">
             <div className="flex items-center space-x-3 text-sm text-slate-700">
-              <ShieldCheck className="h-5 w-5 text-indigo-600 flex-shrink-0" />
+              <ShieldCheck className="h-5 w-5 text-slate-800 flex-shrink-0" />
               <span>Multi-tenant isolation and dedicated quota applied</span>
             </div>
           </div>
@@ -37,7 +37,7 @@ export default function CheckoutSuccess() {
             <button
               type="button"
               onClick={() => navigate('/dashboard')}
-              className="w-full flex items-center justify-center py-3 px-4 border border-transparent rounded-lg shadow-sm text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition-colors"
+              className="w-full flex items-center justify-center py-3 px-4 border border-transparent rounded-none shadow-sm text-sm font-medium text-white bg-slate-900 hover:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-slate-900 transition-colors"
             >
               <span>Return to Dashboard</span>
               <ArrowRight className="ml-2 h-4 w-4" />

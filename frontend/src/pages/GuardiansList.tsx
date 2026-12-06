@@ -151,7 +151,7 @@ export default function GuardiansList() {
             disabled={filteredGuardians.length === 0}
             className="text-xs h-9 border-slate-300 hover:bg-slate-50 text-slate-700 shadow-2xs"
           >
-            <Download className="w-3.5 h-3.5 mr-1.5 text-indigo-600" /> Export CSV
+            <Download className="w-3.5 h-3.5 mr-1.5 text-slate-800" /> Export CSV
           </Button>
           <Button
             variant="outline"
@@ -168,16 +168,16 @@ export default function GuardiansList() {
 
       {/* Metrics Strip */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-        <div className="bg-white border border-slate-200/80 rounded-2xl p-4 shadow-sm">
+        <div className="bg-white border border-slate-200/80 rounded-none p-4 shadow-sm">
           <div className="text-xs font-semibold text-slate-500 uppercase tracking-wider flex items-center justify-between">
             <span>Total Guardians</span>
-            <Users className="w-4 h-4 text-indigo-600" />
+            <Users className="w-4 h-4 text-slate-800" />
           </div>
           <div className="text-2xl font-bold text-slate-900 mt-2">{guardians.length}</div>
           <div className="text-[11px] text-slate-500 mt-0.5">Registered Contacts</div>
         </div>
 
-        <div className="bg-white border border-slate-200/80 rounded-2xl p-4 shadow-sm">
+        <div className="bg-white border border-slate-200/80 rounded-none p-4 shadow-sm">
           <div className="text-xs font-semibold text-slate-500 uppercase tracking-wider flex items-center justify-between">
             <span>Emergency Listed</span>
             <ShieldAlert className="w-4 h-4 text-rose-600" />
@@ -186,7 +186,7 @@ export default function GuardiansList() {
           <div className="text-[11px] text-slate-500 mt-0.5">Priority Emergency Dial</div>
         </div>
 
-        <div className="bg-white border border-slate-200/80 rounded-2xl p-4 shadow-sm">
+        <div className="bg-white border border-slate-200/80 rounded-none p-4 shadow-sm">
           <div className="text-xs font-semibold text-slate-500 uppercase tracking-wider flex items-center justify-between">
             <span>Verified Phone</span>
             <Phone className="w-4 h-4 text-emerald-600" />
@@ -197,7 +197,7 @@ export default function GuardiansList() {
           <div className="text-[11px] text-slate-500 mt-0.5">WhatsApp / SMS Reachable</div>
         </div>
 
-        <div className="bg-white border border-slate-200/80 rounded-2xl p-4 shadow-sm">
+        <div className="bg-white border border-slate-200/80 rounded-none p-4 shadow-sm">
           <div className="text-xs font-semibold text-slate-500 uppercase tracking-wider flex items-center justify-between">
             <span>Institutional Node</span>
             <Award className="w-4 h-4 text-amber-600" />
@@ -218,10 +218,10 @@ export default function GuardiansList() {
               placeholder="Search by name, phone, occupation..." 
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="pl-9 pr-4 py-2 bg-slate-50 border-slate-200 rounded-lg text-sm w-full h-10"
+              className="pl-9 pr-4 py-2 bg-slate-50 border-slate-200 rounded-none text-sm w-full h-10"
             />
           </div>
-          <label className="flex items-center gap-2 cursor-pointer text-xs font-semibold text-slate-700 bg-slate-50 px-3 py-2 rounded-lg border border-slate-200 hover:bg-slate-100 transition">
+          <label className="flex items-center gap-2 cursor-pointer text-xs font-semibold text-slate-700 bg-slate-50 px-3 py-2 rounded-none border border-slate-200 hover:bg-slate-100 transition">
             <input
               type="checkbox"
               checked={emergencyOnly}
@@ -272,7 +272,7 @@ export default function GuardiansList() {
                 <TableRow key={guardian.id} className="hover:bg-slate-50/80 transition-colors">
                   <TableCell className="px-6 py-4">
                     <div className="flex items-center space-x-3">
-                      <div className="w-10 h-10 rounded-xl bg-slate-900 flex items-center justify-center text-white">
+                      <div className="w-10 h-10 rounded-none bg-slate-900 flex items-center justify-center text-white">
                         <UserSquare2 className="w-5 h-5 text-indigo-400" />
                       </div>
                       <div>
@@ -296,7 +296,7 @@ export default function GuardiansList() {
                     </div>
                   </TableCell>
                   <TableCell className="px-6 py-4">
-                    <span className="px-2.5 py-1 rounded-md text-xs font-semibold bg-slate-100 text-slate-700 border border-slate-200">
+                    <span className="px-2.5 py-1 rounded-none text-xs font-semibold bg-slate-100 text-slate-700 border border-slate-200">
                       {guardian.relation}
                     </span>
                   </TableCell>

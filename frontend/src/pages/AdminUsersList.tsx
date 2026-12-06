@@ -32,7 +32,7 @@ const ROLE_PERMISSIONS: Record<string, { desc: string; modules: string[]; badge:
   SUPER_ADMIN: {
     desc: 'Full root sovereignty across all institutional tenants, access control, and audit logs.',
     modules: ['System Administration', 'Audit Trail', 'Security Matrix', 'Compliance & NIRF', 'All Operations'],
-    badge: 'bg-purple-100 text-purple-800 border-purple-200',
+    badge: 'bg-slate-100 text-slate-800 border-slate-300',
   },
   ADMIN: {
     desc: 'Operational management of students, faculty, departments, and financial ledgers.',
@@ -145,7 +145,7 @@ export default function AdminUsersList() {
             onClick={() => setShowMatrixModal(true)}
             className="text-xs h-9 border-slate-300 hover:bg-slate-50 text-slate-700 shadow-2xs"
           >
-            <KeyRound className="w-3.5 h-3.5 mr-1.5 text-indigo-600" /> View Permissions Matrix
+            <KeyRound className="w-3.5 h-3.5 mr-1.5 text-slate-800" /> View Permissions Matrix
           </Button>
           <Button
             variant="outline"
@@ -172,25 +172,25 @@ export default function AdminUsersList() {
       <div className="space-y-6">
         {/* Security Overview Cards */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-          <div className="bg-white border border-slate-200/80 rounded-2xl p-4 shadow-sm">
+          <div className="bg-white border border-slate-200/80 rounded-none p-4 shadow-sm">
             <div className="text-xs font-semibold text-slate-500 uppercase tracking-wider flex items-center justify-between">
               <span>Total Accounts</span>
-              <Users className="w-4 h-4 text-indigo-600" />
+              <Users className="w-4 h-4 text-slate-800" />
             </div>
             <div className="text-2xl font-bold text-slate-900 mt-2">{users?.length || 0}</div>
             <div className="text-[11px] text-slate-500 mt-0.5">Enrolled Identities</div>
           </div>
 
-          <div className="bg-white border border-slate-200/80 rounded-2xl p-4 shadow-sm">
+          <div className="bg-white border border-slate-200/80 rounded-none p-4 shadow-sm">
             <div className="text-xs font-semibold text-slate-500 uppercase tracking-wider flex items-center justify-between">
               <span>Administrators</span>
-              <ShieldAlert className="w-4 h-4 text-purple-600" />
+              <ShieldAlert className="w-4 h-4 text-slate-800" />
             </div>
-            <div className="text-2xl font-bold text-purple-700 mt-2">{adminCount}</div>
+            <div className="text-2xl font-bold text-slate-800 mt-2">{adminCount}</div>
             <div className="text-[11px] text-slate-500 mt-0.5">Super Admin &amp; Admin</div>
           </div>
 
-          <div className="bg-white border border-slate-200/80 rounded-2xl p-4 shadow-sm">
+          <div className="bg-white border border-slate-200/80 rounded-none p-4 shadow-sm">
             <div className="text-xs font-semibold text-slate-500 uppercase tracking-wider flex items-center justify-between">
               <span>Academic Faculty</span>
               <ShieldCheck className="w-4 h-4 text-emerald-600" />
@@ -199,7 +199,7 @@ export default function AdminUsersList() {
             <div className="text-[11px] text-slate-500 mt-0.5">Teaching Faculty Accounts</div>
           </div>
 
-          <div className="bg-white border border-slate-200/80 rounded-2xl p-4 shadow-sm">
+          <div className="bg-white border border-slate-200/80 rounded-none p-4 shadow-sm">
             <div className="text-xs font-semibold text-slate-500 uppercase tracking-wider flex items-center justify-between">
               <span>Students &amp; Parents</span>
               <Lock className="w-4 h-4 text-cyan-600" />
@@ -210,14 +210,14 @@ export default function AdminUsersList() {
         </div>
 
         {/* User Table Card */}
-        <div className="border border-slate-200 bg-white rounded-2xl shadow-sm overflow-hidden">
+        <div className="border border-slate-200 bg-white rounded-none shadow-sm overflow-hidden">
           {/* Toolbar */}
           <div className="p-4 border-b border-slate-200 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 bg-slate-50/50">
             <div className="relative w-full sm:max-w-md">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
               <Input 
                 placeholder="Search by username, email, or role..." 
-                className="pl-9 h-9 text-xs border-slate-300 bg-white rounded-xl"
+                className="pl-9 h-9 text-xs border-slate-300 bg-white rounded-none"
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
               />
@@ -228,7 +228,7 @@ export default function AdminUsersList() {
               <select
                 value={roleFilter}
                 onChange={(e) => setRoleFilter(e.target.value)}
-                className="text-xs font-semibold border border-slate-300 rounded-xl px-3 py-1.5 bg-white text-slate-700 focus:outline-none focus:ring-1 focus:ring-indigo-500"
+                className="text-xs font-semibold border border-slate-300 rounded-none px-3 py-1.5 bg-white text-slate-700 focus:outline-none focus:ring-1 focus:ring-slate-900"
               >
                 <option value="ALL">All Roles ({users?.length || 0})</option>
                 <option value="SUPER_ADMIN">SUPER_ADMIN</option>
@@ -306,10 +306,10 @@ export default function AdminUsersList() {
       {/* Role Permission Matrix Modal */}
       {showMatrixModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs animate-fade-in">
-          <div className="bg-white rounded-2xl shadow-2xl border border-slate-200 max-w-2xl w-full p-6 sm:p-8 space-y-6 max-h-[90vh] overflow-y-auto">
+          <div className="bg-white rounded-none shadow-2xl border border-slate-200 max-w-2xl w-full p-6 sm:p-8 space-y-6 max-h-[90vh] overflow-y-auto">
             <div className="flex items-center justify-between border-b border-slate-200 pb-4">
               <div className="flex items-center gap-3">
-                <div className="p-2.5 bg-indigo-50 text-indigo-700 border border-indigo-200 rounded-xl">
+                <div className="p-2.5 bg-slate-100 text-slate-800 border border-slate-300 rounded-none">
                   <KeyRound className="w-6 h-6" />
                 </div>
                 <div>
@@ -322,7 +322,7 @@ export default function AdminUsersList() {
               <button
                 type="button"
                 onClick={() => setShowMatrixModal(false)}
-                className="p-1 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition-colors"
+                className="p-1 rounded-none text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition-colors"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -330,7 +330,7 @@ export default function AdminUsersList() {
 
             <div className="space-y-4">
               {Object.entries(ROLE_PERMISSIONS).map(([roleName, details]) => (
-                <div key={roleName} className="border border-slate-200 rounded-xl p-4 bg-slate-50/50 space-y-2">
+                <div key={roleName} className="border border-slate-200 rounded-none p-4 bg-slate-50/50 space-y-2">
                   <div className="flex items-center justify-between">
                     <span className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold border ${details.badge}`}>
                       {roleName}
@@ -340,7 +340,7 @@ export default function AdminUsersList() {
                   <p className="text-xs text-slate-700 font-medium">{details.desc}</p>
                   <div className="flex flex-wrap gap-1.5 pt-1">
                     {details.modules.map((mod, i) => (
-                      <span key={i} className="text-[10px] font-semibold bg-white border border-slate-200 text-slate-600 px-2 py-0.5 rounded-md">
+                      <span key={i} className="text-[10px] font-semibold bg-white border border-slate-200 text-slate-600 px-2 py-0.5 rounded-none">
                         ✓ {mod}
                       </span>
                     ))}
@@ -353,7 +353,7 @@ export default function AdminUsersList() {
               <button
                 type="button"
                 onClick={() => setShowMatrixModal(false)}
-                className="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-semibold transition-colors"
+                className="px-4 py-2 bg-slate-900 hover:bg-slate-900 text-white rounded-none text-xs font-semibold transition-colors"
               >
                 Close Matrix
               </button>

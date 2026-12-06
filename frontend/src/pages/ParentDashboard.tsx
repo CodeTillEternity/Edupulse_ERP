@@ -261,13 +261,13 @@ export default function ParentDashboard() {
         
         {/* Multi-Ward Switcher (when parent has multiple distinct students) */}
         {distinctWards.length > 1 && (
-          <div className="bg-white border border-slate-200 p-3 shadow-sm flex items-center space-x-2 overflow-x-auto rounded-xl">
+          <div className="bg-white border border-slate-200 p-3 shadow-sm flex items-center space-x-2 overflow-x-auto rounded-none">
             <span className="text-xs font-bold uppercase tracking-wider text-slate-500 px-3">Select Ward:</span>
             {distinctWards.map((ward, idx) => (
               <button
                 key={ward.studentId}
                 onClick={() => setSelectedWardIndex(idx)}
-                className={`px-3 py-1.5 text-xs font-bold rounded-lg transition-colors ${
+                className={`px-3 py-1.5 text-xs font-bold rounded-none transition-colors ${
                   selectedWardIndex === idx
                     ? 'bg-slate-900 text-white shadow-sm'
                     : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
@@ -283,7 +283,7 @@ export default function ParentDashboard() {
         {attendancePercentage !== null && (
           <div>
             {isUgcDebarred ? (
-              <div className="bg-rose-50 border border-rose-200 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-xs">
+              <div className="bg-rose-50 border border-rose-200 rounded-none p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-xs">
                 <div className="flex items-start space-x-3">
                   <AlertCircle className="w-5 h-5 text-rose-600 shrink-0 mt-0.5" />
                   <div>
@@ -297,13 +297,13 @@ export default function ParentDashboard() {
                 </div>
                 <button
                   onClick={() => toast.info('Connecting with Departmental Academic Mentor...')}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold rounded-lg shrink-0 transition-colors"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold rounded-none shrink-0 transition-colors"
                 >
                   <PhoneCall className="w-3.5 h-3.5" /> Contact Class Mentor
                 </button>
               </div>
             ) : (
-              <div className="bg-emerald-50 border border-emerald-200 rounded-xl p-3 flex items-center justify-between gap-3 shadow-xs">
+              <div className="bg-emerald-50 border border-emerald-200 rounded-none p-3 flex items-center justify-between gap-3 shadow-xs">
                 <div className="flex items-center space-x-2">
                   <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
                   <span className="text-xs font-bold text-emerald-800">
@@ -320,7 +320,7 @@ export default function ParentDashboard() {
         )}
 
         {/* Ward Profile Banner */}
-        <div className="bg-white border border-slate-200 rounded-xl p-6 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div className="bg-white border border-slate-200 rounded-none p-6 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="flex items-start md:items-center space-x-4">
             <div className="w-14 h-14 rounded-full bg-slate-800 text-white flex items-center justify-center font-bold text-xl uppercase shrink-0">
               {wardProfile?.firstName?.[0] || 'W'}{wardProfile?.lastName?.[0] || ''}
@@ -369,10 +369,10 @@ export default function ParentDashboard() {
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
           
           {/* Metric 1: Ward Academic Standing */}
-          <div className="bg-white border border-slate-200 rounded-xl p-5 shadow-xs hover:bg-slate-50/50 transition-colors">
+          <div className="bg-white border border-slate-200 rounded-none p-5 shadow-xs hover:bg-slate-50/50 transition-colors">
             <div className="flex items-center justify-between mb-2">
               <h3 className="text-[11px] font-bold uppercase tracking-wider text-slate-500">Academic Standing</h3>
-              <Users className="h-4 w-4 text-indigo-600" />
+              <Users className="h-4 w-4 text-slate-800" />
             </div>
             <div className="text-2xl font-extrabold tracking-tight text-slate-900 truncate">
               {loadingWardProfile ? <Loader2 className="w-6 h-6 animate-spin text-slate-400" /> : (wardProfile?.department || 'Enrolled')}
@@ -383,7 +383,7 @@ export default function ParentDashboard() {
           </div>
 
           {/* Metric 2: Attendance Rate */}
-          <div className="bg-white border border-slate-200 rounded-xl p-5 shadow-xs hover:bg-slate-50/50 transition-colors">
+          <div className="bg-white border border-slate-200 rounded-none p-5 shadow-xs hover:bg-slate-50/50 transition-colors">
             <div className="flex items-center justify-between mb-2">
               <h3 className="text-[11px] font-bold uppercase tracking-wider text-slate-500">Ward Attendance</h3>
               <CalendarCheck className="h-4 w-4 text-emerald-600" />
@@ -403,7 +403,7 @@ export default function ParentDashboard() {
           </div>
 
           {/* Metric 3: Fees Settled */}
-          <div className="bg-white border border-slate-200 rounded-xl p-5 shadow-xs hover:bg-slate-50/50 transition-colors">
+          <div className="bg-white border border-slate-200 rounded-none p-5 shadow-xs hover:bg-slate-50/50 transition-colors">
             <div className="flex items-center justify-between mb-2">
               <h3 className="text-[11px] font-bold uppercase tracking-wider text-slate-500">Total Settled Fees</h3>
               <CheckCircle2 className="h-4 w-4 text-emerald-500" />
@@ -417,7 +417,7 @@ export default function ParentDashboard() {
           </div>
 
           {/* Metric 4: Outstanding Dues */}
-          <div className="bg-white border border-slate-200 rounded-xl p-5 shadow-xs hover:bg-slate-50/50 transition-colors">
+          <div className="bg-white border border-slate-200 rounded-none p-5 shadow-xs hover:bg-slate-50/50 transition-colors">
             <div className="flex items-center justify-between mb-2">
               <h3 className="text-[11px] font-bold uppercase tracking-wider text-slate-500">Pending Dues</h3>
               <Award className={`h-4 w-4 ${totalOutstanding > 0 ? 'text-amber-500' : 'text-slate-400'}`} />
@@ -436,7 +436,7 @@ export default function ParentDashboard() {
         <div className="grid gap-6 lg:grid-cols-2">
           
           {/* Left Column: Recent Attendance */}
-          <div className="bg-white border border-slate-200 rounded-xl shadow-xs overflow-hidden flex flex-col">
+          <div className="bg-white border border-slate-200 rounded-none shadow-xs overflow-hidden flex flex-col">
             <div className="p-5 border-b border-slate-200 flex items-center justify-between">
               <div>
                 <h3 className="text-sm font-bold uppercase tracking-wider text-slate-900">Ward Attendance Sessions</h3>
@@ -502,7 +502,7 @@ export default function ParentDashboard() {
           </div>
 
           {/* Right Column: Fee Schedule */}
-          <div className="bg-white border border-slate-200 rounded-xl shadow-xs overflow-hidden flex flex-col">
+          <div className="bg-white border border-slate-200 rounded-none shadow-xs overflow-hidden flex flex-col">
             <div className="p-5 border-b border-slate-200 flex items-center justify-between">
               <div>
                 <h3 className="text-sm font-bold uppercase tracking-wider text-slate-900">Ward Fee Invoices</h3>

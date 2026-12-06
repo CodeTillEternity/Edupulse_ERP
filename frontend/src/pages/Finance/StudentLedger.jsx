@@ -256,7 +256,7 @@ export default function StudentLedger() {
         {/* Header */}
         <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 border-b border-slate-200 pb-6">
           <div className="min-w-0">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200/60 mb-2">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-800 border border-slate-300/60 mb-2">
               <Receipt className="w-3.5 h-3.5" /> B2C Student Ledger &amp; Collections
               <span className="text-slate-300">•</span>
               <span className="text-slate-600 font-medium">{institution.name || 'Main Campus'}</span>
@@ -280,12 +280,12 @@ export default function StudentLedger() {
                   placeholder="Enrollment (e.g. 23CSM001)"
                   value={searchInput}
                   onChange={(e) => setSearchInput(e.target.value)}
-                  className="w-full pl-9 pr-3 py-2 text-xs font-medium border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500 shadow-sm"
+                  className="w-full pl-9 pr-3 py-2 text-xs font-medium border border-slate-300 rounded-none bg-white focus:outline-none focus:ring-2 focus:ring-slate-900 shadow-sm"
                 />
               </div>
               <button
                 type="submit"
-                className="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold rounded-lg shadow-sm transition-all whitespace-nowrap cursor-pointer"
+                className="px-4 py-2 bg-slate-900 hover:bg-slate-900 text-white text-xs font-semibold rounded-none shadow-sm transition-all whitespace-nowrap cursor-pointer"
               >
                 Search Ledger
               </button>
@@ -294,7 +294,7 @@ export default function StudentLedger() {
             <button
               type="button"
               onClick={() => window.print()}
-              className="inline-flex items-center gap-1.5 px-3 py-2 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold rounded-lg border border-slate-300 shadow-sm transition-all whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 px-3 py-2 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold rounded-none border border-slate-300 shadow-sm transition-all whitespace-nowrap"
             >
               <Printer className="w-3.5 h-3.5 text-slate-500" /> Print Ledger
             </button>
@@ -302,7 +302,7 @@ export default function StudentLedger() {
             <button
               type="button"
               onClick={exportLedgerCsv}
-              className="inline-flex items-center gap-1.5 px-3 py-2 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold rounded-lg border border-slate-300 shadow-sm transition-all whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 px-3 py-2 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold rounded-none border border-slate-300 shadow-sm transition-all whitespace-nowrap"
             >
               <Download className="w-3.5 h-3.5 text-slate-500" /> Export CSV
             </button>
@@ -310,7 +310,7 @@ export default function StudentLedger() {
             <button
               type="button"
               onClick={() => setIsOutboxOpen(true)}
-              className="inline-flex items-center gap-1.5 px-3 py-2 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold rounded-lg border border-slate-200 shadow-sm transition-colors cursor-pointer whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 px-3 py-2 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold rounded-none border border-slate-200 shadow-sm transition-colors cursor-pointer whitespace-nowrap"
               title="Open Parent WhatsApp & SMS Outbox Logs"
             >
               <MessageSquare className="w-3.5 h-3.5 text-emerald-600" />
@@ -321,7 +321,7 @@ export default function StudentLedger() {
 
         {/* Prompt When No Enrollment Selected */}
         {!activeEnrollment && !isLedgerLoading && (
-          <div className="bg-white border border-slate-200 rounded-xl p-10 text-center shadow-sm">
+          <div className="bg-white border border-slate-200 rounded-none p-10 text-center shadow-sm">
             <Receipt className="w-9 h-9 text-slate-300 mx-auto mb-3" />
             <h2 className="text-base font-bold text-slate-900">Lookup a Student Fee Ledger</h2>
             <p className="text-xs text-slate-500 mt-1 max-w-md mx-auto">
@@ -332,8 +332,8 @@ export default function StudentLedger() {
 
         {/* Loading State */}
         {isLedgerLoading && (
-          <div className="bg-white border border-slate-200 rounded-2xl p-12 text-center shadow-sm">
-            <div className="animate-spin w-8 h-8 border-4 border-indigo-500 border-t-transparent rounded-full mx-auto mb-3" />
+          <div className="bg-white border border-slate-200 rounded-none p-12 text-center shadow-sm">
+            <div className="animate-spin w-8 h-8 border-4 border-slate-300 border-t-transparent rounded-full mx-auto mb-3" />
             <p className="text-sm font-semibold text-slate-700">Loading Student Ledger Records...</p>
             <p className="text-xs text-slate-400 mt-1">Retrieving invoice assessments and receipt vouchers for {activeEnrollment}</p>
           </div>
@@ -341,7 +341,7 @@ export default function StudentLedger() {
 
         {/* Error / Not Found State */}
         {ledgerError && !isLedgerLoading && (
-          <div className="bg-white border border-rose-200 rounded-2xl p-8 text-center shadow-sm">
+          <div className="bg-white border border-rose-200 rounded-none p-8 text-center shadow-sm">
             <AlertCircle className="w-10 h-10 text-rose-500 mx-auto mb-3" />
             <h2 className="text-base font-bold text-slate-900">Student Ledger Not Found</h2>
             <p className="text-xs text-slate-500 mt-1 max-w-md mx-auto">
@@ -356,16 +356,16 @@ export default function StudentLedger() {
             {/* Student Info & Financial Summary Cards */}
             <div className="grid grid-cols-1 lg:grid-cols-4 gap-4">
               {/* Student Profile Card */}
-              <div className="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-3">
+              <div className="bg-white border border-slate-200 rounded-none p-5 shadow-sm space-y-3">
                 <div className="flex items-center gap-3">
-                  <div className="w-12 h-12 rounded-xl bg-indigo-50 text-indigo-700 font-bold flex items-center justify-center text-lg border border-indigo-100">
+                  <div className="w-12 h-12 rounded-none bg-slate-100 text-slate-800 font-bold flex items-center justify-center text-lg border border-slate-300">
                     <User className="w-6 h-6" />
                   </div>
                   <div>
                     <h2 className="text-base font-bold text-slate-900">
                       {ledger.student?.firstName} {ledger.student?.lastName}
                     </h2>
-                    <p className="text-xs font-mono font-semibold text-indigo-600">
+                    <p className="text-xs font-mono font-semibold text-slate-800">
                       {ledger.student?.enrollmentNumber || activeEnrollment}
                     </p>
                   </div>
@@ -390,10 +390,10 @@ export default function StudentLedger() {
               </div>
 
               {/* Total Assessed */}
-              <div className="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-2">
+              <div className="bg-white border border-slate-200 rounded-none p-5 shadow-sm space-y-2">
                 <div className="flex items-center justify-between text-slate-500 text-xs font-medium">
                   <span>Total Billed Fees</span>
-                  <Receipt className="w-4 h-4 text-indigo-600" />
+                  <Receipt className="w-4 h-4 text-slate-800" />
                 </div>
                 <div className="text-3xl font-black text-slate-900 font-mono">
                   ₹{Number(ledger.summary?.totalBilled || 0).toLocaleString('en-IN')}
@@ -402,7 +402,7 @@ export default function StudentLedger() {
               </div>
 
               {/* Total Paid */}
-              <div className="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-2">
+              <div className="bg-white border border-slate-200 rounded-none p-5 shadow-sm space-y-2">
                 <div className="flex items-center justify-between text-slate-500 text-xs font-medium">
                   <span>Total Fees Cleared</span>
                   <CheckCircle2 className="w-4 h-4 text-emerald-600" />
@@ -414,7 +414,7 @@ export default function StudentLedger() {
               </div>
 
               {/* Total Outstanding */}
-              <div className="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-2">
+              <div className="bg-white border border-slate-200 rounded-none p-5 shadow-sm space-y-2">
                 <div className="flex items-center justify-between text-slate-500 text-xs font-medium">
                   <span>Outstanding Deficit</span>
                   <AlertCircle className={`w-4 h-4 ${Number(ledger.summary?.totalOutstanding || 0) > 0 ? 'text-rose-600' : 'text-slate-400'}`} />
@@ -429,16 +429,16 @@ export default function StudentLedger() {
             </div>
 
             {/* Invoices & Payment Receipts Table */}
-            <div className="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden">
+            <div className="bg-white border border-slate-200 rounded-none shadow-sm overflow-hidden">
               {/* Tab Navigation & Defaulter Filter */}
               <div className="border-b border-slate-200 px-6 py-3 bg-slate-50/50 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div className="flex items-center gap-2">
                   <button
                     type="button"
                     onClick={() => setActiveTab('invoices')}
-                    className={`px-4 py-2 text-xs font-bold rounded-lg transition-all ${
+                    className={`px-4 py-2 text-xs font-bold rounded-none transition-all ${
                       activeTab === 'invoices'
-                        ? 'bg-indigo-600 text-white shadow-sm'
+                        ? 'bg-slate-900 text-white shadow-sm'
                         : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
                     }`}
                   >
@@ -447,9 +447,9 @@ export default function StudentLedger() {
                   <button
                     type="button"
                     onClick={() => setActiveTab('payments')}
-                    className={`px-4 py-2 text-xs font-bold rounded-lg transition-all ${
+                    className={`px-4 py-2 text-xs font-bold rounded-none transition-all ${
                       activeTab === 'payments'
-                        ? 'bg-indigo-600 text-white shadow-sm'
+                        ? 'bg-slate-900 text-white shadow-sm'
                         : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
                     }`}
                   >
@@ -465,7 +465,7 @@ export default function StudentLedger() {
                         type="checkbox"
                         checked={defaulterFilterOnly}
                         onChange={(e) => setDefaulterFilterOnly(e.target.checked)}
-                        className="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500"
+                        className="rounded border-slate-300 text-slate-800 focus:ring-slate-900"
                       />
                       <span>Show Defaulter Invoices Only</span>
                     </label>
@@ -518,7 +518,7 @@ export default function StudentLedger() {
                                     <button
                                       type="button"
                                       onClick={() => handleDispatchFeeNotice(inv)}
-                                      className="inline-flex items-center gap-1 px-2.5 py-1 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-[11px] font-semibold rounded-md border border-emerald-200 transition-colors cursor-pointer"
+                                      className="inline-flex items-center gap-1 px-2.5 py-1 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-[11px] font-semibold rounded-none border border-emerald-200 transition-colors cursor-pointer"
                                       title="Dispatch payment link notice to parent WhatsApp"
                                     >
                                       <MessageSquare className="w-3 h-3 text-emerald-600" /> WhatsApp Notice
@@ -526,7 +526,7 @@ export default function StudentLedger() {
                                     <button
                                       type="button"
                                       onClick={() => handleOpenPaymentModal(inv)}
-                                      className="inline-flex items-center gap-1 px-3 py-1 bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-semibold rounded-md shadow-sm transition-colors cursor-pointer"
+                                      className="inline-flex items-center gap-1 px-3 py-1 bg-slate-900 hover:bg-slate-900 text-white text-[11px] font-semibold rounded-none shadow-sm transition-colors cursor-pointer"
                                     >
                                       <CreditCard className="w-3 h-3" /> Collect Payment
                                     </button>
@@ -535,7 +535,7 @@ export default function StudentLedger() {
                                   <button
                                     type="button"
                                     onClick={() => handleDispatchFeeReceipt(inv.invoiceNumber)}
-                                    className="inline-flex items-center gap-1 px-2.5 py-1 bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-semibold rounded-md shadow-xs transition-colors cursor-pointer"
+                                    className="inline-flex items-center gap-1 px-2.5 py-1 bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-semibold rounded-none shadow-xs transition-colors cursor-pointer"
                                     title="Dispatch cleared fee receipt to parent WhatsApp"
                                   >
                                     <MessageSquare className="w-3 h-3" /> WhatsApp Receipt
@@ -576,11 +576,11 @@ export default function StudentLedger() {
                     <tbody className="divide-y divide-slate-100">
                       {ledger.payments && ledger.payments.map((p) => (
                         <tr key={p.id} className="hover:bg-slate-50/70 transition-colors">
-                          <td className="px-4 py-3 font-mono font-bold text-indigo-700">{p.referenceNumber || `RCP-${p.id}`}</td>
+                          <td className="px-4 py-3 font-mono font-bold text-slate-800">{p.referenceNumber || `RCP-${p.id}`}</td>
                           <td className="px-4 py-3 font-mono text-slate-800">{p.invoiceNumber}</td>
                           <td className="px-4 py-3 text-slate-500">{p.paymentDate}</td>
                           <td className="px-4 py-3">
-                            <span className="inline-flex px-2 py-0.5 rounded-md text-[10px] font-semibold bg-slate-100 text-slate-800 border border-slate-200">
+                            <span className="inline-flex px-2 py-0.5 rounded-none text-[10px] font-semibold bg-slate-100 text-slate-800 border border-slate-200">
                               {p.paymentMethod}
                             </span>
                           </td>
@@ -620,10 +620,10 @@ export default function StudentLedger() {
             aria-label="Record Fee Collection"
             className="fixed inset-0 z-50 overflow-y-auto bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4"
           >
-            <div className="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-slate-100">
+            <div className="bg-white rounded-none max-w-lg w-full p-6 shadow-2xl border border-slate-100">
               <div className="flex items-center justify-between border-b border-slate-100 pb-4 mb-5">
                 <div className="flex items-center gap-2">
-                  <div className="p-2 bg-indigo-50 text-indigo-600 rounded-lg">
+                  <div className="p-2 bg-slate-100 text-slate-800 rounded-none">
                     <CreditCard className="w-5 h-5" />
                   </div>
                   <div>
@@ -635,16 +635,16 @@ export default function StudentLedger() {
                   type="button"
                   aria-label="Close payment modal"
                   onClick={() => setShowPaymentModal(false)}
-                  className="text-slate-400 hover:text-slate-600 p-1 rounded-lg"
+                  className="text-slate-400 hover:text-slate-600 p-1 rounded-none"
                 >
                   <X className="w-5 h-5" />
                 </button>
               </div>
 
               {/* Outstanding Balance Banner */}
-              <div className="bg-indigo-50/70 border border-indigo-100 rounded-xl p-3 mb-5 flex justify-between items-center text-xs">
+              <div className="bg-slate-100/70 border border-slate-300 rounded-none p-3 mb-5 flex justify-between items-center text-xs">
                 <div>
-                  <span className="text-indigo-600 font-semibold block">Outstanding Balance:</span>
+                  <span className="text-slate-800 font-semibold block">Outstanding Balance:</span>
                   <span className="text-xl font-black text-indigo-900 font-mono">
                     ₹{Number(selectedInvoice.outstandingBalance).toLocaleString('en-IN')}
                   </span>
@@ -670,7 +670,7 @@ export default function StudentLedger() {
                       placeholder="0.00"
                       value={paymentForm.amount}
                       onChange={(e) => setPaymentForm({ ...paymentForm, amount: e.target.value })}
-                      className="w-full pl-8 pr-3 py-2 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+                      className="w-full pl-8 pr-3 py-2 text-sm border border-slate-300 rounded-none focus:ring-2 focus:ring-slate-900 focus:outline-none"
                     />
                   </div>
                 </div>
@@ -683,7 +683,7 @@ export default function StudentLedger() {
                     id="paymentMethodSelect"
                     value={paymentForm.paymentMethod}
                     onChange={(e) => setPaymentForm({ ...paymentForm, paymentMethod: e.target.value })}
-                    className="w-full text-sm border border-slate-300 rounded-lg p-2 bg-white focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+                    className="w-full text-sm border border-slate-300 rounded-none p-2 bg-white focus:ring-2 focus:ring-slate-900 focus:outline-none"
                   >
                     <option value="UPI">UPI (Google Pay / PhonePe / BHIM)</option>
                     <option value="CASH">Cash Deposit (Bursar Counter)</option>
@@ -703,7 +703,7 @@ export default function StudentLedger() {
                     placeholder="e.g. UTR-982187391823"
                     value={paymentForm.referenceNumber}
                     onChange={(e) => setPaymentForm({ ...paymentForm, referenceNumber: e.target.value })}
-                    className="w-full text-sm border border-slate-300 rounded-lg p-2 focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+                    className="w-full text-sm border border-slate-300 rounded-none p-2 focus:ring-2 focus:ring-slate-900 focus:outline-none"
                   />
                 </div>
 
@@ -717,7 +717,7 @@ export default function StudentLedger() {
                     placeholder="e.g. Semester V installment clearance verified"
                     value={paymentForm.notes}
                     onChange={(e) => setPaymentForm({ ...paymentForm, notes: e.target.value })}
-                    className="w-full text-sm border border-slate-300 rounded-lg p-2 focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+                    className="w-full text-sm border border-slate-300 rounded-none p-2 focus:ring-2 focus:ring-slate-900 focus:outline-none"
                   />
                 </div>
 
@@ -728,7 +728,7 @@ export default function StudentLedger() {
                       type="checkbox"
                       checked={autoSendReceiptWhatsApp}
                       onChange={(e) => setAutoSendReceiptWhatsApp(e.target.checked)}
-                      className="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 w-4 h-4"
+                      className="rounded border-slate-300 text-slate-800 focus:ring-slate-900 w-4 h-4"
                     />
                     <span>Automatically dispatch instant payment confirmation receipt via WhatsApp</span>
                   </label>
@@ -738,14 +738,14 @@ export default function StudentLedger() {
                   <button
                     type="button"
                     onClick={() => setShowPaymentModal(false)}
-                    className="px-4 py-2 border border-slate-300 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-50 cursor-pointer"
+                    className="px-4 py-2 border border-slate-300 rounded-none text-xs font-semibold text-slate-600 hover:bg-slate-50 cursor-pointer"
                   >
                     Cancel
                   </button>
                   <button
                     type="submit"
                     disabled={paymentMutation.isPending}
-                    className="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold rounded-lg shadow-sm disabled:opacity-50 flex items-center gap-1.5 cursor-pointer"
+                    className="px-4 py-2 bg-slate-900 hover:bg-slate-900 text-white text-xs font-bold rounded-none shadow-sm disabled:opacity-50 flex items-center gap-1.5 cursor-pointer"
                   >
                     {paymentMutation.isPending ? 'Recording Settlement...' : 'Confirm Fee Settlement'}
                   </button>
@@ -763,9 +763,9 @@ export default function StudentLedger() {
             aria-label="Print Fee Receipt Voucher"
             className="fixed inset-0 z-50 overflow-y-auto bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4"
           >
-            <div className="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200">
+            <div className="bg-white rounded-none max-w-md w-full p-6 shadow-2xl border border-slate-200">
               <div className="flex justify-between items-center border-b pb-3 mb-4">
-                <div className="flex items-center gap-2 text-indigo-600 font-bold text-sm">
+                <div className="flex items-center gap-2 text-slate-800 font-bold text-sm">
                   <Building2 className="w-5 h-5" />
                   <span>{institution.name || 'EduPulse Institutional ERP'} — Fee Voucher</span>
                 </div>
@@ -816,14 +816,14 @@ export default function StudentLedger() {
                 <button
                   type="button"
                   onClick={() => setSelectedReceiptForPrint(null)}
-                  className="px-3 py-1.5 border border-slate-300 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-50"
+                  className="px-3 py-1.5 border border-slate-300 rounded-none text-xs font-semibold text-slate-600 hover:bg-slate-50"
                 >
                   Close
                 </button>
                 <button
                   type="button"
                   onClick={() => window.print()}
-                  className="px-3.5 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg text-xs font-bold flex items-center gap-1 shadow-sm"
+                  className="px-3.5 py-1.5 bg-slate-900 hover:bg-slate-900 text-white rounded-none text-xs font-bold flex items-center gap-1 shadow-sm"
                 >
                   <Printer className="w-3.5 h-3.5" /> Print Voucher
                 </button>

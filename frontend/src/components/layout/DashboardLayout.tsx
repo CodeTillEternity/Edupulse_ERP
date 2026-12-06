@@ -108,7 +108,7 @@ export default function DashboardLayout() {
     
     if (disabled) {
       return (
-        <div className="flex items-center justify-between px-3 py-2.5 rounded-md text-slate-400 cursor-not-allowed opacity-75">
+        <div className="flex items-center justify-between px-3 py-2.5 rounded-none text-slate-400 cursor-not-allowed opacity-75">
           <div className="flex items-center space-x-3">
             <Icon className="w-4 h-4" />
             <span className="text-sm font-medium">{label}</span>
@@ -122,7 +122,7 @@ export default function DashboardLayout() {
         onClick={() => setIsMobileMenuOpen(false)} 
         to={path} 
         className={cn(
-          "flex items-center justify-between px-3 py-2.5 rounded-md transition-colors",
+          "flex items-center justify-between px-3 py-2.5 rounded-none transition-colors",
           isActive 
             ? "bg-primary/10 text-primary font-semibold" 
             : "text-slate-600 hover:bg-slate-100 hover:text-slate-900 font-medium"
@@ -248,7 +248,7 @@ export default function DashboardLayout() {
         <aside className="hidden md:flex md:w-64 md:flex-col bg-white border-r border-slate-200 shrink-0">
           <div className="h-16 flex items-center px-6 border-b border-slate-200">
             <Link to="/dashboard" className="flex items-center space-x-2">
-              <div className="w-8 h-8 rounded-lg bg-indigo-600 flex items-center justify-center text-white font-bold text-lg shadow-sm">
+              <div className="w-8 h-8 rounded-none bg-slate-900 flex items-center justify-center text-white font-bold text-lg shadow-sm">
                 EP
               </div>
               <span className="font-extrabold text-slate-900 tracking-tight text-lg">EduPulse</span>
@@ -264,7 +264,7 @@ export default function DashboardLayout() {
           <aside className="fixed inset-y-0 left-0 z-40 w-64 bg-white border-r border-slate-200 md:hidden flex flex-col shadow-2xl">
             <div className="h-16 flex items-center justify-between px-6 border-b border-slate-200">
               <Link to="/dashboard" className="flex items-center space-x-2">
-                <div className="w-8 h-8 rounded-lg bg-indigo-600 flex items-center justify-center text-white font-bold text-lg">
+                <div className="w-8 h-8 rounded-none bg-slate-900 flex items-center justify-center text-white font-bold text-lg">
                   EP
                 </div>
                 <span className="font-extrabold text-slate-900 tracking-tight text-lg">EduPulse</span>
@@ -288,7 +288,7 @@ export default function DashboardLayout() {
             <div className="flex items-center space-x-3">
               <button
                 onClick={() => setIsMobileMenuOpen(true)}
-                className="md:hidden text-slate-600 hover:text-slate-900 p-1 rounded-md"
+                className="md:hidden text-slate-600 hover:text-slate-900 p-1 rounded-none"
               >
                 <Menu className="w-6 h-6" />
               </button>
@@ -297,7 +297,7 @@ export default function DashboardLayout() {
                 onClick={() => {
                   window.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', metaKey: true }));
                 }}
-                className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-lg border border-slate-200 text-xs text-slate-400 hover:text-slate-600 hover:border-slate-300 transition-colors bg-slate-50"
+                className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-none border border-slate-200 text-xs text-slate-400 hover:text-slate-600 hover:border-slate-300 transition-colors bg-slate-50"
               >
                 <Search className="w-3.5 h-3.5" />
                 <span>Search modules, students...</span>
@@ -320,20 +320,20 @@ export default function DashboardLayout() {
                 >
                   <Bell className="w-5 h-5" />
                   {unreadData && unreadData.unreadCount > 0 ? (
-                    <span className="absolute top-1 right-1 w-2 h-2 bg-indigo-600 rounded-full ring-2 ring-white" />
+                    <span className="absolute top-1 right-1 w-2 h-2 bg-slate-900 rounded-full ring-2 ring-white" />
                   ) : null}
                 </button>
 
                 {isNotificationsOpen && (
                   <>
                     <div className="fixed inset-0 z-10" onClick={() => setIsNotificationsOpen(false)} />
-                    <div className="absolute right-0 mt-2 w-80 bg-white rounded-xl shadow-xl border border-slate-200 z-20 overflow-hidden">
+                    <div className="absolute right-0 mt-2 w-80 bg-white rounded-none shadow-xl border border-slate-200 z-20 overflow-hidden">
                       <div className="p-3.5 border-b border-slate-100 flex items-center justify-between">
                         <span className="text-xs font-bold uppercase tracking-wider text-slate-900">Notifications</span>
                         {unreadData && unreadData.unreadCount > 0 && (
                           <button
                             onClick={() => markAllReadMutation.mutate()}
-                            className="text-[11px] text-indigo-600 hover:text-indigo-800 font-semibold"
+                            className="text-[11px] text-slate-800 hover:text-slate-800 font-semibold"
                           >
                             Mark all read
                           </button>
@@ -354,7 +354,7 @@ export default function DashboardLayout() {
                               {!n.read && (
                                 <button
                                   onClick={() => markReadMutation.mutate(n.id)}
-                                  className="text-xs text-indigo-600 hover:text-indigo-800 shrink-0 p-1"
+                                  className="text-xs text-slate-800 hover:text-slate-800 shrink-0 p-1"
                                 >
                                   <Check className="w-3.5 h-3.5" />
                                 </button>
@@ -372,7 +372,7 @@ export default function DashboardLayout() {
               <div className="relative">
                 <button
                   onClick={() => setIsProfileOpen(!isProfileOpen)}
-                  className="flex items-center space-x-2 p-1.5 rounded-lg hover:bg-slate-100 text-slate-700 transition-colors"
+                  className="flex items-center space-x-2 p-1.5 rounded-none hover:bg-slate-100 text-slate-700 transition-colors"
                 >
                   <UserCircle className="w-6 h-6 text-slate-600" />
                   <span className="text-xs font-semibold hidden sm:inline-block">{user?.username}</span>
@@ -382,7 +382,7 @@ export default function DashboardLayout() {
                 {isProfileOpen && (
                   <>
                     <div className="fixed inset-0 z-10" onClick={() => setIsProfileOpen(false)} />
-                    <div className="absolute right-0 mt-2 w-48 bg-white rounded-xl shadow-xl border border-slate-200 z-20 py-1 overflow-hidden">
+                    <div className="absolute right-0 mt-2 w-48 bg-white rounded-none shadow-xl border border-slate-200 z-20 py-1 overflow-hidden">
                       <div className="px-4 py-2.5 border-b border-slate-100">
                         <p className="text-xs font-bold text-slate-900 truncate">{user?.username}</p>
                         <p className="text-[11px] text-slate-500 capitalize">{role.toLowerCase().replace('_', ' ')}</p>
@@ -444,7 +444,7 @@ export default function DashboardLayout() {
                         navigator.clipboard?.writeText(`https://meet.jit.si/${activeSession.roomName}`);
                         toast.success('Lecture link copied to clipboard');
                       }}
-                      className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-medium border border-slate-700 transition-colors"
+                      className="flex items-center gap-1.5 px-3 py-1.5 rounded-none bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-medium border border-slate-700 transition-colors"
                     >
                       <Copy className="w-3.5 h-3.5 text-slate-400" />
                       <span>Copy Link</span>
@@ -454,7 +454,7 @@ export default function DashboardLayout() {
                         leaveSession();
                         toast.info('Left virtual classroom session');
                       }}
-                      className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold shadow-xs transition-colors"
+                      className="flex items-center gap-1.5 px-3 py-1.5 rounded-none bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold shadow-xs transition-colors"
                     >
                       <PhoneOff className="w-3.5 h-3.5" />
                       <span>Leave Classroom</span>
@@ -518,7 +518,7 @@ export default function DashboardLayout() {
             {activeSession && !isExactClassroomRoute && (
               <div
                 data-testid="jitsi-persistent-container"
-                className="fixed bottom-6 right-6 w-[480px] h-[320px] rounded-xl shadow-2xl z-50 overflow-hidden border border-gray-800 bg-slate-950 flex flex-col"
+                className="fixed bottom-6 right-6 w-[480px] h-[320px] rounded-none shadow-2xl z-50 overflow-hidden border border-gray-800 bg-slate-950 flex flex-col"
               >
                 {/* Floating PiP Top Header */}
                 <div className="bg-slate-900 border-b border-slate-800 px-3.5 py-2 flex items-center justify-between shrink-0 select-none">

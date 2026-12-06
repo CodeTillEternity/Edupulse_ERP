@@ -63,7 +63,7 @@ export function ProfileRedirect() {
   }, [user, student, wards, loadingStudent, loadingWards, navigate]);
 
   return (
-    <div className="flex flex-col items-center justify-center p-12 bg-white border border-slate-200 min-h-[300px] rounded-2xl m-4">
+    <div className="flex flex-col items-center justify-center p-12 bg-white border border-slate-200 min-h-[300px] rounded-none m-4">
       <Loader2 className="h-8 w-8 animate-spin text-slate-400 mb-2" />
       <p className="text-xs text-slate-500 font-medium">Navigating to your profile context...</p>
     </div>

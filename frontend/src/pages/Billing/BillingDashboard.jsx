@@ -116,7 +116,7 @@ export default function BillingDashboard() {
       <div className="max-w-7xl mx-auto">
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200/50 mb-3">
+          <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-800 border border-slate-300/50 mb-3">
             SaaS Subscription & Licensing
           </span>
           <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
@@ -134,14 +134,14 @@ export default function BillingDashboard() {
             return (
               <div
                 key={plan.id}
-                className={`relative flex flex-col justify-between rounded-2xl bg-white border p-8 shadow-sm transition-all duration-200 hover:shadow-md ${
+                className={`relative flex flex-col justify-between rounded-none bg-white border p-8 shadow-sm transition-all duration-200 hover:shadow-md ${
                   plan.popular
-                    ? 'border-indigo-600 ring-2 ring-indigo-600 ring-opacity-20 scale-105 z-10'
+                    ? 'border-slate-300 ring-2 ring-indigo-600 ring-opacity-20 scale-105 z-10'
                     : 'border-slate-200'
                 }`}
               >
                 {plan.popular && (
-                  <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-indigo-600 text-white text-xs font-bold uppercase tracking-wider py-1 px-4 rounded-full shadow-sm">
+                  <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-xs font-bold uppercase tracking-wider py-1 px-4 rounded-full shadow-sm">
                     Most Popular
                   </div>
                 )}
@@ -166,7 +166,7 @@ export default function BillingDashboard() {
                       {plan.features.map((feature, idx) => (
                         <li key={idx} className="flex items-start text-sm text-slate-600">
                           <svg
-                            className="h-5 w-5 text-indigo-500 flex-shrink-0 mr-2.5"
+                            className="h-5 w-5 text-slate-800 flex-shrink-0 mr-2.5"
                             fill="none"
                             stroke="currentColor"
                             viewBox="0 0 24 24"
@@ -185,9 +185,9 @@ export default function BillingDashboard() {
                     type="button"
                     onClick={() => handleUpgrade(plan.priceId)}
                     disabled={isProcessing !== null}
-                    className={`w-full py-3 px-4 rounded-xl text-sm font-semibold shadow-sm transition duration-150 flex justify-center items-center ${
+                    className={`w-full py-3 px-4 rounded-none text-sm font-semibold shadow-sm transition duration-150 flex justify-center items-center ${
                       plan.popular
-                        ? 'bg-indigo-600 hover:bg-indigo-700 text-white focus:ring-4 focus:ring-indigo-100'
+                        ? 'bg-slate-900 hover:bg-slate-900 text-white focus:ring-4 focus:ring-indigo-100'
                         : 'bg-slate-900 hover:bg-slate-800 text-white'
                     } disabled:opacity-50 disabled:cursor-not-allowed`}
                   >
@@ -210,14 +210,14 @@ export default function BillingDashboard() {
         </div>
 
         {/* Security & Compliance Footer */}
-        <div className="mt-16 bg-white border border-slate-200 rounded-xl p-6 flex flex-col sm:flex-row items-center justify-between text-slate-500 text-sm">
+        <div className="mt-16 bg-white border border-slate-200 rounded-none p-6 flex flex-col sm:flex-row items-center justify-between text-slate-500 text-sm">
           <div className="flex items-center space-x-3 mb-4 sm:mb-0">
             <svg className="w-6 h-6 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
             </svg>
             <span>All transactions are secured via 256-bit TLS Razorpay Checkout. RBI-compliant e-mandate and recurring SaaS billing.</span>
           </div>
-          <span className="text-xs bg-slate-100 px-3 py-1.5 rounded-lg font-mono text-slate-700">
+          <span className="text-xs bg-slate-100 px-3 py-1.5 rounded-none font-mono text-slate-700">
             RBI & PCI-DSS Compliant
           </span>
         </div>

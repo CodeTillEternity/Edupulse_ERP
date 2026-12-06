@@ -68,7 +68,7 @@ export function StudentIdCardModal({ studentId, open, onOpenChange }: StudentIdC
             <p className="text-xs text-slate-500">Generating student ID card...</p>
           </div>
         ) : isError ? (
-          <div className="p-4 bg-red-50 text-red-700 rounded-lg text-xs">
+          <div className="p-4 bg-red-50 text-red-700 rounded-none text-xs">
             {(error as any)?.response?.data?.message || 'Failed to generate ID card.'}
           </div>
         ) : data ? (
@@ -76,7 +76,7 @@ export function StudentIdCardModal({ studentId, open, onOpenChange }: StudentIdC
             {/* Identity Card Front Preview */}
             <div
               id="printable-student-id-card"
-              className="border-2 rounded-xl overflow-hidden bg-white shadow-lg text-slate-900"
+              className="border-2 rounded-none overflow-hidden bg-white shadow-lg text-slate-900"
               style={{ borderColor: institution.brandPrimary || '#0f172a' }}
             >
               <div
@@ -88,10 +88,10 @@ export function StudentIdCardModal({ studentId, open, onOpenChange }: StudentIdC
                     <img
                       src={institution.logoUrl}
                       alt={`${institution.name} Crest`}
-                      className="w-8 h-8 rounded-md object-contain bg-white p-0.5 shrink-0"
+                      className="w-8 h-8 rounded-none object-contain bg-white p-0.5 shrink-0"
                     />
                   ) : (
-                    <div className="w-8 h-8 rounded-md bg-white/15 border border-white/25 flex items-center justify-center text-[10px] font-black tracking-tight shrink-0">
+                    <div className="w-8 h-8 rounded-none bg-white/15 border border-white/25 flex items-center justify-center text-[10px] font-black tracking-tight shrink-0">
                       {(institution.code || 'ERP').slice(0, 3).toUpperCase()}
                     </div>
                   )}

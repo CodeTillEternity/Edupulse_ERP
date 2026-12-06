@@ -113,7 +113,7 @@ export const ComplianceDashboard: React.FC = () => {
   if (loading || !naac || !nirf) {
     return (
       <div className="p-12 text-center text-slate-400 font-mono text-xs">
-        <div className="animate-spin w-6 h-6 border-2 border-indigo-500 border-t-transparent rounded-full mx-auto mb-3" />
+        <div className="animate-spin w-6 h-6 border-2 border-slate-300 border-t-transparent rounded-full mx-auto mb-3" />
         Calculating Institutional Compliance & Accreditation Metrics...
       </div>
     );
@@ -141,13 +141,13 @@ export const ComplianceDashboard: React.FC = () => {
         <div className="flex items-center gap-3">
           <button
             onClick={() => window.print()}
-            className="flex items-center gap-2 px-3.5 py-2.5 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold rounded-xl border border-slate-300 shadow-sm transition-all"
+            className="flex items-center gap-2 px-3.5 py-2.5 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold rounded-none border border-slate-300 shadow-sm transition-all"
           >
             <Printer className="w-4 h-4 text-slate-500" /> Print Statutory SSR Dossier
           </button>
           <button
             onClick={exportNaacReport}
-            className="flex items-center gap-2 px-4 py-2.5 bg-amber-600 hover:bg-amber-700 text-white font-semibold text-xs rounded-xl shadow-sm transition-all"
+            className="flex items-center gap-2 px-4 py-2.5 bg-amber-600 hover:bg-amber-700 text-white font-semibold text-xs rounded-none shadow-sm transition-all"
           >
             <Download className="w-4 h-4" /> Export NAAC SSR Compliance Data (CSV)
           </button>
@@ -156,29 +156,29 @@ export const ComplianceDashboard: React.FC = () => {
 
       {/* Top 4 KPI Cards */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-5">
-        <div className="bg-white border border-slate-200/80 rounded-2xl p-5 space-y-2 shadow-sm">
+        <div className="bg-white border border-slate-200/80 rounded-none p-5 space-y-2 shadow-sm">
           <div className="flex items-center justify-between text-slate-500 text-xs font-medium">
             <span>Student-Faculty Ratio (SFR)</span>
-            <Users className="w-4 h-4 text-indigo-600" />
+            <Users className="w-4 h-4 text-slate-800" />
           </div>
           <div className="text-3xl font-black text-slate-900 font-mono tracking-tight">{naac.sfrFormatted}</div>
-          <p className="text-[11px] text-emerald-700 bg-emerald-50 border border-emerald-200/80 rounded-md px-2 py-0.5 inline-flex items-center gap-1 font-semibold">
+          <p className="text-[11px] text-emerald-700 bg-emerald-50 border border-emerald-200/80 rounded-none px-2 py-0.5 inline-flex items-center gap-1 font-semibold">
             <CheckCircle2 className="w-3.5 h-3.5" /> Compliant with AICTE (≤ 15:1)
           </p>
         </div>
 
-        <div className="bg-white border border-slate-200/80 rounded-2xl p-5 space-y-2 shadow-sm">
+        <div className="bg-white border border-slate-200/80 rounded-none p-5 space-y-2 shadow-sm">
           <div className="flex items-center justify-between text-slate-500 text-xs font-medium">
             <span>Projected NIRF Score</span>
             <TrendingUp className="w-4 h-4 text-emerald-600" />
           </div>
           <div className="text-3xl font-black text-slate-900 font-mono tracking-tight">{nirf.overallProjectedScore} / 100</div>
-          <p className="text-[11px] text-indigo-700 bg-indigo-50 border border-indigo-200/80 rounded-md px-2 py-0.5 inline-flex items-center gap-1 font-semibold">
+          <p className="text-[11px] text-slate-800 bg-slate-100 border border-slate-300/80 rounded-none px-2 py-0.5 inline-flex items-center gap-1 font-semibold">
             Estimated Band: Rank 51–100 (State)
           </p>
         </div>
 
-        <div className="bg-white border border-slate-200/80 rounded-2xl p-5 space-y-2 shadow-sm">
+        <div className="bg-white border border-slate-200/80 rounded-none p-5 space-y-2 shadow-sm">
           <div className="flex items-center justify-between text-slate-500 text-xs font-medium">
             <span>Gender Diversity Ratio</span>
             <Percent className="w-4 h-4 text-pink-600" />
@@ -189,7 +189,7 @@ export const ComplianceDashboard: React.FC = () => {
           </p>
         </div>
 
-        <div className="bg-white border border-slate-200/80 rounded-2xl p-5 space-y-2 shadow-sm">
+        <div className="bg-white border border-slate-200/80 rounded-none p-5 space-y-2 shadow-sm">
           <div className="flex items-center justify-between text-slate-500 text-xs font-medium">
             <span>Fee Collection Efficiency</span>
             <Landmark className="w-4 h-4 text-cyan-600" />
@@ -204,19 +204,19 @@ export const ComplianceDashboard: React.FC = () => {
       {/* NIRF 3-Pillar Breakdown & NAAC Cadre Ratio */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* NIRF Parameters */}
-        <div className="bg-white border border-slate-200/80 rounded-2xl p-6 space-y-5 shadow-sm">
+        <div className="bg-white border border-slate-200/80 rounded-none p-6 space-y-5 shadow-sm">
           <div className="flex items-center gap-2 text-indigo-900 text-xs font-bold uppercase tracking-wider">
-            <BarChart3 className="w-4 h-4 text-indigo-600" /> National Institutional Ranking Framework (NIRF) Parameters
+            <BarChart3 className="w-4 h-4 text-slate-800" /> National Institutional Ranking Framework (NIRF) Parameters
           </div>
 
           <div className="space-y-4">
             <div>
               <div className="flex justify-between text-xs mb-1.5">
                 <span className="font-semibold text-slate-700">Teaching, Learning & Resources (TLR)</span>
-                <span className="font-mono text-indigo-600 font-bold">{nirf.tlrScore} / 100</span>
+                <span className="font-mono text-slate-800 font-bold">{nirf.tlrScore} / 100</span>
               </div>
               <div className="w-full bg-slate-100 border border-slate-200/60 rounded-full h-2.5 overflow-hidden">
-                <div className="bg-indigo-600 h-2.5 rounded-full" style={{ width: `${nirf.tlrScore}%` }} />
+                <div className="bg-slate-900 h-2.5 rounded-full" style={{ width: `${nirf.tlrScore}%` }} />
               </div>
             </div>
 
@@ -241,7 +241,7 @@ export const ComplianceDashboard: React.FC = () => {
             </div>
           </div>
 
-          <div className="p-4 bg-slate-50 border border-slate-200/80 rounded-xl space-y-1 text-xs text-slate-600">
+          <div className="p-4 bg-slate-50 border border-slate-200/80 rounded-none space-y-1 text-xs text-slate-600">
             <span className="text-slate-900 font-semibold block mb-1">Rank Benchmark Insights:</span>
             {Object.entries(nirf.parameterHighlights).map(([k, v]) => (
               <p key={k} className="flex justify-between py-0.5">
@@ -253,7 +253,7 @@ export const ComplianceDashboard: React.FC = () => {
         </div>
 
         {/* NAAC Criterion 2: Faculty Cadre Ratio & Quota Breakdown */}
-        <div className="bg-white border border-slate-200/80 rounded-2xl p-6 space-y-5 shadow-sm">
+        <div className="bg-white border border-slate-200/80 rounded-none p-6 space-y-5 shadow-sm">
           <div className="flex items-center gap-2 text-amber-800 text-xs font-bold uppercase tracking-wider">
             <Layers className="w-4 h-4 text-amber-600" /> NAAC Criterion 2: Faculty Cadres & Category Quotas
           </div>
@@ -262,19 +262,19 @@ export const ComplianceDashboard: React.FC = () => {
           <div className="space-y-3">
             <span className="text-xs font-bold text-slate-700 block">AICTE Faculty Cadre Distribution:</span>
             <div className="grid grid-cols-3 gap-3 text-center">
-              <div className="bg-slate-50 border border-slate-200/80 p-3 rounded-xl">
+              <div className="bg-slate-50 border border-slate-200/80 p-3 rounded-none">
                 <span className="text-xs text-slate-500 block font-medium">Professors</span>
                 <span className="text-xl font-bold font-mono text-slate-900">
                   {naac.facultyCadreRatio['Professors'] || 0}
                 </span>
               </div>
-              <div className="bg-slate-50 border border-slate-200/80 p-3 rounded-xl">
+              <div className="bg-slate-50 border border-slate-200/80 p-3 rounded-none">
                 <span className="text-xs text-slate-500 block font-medium">Associate Profs</span>
                 <span className="text-xl font-bold font-mono text-slate-900">
                   {naac.facultyCadreRatio['Associate Professors'] || 0}
                 </span>
               </div>
-              <div className="bg-slate-50 border border-slate-200/80 p-3 rounded-xl">
+              <div className="bg-slate-50 border border-slate-200/80 p-3 rounded-none">
                 <span className="text-xs text-slate-500 block font-medium">Assistant Profs</span>
                 <span className="text-xl font-bold font-mono text-slate-900">
                   {naac.facultyCadreRatio['Assistant Professors'] || 0}
@@ -288,9 +288,9 @@ export const ComplianceDashboard: React.FC = () => {
             <span className="text-xs font-bold text-slate-700 block">Statutory Reservation Quotas (Enrolled Students):</span>
             <div className="grid grid-cols-5 gap-2 text-center text-xs">
               {Object.entries(naac.categoryReservationBreakdown).map(([cat, count]) => (
-                <div key={cat} className="bg-slate-50 border border-slate-200/80 p-2.5 rounded-xl">
+                <div key={cat} className="bg-slate-50 border border-slate-200/80 p-2.5 rounded-none">
                   <span className="text-[10px] text-slate-500 font-bold block">{cat}</span>
-                  <span className="text-base font-extrabold font-mono text-indigo-700">{count}</span>
+                  <span className="text-base font-extrabold font-mono text-slate-800">{count}</span>
                 </div>
               ))}
             </div>
@@ -299,7 +299,7 @@ export const ComplianceDashboard: React.FC = () => {
       </div>
 
       {/* Department-wise Examination Pass Rates (NAAC 2.6.2) */}
-      <div className="bg-white border border-slate-200/80 rounded-2xl p-6 space-y-4 shadow-sm">
+      <div className="bg-white border border-slate-200/80 rounded-none p-6 space-y-4 shadow-sm">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-700">
             <GraduationCap className="w-4 h-4 text-emerald-600" />
@@ -310,7 +310,7 @@ export const ComplianceDashboard: React.FC = () => {
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           {naac.departmentPassRates.map((d) => (
-            <div key={d.departmentCode} className="bg-slate-50 border border-slate-200/80 p-4 rounded-xl space-y-2">
+            <div key={d.departmentCode} className="bg-slate-50 border border-slate-200/80 p-4 rounded-none space-y-2">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-bold text-slate-900">{d.departmentName}</span>
                 <span className="text-xs font-mono font-bold text-emerald-700">{d.passPercentage}%</span>

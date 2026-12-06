@@ -313,7 +313,7 @@ export default function FacultyAttendance() {
           <button
             type="button"
             onClick={() => window.print()}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold rounded-lg border border-slate-300 shadow-2xs transition-colors"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold rounded-none border border-slate-300 shadow-2xs transition-colors"
           >
             <Printer className="w-3.5 h-3.5 text-slate-500" /> Print Register
           </button>
@@ -321,7 +321,7 @@ export default function FacultyAttendance() {
             type="button"
             onClick={exportSessionRegisterCsv}
             disabled={activeRoster.length === 0}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold rounded-lg border border-slate-300 shadow-2xs transition-colors disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold rounded-none border border-slate-300 shadow-2xs transition-colors disabled:opacity-50"
           >
             <Download className="w-3.5 h-3.5 text-slate-500" /> Export CSV
           </button>
@@ -396,22 +396,22 @@ export default function FacultyAttendance() {
           <div className="space-y-4">
             {/* Live Session Summary KPI Strip */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-              <div className="bg-white border border-slate-200 p-3.5 rounded-lg">
+              <div className="bg-white border border-slate-200 p-3.5 rounded-none">
                 <div className="flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-slate-500">
                   <span>Enrolled Roster</span>
                   <Users className="w-3.5 h-3.5 text-slate-400" />
                 </div>
                 <div className="text-xl font-black text-slate-900 mt-1">{sessionStats.total}</div>
               </div>
-              <div className="bg-white border border-slate-200 p-3.5 rounded-lg">
+              <div className="bg-white border border-slate-200 p-3.5 rounded-none">
                 <div className="text-[10px] font-bold uppercase tracking-wider text-emerald-600">Present Today</div>
                 <div className="text-xl font-black text-emerald-700 mt-1">{sessionStats.present} ({sessionStats.pct}%)</div>
               </div>
-              <div className="bg-white border border-slate-200 p-3.5 rounded-lg">
+              <div className="bg-white border border-slate-200 p-3.5 rounded-none">
                 <div className="text-[10px] font-bold uppercase tracking-wider text-rose-600">Absent</div>
                 <div className="text-xl font-black text-rose-700 mt-1">{sessionStats.absent}</div>
               </div>
-              <div className="bg-white border border-slate-200 p-3.5 rounded-lg">
+              <div className="bg-white border border-slate-200 p-3.5 rounded-none">
                 <div className="text-[10px] font-bold uppercase tracking-wider text-amber-600">Late / Excused</div>
                 <div className="text-xl font-black text-amber-700 mt-1">{sessionStats.lateExcused}</div>
               </div>

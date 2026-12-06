@@ -129,12 +129,12 @@ export default function TranscriptViewer() {
                 placeholder="Roll # (e.g. 23CSM001)..."
                 value={searchInput}
                 onChange={(e) => setSearchInput(e.target.value)}
-                className="w-56 pl-9 pr-3 py-2 text-xs bg-white border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 font-mono shadow-sm"
+                className="w-56 pl-9 pr-3 py-2 text-xs bg-white border border-slate-300 rounded-none focus:outline-none focus:ring-2 focus:ring-slate-900 font-mono shadow-sm"
               />
             </div>
             <button
               type="submit"
-              className="px-3.5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white font-medium text-xs rounded-xl shadow-sm transition-colors"
+              className="px-3.5 py-2 bg-slate-900 hover:bg-slate-900 text-white font-medium text-xs rounded-none shadow-sm transition-colors"
             >
               Search
             </button>
@@ -145,7 +145,7 @@ export default function TranscriptViewer() {
               <button
                 type="button"
                 onClick={() => setIsVerifyModalOpen(true)}
-                className="flex items-center gap-1.5 px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs rounded-xl shadow-sm transition-all hover:shadow-emerald-600/20 shadow-emerald-600/10 active:scale-95"
+                className="flex items-center gap-1.5 px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs rounded-none shadow-sm transition-all hover:shadow-emerald-600/20 shadow-emerald-600/10 active:scale-95"
               >
                 <ShieldCheck className="w-4 h-4" />
                 Verify Credential Online
@@ -156,16 +156,16 @@ export default function TranscriptViewer() {
                   openExternalUrl(browserVerificationUrl);
                   toast.success('Launching official verification certificate in your default web browser...');
                 }}
-                className="flex items-center gap-1.5 px-3.5 py-2 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 font-semibold text-xs rounded-xl shadow-sm transition-colors"
+                className="flex items-center gap-1.5 px-3.5 py-2 bg-slate-100 hover:bg-slate-100 text-slate-800 border border-slate-300 font-semibold text-xs rounded-none shadow-sm transition-colors"
                 title="Open directly in system web browser (Edge/Chrome)"
               >
-                <Globe className="w-4 h-4 text-indigo-600" />
+                <Globe className="w-4 h-4 text-slate-800" />
                 Open in Web Browser
               </button>
               <button
                 type="button"
                 onClick={handlePrint}
-                className="flex items-center gap-1.5 px-4 py-2 bg-slate-900 hover:bg-slate-800 text-white font-medium text-xs rounded-xl shadow-sm transition-colors"
+                className="flex items-center gap-1.5 px-4 py-2 bg-slate-900 hover:bg-slate-800 text-white font-medium text-xs rounded-none shadow-sm transition-colors"
               >
                 <Printer className="w-4 h-4" />
                 Print Official Transcript
@@ -177,14 +177,14 @@ export default function TranscriptViewer() {
 
       {/* Loading & Error States */}
       {isLoading && (
-        <div className="py-20 text-center text-slate-400 bg-white rounded-2xl border border-slate-200 shadow-sm">
-          <div className="w-8 h-8 border-4 border-indigo-600 border-t-transparent rounded-full animate-spin mx-auto mb-3" />
+        <div className="py-20 text-center text-slate-400 bg-white rounded-none border border-slate-200 shadow-sm">
+          <div className="w-8 h-8 border-4 border-slate-300 border-t-transparent rounded-full animate-spin mx-auto mb-3" />
           <p className="font-medium text-slate-600 text-xs">Accessing official university academic archives...</p>
         </div>
       )}
 
       {isError && (
-        <div className="py-12 text-center bg-rose-50 rounded-2xl border border-rose-200 p-6">
+        <div className="py-12 text-center bg-rose-50 rounded-none border border-rose-200 p-6">
           <p className="text-rose-700 font-semibold text-sm mb-1">Transcript Record Not Found</p>
           <p className="text-xs text-rose-500">
             {error?.response?.data?.message || `No enrolled student matches enrollment identifier "${activeEnrollmentNumber}".`}
@@ -211,7 +211,7 @@ export default function TranscriptViewer() {
             <div className="flex items-center justify-center gap-3 mb-2">
               {/* Dynamic University Crest / Logo */}
               {instLogo ? (
-                <div className="w-16 h-16 rounded-xl border border-slate-300 bg-white p-1.5 flex items-center justify-center shadow-sm">
+                <div className="w-16 h-16 rounded-none border border-slate-300 bg-white p-1.5 flex items-center justify-center shadow-sm">
                   <img src={instLogo} alt={instName} className="w-full h-full object-contain" />
                 </div>
               ) : (
@@ -270,7 +270,7 @@ export default function TranscriptViewer() {
                     <span className="font-bold text-slate-900 block flex items-center gap-0.5">
                       <ShieldCheck className="w-3 h-3 text-emerald-600 inline" /> Verification Seal
                     </span>
-                    <span className="font-mono font-bold text-indigo-700 block truncate max-w-[140px]">{verificationToken}</span>
+                    <span className="font-mono font-bold text-slate-800 block truncate max-w-[140px]">{verificationToken}</span>
                     <button
                       type="button"
                       onClick={() => setIsVerifyModalOpen(true)}
@@ -332,7 +332,7 @@ export default function TranscriptViewer() {
           <div className="space-y-2 relative z-10 font-sans">
             <div className="flex items-center justify-between">
               <h3 className="text-xs font-bold uppercase tracking-wider text-slate-900 flex items-center gap-1.5">
-                <BookOpen className="w-4 h-4 text-indigo-700" />
+                <BookOpen className="w-4 h-4 text-slate-800" />
                 Recorded Course Evaluations &amp; Grade Point Details
               </h3>
               <span className="text-[11px] text-slate-500 italic">{transcript.batchName || 'Academic Session'}</span>
@@ -466,13 +466,13 @@ export default function TranscriptViewer() {
       {/* ========================================================================= */}
       {isVerifyModalOpen && transcript && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 backdrop-blur-sm p-4 animate-in fade-in duration-200">
-          <div className="bg-slate-900 border border-slate-700 text-white rounded-2xl max-w-xl w-full p-6 shadow-2xl relative overflow-hidden space-y-6">
+          <div className="bg-slate-900 border border-slate-700 text-white rounded-none max-w-xl w-full p-6 shadow-2xl relative overflow-hidden space-y-6">
             <div className="absolute top-0 right-0 w-64 h-64 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none" />
 
             {/* Modal Header */}
             <div className="flex items-start justify-between relative z-10">
               <div className="flex items-center gap-3">
-                <div className="w-12 h-12 rounded-xl bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-emerald-400">
+                <div className="w-12 h-12 rounded-none bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-emerald-400">
                   <ShieldCheck className="w-7 h-7" />
                 </div>
                 <div>
@@ -488,7 +488,7 @@ export default function TranscriptViewer() {
                 type="button"
                 aria-label="Close verification dialog"
                 onClick={() => setIsVerifyModalOpen(false)}
-                className="p-1 rounded-lg hover:bg-slate-800 text-slate-400 hover:text-white transition"
+                className="p-1 rounded-none hover:bg-slate-800 text-slate-400 hover:text-white transition"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -496,7 +496,7 @@ export default function TranscriptViewer() {
 
             {/* Live Verification Audit Details */}
             <div className="space-y-3 relative z-10 text-xs">
-              <div className="bg-slate-950/80 p-4 rounded-xl border border-slate-800 space-y-2">
+              <div className="bg-slate-950/80 p-4 rounded-none border border-slate-800 space-y-2">
                 <div className="grid grid-cols-2 gap-3 pb-2 border-b border-slate-800">
                   <div>
                     <span className="text-slate-400 text-[10px] block">Candidate Full Name</span>
@@ -523,7 +523,7 @@ export default function TranscriptViewer() {
               </div>
 
               {/* Cryptographic SHA-256 Token Card */}
-              <div className="bg-slate-950/60 p-3 rounded-xl border border-slate-800 space-y-1.5">
+              <div className="bg-slate-950/60 p-3 rounded-none border border-slate-800 space-y-1.5">
                 <div className="flex items-center justify-between">
                   <span className="text-[11px] font-semibold text-slate-300 flex items-center gap-1">
                     <Lock className="w-3.5 h-3.5 text-indigo-400" /> Non-Repudiation Fingerprint
@@ -551,14 +551,14 @@ export default function TranscriptViewer() {
                   openExternalUrl(browserVerificationUrl);
                   toast.success('Launching official certificate in default web browser...');
                 }}
-                className="w-full sm:flex-1 py-2.5 px-4 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs rounded-xl shadow-lg transition flex items-center justify-center gap-2"
+                className="w-full sm:flex-1 py-2.5 px-4 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs rounded-none shadow-lg transition flex items-center justify-center gap-2"
               >
                 <Globe className="w-4 h-4" /> Open in Web Browser (Edge / Chrome)
               </button>
               <button
                 type="button"
                 onClick={() => copyToClipboard(browserVerificationUrl, 'Verification Portal URL')}
-                className="w-full sm:w-auto py-2.5 px-4 bg-slate-800 hover:bg-slate-700 text-slate-200 font-medium text-xs rounded-xl border border-slate-700 transition flex items-center justify-center gap-2"
+                className="w-full sm:w-auto py-2.5 px-4 bg-slate-800 hover:bg-slate-700 text-slate-200 font-medium text-xs rounded-none border border-slate-700 transition flex items-center justify-center gap-2"
               >
                 <Copy className="w-4 h-4" /> Copy Web URL
               </button>
@@ -568,7 +568,7 @@ export default function TranscriptViewer() {
                   setIsVerifyModalOpen(false);
                   navigate(`/verify/${verificationToken}`);
                 }}
-                className="w-full sm:w-auto py-2.5 px-3 bg-slate-900/80 hover:bg-slate-800 text-slate-400 hover:text-white text-xs rounded-xl border border-slate-700/80 transition flex items-center justify-center gap-1.5"
+                className="w-full sm:w-auto py-2.5 px-3 bg-slate-900/80 hover:bg-slate-800 text-slate-400 hover:text-white text-xs rounded-none border border-slate-700/80 transition flex items-center justify-center gap-1.5"
                 title="View in-app attestation gateway"
               >
                 <ExternalLink className="w-3.5 h-3.5" /> In-App Gateway

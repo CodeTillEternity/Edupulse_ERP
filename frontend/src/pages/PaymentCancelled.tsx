@@ -27,7 +27,7 @@ export default function PaymentCancelled() {
           </CardHeader>
 
           <CardContent className="space-y-4 pt-2">
-            <div className="rounded-xl bg-slate-950/70 border border-slate-800 p-4 text-xs text-slate-400 space-y-2 leading-relaxed">
+            <div className="rounded-none bg-slate-950/70 border border-slate-800 p-4 text-xs text-slate-400 space-y-2 leading-relaxed">
               <p>
                 You can return to the plans page at any time to upgrade your institutional partition or change your billing cycle.
               </p>
@@ -40,7 +40,7 @@ export default function PaymentCancelled() {
           <CardFooter className="flex flex-col gap-2.5 pt-2 pb-6">
             <Button
               onClick={() => navigate('/dashboard/billing')}
-              className="w-full bg-indigo-600 hover:bg-indigo-500 text-white font-medium py-2.5 rounded-lg transition-all flex items-center justify-center gap-2"
+              className="w-full bg-slate-900 hover:bg-slate-900 text-white font-medium py-2.5 rounded-none transition-all flex items-center justify-center gap-2"
             >
               <RotateCcw className="w-4 h-4" /> Return to Plans & Billing
             </Button>
@@ -48,7 +48,7 @@ export default function PaymentCancelled() {
             <Button
               variant="outline"
               onClick={() => navigate('/dashboard')}
-              className="w-full bg-slate-900 border-slate-800 hover:bg-slate-800 text-slate-300 font-medium py-2.5 rounded-lg flex items-center justify-center gap-2"
+              className="w-full bg-slate-900 border-slate-800 hover:bg-slate-800 text-slate-300 font-medium py-2.5 rounded-none flex items-center justify-center gap-2"
             >
               <ArrowLeft className="w-4 h-4" /> Go to Dashboard
             </Button>

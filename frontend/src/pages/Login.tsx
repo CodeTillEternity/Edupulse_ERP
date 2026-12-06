@@ -214,7 +214,7 @@ export default function Login() {
             <img
               src="/logo.svg"
               alt="EduPulse Logo"
-              className="w-12 h-12 rounded-xl object-cover shadow-lg border border-white/20"
+              className="w-12 h-12 rounded-none object-cover shadow-lg border border-white/20"
             />
             <div>
               <h1 className="text-2xl font-black tracking-tight text-white drop-shadow-sm">EduPulse ERP</h1>
@@ -226,7 +226,7 @@ export default function Login() {
         {/* Center Showcase */}
         <div className="relative z-10 flex flex-col items-center justify-center my-auto py-12 text-center">
           <div
-            className="w-32 h-32 rounded-3xl bg-white flex items-center justify-center mb-6 overflow-hidden p-3 transition-transform duration-300 hover:scale-105 relative z-10"
+            className="w-32 h-32 rounded-none bg-white flex items-center justify-center mb-6 overflow-hidden p-3 transition-transform duration-300 hover:scale-105 relative z-10"
             style={{
               boxShadow: theme.boxShadowStyle,
               border: `2px solid rgba(${theme.secondaryRgb}, 0.5)`,
@@ -262,7 +262,7 @@ export default function Login() {
         {/* Top Navigation Row (Mobile brand + Back to website) */}
         <div className="flex items-center justify-between mb-6">
           <Link to="/" className="lg:hidden flex items-center space-x-3">
-            <img src="/logo.svg" alt="EduPulse Logo" className="w-9 h-9 rounded-lg shadow-sm" />
+            <img src="/logo.svg" alt="EduPulse Logo" className="w-9 h-9 rounded-none shadow-sm" />
             <div>
               <h1 className="text-base font-bold text-slate-900">EduPulse ERP</h1>
               <p className="text-[11px] text-slate-500">Institutional Workspace</p>
@@ -271,7 +271,7 @@ export default function Login() {
 
           <Link
             to="/"
-            className="ml-auto inline-flex items-center gap-1.5 text-xs font-medium text-slate-600 hover:text-slate-950 px-3 py-1.5 rounded-lg border border-slate-200 hover:border-slate-300 bg-slate-50 hover:bg-slate-100 transition-colors"
+            className="ml-auto inline-flex items-center gap-1.5 text-xs font-medium text-slate-600 hover:text-slate-950 px-3 py-1.5 rounded-none border border-slate-200 hover:border-slate-300 bg-slate-50 hover:bg-slate-100 transition-colors"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             Back to website
@@ -343,7 +343,7 @@ export default function Login() {
                 value={username}
                 onChange={(e) => setUsername(e.target.value)}
                 required
-                className="h-9 bg-slate-50/50 border-slate-200 focus:bg-white text-xs sm:text-sm rounded-lg"
+                className="h-9 bg-slate-50/50 border-slate-200 focus:bg-white text-xs sm:text-sm rounded-none"
               />
             </div>
 
@@ -364,7 +364,7 @@ export default function Login() {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   required
-                  className="h-9 bg-slate-50/50 border-slate-200 focus:bg-white pr-9 text-xs sm:text-sm rounded-lg"
+                  className="h-9 bg-slate-50/50 border-slate-200 focus:bg-white pr-9 text-xs sm:text-sm rounded-none"
                 />
                 <button
                   type="button"
@@ -381,7 +381,7 @@ export default function Login() {
                 type="submit"
                 disabled={loading}
                 size="sm"
-                className="w-full sm:w-auto sm:min-w-[200px] h-9 px-8 bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs rounded-xl shadow-sm cursor-pointer transition-all"
+                className="w-full sm:w-auto sm:min-w-[200px] h-9 px-8 bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs rounded-none shadow-sm cursor-pointer transition-all"
               >
                 {loading ? (
                   <>

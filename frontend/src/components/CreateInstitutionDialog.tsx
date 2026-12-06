@@ -68,7 +68,7 @@ export function CreateInstitutionDialog() {
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        <Button className="flex items-center space-x-2 bg-red-50 text-primary hover:bg-red-100 hover:text-primary rounded-xl">
+        <Button className="flex items-center space-x-2 bg-red-50 text-primary hover:bg-red-100 hover:text-primary rounded-none">
           <PlusCircle className="w-4 h-4 text-primary" />
           <span>Add New Institution</span>
         </Button>

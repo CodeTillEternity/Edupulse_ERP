@@ -124,7 +124,7 @@ export function LinkExistingGuardianDialog({
           />
         </div>
 
-        <div className="flex-1 overflow-y-auto min-h-[220px] max-h-[300px] border border-slate-200 rounded-md divide-y divide-slate-100">
+        <div className="flex-1 overflow-y-auto min-h-[220px] max-h-[300px] border border-slate-200 rounded-none divide-y divide-slate-100">
           {isLoading ? (
             <div className="py-12 flex flex-col items-center justify-center text-slate-400 text-xs">
               <Loader2 className="w-6 h-6 animate-spin mb-2" />

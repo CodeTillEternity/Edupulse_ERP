@@ -252,13 +252,13 @@ export default function LibraryManager() {
   return (
     <div className="min-h-screen bg-slate-50 p-6 space-y-6">
       {/* Top Header Banner */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white p-6 rounded-none border border-slate-200 shadow-sm">
         <div className="flex items-center gap-4">
-          <div className="w-14 h-14 bg-indigo-50 border border-indigo-100 rounded-2xl flex items-center justify-center text-indigo-600 shadow-sm">
+          <div className="w-14 h-14 bg-slate-100 border border-slate-300 rounded-none flex items-center justify-center text-slate-800 shadow-sm">
             <Library className="w-7 h-7" />
           </div>
           <div>
-            <div className="flex items-center gap-2 text-indigo-600 font-semibold text-xs tracking-wider uppercase mb-1">
+            <div className="flex items-center gap-2 text-slate-800 font-semibold text-xs tracking-wider uppercase mb-1">
               <Award className="w-3.5 h-3.5" /> NAAC Criterion 4.2 Resource Center
               <span className="text-slate-300">•</span>
               <span className="text-slate-600 font-medium normal-case">{institution.name || 'Central University'}</span>
@@ -273,26 +273,26 @@ export default function LibraryManager() {
         <div className="flex items-center gap-2 flex-wrap">
           <button
             onClick={() => window.print()}
-            className="inline-flex items-center gap-1.5 px-3 py-2 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold rounded-xl border border-slate-300 shadow-sm transition-all"
+            className="inline-flex items-center gap-1.5 px-3 py-2 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold rounded-none border border-slate-300 shadow-sm transition-all"
           >
             <Printer className="w-3.5 h-3.5 text-slate-500" /> Print Register
           </button>
 
           <button
             onClick={activeTab === 'inventory' ? exportInventoryCsv : exportCirculationCsv}
-            className="inline-flex items-center gap-1.5 px-3 py-2 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold rounded-xl border border-slate-300 shadow-sm transition-all"
+            className="inline-flex items-center gap-1.5 px-3 py-2 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold rounded-none border border-slate-300 shadow-sm transition-all"
           >
             <Download className="w-3.5 h-3.5 text-slate-500" />
             <span>{activeTab === 'inventory' ? 'Export Catalog (CSV)' : 'Export Loans (CSV)'}</span>
           </button>
 
           {/* Tab Switcher Buttons */}
-          <div className="flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200">
+          <div className="flex items-center bg-slate-100 p-1 rounded-none border border-slate-200">
             <button
               onClick={() => setActiveTab('inventory')}
-              className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition-all ${
+              className={`flex items-center gap-2 px-4 py-2 rounded-none text-sm font-semibold transition-all ${
                 activeTab === 'inventory'
-                  ? 'bg-white text-indigo-700 shadow-sm'
+                  ? 'bg-white text-slate-800 shadow-sm'
                   : 'text-slate-600 hover:text-slate-900'
               }`}
             >
@@ -301,9 +301,9 @@ export default function LibraryManager() {
             </button>
             <button
               onClick={() => setActiveTab('circulation')}
-              className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition-all ${
+              className={`flex items-center gap-2 px-4 py-2 rounded-none text-sm font-semibold transition-all ${
                 activeTab === 'circulation'
-                  ? 'bg-white text-indigo-700 shadow-sm'
+                  ? 'bg-white text-slate-800 shadow-sm'
                   : 'text-slate-600 hover:text-slate-900'
               }`}
             >
@@ -316,8 +316,8 @@ export default function LibraryManager() {
 
       {/* KPI Metrics Snapshot Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex items-center gap-4">
-          <div className="p-3 bg-blue-50 text-blue-600 rounded-xl">
+        <div className="bg-white p-5 rounded-none border border-slate-200 shadow-sm flex items-center gap-4">
+          <div className="p-3 bg-blue-50 text-blue-600 rounded-none">
             <BookOpen className="w-6 h-6" />
           </div>
           <div>
@@ -327,19 +327,19 @@ export default function LibraryManager() {
           </div>
         </div>
 
-        <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex items-center gap-4">
-          <div className="p-3 bg-purple-50 text-purple-600 rounded-xl">
+        <div className="bg-white p-5 rounded-none border border-slate-200 shadow-sm flex items-center gap-4">
+          <div className="p-3 bg-slate-100 text-slate-800 rounded-none">
             <Layers className="w-6 h-6" />
           </div>
           <div>
             <p className="text-xs font-medium text-slate-500 uppercase tracking-wider">Total Volume</p>
             <p className="text-2xl font-bold text-slate-900">{totalVolumeCopies} Copies</p>
-            <p className="text-[10px] text-purple-600 font-semibold mt-0.5">Physical &amp; Reference Assets</p>
+            <p className="text-[10px] text-slate-800 font-semibold mt-0.5">Physical &amp; Reference Assets</p>
           </div>
         </div>
 
-        <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex items-center gap-4">
-          <div className="p-3 bg-emerald-50 text-emerald-600 rounded-xl">
+        <div className="bg-white p-5 rounded-none border border-slate-200 shadow-sm flex items-center gap-4">
+          <div className="p-3 bg-emerald-50 text-emerald-600 rounded-none">
             <CheckCircle2 className="w-6 h-6" />
           </div>
           <div>
@@ -349,8 +349,8 @@ export default function LibraryManager() {
           </div>
         </div>
 
-        <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex items-center gap-4">
-          <div className="p-3 bg-amber-50 text-amber-600 rounded-xl">
+        <div className="bg-white p-5 rounded-none border border-slate-200 shadow-sm flex items-center gap-4">
+          <div className="p-3 bg-amber-50 text-amber-600 rounded-none">
             <BookMarked className="w-6 h-6" />
           </div>
           <div>
@@ -367,7 +367,7 @@ export default function LibraryManager() {
       {activeTab === 'inventory' && (
         <div className="space-y-4">
           {/* Action Toolbar */}
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-4 bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-4 bg-white p-4 rounded-none border border-slate-200 shadow-sm">
             <div className="relative w-full sm:w-96">
               <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
               <input
@@ -375,13 +375,13 @@ export default function LibraryManager() {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search catalog by title, author, or ISBN..."
-                className="w-full pl-9 pr-4 py-2 text-sm bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500"
+                className="w-full pl-9 pr-4 py-2 text-sm bg-slate-50 border border-slate-200 rounded-none focus:outline-none focus:ring-2 focus:ring-slate-900/20 focus:border-slate-300"
               />
             </div>
 
             <button
               onClick={() => setIsAddBookModalOpen(true)}
-              className="w-full sm:w-auto flex items-center justify-center gap-2 px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg text-sm font-semibold shadow-sm transition-colors cursor-pointer"
+              className="w-full sm:w-auto flex items-center justify-center gap-2 px-4 py-2 bg-slate-900 hover:bg-slate-900 text-white rounded-none text-sm font-semibold shadow-sm transition-colors cursor-pointer"
             >
               <Plus className="w-4 h-4" />
               Add Book Asset
@@ -389,7 +389,7 @@ export default function LibraryManager() {
           </div>
 
           {/* Catalog Inventory Table */}
-          <div className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+          <div className="bg-white rounded-none border border-slate-200 shadow-sm overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse">
                 <thead>
@@ -406,7 +406,7 @@ export default function LibraryManager() {
                   {isLoadingBooks ? (
                     <tr>
                       <td colSpan={6} className="py-12 text-center text-slate-400">
-                        <div className="inline-block animate-spin rounded-full h-6 w-6 border-b-2 border-indigo-600 mr-2" />
+                        <div className="inline-block animate-spin rounded-full h-6 w-6 border-b-2 border-slate-300 mr-2" />
                         Loading catalog inventory...
                       </td>
                     </tr>
@@ -424,7 +424,7 @@ export default function LibraryManager() {
                         <tr key={book.id} className="hover:bg-slate-50/60 transition-colors">
                           <td className="py-3.5 px-4 font-medium text-slate-900">
                             <div className="flex items-center gap-3">
-                              <div className="p-2 bg-indigo-50 text-indigo-600 rounded-lg">
+                              <div className="p-2 bg-slate-100 text-slate-800 rounded-none">
                                 <BookOpen className="w-4 h-4" />
                               </div>
                               <div>
@@ -458,9 +458,9 @@ export default function LibraryManager() {
                             <button
                               disabled={!isAvailable}
                               onClick={() => handleQuickIssue(book.id)}
-                              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
+                              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-none text-xs font-medium transition-colors ${
                                 isAvailable
-                                  ? 'bg-indigo-50 text-indigo-700 hover:bg-indigo-100 border border-indigo-200 cursor-pointer'
+                                  ? 'bg-slate-100 text-slate-800 hover:bg-slate-100 border border-slate-300 cursor-pointer'
                                   : 'bg-slate-100 text-slate-400 cursor-not-allowed border border-slate-200'
                               }`}
                             >
@@ -485,9 +485,9 @@ export default function LibraryManager() {
       {activeTab === 'circulation' && (
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           {/* Issue Book Form */}
-          <div className="lg:col-span-1 bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-4">
+          <div className="lg:col-span-1 bg-white p-6 rounded-none border border-slate-200 shadow-sm space-y-4">
             <h2 className="text-lg font-bold text-slate-900 border-b border-slate-100 pb-3 flex items-center gap-2">
-              <BookmarkCheck className="w-5 h-5 text-indigo-600" />
+              <BookmarkCheck className="w-5 h-5 text-slate-800" />
               Issue Book to Student
             </h2>
             <form onSubmit={handleIssueSubmit} className="space-y-4">
@@ -498,7 +498,7 @@ export default function LibraryManager() {
                 <select
                   value={issueForm.bookId}
                   onChange={(e) => setIssueForm({ ...issueForm, bookId: e.target.value })}
-                  className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-lg text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500"
+                  className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-none text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900/20 focus:border-slate-300"
                   required
                 >
                   <option value="">-- Choose Book --</option>
@@ -521,7 +521,7 @@ export default function LibraryManager() {
                     value={issueForm.studentId}
                     onChange={(e) => setIssueForm({ ...issueForm, studentId: e.target.value })}
                     placeholder="e.g. 1"
-                    className="w-full pl-9 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-lg text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500"
+                    className="w-full pl-9 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-none text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900/20 focus:border-slate-300"
                     required
                   />
                 </div>
@@ -531,7 +531,7 @@ export default function LibraryManager() {
               <button
                 type="submit"
                 disabled={issueBookMutation.isPending}
-                className="w-full py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg text-sm font-semibold shadow-sm transition-colors disabled:opacity-50 flex items-center justify-center gap-2 cursor-pointer"
+                className="w-full py-2.5 bg-slate-900 hover:bg-slate-900 text-white rounded-none text-sm font-semibold shadow-sm transition-colors disabled:opacity-50 flex items-center justify-center gap-2 cursor-pointer"
               >
                 {issueBookMutation.isPending ? 'Issuing Book...' : 'Confirm Book Loan'}
               </button>
@@ -539,10 +539,10 @@ export default function LibraryManager() {
           </div>
 
           {/* Active Loans Table */}
-          <div className="lg:col-span-2 bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+          <div className="lg:col-span-2 bg-white rounded-none border border-slate-200 shadow-sm overflow-hidden">
             <div className="p-4 border-b border-slate-100 flex items-center justify-between">
               <h2 className="text-lg font-bold text-slate-900 flex items-center gap-2">
-                <RotateCcw className="w-5 h-5 text-indigo-600" />
+                <RotateCcw className="w-5 h-5 text-slate-800" />
                 Active Student Circulation Loans
               </h2>
               <span className="text-xs font-semibold text-slate-500 bg-slate-100 px-2.5 py-1 rounded-full">
@@ -565,7 +565,7 @@ export default function LibraryManager() {
                   {isLoadingIssues ? (
                     <tr>
                       <td colSpan={5} className="py-12 text-center text-slate-400">
-                        <div className="inline-block animate-spin rounded-full h-6 w-6 border-b-2 border-indigo-600 mr-2" />
+                        <div className="inline-block animate-spin rounded-full h-6 w-6 border-b-2 border-slate-300 mr-2" />
                         Loading active circulation register...
                       </td>
                     </tr>
@@ -589,7 +589,7 @@ export default function LibraryManager() {
                           </div>
                         </td>
                         <td className="py-3.5 px-4">
-                          <span className="inline-flex items-center gap-1 font-mono text-xs font-semibold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded border border-indigo-100">
+                          <span className="inline-flex items-center gap-1 font-mono text-xs font-semibold text-slate-800 bg-slate-100 px-2 py-0.5 rounded border border-slate-300">
                             Student #{issue.studentId}
                           </span>
                         </td>
@@ -609,7 +609,7 @@ export default function LibraryManager() {
                           <button
                             onClick={() => returnBookMutation.mutate(issue.id)}
                             disabled={returnBookMutation.isPending}
-                            className="inline-flex items-center gap-1 px-3 py-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 rounded-lg text-xs font-semibold border border-emerald-200 transition-colors disabled:opacity-50 cursor-pointer"
+                            className="inline-flex items-center gap-1 px-3 py-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 rounded-none text-xs font-semibold border border-emerald-200 transition-colors disabled:opacity-50 cursor-pointer"
                           >
                             <RotateCcw className="w-3.5 h-3.5" />
                             Return Book
@@ -628,10 +628,10 @@ export default function LibraryManager() {
       {/* Add Book Asset Modal */}
       {isAddBookModalOpen && (
         <div className="fixed inset-0 z-50 overflow-y-auto bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-100">
+          <div className="bg-white rounded-none max-w-md w-full p-6 shadow-2xl border border-slate-100">
             <div className="flex items-center justify-between border-b border-slate-100 pb-4 mb-5">
               <div className="flex items-center gap-2">
-                <div className="p-2 bg-indigo-50 text-indigo-600 rounded-lg">
+                <div className="p-2 bg-slate-100 text-slate-800 rounded-none">
                   <BookOpen className="w-5 h-5" />
                 </div>
                 <div>
@@ -642,7 +642,7 @@ export default function LibraryManager() {
               <button
                 type="button"
                 onClick={() => setIsAddBookModalOpen(false)}
-                className="text-slate-400 hover:text-slate-600 p-1 rounded-lg"
+                className="text-slate-400 hover:text-slate-600 p-1 rounded-none"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -659,7 +659,7 @@ export default function LibraryManager() {
                   placeholder="e.g. Distributed Operating Systems"
                   value={newBookForm.title}
                   onChange={(e) => setNewBookForm({ ...newBookForm, title: e.target.value })}
-                  className="w-full text-sm border border-slate-300 rounded-lg p-2.5 focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+                  className="w-full text-sm border border-slate-300 rounded-none p-2.5 focus:ring-2 focus:ring-slate-900 focus:outline-none"
                 />
               </div>
 
@@ -673,7 +673,7 @@ export default function LibraryManager() {
                   placeholder="e.g. Andrew S. Tanenbaum"
                   value={newBookForm.author}
                   onChange={(e) => setNewBookForm({ ...newBookForm, author: e.target.value })}
-                  className="w-full text-sm border border-slate-300 rounded-lg p-2.5 focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+                  className="w-full text-sm border border-slate-300 rounded-none p-2.5 focus:ring-2 focus:ring-slate-900 focus:outline-none"
                 />
               </div>
 
@@ -688,7 +688,7 @@ export default function LibraryManager() {
                     placeholder="e.g. 978-0133806083"
                     value={newBookForm.isbn}
                     onChange={(e) => setNewBookForm({ ...newBookForm, isbn: e.target.value })}
-                    className="w-full text-sm border border-slate-300 rounded-lg p-2.5 focus:ring-2 focus:ring-indigo-500 focus:outline-none font-mono"
+                    className="w-full text-sm border border-slate-300 rounded-none p-2.5 focus:ring-2 focus:ring-slate-900 focus:outline-none font-mono"
                   />
                 </div>
                 <div>
@@ -701,7 +701,7 @@ export default function LibraryManager() {
                     required
                     value={newBookForm.totalCopies}
                     onChange={(e) => setNewBookForm({ ...newBookForm, totalCopies: Number(e.target.value) })}
-                    className="w-full text-sm border border-slate-300 rounded-lg p-2.5 focus:ring-2 focus:ring-indigo-500 focus:outline-none font-mono"
+                    className="w-full text-sm border border-slate-300 rounded-none p-2.5 focus:ring-2 focus:ring-slate-900 focus:outline-none font-mono"
                   />
                 </div>
               </div>
@@ -710,14 +710,14 @@ export default function LibraryManager() {
                 <button
                   type="button"
                   onClick={() => setIsAddBookModalOpen(false)}
-                  className="px-4 py-2 border border-slate-300 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-50 cursor-pointer"
+                  className="px-4 py-2 border border-slate-300 rounded-none text-xs font-semibold text-slate-600 hover:bg-slate-50 cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={addBookMutation.isPending}
-                  className="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold rounded-lg shadow-sm disabled:opacity-50 flex items-center gap-1.5 cursor-pointer"
+                  className="px-4 py-2 bg-slate-900 hover:bg-slate-900 text-white text-xs font-bold rounded-none shadow-sm disabled:opacity-50 flex items-center gap-1.5 cursor-pointer"
                 >
                   {addBookMutation.isPending ? 'Cataloging Asset...' : 'Register Asset'}
                 </button>

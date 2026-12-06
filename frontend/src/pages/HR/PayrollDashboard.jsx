@@ -208,23 +208,23 @@ export default function PayrollDashboard() {
             type="button"
             onClick={exportPayrollCsv}
             disabled={filteredRecords.length === 0}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold rounded-xl border border-slate-300 shadow-2xs transition-all disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold rounded-none border border-slate-300 shadow-2xs transition-all disabled:opacity-50"
             title="Export payroll disbursement register to CSV"
           >
-            <Download className="w-3.5 h-3.5 text-indigo-600" /> Export CSV
+            <Download className="w-3.5 h-3.5 text-slate-800" /> Export CSV
           </button>
 
           <button
             type="button"
             onClick={handlePrint}
             disabled={filteredRecords.length === 0}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold rounded-xl border border-slate-300 shadow-2xs transition-all disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold rounded-none border border-slate-300 shadow-2xs transition-all disabled:opacity-50"
             title="Print payroll batch summary"
           >
             <Printer className="w-3.5 h-3.5 text-slate-600" /> Print Batch
           </button>
 
-          <div className="flex items-center gap-2 bg-white px-3 py-1.5 border border-slate-300 rounded-xl shadow-sm">
+          <div className="flex items-center gap-2 bg-white px-3 py-1.5 border border-slate-300 rounded-none shadow-sm">
             <Calendar className="w-4 h-4 text-slate-400" />
             <select
               aria-label="Payroll Month"
@@ -256,7 +256,7 @@ export default function PayrollDashboard() {
           <button
             onClick={handleGenerateBatch}
             disabled={generateMutation.isPending}
-            className="flex items-center gap-2 px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-medium rounded-xl shadow-sm transition-colors disabled:opacity-50"
+            className="flex items-center gap-2 px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-medium rounded-none shadow-sm transition-colors disabled:opacity-50"
           >
             <Sparkles className="w-4 h-4" />
             {generateMutation.isPending ? 'Calculating Batch...' : 'Generate Payroll Batch'}
@@ -266,10 +266,10 @@ export default function PayrollDashboard() {
 
       {/* Metric Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+        <div className="bg-white p-5 rounded-none border border-slate-200 shadow-sm">
           <div className="flex items-center justify-between">
             <p className="text-xs font-medium text-slate-500 uppercase tracking-wider">Net Payable</p>
-            <div className="p-2 bg-emerald-50 text-emerald-600 rounded-lg">
+            <div className="p-2 bg-emerald-50 text-emerald-600 rounded-none">
               <IndianRupee className="w-5 h-5" />
             </div>
           </div>
@@ -277,10 +277,10 @@ export default function PayrollDashboard() {
           <p className="text-xs text-slate-500 mt-1">Disbursable monthly liability</p>
         </div>
 
-        <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+        <div className="bg-white p-5 rounded-none border border-slate-200 shadow-sm">
           <div className="flex items-center justify-between">
             <p className="text-xs font-medium text-slate-500 uppercase tracking-wider">Leave Deductions</p>
-            <div className="p-2 bg-rose-50 text-rose-600 rounded-lg">
+            <div className="p-2 bg-rose-50 text-rose-600 rounded-none">
               <TrendingDown className="w-5 h-5" />
             </div>
           </div>
@@ -288,10 +288,10 @@ export default function PayrollDashboard() {
           <p className="text-xs text-slate-500 mt-1">Calculated from approved absences</p>
         </div>
 
-        <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+        <div className="bg-white p-5 rounded-none border border-slate-200 shadow-sm">
           <div className="flex items-center justify-between">
             <p className="text-xs font-medium text-slate-500 uppercase tracking-wider">Base Salary Sum</p>
-            <div className="p-2 bg-indigo-50 text-indigo-600 rounded-lg">
+            <div className="p-2 bg-slate-100 text-slate-800 rounded-none">
               <Building2 className="w-5 h-5" />
             </div>
           </div>
@@ -299,10 +299,10 @@ export default function PayrollDashboard() {
           <p className="text-xs text-slate-500 mt-1">Standard gross compensation</p>
         </div>
 
-        <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+        <div className="bg-white p-5 rounded-none border border-slate-200 shadow-sm">
           <div className="flex items-center justify-between">
             <p className="text-xs font-medium text-slate-500 uppercase tracking-wider">Disbursement Rate</p>
-            <div className="p-2 bg-amber-50 text-amber-600 rounded-lg">
+            <div className="p-2 bg-amber-50 text-amber-600 rounded-none">
               <CheckCircle2 className="w-5 h-5" />
             </div>
           </div>
@@ -318,7 +318,7 @@ export default function PayrollDashboard() {
       </div>
 
       {/* Filter and Table Container */}
-      <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+      <div className="bg-white rounded-none border border-slate-200 shadow-sm overflow-hidden">
         {/* Table Toolbar */}
         <div className="p-4 border-b border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-3 bg-slate-50/50">
           <div className="relative w-full sm:w-80">
@@ -328,7 +328,7 @@ export default function PayrollDashboard() {
               placeholder="Search faculty name or ID..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full pl-9 pr-3 py-1.5 text-sm bg-white border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500"
+              className="w-full pl-9 pr-3 py-1.5 text-sm bg-white border border-slate-300 rounded-none focus:outline-none focus:ring-2 focus:ring-emerald-500"
             />
           </div>
 
@@ -338,7 +338,7 @@ export default function PayrollDashboard() {
               aria-label="Filter Status"
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value)}
-              className="text-xs font-medium text-slate-700 bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+              className="text-xs font-medium text-slate-700 bg-white border border-slate-300 rounded-none px-2.5 py-1.5 focus:outline-none focus:ring-2 focus:ring-emerald-500"
             >
               <option value="ALL">All Statuses</option>
               <option value="GENERATED">Pending Disbursement (GENERATED)</option>
@@ -425,7 +425,7 @@ export default function PayrollDashboard() {
                         <button
                           type="button"
                           onClick={() => setActivePayslip(record)}
-                          className="inline-flex items-center gap-1 px-2.5 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-xs font-semibold transition-colors shadow-2xs"
+                          className="inline-flex items-center gap-1 px-2.5 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-none text-xs font-semibold transition-colors shadow-2xs"
                           title="View & Print Official Payslip Voucher"
                         >
                           <FileText className="w-3.5 h-3.5 text-slate-600" />
@@ -439,7 +439,7 @@ export default function PayrollDashboard() {
                           <button
                             onClick={() => handleMarkAsPaid(record.id)}
                             disabled={payMutation.isPending}
-                            className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg text-xs font-medium transition-colors shadow-sm disabled:opacity-50"
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-none text-xs font-medium transition-colors shadow-sm disabled:opacity-50"
                           >
                             <CreditCard className="w-3.5 h-3.5" />
                             Mark as Paid
@@ -458,11 +458,11 @@ export default function PayrollDashboard() {
       {/* Official Institutional Payslip Voucher Modal */}
       {activePayslip && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs animate-fade-in">
-          <div className="bg-white rounded-2xl shadow-2xl border border-slate-200 max-w-2xl w-full p-6 sm:p-8 space-y-6 max-h-[90vh] overflow-y-auto">
+          <div className="bg-white rounded-none shadow-2xl border border-slate-200 max-w-2xl w-full p-6 sm:p-8 space-y-6 max-h-[90vh] overflow-y-auto">
             {/* Modal Header */}
             <div className="flex items-start justify-between border-b border-slate-200 pb-4">
               <div className="flex items-center gap-3">
-                <div className="w-12 h-12 rounded-xl border border-amber-300 bg-amber-50 p-2 flex items-center justify-center text-amber-800">
+                <div className="w-12 h-12 rounded-none border border-amber-300 bg-amber-50 p-2 flex items-center justify-center text-amber-800">
                   <Award className="w-6 h-6 text-amber-700" />
                 </div>
                 <div>
@@ -477,14 +477,14 @@ export default function PayrollDashboard() {
               <button
                 type="button"
                 onClick={() => setActivePayslip(null)}
-                className="p-1 rounded-lg hover:bg-slate-100 text-slate-400 hover:text-slate-600 transition-colors"
+                className="p-1 rounded-none hover:bg-slate-100 text-slate-400 hover:text-slate-600 transition-colors"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
             {/* Payslip Subheader */}
-            <div className="text-center bg-slate-50 border border-slate-200/80 rounded-xl py-3 px-4">
+            <div className="text-center bg-slate-50 border border-slate-200/80 rounded-none py-3 px-4">
               <span className="text-xs font-bold uppercase tracking-widest text-slate-700">
                 Statutory Monthly Salary Voucher
               </span>
@@ -494,7 +494,7 @@ export default function PayrollDashboard() {
             </div>
 
             {/* Faculty Information Grid */}
-            <div className="grid grid-cols-2 gap-4 text-xs border border-slate-200 rounded-xl p-4 bg-slate-50/50">
+            <div className="grid grid-cols-2 gap-4 text-xs border border-slate-200 rounded-none p-4 bg-slate-50/50">
               <div>
                 <span className="text-slate-400 font-medium">Employee Name:</span>
                 <p className="font-bold text-slate-900 text-sm">{activePayslip.facultyName}</p>
@@ -514,7 +514,7 @@ export default function PayrollDashboard() {
             </div>
 
             {/* Compensation Breakdown Table */}
-            <div className="border border-slate-200 rounded-xl overflow-hidden text-xs">
+            <div className="border border-slate-200 rounded-none overflow-hidden text-xs">
               <table className="w-full">
                 <thead className="bg-slate-100 text-slate-700 font-bold border-b border-slate-200">
                   <tr>
@@ -550,7 +550,7 @@ export default function PayrollDashboard() {
             </div>
 
             {/* Net Salary Highlight */}
-            <div className="bg-emerald-50 border border-emerald-200 rounded-xl p-4 flex items-center justify-between">
+            <div className="bg-emerald-50 border border-emerald-200 rounded-none p-4 flex items-center justify-between">
               <div>
                 <span className="text-xs font-semibold text-emerald-800 uppercase tracking-wider">Net Salary Disbursed</span>
                 <p className="text-2xl font-black text-emerald-900">{formatCurrency(activePayslip.netSalary)}</p>
@@ -567,14 +567,14 @@ export default function PayrollDashboard() {
               <button
                 type="button"
                 onClick={() => setActivePayslip(null)}
-                className="px-4 py-2 border border-slate-300 hover:bg-slate-50 text-slate-700 rounded-xl text-xs font-semibold transition-colors"
+                className="px-4 py-2 border border-slate-300 hover:bg-slate-50 text-slate-700 rounded-none text-xs font-semibold transition-colors"
               >
                 Close
               </button>
               <button
                 type="button"
                 onClick={handlePrint}
-                className="inline-flex items-center gap-2 px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-semibold transition-colors shadow-sm"
+                className="inline-flex items-center gap-2 px-4 py-2 bg-slate-900 hover:bg-slate-900 text-white rounded-none text-xs font-semibold transition-colors shadow-sm"
               >
                 <Printer className="w-4 h-4" /> Print Official Payslip
               </button>

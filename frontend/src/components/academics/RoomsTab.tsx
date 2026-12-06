@@ -250,21 +250,21 @@ export function RoomsTab({ isAdmin }: RoomsTabProps) {
 
       {/* Facility Capacity KPI Strip */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-        <div className="bg-white border border-slate-200 rounded-xl p-3.5 flex items-center justify-between">
+        <div className="bg-white border border-slate-200 rounded-none p-3.5 flex items-center justify-between">
           <div>
             <div className="text-[10px] font-semibold uppercase tracking-wider text-slate-500">Active Facilities</div>
             <div className="text-xl font-bold text-slate-900 mt-0.5">{facilityStats.activeCount} / {rooms.length}</div>
           </div>
           <CheckCircle className="w-5 h-5 text-emerald-500" />
         </div>
-        <div className="bg-white border border-slate-200 rounded-xl p-3.5 flex items-center justify-between">
+        <div className="bg-white border border-slate-200 rounded-none p-3.5 flex items-center justify-between">
           <div>
             <div className="text-[10px] font-semibold uppercase tracking-wider text-slate-500">Total Active Seating</div>
             <div className="text-xl font-bold text-slate-900 mt-0.5">{facilityStats.totalSeats.toLocaleString('en-IN')}</div>
           </div>
           <Users className="w-5 h-5 text-blue-500" />
         </div>
-        <div className="bg-white border border-slate-200 rounded-xl p-3.5 flex items-center justify-between">
+        <div className="bg-white border border-slate-200 rounded-none p-3.5 flex items-center justify-between">
           <div>
             <div className="text-[10px] font-semibold uppercase tracking-wider text-slate-500">Scheduled Slots</div>
             <div className="text-xl font-bold text-slate-900 mt-0.5">{facilityStats.totalSlots}</div>
@@ -274,7 +274,7 @@ export function RoomsTab({ isAdmin }: RoomsTabProps) {
       </div>
 
       {/* Search and Summary Bar */}
-      <div className="bg-slate-50 p-3.5 rounded-xl border border-slate-200 flex flex-col sm:flex-row justify-between items-center gap-3">
+      <div className="bg-slate-50 p-3.5 rounded-none border border-slate-200 flex flex-col sm:flex-row justify-between items-center gap-3">
         <div className="relative w-full sm:w-80">
           <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
           <Input
@@ -282,7 +282,7 @@ export function RoomsTab({ isAdmin }: RoomsTabProps) {
             placeholder="Search room by name or capacity..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="pl-9 bg-white border-slate-200 text-xs h-9 rounded-lg"
+            className="pl-9 bg-white border-slate-200 text-xs h-9 rounded-none"
           />
         </div>
         <div className="text-xs text-slate-500 font-medium">
@@ -291,7 +291,7 @@ export function RoomsTab({ isAdmin }: RoomsTabProps) {
       </div>
 
       {/* Rooms Table */}
-      <div className="bg-white rounded-xl border border-slate-200 overflow-hidden shadow-sm">
+      <div className="bg-white rounded-none border border-slate-200 overflow-hidden shadow-sm">
         <Table>
           <TableHeader className="bg-slate-50">
             <TableRow>
@@ -409,7 +409,7 @@ export function RoomsTab({ isAdmin }: RoomsTabProps) {
 
       {/* Create Room Dialog */}
       <Dialog open={isCreateOpen} onOpenChange={setIsCreateOpen}>
-        <DialogContent className="sm:max-w-md bg-white rounded-2xl shadow-xl p-6">
+        <DialogContent className="sm:max-w-md bg-white rounded-none shadow-xl p-6">
           <DialogHeader>
             <DialogTitle className="text-lg font-bold text-slate-900 flex items-center gap-2">
               <Building2 className="w-5 h-5 text-slate-700" />
@@ -478,7 +478,7 @@ export function RoomsTab({ isAdmin }: RoomsTabProps) {
 
       {/* Edit Room Dialog */}
       <Dialog open={!!editingRoom} onOpenChange={(open) => !open && setEditingRoom(null)}>
-        <DialogContent className="sm:max-w-md bg-white rounded-2xl shadow-xl p-6">
+        <DialogContent className="sm:max-w-md bg-white rounded-none shadow-xl p-6">
           <DialogHeader>
             <DialogTitle className="text-lg font-bold text-slate-900 flex items-center gap-2">
               <Edit2 className="w-4 h-4 text-slate-700" />

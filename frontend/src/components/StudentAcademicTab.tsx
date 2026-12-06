@@ -234,21 +234,21 @@ export function StudentAcademicTab({ studentId }: { studentId: number }) {
     <div className="space-y-6">
       {/* Academic Registration KPI Strip */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-        <div className="bg-white border border-slate-200 rounded-lg p-3 flex items-center justify-between">
+        <div className="bg-white border border-slate-200 rounded-none p-3 flex items-center justify-between">
           <div>
             <div className="text-[10px] font-semibold uppercase tracking-wider text-slate-500">Active Courses</div>
             <div className="text-xl font-bold text-slate-900 mt-0.5">{activeRegistrations.length}</div>
           </div>
           <BookOpen className="w-5 h-5 text-slate-400" />
         </div>
-        <div className="bg-white border border-slate-200 rounded-lg p-3 flex items-center justify-between">
+        <div className="bg-white border border-slate-200 rounded-none p-3 flex items-center justify-between">
           <div>
             <div className="text-[10px] font-semibold uppercase tracking-wider text-slate-500">Est. CBCS Credits</div>
             <div className="text-xl font-bold text-slate-900 mt-0.5">{totalCredits}</div>
           </div>
           <CheckCircle2 className="w-5 h-5 text-emerald-500" />
         </div>
-        <div className="bg-white border border-slate-200 rounded-lg p-3 flex items-center gap-2 print:hidden">
+        <div className="bg-white border border-slate-200 rounded-none p-3 flex items-center gap-2 print:hidden">
           <Button
             variant="outline"
             size="sm"
@@ -347,7 +347,7 @@ export function StudentAcademicTab({ studentId }: { studentId: number }) {
               <div className="space-y-1.5">
                 <label className="text-xs font-bold text-slate-700 uppercase tracking-wider">Course Offering</label>
                 <select
-                  className="w-full text-sm border-slate-200 rounded-md focus:ring-slate-900 focus:border-slate-900"
+                  className="w-full text-sm border-slate-200 rounded-none focus:ring-slate-900 focus:border-slate-900"
                   value={selectedCourseOfferingId}
                   onChange={(e) => {
                     setSelectedCourseOfferingId(e.target.value);
@@ -369,7 +369,7 @@ export function StudentAcademicTab({ studentId }: { studentId: number }) {
               <div className="space-y-1.5">
                 <label className="text-xs font-bold text-slate-700 uppercase tracking-wider">Section</label>
                 <select
-                  className="w-full text-sm border-slate-200 rounded-md focus:ring-slate-900 focus:border-slate-900"
+                  className="w-full text-sm border-slate-200 rounded-none focus:ring-slate-900 focus:border-slate-900"
                   value={selectedSectionId}
                   onChange={(e) => setSelectedSectionId(e.target.value)}
                   disabled={!selectedCourseOfferingId || registerMutation.isPending}

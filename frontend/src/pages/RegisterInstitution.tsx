@@ -55,9 +55,9 @@ export default function RegisterInstitution({ onSubmit, isLoading }: RegisterIns
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 flex flex-col justify-center py-12 sm:px-6 lg:px-8 text-slate-100">
+    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 flex flex-col justify-center py-12 sm:px-6 lg:px-8 text-slate-100">
       <div className="sm:mx-auto sm:w-full sm:max-w-md text-center">
-        <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-indigo-600/20 border border-indigo-500/30 text-indigo-400 mb-4 shadow-lg shadow-indigo-500/10">
+        <div className="inline-flex items-center justify-center w-14 h-14 rounded-none bg-slate-900/20 border border-slate-300/30 text-indigo-400 mb-4 shadow-lg shadow-none">
           <Building2 className="w-7 h-7" />
         </div>
         <h1 className="text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
@@ -92,7 +92,7 @@ export default function RegisterInstitution({ onSubmit, isLoading }: RegisterIns
                 <label htmlFor="institutionName" className="block text-sm font-medium text-slate-200">
                   Institution Name <span className="text-rose-400">*</span>
                 </label>
-                <div className="relative rounded-md shadow-sm">
+                <div className="relative rounded-none shadow-sm">
                   <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
                     <Building2 className="h-4 w-4" />
                   </div>
@@ -100,7 +100,7 @@ export default function RegisterInstitution({ onSubmit, isLoading }: RegisterIns
                     id="institutionName"
                     type="text"
                     placeholder="e.g. Apex Global University"
-                    className="pl-10 bg-slate-950/60 border-slate-700 text-slate-100 placeholder:text-slate-500 focus:border-indigo-500 focus:ring-indigo-500"
+                    className="pl-10 bg-slate-950/60 border-slate-700 text-slate-100 placeholder:text-slate-500 focus:border-slate-300 focus:ring-slate-900"
                     {...register('institutionName', {
                       required: 'Institution name is required',
                       minLength: { value: 3, message: 'Must be at least 3 characters' },
@@ -117,7 +117,7 @@ export default function RegisterInstitution({ onSubmit, isLoading }: RegisterIns
                 <label htmlFor="adminName" className="block text-sm font-medium text-slate-200">
                   Administrator Full Name <span className="text-rose-400">*</span>
                 </label>
-                <div className="relative rounded-md shadow-sm">
+                <div className="relative rounded-none shadow-sm">
                   <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
                     <User className="h-4 w-4" />
                   </div>
@@ -125,7 +125,7 @@ export default function RegisterInstitution({ onSubmit, isLoading }: RegisterIns
                     id="adminName"
                     type="text"
                     placeholder="e.g. Dr. Jane Doe"
-                    className="pl-10 bg-slate-950/60 border-slate-700 text-slate-100 placeholder:text-slate-500 focus:border-indigo-500 focus:ring-indigo-500"
+                    className="pl-10 bg-slate-950/60 border-slate-700 text-slate-100 placeholder:text-slate-500 focus:border-slate-300 focus:ring-slate-900"
                     {...register('adminName', {
                       required: 'Administrator name is required',
                       minLength: { value: 2, message: 'Must be at least 2 characters' },
@@ -142,7 +142,7 @@ export default function RegisterInstitution({ onSubmit, isLoading }: RegisterIns
                 <label htmlFor="adminEmail" className="block text-sm font-medium text-slate-200">
                   Administrator Official Email <span className="text-rose-400">*</span>
                 </label>
-                <div className="relative rounded-md shadow-sm">
+                <div className="relative rounded-none shadow-sm">
                   <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
                     <Mail className="h-4 w-4" />
                   </div>
@@ -150,7 +150,7 @@ export default function RegisterInstitution({ onSubmit, isLoading }: RegisterIns
                     id="adminEmail"
                     type="email"
                     placeholder="admin@institution.edu"
-                    className="pl-10 bg-slate-950/60 border-slate-700 text-slate-100 placeholder:text-slate-500 focus:border-indigo-500 focus:ring-indigo-500"
+                    className="pl-10 bg-slate-950/60 border-slate-700 text-slate-100 placeholder:text-slate-500 focus:border-slate-300 focus:ring-slate-900"
                     {...register('adminEmail', {
                       required: 'Official email is required',
                       pattern: {
@@ -172,7 +172,7 @@ export default function RegisterInstitution({ onSubmit, isLoading }: RegisterIns
                     Initial Admin Password <span className="text-xs text-slate-400 font-normal">(optional)</span>
                   </label>
                 </div>
-                <div className="relative rounded-md shadow-sm">
+                <div className="relative rounded-none shadow-sm">
                   <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
                     <Lock className="h-4 w-4" />
                   </div>
@@ -180,7 +180,7 @@ export default function RegisterInstitution({ onSubmit, isLoading }: RegisterIns
                     id="adminPassword"
                     type="password"
                     placeholder="Leave blank to auto-generate"
-                    className="pl-10 bg-slate-950/60 border-slate-700 text-slate-100 placeholder:text-slate-500 focus:border-indigo-500 focus:ring-indigo-500"
+                    className="pl-10 bg-slate-950/60 border-slate-700 text-slate-100 placeholder:text-slate-500 focus:border-slate-300 focus:ring-slate-900"
                     {...register('adminPassword', {
                       minLength: { value: 6, message: 'Password must be at least 6 characters if provided' },
                     })}
@@ -192,7 +192,7 @@ export default function RegisterInstitution({ onSubmit, isLoading }: RegisterIns
               </div>
 
               {/* Feature Highlights */}
-              <div className="rounded-lg bg-indigo-950/40 border border-indigo-800/40 p-3.5 space-y-2 text-xs text-indigo-300">
+              <div className="rounded-none bg-indigo-950/40 border border-indigo-800/40 p-3.5 space-y-2 text-xs text-indigo-300">
                 <div className="flex items-center gap-2 font-medium text-indigo-200">
                   <ShieldCheck className="w-4 h-4 text-indigo-400" />
                   Included in your 14-day trial:
@@ -209,7 +209,7 @@ export default function RegisterInstitution({ onSubmit, isLoading }: RegisterIns
               <Button
                 type="submit"
                 disabled={loading}
-                className="w-full bg-indigo-600 hover:bg-indigo-500 text-white font-medium py-2.5 rounded-lg transition-all shadow-lg shadow-indigo-600/30 flex items-center justify-center gap-2"
+                className="w-full bg-slate-900 hover:bg-slate-900 text-white font-medium py-2.5 rounded-none transition-all shadow-lg shadow-none flex items-center justify-center gap-2"
               >
                 {loading ? (
                   <>Provisioning Tenant Partition...</>

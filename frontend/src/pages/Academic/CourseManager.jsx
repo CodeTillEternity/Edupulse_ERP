@@ -234,9 +234,9 @@ export default function CourseManager() {
     <div className="min-h-screen bg-slate-50 py-10 px-4 sm:px-6 lg:px-8">
       <div className="max-w-7xl mx-auto space-y-8">
         {/* Header */}
-        <div className="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div className="bg-white rounded-none shadow-sm border border-slate-200 p-6 sm:p-8 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
           <div>
-            <div className="flex items-center space-x-2 text-indigo-600 font-semibold text-xs uppercase tracking-wider">
+            <div className="flex items-center space-x-2 text-slate-800 font-semibold text-xs uppercase tracking-wider">
               <GraduationCap className="h-4 w-4" />
               <span>Academic Core Management</span>
             </div>
@@ -252,7 +252,7 @@ export default function CourseManager() {
             <button
               type="button"
               onClick={exportData}
-              className="flex items-center gap-1.5 px-3 py-2 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold rounded-xl border border-slate-300 shadow-sm transition-colors cursor-pointer"
+              className="flex items-center gap-1.5 px-3 py-2 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold rounded-none border border-slate-300 shadow-sm transition-colors cursor-pointer"
               title="Export current tab records to CSV"
             >
               <Download className="w-3.5 h-3.5 text-slate-600" />
@@ -261,7 +261,7 @@ export default function CourseManager() {
             <button
               type="button"
               onClick={() => window.print()}
-              className="flex items-center gap-1.5 px-3 py-2 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold rounded-xl border border-slate-300 shadow-sm transition-colors cursor-pointer"
+              className="flex items-center gap-1.5 px-3 py-2 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold rounded-none border border-slate-300 shadow-sm transition-colors cursor-pointer"
               title="Print current tab records"
             >
               <Printer className="w-3.5 h-3.5 text-slate-600" />
@@ -269,13 +269,13 @@ export default function CourseManager() {
             </button>
 
             {/* Tab Navigation */}
-            <div className="flex items-center bg-slate-100 p-1.5 rounded-xl border border-slate-200/60">
+            <div className="flex items-center bg-slate-100 p-1.5 rounded-none border border-slate-200/60">
               <button
                 type="button"
                 onClick={() => setActiveTab('faculty')}
-                className={`flex items-center space-x-2 px-4 py-2 rounded-lg text-sm font-semibold transition-all ${
+                className={`flex items-center space-x-2 px-4 py-2 rounded-none text-sm font-semibold transition-all ${
                   activeTab === 'faculty'
-                    ? 'bg-white text-indigo-600 shadow-sm'
+                    ? 'bg-white text-slate-800 shadow-sm'
                     : 'text-slate-600 hover:text-slate-900'
                 }`}
               >
@@ -285,9 +285,9 @@ export default function CourseManager() {
               <button
                 type="button"
                 onClick={() => setActiveTab('courses')}
-                className={`flex items-center space-x-2 px-4 py-2 rounded-lg text-sm font-semibold transition-all ${
+                className={`flex items-center space-x-2 px-4 py-2 rounded-none text-sm font-semibold transition-all ${
                   activeTab === 'courses'
-                    ? 'bg-white text-indigo-600 shadow-sm'
+                    ? 'bg-white text-slate-800 shadow-sm'
                     : 'text-slate-600 hover:text-slate-900'
                 }`}
               >
@@ -302,9 +302,9 @@ export default function CourseManager() {
         {activeTab === 'faculty' && (
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             {/* Faculty Registration Form */}
-            <div className="lg:col-span-5 bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8">
+            <div className="lg:col-span-5 bg-white rounded-none shadow-sm border border-slate-200 p-6 sm:p-8">
               <div className="flex items-center space-x-2 mb-6 text-slate-900">
-                <Briefcase className="h-5 w-5 text-indigo-600" />
+                <Briefcase className="h-5 w-5 text-slate-800" />
                 <h2 className="text-lg font-bold">Register Faculty Member</h2>
               </div>
 
@@ -319,7 +319,7 @@ export default function CourseManager() {
                     value={facultyForm.employeeId}
                     onChange={(e) => setFacultyForm({ ...facultyForm, employeeId: e.target.value })}
                     placeholder="FAC-2026-001"
-                    className="w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm text-slate-900 shadow-sm focus:border-indigo-500 focus:ring-indigo-500"
+                    className="w-full rounded-none border border-slate-300 px-3.5 py-2 text-sm text-slate-900 shadow-sm focus:border-slate-300 focus:ring-slate-900"
                   />
                 </div>
 
@@ -334,7 +334,7 @@ export default function CourseManager() {
                       value={facultyForm.firstName}
                       onChange={(e) => setFacultyForm({ ...facultyForm, firstName: e.target.value })}
                       placeholder="Alan"
-                      className="w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm text-slate-900 shadow-sm focus:border-indigo-500 focus:ring-indigo-500"
+                      className="w-full rounded-none border border-slate-300 px-3.5 py-2 text-sm text-slate-900 shadow-sm focus:border-slate-300 focus:ring-slate-900"
                     />
                   </div>
                   <div>
@@ -347,7 +347,7 @@ export default function CourseManager() {
                       value={facultyForm.lastName}
                       onChange={(e) => setFacultyForm({ ...facultyForm, lastName: e.target.value })}
                       placeholder="Turing"
-                      className="w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm text-slate-900 shadow-sm focus:border-indigo-500 focus:ring-indigo-500"
+                      className="w-full rounded-none border border-slate-300 px-3.5 py-2 text-sm text-slate-900 shadow-sm focus:border-slate-300 focus:ring-slate-900"
                     />
                   </div>
                 </div>
@@ -362,7 +362,7 @@ export default function CourseManager() {
                     value={facultyForm.email}
                     onChange={(e) => setFacultyForm({ ...facultyForm, email: e.target.value })}
                     placeholder="alan.turing@university.edu"
-                    className="w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm text-slate-900 shadow-sm focus:border-indigo-500 focus:ring-indigo-500"
+                    className="w-full rounded-none border border-slate-300 px-3.5 py-2 text-sm text-slate-900 shadow-sm focus:border-slate-300 focus:ring-slate-900"
                   />
                 </div>
 
@@ -374,7 +374,7 @@ export default function CourseManager() {
                     <select
                       value={facultyForm.designation}
                       onChange={(e) => setFacultyForm({ ...facultyForm, designation: e.target.value })}
-                      className="w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm text-slate-900 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 bg-white"
+                      className="w-full rounded-none border border-slate-300 px-3.5 py-2 text-sm text-slate-900 shadow-sm focus:border-slate-300 focus:ring-slate-900 bg-white"
                     >
                       <option value="Professor">Professor</option>
                       <option value="Associate Professor">Associate Professor</option>
@@ -393,7 +393,7 @@ export default function CourseManager() {
                       required
                       value={facultyForm.departmentId}
                       onChange={(e) => setFacultyForm({ ...facultyForm, departmentId: e.target.value })}
-                      className="w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm text-slate-900 shadow-sm focus:border-indigo-500 focus:ring-indigo-500"
+                      className="w-full rounded-none border border-slate-300 px-3.5 py-2 text-sm text-slate-900 shadow-sm focus:border-slate-300 focus:ring-slate-900"
                     />
                   </div>
                 </div>
@@ -401,7 +401,7 @@ export default function CourseManager() {
                 <button
                   type="submit"
                   disabled={createFacultyMutation.isPending}
-                  className="w-full mt-4 flex items-center justify-center py-2.5 px-4 rounded-lg bg-indigo-600 text-sm font-semibold text-white shadow-sm hover:bg-indigo-700 disabled:opacity-50 transition"
+                  className="w-full mt-4 flex items-center justify-center py-2.5 px-4 rounded-none bg-slate-900 text-sm font-semibold text-white shadow-sm hover:bg-slate-900 disabled:opacity-50 transition"
                 >
                   <Plus className="h-4 w-4 mr-1.5" />
                   {createFacultyMutation.isPending ? 'Registering...' : 'Add Faculty Member'}
@@ -410,13 +410,13 @@ export default function CourseManager() {
             </div>
 
             {/* Faculty List Table */}
-            <div className="lg:col-span-7 bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8">
+            <div className="lg:col-span-7 bg-white rounded-none shadow-sm border border-slate-200 p-6 sm:p-8">
               <div className="flex items-center justify-between mb-6">
                 <div className="flex items-center space-x-2 text-slate-900">
-                  <UserCheck className="h-5 w-5 text-indigo-600" />
+                  <UserCheck className="h-5 w-5 text-slate-800" />
                   <h2 className="text-lg font-bold">Faculty Roster</h2>
                 </div>
-                <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-100">
+                <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-slate-800 border border-slate-300">
                   {facultyList.length} Members
                 </span>
               </div>
@@ -424,7 +424,7 @@ export default function CourseManager() {
               {isLoadingFaculty ? (
                 <div className="py-12 text-center text-slate-400 text-sm">Loading faculty records...</div>
               ) : facultyList.length === 0 ? (
-                <div className="py-12 text-center bg-slate-50 rounded-xl border border-dashed border-slate-200">
+                <div className="py-12 text-center bg-slate-50 rounded-none border border-dashed border-slate-200">
                   <p className="text-slate-500 text-sm">No faculty members registered yet.</p>
                   <p className="text-slate-400 text-xs mt-1">Use the form to register your first instructor.</p>
                 </div>
@@ -474,9 +474,9 @@ export default function CourseManager() {
           <div className="space-y-8">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
               {/* Form A: Create Course */}
-              <div className="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8">
+              <div className="bg-white rounded-none shadow-sm border border-slate-200 p-6 sm:p-8">
                 <div className="flex items-center space-x-2 mb-6 text-slate-900">
-                  <BookOpen className="h-5 w-5 text-indigo-600" />
+                  <BookOpen className="h-5 w-5 text-slate-800" />
                   <h2 className="text-lg font-bold">Create Academic Course</h2>
                 </div>
 
@@ -492,7 +492,7 @@ export default function CourseManager() {
                         value={courseForm.code}
                         onChange={(e) => setCourseForm({ ...courseForm, code: e.target.value })}
                         placeholder="CS101"
-                        className="w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm text-slate-900 shadow-sm focus:border-indigo-500 focus:ring-indigo-500"
+                        className="w-full rounded-none border border-slate-300 px-3.5 py-2 text-sm text-slate-900 shadow-sm focus:border-slate-300 focus:ring-slate-900"
                       />
                     </div>
                     <div className="col-span-2">
@@ -505,7 +505,7 @@ export default function CourseManager() {
                         value={courseForm.name}
                         onChange={(e) => setCourseForm({ ...courseForm, name: e.target.value })}
                         placeholder="Data Structures & Algorithms"
-                        className="w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm text-slate-900 shadow-sm focus:border-indigo-500 focus:ring-indigo-500"
+                        className="w-full rounded-none border border-slate-300 px-3.5 py-2 text-sm text-slate-900 shadow-sm focus:border-slate-300 focus:ring-slate-900"
                       />
                     </div>
                   </div>
@@ -522,7 +522,7 @@ export default function CourseManager() {
                         required
                         value={courseForm.credits}
                         onChange={(e) => setCourseForm({ ...courseForm, credits: e.target.value })}
-                        className="w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm text-slate-900 shadow-sm focus:border-indigo-500 focus:ring-indigo-500"
+                        className="w-full rounded-none border border-slate-300 px-3.5 py-2 text-sm text-slate-900 shadow-sm focus:border-slate-300 focus:ring-slate-900"
                       />
                     </div>
                     <div>
@@ -535,7 +535,7 @@ export default function CourseManager() {
                         required
                         value={courseForm.departmentId}
                         onChange={(e) => setCourseForm({ ...courseForm, departmentId: e.target.value })}
-                        className="w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm text-slate-900 shadow-sm focus:border-indigo-500 focus:ring-indigo-500"
+                        className="w-full rounded-none border border-slate-300 px-3.5 py-2 text-sm text-slate-900 shadow-sm focus:border-slate-300 focus:ring-slate-900"
                       />
                     </div>
                   </div>
@@ -543,7 +543,7 @@ export default function CourseManager() {
                   <button
                     type="submit"
                     disabled={createCourseMutation.isPending}
-                    className="w-full mt-4 flex items-center justify-center py-2.5 px-4 rounded-lg bg-indigo-600 text-sm font-semibold text-white shadow-sm hover:bg-indigo-700 disabled:opacity-50 transition"
+                    className="w-full mt-4 flex items-center justify-center py-2.5 px-4 rounded-none bg-slate-900 text-sm font-semibold text-white shadow-sm hover:bg-slate-900 disabled:opacity-50 transition"
                   >
                     <Plus className="h-4 w-4 mr-1.5" />
                     {createCourseMutation.isPending ? 'Publishing...' : 'Publish Course'}
@@ -552,9 +552,9 @@ export default function CourseManager() {
               </div>
 
               {/* Form B: Assign Instructor to CourseOffering */}
-              <div className="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8">
+              <div className="bg-white rounded-none shadow-sm border border-slate-200 p-6 sm:p-8">
                 <div className="flex items-center space-x-2 mb-6 text-slate-900">
-                  <Layers className="h-5 w-5 text-indigo-600" />
+                  <Layers className="h-5 w-5 text-slate-800" />
                   <h2 className="text-lg font-bold">Assign Faculty to Course</h2>
                 </div>
 
@@ -567,7 +567,7 @@ export default function CourseManager() {
                       required
                       value={offeringForm.courseId}
                       onChange={(e) => setOfferingForm({ ...offeringForm, courseId: e.target.value })}
-                      className="w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm text-slate-900 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 bg-white"
+                      className="w-full rounded-none border border-slate-300 px-3.5 py-2 text-sm text-slate-900 shadow-sm focus:border-slate-300 focus:ring-slate-900 bg-white"
                     >
                       <option value="">-- Select Course --</option>
                       {courseList.map((course) => (
@@ -586,7 +586,7 @@ export default function CourseManager() {
                       required
                       value={offeringForm.facultyId}
                       onChange={(e) => setOfferingForm({ ...offeringForm, facultyId: e.target.value })}
-                      className="w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm text-slate-900 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 bg-white"
+                      className="w-full rounded-none border border-slate-300 px-3.5 py-2 text-sm text-slate-900 shadow-sm focus:border-slate-300 focus:ring-slate-900 bg-white"
                     >
                       <option value="">-- Select Faculty Instructor --</option>
                       {facultyList.map((faculty) => (
@@ -608,7 +608,7 @@ export default function CourseManager() {
                         required
                         value={offeringForm.batchId}
                         onChange={(e) => setOfferingForm({ ...offeringForm, batchId: e.target.value })}
-                        className="w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm text-slate-900 shadow-sm focus:border-indigo-500 focus:ring-indigo-500"
+                        className="w-full rounded-none border border-slate-300 px-3.5 py-2 text-sm text-slate-900 shadow-sm focus:border-slate-300 focus:ring-slate-900"
                       />
                     </div>
                     <div>
@@ -621,7 +621,7 @@ export default function CourseManager() {
                         value={offeringForm.semester}
                         onChange={(e) => setOfferingForm({ ...offeringForm, semester: e.target.value })}
                         placeholder="Fall 2026"
-                        className="w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm text-slate-900 shadow-sm focus:border-indigo-500 focus:ring-indigo-500"
+                        className="w-full rounded-none border border-slate-300 px-3.5 py-2 text-sm text-slate-900 shadow-sm focus:border-slate-300 focus:ring-slate-900"
                       />
                     </div>
                   </div>
@@ -629,7 +629,7 @@ export default function CourseManager() {
                   <button
                     type="submit"
                     disabled={assignOfferingMutation.isPending}
-                    className="w-full mt-4 flex items-center justify-center py-2.5 px-4 rounded-lg bg-emerald-600 text-sm font-semibold text-white shadow-sm hover:bg-emerald-700 disabled:opacity-50 transition"
+                    className="w-full mt-4 flex items-center justify-center py-2.5 px-4 rounded-none bg-emerald-600 text-sm font-semibold text-white shadow-sm hover:bg-emerald-700 disabled:opacity-50 transition"
                   >
                     <UserCheck className="h-4 w-4 mr-1.5" />
                     {assignOfferingMutation.isPending ? 'Assigning...' : 'Assign Instructor'}
@@ -639,10 +639,10 @@ export default function CourseManager() {
             </div>
 
             {/* Offerings Table */}
-            <div className="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8">
+            <div className="bg-white rounded-none shadow-sm border border-slate-200 p-6 sm:p-8">
               <div className="flex items-center justify-between mb-6">
                 <div className="flex items-center space-x-2 text-slate-900">
-                  <Calendar className="h-5 w-5 text-indigo-600" />
+                  <Calendar className="h-5 w-5 text-slate-800" />
                   <h2 className="text-lg font-bold">Curriculum Offerings & Instructor Assignments</h2>
                 </div>
                 <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-100">
@@ -653,7 +653,7 @@ export default function CourseManager() {
               {isLoadingOfferings ? (
                 <div className="py-12 text-center text-slate-400 text-sm">Loading course offerings...</div>
               ) : offeringList.length === 0 ? (
-                <div className="py-12 text-center bg-slate-50 rounded-xl border border-dashed border-slate-200">
+                <div className="py-12 text-center bg-slate-50 rounded-none border border-dashed border-slate-200">
                   <p className="text-slate-500 text-sm">No course offerings assigned yet.</p>
                   <p className="text-slate-400 text-xs mt-1">
                     Select a course and assign an instructor above to populate the semester offerings.
@@ -674,7 +674,7 @@ export default function CourseManager() {
                       {offeringList.map((offering) => (
                         <tr key={offering.id} className="hover:bg-slate-50/50">
                           <td className="px-4 py-3">
-                            <span className="font-mono text-xs font-bold text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded mr-2">
+                            <span className="font-mono text-xs font-bold text-slate-800 bg-slate-100 px-2 py-0.5 rounded mr-2">
                               {offering.courseCode}
                             </span>
                             <span className="font-semibold text-slate-900">{offering.courseName}</span>

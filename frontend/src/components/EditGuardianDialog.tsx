@@ -267,7 +267,7 @@ export function EditGuardianDialog({
               )}
             />
 
-            <div className="p-2.5 bg-slate-50 border border-slate-200 rounded-lg flex items-center space-x-2 text-[11px] text-slate-600">
+            <div className="p-2.5 bg-slate-50 border border-slate-200 rounded-none flex items-center space-x-2 text-[11px] text-slate-600">
               <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
               <span>Multi-ward synchronization active: Edits apply across all linked students sharing this guardian account.</span>
             </div>

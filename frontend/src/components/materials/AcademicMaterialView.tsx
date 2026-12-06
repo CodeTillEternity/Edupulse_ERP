@@ -251,21 +251,21 @@ export const AcademicMaterialView: React.FC = () => {
             <>
               <button
                 onClick={() => window.print()}
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white hover:bg-slate-50 text-slate-700 text-xs font-medium border border-slate-300"
+                className="flex items-center gap-1.5 px-3 py-1.5 rounded-none bg-white hover:bg-slate-50 text-slate-700 text-xs font-medium border border-slate-300"
               >
                 <Printer className="w-3.5 h-3.5 text-slate-500" />
                 <span>Print Handout</span>
               </button>
               <button
                 onClick={exportMarkdownHandout}
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white hover:bg-slate-50 text-slate-700 text-xs font-medium border border-slate-300"
+                className="flex items-center gap-1.5 px-3 py-1.5 rounded-none bg-white hover:bg-slate-50 text-slate-700 text-xs font-medium border border-slate-300"
               >
                 <Download className="w-3.5 h-3.5 text-slate-500" />
                 <span>Export Markdown</span>
               </button>
               <button
                 onClick={copyPageId}
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white hover:bg-slate-50 text-slate-700 text-xs font-medium border border-slate-300"
+                className="flex items-center gap-1.5 px-3 py-1.5 rounded-none bg-white hover:bg-slate-50 text-slate-700 text-xs font-medium border border-slate-300"
                 title="Copy Notion Page ID"
               >
                 <Copy className="w-3.5 h-3.5 text-slate-500" />
@@ -276,7 +276,7 @@ export const AcademicMaterialView: React.FC = () => {
           <button
             onClick={() => handleSyncNotionPage()}
             disabled={isSyncing}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 disabled:opacity-50 text-white text-xs font-medium"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-none bg-slate-800 hover:bg-slate-700 disabled:opacity-50 text-white text-xs font-medium"
             title="Sync live from Notion API"
           >
             <RefreshCw className={`w-3.5 h-3.5 ${isSyncing ? 'animate-spin' : ''}`} />
@@ -287,7 +287,7 @@ export const AcademicMaterialView: React.FC = () => {
     >
       <div className="space-y-4">
         {/* Institutional Repository Quick-Load Bar */}
-        <div className="bg-white border border-slate-200 rounded-xl p-4 space-y-3">
+        <div className="bg-white border border-slate-200 rounded-none p-4 space-y-3">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
             <form
               onSubmit={(e) => {
@@ -301,12 +301,12 @@ export const AcademicMaterialView: React.FC = () => {
                 placeholder="Enter Notion Page ID (e.g. 1a2b3c4d5e6f...)"
                 value={pageIdInput}
                 onChange={(e) => setPageIdInput(e.target.value)}
-                className="flex-1 px-3 py-1.5 text-xs border border-slate-300 rounded-lg text-slate-800 focus:outline-none focus:ring-1 focus:ring-indigo-500 font-mono"
+                className="flex-1 px-3 py-1.5 text-xs border border-slate-300 rounded-none text-slate-800 focus:outline-none focus:ring-1 focus:ring-slate-900 font-mono"
               />
               <button
                 type="submit"
                 disabled={isSyncing}
-                className="px-3 py-1.5 text-xs font-medium rounded-lg bg-indigo-600 text-white hover:bg-indigo-700 disabled:opacity-50"
+                className="px-3 py-1.5 text-xs font-medium rounded-none bg-slate-900 text-white hover:bg-slate-900 disabled:opacity-50"
               >
                 Fetch Page
               </button>
@@ -321,7 +321,7 @@ export const AcademicMaterialView: React.FC = () => {
                     placeholder="Filter blocks..."
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    className="pl-8 pr-3 py-1.5 text-xs border border-slate-300 rounded-lg text-slate-800 focus:outline-none focus:ring-1 focus:ring-indigo-500 w-44"
+                    className="pl-8 pr-3 py-1.5 text-xs border border-slate-300 rounded-none text-slate-800 focus:outline-none focus:ring-1 focus:ring-slate-900 w-44"
                   />
                 </div>
                 <span className="text-xs text-slate-500">
@@ -333,7 +333,7 @@ export const AcademicMaterialView: React.FC = () => {
 
           <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-100">
             <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 flex items-center gap-1 mr-1">
-              <BookOpen className="w-3.5 h-3.5 text-indigo-500" /> Course Syllabi Handouts:
+              <BookOpen className="w-3.5 h-3.5 text-slate-800" /> Course Syllabi Handouts:
             </span>
             {DEPARTMENT_CURRICULUM_HANDOUTS.map((handout) => (
               <button
@@ -344,9 +344,9 @@ export const AcademicMaterialView: React.FC = () => {
                   setCurrentPage(handout);
                   toast.success(`Opened syllabus handout: ${handout.courseCode}`);
                 }}
-                className={`px-2.5 py-1 rounded-lg text-xs font-medium border transition-colors cursor-pointer ${
+                className={`px-2.5 py-1 rounded-none text-xs font-medium border transition-colors cursor-pointer ${
                   currentPage?.pageId === handout.pageId
-                    ? 'bg-indigo-50 border-indigo-300 text-indigo-700 font-semibold'
+                    ? 'bg-slate-100 border-slate-300 text-slate-800 font-semibold'
                     : 'bg-slate-50 hover:bg-slate-100 border-slate-200 text-slate-700'
                 }`}
               >
@@ -359,7 +359,7 @@ export const AcademicMaterialView: React.FC = () => {
         {/* Document Reader Container */}
         <div
           data-testid="notion-document-container"
-          className="bg-white border border-slate-200 rounded-xl p-8 max-w-4xl mx-auto min-h-[500px] shadow-xs"
+          className="bg-white border border-slate-200 rounded-none p-8 max-w-4xl mx-auto min-h-[500px] shadow-xs"
         >
           {!currentPage ? (
             <div className="flex flex-col items-center justify-center h-80 text-center text-slate-400 space-y-2">
@@ -386,7 +386,7 @@ export const AcademicMaterialView: React.FC = () => {
               <div className="border-b border-slate-200 pb-4">
                 <div className="flex items-center gap-2 mb-2">
                   <span className="text-2xl">{currentPage.icon || '📄'}</span>
-                  <span className="text-[11px] font-mono font-bold px-2 py-0.5 bg-indigo-50 text-indigo-700 border border-indigo-200 rounded">
+                  <span className="text-[11px] font-mono font-bold px-2 py-0.5 bg-slate-100 text-slate-800 border border-slate-300 rounded">
                     {currentPage.courseCode}
                   </span>
                   <span className="text-xs text-slate-500 font-medium">{currentPage.facultyName}</span>
@@ -462,7 +462,7 @@ export const AcademicMaterialView: React.FC = () => {
                             type="checkbox"
                             checked={!!block.checked}
                             onChange={() => {}}
-                            className="rounded border-slate-300 text-indigo-600 focus:ring-0"
+                            className="rounded border-slate-300 text-slate-800 focus:ring-0"
                           />
                           <span className={block.checked ? 'line-through text-slate-400' : ''}>
                             {block.plainText}
@@ -472,7 +472,7 @@ export const AcademicMaterialView: React.FC = () => {
 
                     case 'code':
                       return (
-                        <div key={block.id} className="relative bg-slate-900 text-slate-100 rounded-lg p-3 text-xs font-mono my-2 overflow-x-auto">
+                        <div key={block.id} className="relative bg-slate-900 text-slate-100 rounded-none p-3 text-xs font-mono my-2 overflow-x-auto">
                           <div className="flex justify-between items-center text-[10px] text-slate-400 pb-1 mb-2 border-b border-slate-800">
                             <span>{block.language || 'code'}</span>
                             <button
@@ -489,7 +489,7 @@ export const AcademicMaterialView: React.FC = () => {
 
                     case 'callout':
                       return (
-                        <div key={block.id} className="bg-slate-50 border border-slate-200 rounded-lg p-3 text-xs text-slate-700 flex items-start space-x-2">
+                        <div key={block.id} className="bg-slate-50 border border-slate-200 rounded-none p-3 text-xs text-slate-700 flex items-start space-x-2">
                           <span className="text-base flex-shrink-0">{block.icon || 'ℹ️'}</span>
                           <span className="leading-relaxed">{block.plainText}</span>
                         </div>

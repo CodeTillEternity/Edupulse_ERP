@@ -179,7 +179,7 @@ export default function DepartmentsList() {
             disabled={!departments || departments.length === 0}
             className="text-xs h-9 border-slate-300 hover:bg-slate-50 text-slate-700 shadow-2xs"
           >
-            <Download className="w-3.5 h-3.5 mr-1.5 text-indigo-600" /> Export CSV
+            <Download className="w-3.5 h-3.5 mr-1.5 text-slate-800" /> Export CSV
           </Button>
           <Button
             variant="outline"
@@ -196,16 +196,16 @@ export default function DepartmentsList() {
 
       {/* Institutional Department Metrics Strip */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-        <div className="bg-white border border-slate-200/80 rounded-2xl p-4 shadow-sm">
+        <div className="bg-white border border-slate-200/80 rounded-none p-4 shadow-sm">
           <div className="text-xs font-semibold text-slate-500 uppercase tracking-wider flex items-center justify-between">
             <span>Academic Depts</span>
-            <Building2 className="w-4 h-4 text-indigo-600" />
+            <Building2 className="w-4 h-4 text-slate-800" />
           </div>
           <div className="text-2xl font-bold text-slate-900 mt-2">{deptCount}</div>
           <div className="text-[11px] text-slate-500 mt-0.5">Configured Faculties</div>
         </div>
 
-        <div className="bg-white border border-slate-200/80 rounded-2xl p-4 shadow-sm">
+        <div className="bg-white border border-slate-200/80 rounded-none p-4 shadow-sm">
           <div className="text-xs font-semibold text-slate-500 uppercase tracking-wider flex items-center justify-between">
             <span>Teaching Staff</span>
             <Users className="w-4 h-4 text-emerald-600" />
@@ -214,7 +214,7 @@ export default function DepartmentsList() {
           <div className="text-[11px] text-slate-500 mt-0.5">Full-time Faculty</div>
         </div>
 
-        <div className="bg-white border border-slate-200/80 rounded-2xl p-4 shadow-sm">
+        <div className="bg-white border border-slate-200/80 rounded-none p-4 shadow-sm">
           <div className="text-xs font-semibold text-slate-500 uppercase tracking-wider flex items-center justify-between">
             <span>Avg Staff / Dept</span>
             <GraduationCap className="w-4 h-4 text-amber-600" />
@@ -223,7 +223,7 @@ export default function DepartmentsList() {
           <div className="text-[11px] text-slate-500 mt-0.5">Faculty per Department</div>
         </div>
 
-        <div className="bg-white border border-slate-200/80 rounded-2xl p-4 shadow-sm">
+        <div className="bg-white border border-slate-200/80 rounded-none p-4 shadow-sm">
           <div className="text-xs font-semibold text-slate-500 uppercase tracking-wider flex items-center justify-between">
             <span>NAAC Criterion 2</span>
             <Award className="w-4 h-4 text-blue-600" />
@@ -234,7 +234,7 @@ export default function DepartmentsList() {
       </div>
 
       {/* Tabs */}
-      <div className="bg-white border border-slate-100 rounded-3xl overflow-hidden shadow-sm">
+      <div className="bg-white border border-slate-100 rounded-none overflow-hidden shadow-sm">
         <div className="flex border-b border-slate-100 px-6 pt-4 space-x-8">
           <button
             onClick={() => setActiveTab('departments')}
@@ -265,7 +265,7 @@ export default function DepartmentsList() {
               placeholder={activeTab === 'departments' ? 'Search departments by name or code...' : 'Search faculty by name, email, or dept...'}
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="pl-9 pr-4 py-2 bg-white border-slate-200 rounded-lg text-sm w-full sm:w-80 h-10"
+              className="pl-9 pr-4 py-2 bg-white border-slate-200 rounded-none text-sm w-full sm:w-80 h-10"
             />
           </div>
           <div className="text-xs font-medium text-slate-500">
@@ -318,7 +318,7 @@ export default function DepartmentsList() {
                         </div>
                       </TableCell>
                       <TableCell className="px-6 py-4 font-medium text-slate-600">
-                        <span className="px-2.5 py-1 bg-slate-100 rounded-md text-xs font-semibold uppercase tracking-wider">{dept.code}</span>
+                        <span className="px-2.5 py-1 bg-slate-100 rounded-none text-xs font-semibold uppercase tracking-wider">{dept.code}</span>
                       </TableCell>
                       <TableCell className="px-6 py-4">
                         <span className={`inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold ${
@@ -474,7 +474,7 @@ export default function DepartmentsList() {
 
           <div className="flex-1 overflow-y-auto space-y-6 py-4 pr-1">
             {/* Quick Assign Section */}
-            <div className="bg-slate-50 border border-slate-200 rounded-xl p-4">
+            <div className="bg-slate-50 border border-slate-200 rounded-none p-4">
               <h4 className="text-xs font-bold text-slate-700 uppercase tracking-wider mb-2 flex items-center gap-1.5">
                 <UserPlus className="w-4 h-4 text-slate-500" />
                 Assign Faculty to this Department
@@ -519,7 +519,7 @@ export default function DepartmentsList() {
               </div>
 
               {assignedToCurrentDept.length === 0 ? (
-                <div className="text-center py-8 border border-dashed border-slate-200 rounded-xl bg-slate-50/50">
+                <div className="text-center py-8 border border-dashed border-slate-200 rounded-none bg-slate-50/50">
                   <Users className="w-8 h-8 text-slate-300 mx-auto mb-2" />
                   <p className="text-xs text-slate-500 font-medium">No faculty members are currently assigned to this department.</p>
                   <p className="text-[11px] text-slate-400 mt-1">Use the selector above to assign faculty.</p>
@@ -529,7 +529,7 @@ export default function DepartmentsList() {
                   {assignedToCurrentDept.map((f) => (
                     <div
                       key={f.id}
-                      className="flex items-center justify-between p-3 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 transition-colors"
+                      className="flex items-center justify-between p-3 rounded-none border border-slate-200 bg-white hover:bg-slate-50 transition-colors"
                     >
                       <div className="flex items-center space-x-3">
                         <div className="w-8 h-8 rounded-full bg-slate-900 text-white flex items-center justify-center font-bold text-xs uppercase">

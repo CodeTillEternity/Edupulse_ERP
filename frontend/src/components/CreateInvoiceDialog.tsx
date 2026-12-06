@@ -188,7 +188,7 @@ export function CreateInvoiceDialog({ initialStudentId, trigger, onSuccess }: Cr
         {trigger ? (
           trigger
         ) : (
-          <Button className="flex items-center space-x-2 bg-slate-900 text-white hover:bg-slate-800 rounded-lg text-sm font-semibold h-9 px-4">
+          <Button className="flex items-center space-x-2 bg-slate-900 text-white hover:bg-slate-800 rounded-none text-sm font-semibold h-9 px-4">
             <PlusCircle className="w-4 h-4 mr-1.5" />
             <span>Assign Fee / Invoice</span>
           </Button>
@@ -215,7 +215,7 @@ export function CreateInvoiceDialog({ initialStudentId, trigger, onSuccess }: Cr
                 <FormItem>
                   <FormLabel className="text-xs font-semibold text-slate-700">Target Student*</FormLabel>
                   {selectedStudent ? (
-                    <div className="flex items-center justify-between p-3 bg-blue-50/60 rounded-lg border border-blue-200">
+                    <div className="flex items-center justify-between p-3 bg-blue-50/60 rounded-none border border-blue-200">
                       <div className="flex items-center space-x-2.5">
                         <div className="w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center text-blue-700 font-bold text-xs shrink-0">
                           <UserCheck className="w-4 h-4" />
@@ -272,7 +272,7 @@ export function CreateInvoiceDialog({ initialStudentId, trigger, onSuccess }: Cr
                         )}
                       </div>
 
-                      <div className="border border-slate-200 rounded-lg max-h-48 overflow-y-auto divide-y divide-slate-100 bg-white">
+                      <div className="border border-slate-200 rounded-none max-h-48 overflow-y-auto divide-y divide-slate-100 bg-white">
                         {isLoadingStudents ? (
                           <div className="p-4 text-center text-xs text-slate-400 flex items-center justify-center space-x-2">
                             <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -348,7 +348,7 @@ export function CreateInvoiceDialog({ initialStudentId, trigger, onSuccess }: Cr
                 <FormItem>
                   <FormLabel className="text-xs font-semibold text-slate-700">Fee Structure*</FormLabel>
                   {approvedStructures.length === 0 && !isLoadingStructures ? (
-                    <div className="p-3 bg-amber-50 border border-amber-200 rounded-lg flex items-start space-x-2">
+                    <div className="p-3 bg-amber-50 border border-amber-200 rounded-none flex items-start space-x-2">
                       <AlertCircle className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
                       <div className="text-[11px] text-amber-800">
                         <p className="font-semibold">No approved fee structures found.</p>
@@ -385,7 +385,7 @@ export function CreateInvoiceDialog({ initialStudentId, trigger, onSuccess }: Cr
 
             {/* Component preview */}
             {selectedStructure && (
-              <div className="rounded-lg border border-slate-200 bg-slate-50/80 p-3.5 space-y-2 text-xs">
+              <div className="rounded-none border border-slate-200 bg-slate-50/80 p-3.5 space-y-2 text-xs">
                 <div className="flex justify-between items-center pb-1 border-b border-slate-200 font-semibold text-slate-700">
                   <span>Fee Components</span>
                   <span className="text-slate-900">{formatCurrency(totalGrossPreview)}</span>

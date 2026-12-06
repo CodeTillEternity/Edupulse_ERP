@@ -173,13 +173,13 @@ export default function FacultyDashboard() {
         <div className="flex items-center gap-2">
           <button
             onClick={() => window.print()}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold rounded-lg border border-slate-300 shadow-sm transition-all"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold rounded-none border border-slate-300 shadow-sm transition-all"
           >
             <Printer className="w-3.5 h-3.5 text-slate-500" /> Print Schedule
           </button>
           <button
             onClick={exportFacultyTimetable}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold rounded-lg border border-slate-300 shadow-sm transition-all"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold rounded-none border border-slate-300 shadow-sm transition-all"
           >
             <Download className="w-3.5 h-3.5 text-slate-500" /> Export Schedule (CSV)
           </button>
@@ -189,16 +189,16 @@ export default function FacultyDashboard() {
       <div className="space-y-6">
         {/* Top 4 KPI Metrics */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <div className="bg-white border border-slate-200 rounded-xl p-4 shadow-sm">
+          <div className="bg-white border border-slate-200 rounded-none p-4 shadow-sm">
             <div className="flex items-center justify-between text-slate-500 text-xs font-medium">
               <span>Weekly Teaching Load</span>
-              <Clock className="w-4 h-4 text-indigo-600" />
+              <Clock className="w-4 h-4 text-slate-800" />
             </div>
             <div className="text-2xl font-black text-slate-900 mt-1">{totalWeeklyHours} hrs</div>
             <p className="text-[11px] text-slate-500 mt-0.5">Contact hours per week</p>
           </div>
 
-          <div className="bg-white border border-slate-200 rounded-xl p-4 shadow-sm">
+          <div className="bg-white border border-slate-200 rounded-none p-4 shadow-sm">
             <div className="flex items-center justify-between text-slate-500 text-xs font-medium">
               <span>Assigned Sections</span>
               <BookOpen className="w-4 h-4 text-emerald-600" />
@@ -209,7 +209,7 @@ export default function FacultyDashboard() {
             </p>
           </div>
 
-          <div className="bg-white border border-slate-200 rounded-xl p-4 shadow-sm">
+          <div className="bg-white border border-slate-200 rounded-none p-4 shadow-sm">
             <div className="flex items-center justify-between text-slate-500 text-xs font-medium">
               <span>Students Under Tutelage</span>
               <Users className="w-4 h-4 text-amber-600" />
@@ -218,7 +218,7 @@ export default function FacultyDashboard() {
             <p className="text-[11px] text-slate-500 mt-0.5">Across all assigned sections</p>
           </div>
 
-          <div className="bg-white border border-slate-200 rounded-xl p-4 shadow-sm">
+          <div className="bg-white border border-slate-200 rounded-none p-4 shadow-sm">
             <div className="flex items-center justify-between text-slate-500 text-xs font-medium">
               <span>AICTE Workload Status</span>
               <Award className="w-4 h-4 text-cyan-600" />
@@ -256,7 +256,7 @@ export default function FacultyDashboard() {
                   if (daySlots.length === 0) return null;
                   
                   return (
-                    <div key={day} className="border border-slate-200 bg-white rounded-xl shadow-xs overflow-hidden">
+                    <div key={day} className="border border-slate-200 bg-white rounded-none shadow-xs overflow-hidden">
                       <div className="bg-slate-50 border-b border-slate-200 px-4 py-2 font-bold text-xs uppercase tracking-wider text-slate-600">
                         {day}
                       </div>
@@ -295,7 +295,7 @@ export default function FacultyDashboard() {
                 })}
               </div>
             ) : (
-              <div className="border border-slate-200 bg-white rounded-xl p-8 text-center shadow-xs">
+              <div className="border border-slate-200 bg-white rounded-none p-8 text-center shadow-xs">
                 <Calendar className="h-8 w-8 text-slate-300 mx-auto mb-3" />
                 <p className="text-sm font-medium text-slate-900">No scheduled classes</p>
                 <p className="text-xs text-slate-500 mt-1">Your weekly timetable is currently empty.</p>
@@ -313,7 +313,7 @@ export default function FacultyDashboard() {
               {loadingSections ? (
                 <div className="flex justify-center p-8"><Loader2 className="h-6 w-6 animate-spin text-slate-400" /></div>
               ) : sections && sections.length > 0 ? (
-                <div className="border border-slate-200 bg-white rounded-xl divide-y divide-slate-100 shadow-xs overflow-hidden">
+                <div className="border border-slate-200 bg-white rounded-none divide-y divide-slate-100 shadow-xs overflow-hidden">
                   {sections.map(section => (
                     <div key={section.id} className="p-3 hover:bg-slate-50 transition-colors">
                       <div className="flex items-center justify-between mb-1">
@@ -331,7 +331,7 @@ export default function FacultyDashboard() {
                   ))}
                 </div>
               ) : (
-                <div className="border border-slate-200 bg-white rounded-xl p-6 text-center text-sm text-slate-500 shadow-xs">
+                <div className="border border-slate-200 bg-white rounded-none p-6 text-center text-sm text-slate-500 shadow-xs">
                   No sections assigned.
                 </div>
               )}
@@ -344,14 +344,14 @@ export default function FacultyDashboard() {
               <div className="grid gap-2">
                 <Link 
                   to="/dashboard/attendance" 
-                  className="flex items-center justify-between p-3 border border-slate-200 bg-white hover:bg-slate-50 rounded-xl transition-colors shadow-xs group"
+                  className="flex items-center justify-between p-3 border border-slate-200 bg-white hover:bg-slate-50 rounded-none transition-colors shadow-xs group"
                 >
                   <span className="text-sm font-semibold text-slate-900">Take Class Attendance</span>
                   <ChevronRight className="h-4 w-4 text-slate-400 group-hover:text-slate-900 transition-colors" />
                 </Link>
                 <Link 
                   to="/dashboard/classroom" 
-                  className="flex items-center justify-between p-3 border border-slate-200 bg-white hover:bg-slate-50 rounded-xl transition-colors shadow-xs group"
+                  className="flex items-center justify-between p-3 border border-slate-200 bg-white hover:bg-slate-50 rounded-none transition-colors shadow-xs group"
                 >
                   <div className="flex items-center gap-2">
                     <Video className="w-4 h-4 text-rose-500" />
@@ -361,17 +361,17 @@ export default function FacultyDashboard() {
                 </Link>
                 <Link 
                   to="/dashboard/examinations" 
-                  className="flex items-center justify-between p-3 border border-slate-200 bg-white hover:bg-slate-50 rounded-xl transition-colors shadow-xs group"
+                  className="flex items-center justify-between p-3 border border-slate-200 bg-white hover:bg-slate-50 rounded-none transition-colors shadow-xs group"
                 >
                   <div className="flex items-center gap-2">
-                    <FileText className="w-4 h-4 text-indigo-500" />
+                    <FileText className="w-4 h-4 text-slate-800" />
                     <span className="text-sm font-semibold text-slate-900">Grading &amp; Assessment Records</span>
                   </div>
                   <ChevronRight className="h-4 w-4 text-slate-400 group-hover:text-slate-900 transition-colors" />
                 </Link>
                 <Link 
                   to="/dashboard/hr/leave" 
-                  className="flex items-center justify-between p-3 border border-slate-200 bg-white hover:bg-slate-50 rounded-xl transition-colors shadow-xs group"
+                  className="flex items-center justify-between p-3 border border-slate-200 bg-white hover:bg-slate-50 rounded-none transition-colors shadow-xs group"
                 >
                   <span className="text-sm font-semibold text-slate-900">UGC Statutory Leave Application</span>
                   <ChevronRight className="h-4 w-4 text-slate-400 group-hover:text-slate-900 transition-colors" />

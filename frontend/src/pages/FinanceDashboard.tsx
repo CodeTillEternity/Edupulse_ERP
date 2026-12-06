@@ -83,7 +83,7 @@ export default function FinanceDashboard() {
     if (!myStudentId) {
       return (
         <div className="p-4 md:p-8 space-y-6">
-          <div className="bg-white border border-slate-200 rounded-2xl p-8 max-w-xl mx-auto text-center space-y-4 shadow-sm">
+          <div className="bg-white border border-slate-200 rounded-none p-8 max-w-xl mx-auto text-center space-y-4 shadow-sm">
             <div className="w-12 h-12 rounded-full bg-slate-100 flex items-center justify-center mx-auto text-slate-700">
               <ShieldAlert className="w-6 h-6 text-slate-600" />
             </div>
@@ -222,7 +222,7 @@ export default function FinanceDashboard() {
         <>
           {/* Metric Cards */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-        <div className="bg-white p-6 rounded-3xl shadow-sm border border-emerald-200/80 relative overflow-hidden">
+        <div className="bg-white p-6 rounded-none shadow-sm border border-emerald-200/80 relative overflow-hidden">
           <div className="w-10 h-10 rounded-full bg-emerald-50 flex items-center justify-center mb-6">
             <DollarSign className="w-5 h-5 text-emerald-700" />
           </div>
@@ -243,7 +243,7 @@ export default function FinanceDashboard() {
           </div>
         </div>
 
-        <div className="bg-white p-6 rounded-3xl shadow-sm border border-slate-100">
+        <div className="bg-white p-6 rounded-none shadow-sm border border-slate-100">
           <div className="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center mb-6">
             <Wallet className="w-5 h-5 text-slate-600" />
           </div>
@@ -264,7 +264,7 @@ export default function FinanceDashboard() {
           </div>
         </div>
 
-        <div className="bg-white p-6 rounded-3xl shadow-sm border border-slate-100">
+        <div className="bg-white p-6 rounded-none shadow-sm border border-slate-100">
           <div className="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center mb-6">
             <TrendingDown className="w-5 h-5 text-slate-600" />
           </div>
@@ -296,7 +296,7 @@ export default function FinanceDashboard() {
               placeholder="Search by student, ID, or status..." 
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="pl-9 pr-4 py-2 bg-slate-50 border-slate-200 rounded-lg text-sm w-full sm:w-80 h-10"
+              className="pl-9 pr-4 py-2 bg-slate-50 border-slate-200 rounded-none text-sm w-full sm:w-80 h-10"
             />
           </div>
           <div className="flex items-center gap-1.5">
@@ -304,7 +304,7 @@ export default function FinanceDashboard() {
             <select
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value)}
-              className="h-10 px-3 rounded-lg border border-slate-200 bg-slate-50 text-xs font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              className="h-10 px-3 rounded-none border border-slate-200 bg-slate-50 text-xs font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-slate-900"
             >
               <option value="ALL">All Statuses</option>
               <option value="PAID">Paid</option>
@@ -399,7 +399,7 @@ export default function FinanceDashboard() {
                       {formatCurrency(fee.outstandingAmount)}
                     </TableCell>
                     <TableCell className="px-6 py-4">
-                      <span className={`px-2.5 py-1 rounded-md text-xs font-bold ${
+                      <span className={`px-2.5 py-1 rounded-none text-xs font-bold ${
                         fee.status === 'PAID' ? 'bg-emerald-100 text-emerald-800' :
                         fee.status === 'OVERDUE' ? 'bg-rose-100 text-rose-800' :
                         fee.status === 'PARTIALLY_PAID' ? 'bg-amber-100 text-amber-800' :

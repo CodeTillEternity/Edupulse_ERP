@@ -244,7 +244,7 @@ export function EditStudentDialog({ open, onOpenChange, student }: EditStudentDi
         <DialogHeader>
           <div className="flex items-center justify-between pr-6">
             <div className="flex items-center space-x-2">
-              <div className="p-2 rounded-lg bg-indigo-50 text-indigo-600">
+              <div className="p-2 rounded-none bg-slate-100 text-slate-800">
                 <User className="w-5 h-5" />
               </div>
               <div>
@@ -258,7 +258,7 @@ export function EditStudentDialog({ open, onOpenChange, student }: EditStudentDi
         </DialogHeader>
 
         {/* Immutable Identifiers Notice */}
-        <div className="bg-slate-50 border border-slate-200 rounded-lg p-3 text-xs space-y-2">
+        <div className="bg-slate-50 border border-slate-200 rounded-none p-3 text-xs space-y-2">
           <div className="flex items-center space-x-1.5 font-semibold text-slate-700">
             <ShieldCheck className="w-4 h-4 text-emerald-600" />
             <span>Protected Immutable Identifiers</span>
@@ -288,7 +288,7 @@ export function EditStudentDialog({ open, onOpenChange, student }: EditStudentDi
             {/* Section 1: Basic Information */}
             <div className="space-y-3">
               <h3 className="text-sm font-semibold text-slate-800 flex items-center gap-1.5 border-b pb-1">
-                <User className="w-4 h-4 text-indigo-600" /> Personal Details
+                <User className="w-4 h-4 text-slate-800" /> Personal Details
               </h3>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <FormField
@@ -508,7 +508,7 @@ export function EditStudentDialog({ open, onOpenChange, student }: EditStudentDi
             {/* Section 3: Academic Relationships */}
             <div className="space-y-3">
               <h3 className="text-sm font-semibold text-slate-800 flex items-center gap-1.5 border-b pb-1">
-                <GraduationCap className="w-4 h-4 text-purple-600" /> Academic Placement
+                <GraduationCap className="w-4 h-4 text-slate-800" /> Academic Placement
               </h3>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <FormField
@@ -619,7 +619,7 @@ export function EditStudentDialog({ open, onOpenChange, student }: EditStudentDi
               <Button
                 type="submit"
                 disabled={mutation.isPending}
-                className="bg-indigo-600 hover:bg-indigo-700 text-white"
+                className="bg-slate-900 hover:bg-slate-900 text-white"
               >
                 {mutation.isPending ? (
                   <>

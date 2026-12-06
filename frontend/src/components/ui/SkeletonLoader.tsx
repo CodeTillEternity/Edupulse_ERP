@@ -8,7 +8,7 @@ export interface SkeletonProps extends React.HTMLAttributes<HTMLDivElement> {
 export function Skeleton({ className, ...props }: SkeletonProps) {
   return (
     <div
-      className={cn('animate-pulse rounded-md bg-slate-200/80', className)}
+      className={cn('animate-pulse rounded-none bg-slate-200/80', className)}
       {...props}
     />
   );
@@ -20,7 +20,7 @@ export function CardSkeleton({ count = 4, className }: { count?: number; classNa
       {Array.from({ length: count }).map((_, i) => (
         <div
           key={`card-skel-${i}`}
-          className="bg-white p-5 rounded-xl border border-slate-200 shadow-2xs space-y-3"
+          className="bg-white p-5 rounded-none border border-slate-200 shadow-2xs space-y-3"
         >
           <div className="flex items-center justify-between">
             <Skeleton className="h-3 w-24" />
@@ -47,7 +47,7 @@ export function TableSkeleton({
   className?: string;
 }) {
   return (
-    <div className={cn('w-full border border-slate-200 bg-white rounded-lg overflow-hidden shadow-2xs', className)}>
+    <div className={cn('w-full border border-slate-200 bg-white rounded-none overflow-hidden shadow-2xs', className)}>
       {/* Table Header Skeleton */}
       <div className="bg-slate-100 border-b border-slate-200 p-3.5 flex items-center justify-between gap-4">
         <Skeleton className="h-4 w-32" />
@@ -99,10 +99,10 @@ export function ProfileSkeleton({ className }: { className?: string }) {
   return (
     <div className={cn('space-y-6', className)}>
       {/* Profile Header Hero Card */}
-      <div className="bg-white rounded-xl border border-slate-200 p-6 shadow-2xs">
+      <div className="bg-white rounded-none border border-slate-200 p-6 shadow-2xs">
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
           <div className="flex items-center space-x-4">
-            <Skeleton className="h-20 w-20 rounded-2xl" />
+            <Skeleton className="h-20 w-20 rounded-none" />
             <div className="space-y-2">
               <Skeleton className="h-6 w-48" />
               <div className="flex items-center space-x-2">
@@ -113,23 +113,23 @@ export function ProfileSkeleton({ className }: { className?: string }) {
             </div>
           </div>
           <div className="flex items-center space-x-2.5">
-            <Skeleton className="h-8 w-24 rounded-lg" />
-            <Skeleton className="h-8 w-28 rounded-lg" />
+            <Skeleton className="h-8 w-24 rounded-none" />
+            <Skeleton className="h-8 w-28 rounded-none" />
           </div>
         </div>
       </div>
 
       {/* Tab Navigation Skeleton */}
       <div className="flex space-x-3 border-b border-slate-200 pb-2">
-        <Skeleton className="h-8 w-24 rounded-lg" />
-        <Skeleton className="h-8 w-24 rounded-lg" />
-        <Skeleton className="h-8 w-24 rounded-lg" />
-        <Skeleton className="h-8 w-24 rounded-lg" />
+        <Skeleton className="h-8 w-24 rounded-none" />
+        <Skeleton className="h-8 w-24 rounded-none" />
+        <Skeleton className="h-8 w-24 rounded-none" />
+        <Skeleton className="h-8 w-24 rounded-none" />
       </div>
 
       {/* Profile Content Grid */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <div className="bg-white rounded-xl border border-slate-200 p-5 space-y-4 shadow-2xs">
+        <div className="bg-white rounded-none border border-slate-200 p-5 space-y-4 shadow-2xs">
           <Skeleton className="h-4 w-32 mb-2" />
           <div className="space-y-3">
             <Skeleton className="h-3 w-full" />
@@ -137,7 +137,7 @@ export function ProfileSkeleton({ className }: { className?: string }) {
             <Skeleton className="h-3 w-3/4" />
           </div>
         </div>
-        <div className="md:col-span-2 bg-white rounded-xl border border-slate-200 p-5 space-y-4 shadow-2xs">
+        <div className="md:col-span-2 bg-white rounded-none border border-slate-200 p-5 space-y-4 shadow-2xs">
           <Skeleton className="h-4 w-40 mb-2" />
           <div className="grid grid-cols-2 gap-4">
             <Skeleton className="h-10 w-full rounded" />
@@ -155,7 +155,7 @@ export function StatsSkeleton({ className }: { className?: string }) {
   return (
     <div className={cn('grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3', className)}>
       {Array.from({ length: 5 }).map((_, i) => (
-        <div key={`stat-skel-${i}`} className="bg-white border border-slate-200 rounded-xl p-3.5 shadow-2xs space-y-2">
+        <div key={`stat-skel-${i}`} className="bg-white border border-slate-200 rounded-none p-3.5 shadow-2xs space-y-2">
           <div className="flex items-center justify-between">
             <Skeleton className="h-3 w-16" />
             <Skeleton className="h-4 w-4 rounded-full" />

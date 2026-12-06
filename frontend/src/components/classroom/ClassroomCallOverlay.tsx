@@ -188,19 +188,19 @@ export const ClassroomCallOverlay: React.FC = () => {
 
           <div className="flex items-center space-x-2 shrink-0">
             {/* View Switcher */}
-            <div className="hidden md:flex items-center bg-slate-800 rounded-lg p-0.5 border border-slate-700 text-xs">
+            <div className="hidden md:flex items-center bg-slate-800 rounded-none p-0.5 border border-slate-700 text-xs">
               <button
                 onClick={() => setActiveView('stage')}
-                className={`px-2.5 py-1 rounded-md text-[11px] font-medium transition ${
-                  activeView === 'stage' ? 'bg-indigo-600 text-white shadow-xs' : 'text-slate-400 hover:text-slate-200'
+                className={`px-2.5 py-1 rounded-none text-[11px] font-medium transition ${
+                  activeView === 'stage' ? 'bg-slate-900 text-white shadow-xs' : 'text-slate-400 hover:text-slate-200'
                 }`}
               >
                 Presentation Stage
               </button>
               <button
                 onClick={() => setActiveView('grid')}
-                className={`px-2.5 py-1 rounded-md text-[11px] font-medium transition ${
-                  activeView === 'grid' ? 'bg-indigo-600 text-white shadow-xs' : 'text-slate-400 hover:text-slate-200'
+                className={`px-2.5 py-1 rounded-none text-[11px] font-medium transition ${
+                  activeView === 'grid' ? 'bg-slate-900 text-white shadow-xs' : 'text-slate-400 hover:text-slate-200'
                 }`}
               >
                 Participant Grid
@@ -209,7 +209,7 @@ export const ClassroomCallOverlay: React.FC = () => {
 
             <button
               onClick={handleCopyLink}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-medium border border-slate-700 transition-colors cursor-pointer"
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-none bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-medium border border-slate-700 transition-colors cursor-pointer"
               title="Copy session link"
             >
               {copied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5 text-slate-400" />}
@@ -218,7 +218,7 @@ export const ClassroomCallOverlay: React.FC = () => {
 
             <button
               onClick={handleOpenExternal}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-medium border border-slate-700 transition-colors cursor-pointer"
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-none bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-medium border border-slate-700 transition-colors cursor-pointer"
               title="Open full browser window"
             >
               <ExternalLink className="w-3.5 h-3.5 text-slate-400" />
@@ -228,7 +228,7 @@ export const ClassroomCallOverlay: React.FC = () => {
             <button
               onClick={handleLeave}
               data-testid="jitsi-hangup-btn"
-              className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold shadow-xs transition-colors cursor-pointer"
+              className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-none bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold shadow-xs transition-colors cursor-pointer"
             >
               <PhoneOff className="w-3.5 h-3.5" />
               <span>Leave</span>
@@ -243,7 +243,7 @@ export const ClassroomCallOverlay: React.FC = () => {
             {activeView === 'stage' ? (
               <div className="flex-1 flex flex-col md:flex-row gap-3 min-h-0">
                 {/* Main Shared Screen / Presentation Board */}
-                <div className="flex-1 rounded-2xl overflow-hidden bg-slate-900 border border-slate-800 flex flex-col relative shadow-2xl">
+                <div className="flex-1 rounded-none overflow-hidden bg-slate-900 border border-slate-800 flex flex-col relative shadow-2xl">
                   {/* Presentation Header */}
                   <div className="px-4 py-2 bg-slate-950/80 border-b border-slate-800/80 flex items-center justify-between text-xs">
                     <div className="flex items-center gap-2">
@@ -258,15 +258,15 @@ export const ClassroomCallOverlay: React.FC = () => {
                   </div>
 
                   {/* High-Fidelity Lecture Canvas Graphic */}
-                  <div className="flex-1 bg-gradient-to-br from-slate-900 via-indigo-950/40 to-slate-950 p-6 flex flex-col justify-between relative overflow-hidden font-mono text-xs text-slate-300">
+                  <div className="flex-1 bg-gradient-to-br from-slate-900 via-slate-800/40 to-slate-950 p-6 flex flex-col justify-between relative overflow-hidden font-mono text-xs text-slate-300">
                     <div className="space-y-4 max-w-2xl relative z-10">
-                      <div className="inline-block px-3 py-1 rounded-lg bg-indigo-600/30 border border-indigo-500/40 text-indigo-300 text-xs font-bold tracking-wide">
+                      <div className="inline-block px-3 py-1 rounded-none bg-slate-900/30 border border-slate-300/40 text-indigo-300 text-xs font-bold tracking-wide">
                         MODULE 4: DISTRIBUTED REPLICATION &amp; CONSENSUS
                       </div>
                       <h2 className="text-xl sm:text-2xl font-black text-white tracking-tight font-sans">
                         Raft Protocol: Leader Election, Heartbeats &amp; Log Compaction
                       </h2>
-                      <div className="bg-slate-950/90 rounded-xl p-4 border border-slate-800 space-y-2 text-slate-300 font-mono text-[11px]">
+                      <div className="bg-slate-950/90 rounded-none p-4 border border-slate-800 space-y-2 text-slate-300 font-mono text-[11px]">
                         <p className="text-emerald-400">// Raft Consensus Term Heartbeat RPC</p>
                         <p className="text-slate-400">
                           <span className="text-purple-400">async fn</span> <span className="text-amber-300">append_entries</span>(term: <span className="text-cyan-400">u64</span>, leader_id: <span className="text-cyan-400">NodeId</span>) -&gt; <span className="text-cyan-400">Result&lt;Response&gt;</span> &#123;
@@ -288,14 +288,14 @@ export const ClassroomCallOverlay: React.FC = () => {
                     </div>
 
                     {/* Subtle Background Circuit Mesh */}
-                    <div className="absolute -right-16 -bottom-16 w-80 h-80 rounded-full bg-indigo-600/10 blur-3xl pointer-events-none" />
+                    <div className="absolute -right-16 -bottom-16 w-80 h-80 rounded-full bg-slate-900/10 blur-3xl pointer-events-none" />
                   </div>
                 </div>
 
                 {/* Right Side Video Feeds (Instructor + Students) */}
                 <div className="w-full md:w-64 flex flex-row md:flex-col gap-2.5 shrink-0 overflow-y-auto">
                   {/* Instructor Tile */}
-                  <div className="flex-1 md:flex-none h-36 md:h-44 rounded-xl overflow-hidden bg-slate-900 border-2 border-emerald-500 relative shadow-md">
+                  <div className="flex-1 md:flex-none h-36 md:h-44 rounded-none overflow-hidden bg-slate-900 border-2 border-emerald-500 relative shadow-md">
                     <img
                       src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80"
                       alt="Dr. Aris Thorne"
@@ -322,7 +322,7 @@ export const ClassroomCallOverlay: React.FC = () => {
                   </div>
 
                   {/* Student Aarav Sharma */}
-                  <div className="flex-1 md:flex-none h-36 md:h-36 rounded-xl overflow-hidden bg-slate-900 border border-slate-800 relative shadow-md">
+                  <div className="flex-1 md:flex-none h-36 md:h-36 rounded-none overflow-hidden bg-slate-900 border border-slate-800 relative shadow-md">
                     <img
                       src="https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=400&q=80"
                       alt="Aarav Sharma"
@@ -341,10 +341,10 @@ export const ClassroomCallOverlay: React.FC = () => {
                   </div>
 
                   {/* Self Tile (Local User) */}
-                  <div className="flex-1 md:flex-none h-36 md:h-36 rounded-xl overflow-hidden bg-slate-900 border border-indigo-600/60 relative shadow-md">
+                  <div className="flex-1 md:flex-none h-36 md:h-36 rounded-none overflow-hidden bg-slate-900 border border-slate-300/60 relative shadow-md">
                     {!isCameraOff ? (
                       <div className="w-full h-full bg-slate-800 flex items-center justify-center relative">
-                        <div className="w-14 h-14 rounded-full bg-indigo-600 flex items-center justify-center text-white font-bold text-lg shadow-inner">
+                        <div className="w-14 h-14 rounded-full bg-slate-900 flex items-center justify-center text-white font-bold text-lg shadow-inner">
                           {user?.username?.substring(0, 2).toUpperCase() || 'YOU'}
                         </div>
                       </div>
@@ -370,7 +370,7 @@ export const ClassroomCallOverlay: React.FC = () => {
               /* Multi-Participant Grid View */
               <div className="flex-1 grid grid-cols-2 md:grid-cols-3 gap-3 min-h-0 overflow-y-auto">
                 {/* 6 participant tiles */}
-                <div className="rounded-xl overflow-hidden bg-slate-900 border-2 border-emerald-500 relative min-h-[160px]">
+                <div className="rounded-none overflow-hidden bg-slate-900 border-2 border-emerald-500 relative min-h-[160px]">
                   <img
                     src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80"
                     alt="Dr. Aris Thorne"
@@ -381,7 +381,7 @@ export const ClassroomCallOverlay: React.FC = () => {
                   </div>
                 </div>
 
-                <div className="rounded-xl overflow-hidden bg-slate-900 border border-slate-800 relative min-h-[160px]">
+                <div className="rounded-none overflow-hidden bg-slate-900 border border-slate-800 relative min-h-[160px]">
                   <img
                     src="https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=400&q=80"
                     alt="Aarav Sharma"
@@ -392,7 +392,7 @@ export const ClassroomCallOverlay: React.FC = () => {
                   </div>
                 </div>
 
-                <div className="rounded-xl overflow-hidden bg-slate-900 border border-slate-800 relative min-h-[160px]">
+                <div className="rounded-none overflow-hidden bg-slate-900 border border-slate-800 relative min-h-[160px]">
                   <img
                     src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=400&q=80"
                     alt="Sophia Chen"
@@ -403,7 +403,7 @@ export const ClassroomCallOverlay: React.FC = () => {
                   </div>
                 </div>
 
-                <div className="rounded-xl overflow-hidden bg-slate-900 border border-slate-800 relative min-h-[160px]">
+                <div className="rounded-none overflow-hidden bg-slate-900 border border-slate-800 relative min-h-[160px]">
                   <img
                     src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=400&q=80"
                     alt="Aanya Patel"
@@ -414,7 +414,7 @@ export const ClassroomCallOverlay: React.FC = () => {
                   </div>
                 </div>
 
-                <div className="rounded-xl overflow-hidden bg-slate-900 border border-slate-800 relative min-h-[160px]">
+                <div className="rounded-none overflow-hidden bg-slate-900 border border-slate-800 relative min-h-[160px]">
                   <img
                     src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80"
                     alt="Prof. David Miller"
@@ -425,8 +425,8 @@ export const ClassroomCallOverlay: React.FC = () => {
                   </div>
                 </div>
 
-                <div className="rounded-xl overflow-hidden bg-slate-900 border border-indigo-600 relative min-h-[160px] flex items-center justify-center">
-                  <div className="w-16 h-16 rounded-full bg-indigo-600 flex items-center justify-center text-white font-bold text-xl">
+                <div className="rounded-none overflow-hidden bg-slate-900 border border-slate-300 relative min-h-[160px] flex items-center justify-center">
+                  <div className="w-16 h-16 rounded-full bg-slate-900 flex items-center justify-center text-white font-bold text-xl">
                     {user?.username?.substring(0, 2).toUpperCase() || 'YOU'}
                   </div>
                   <div className="absolute bottom-2 left-2 text-xs font-bold text-white bg-slate-950/80 px-2 py-0.5 rounded">
@@ -461,7 +461,7 @@ export const ClassroomCallOverlay: React.FC = () => {
                       <span className="font-semibold text-slate-300">{m.sender}</span>
                       <span>{m.time}</span>
                     </div>
-                    <div className="p-2 rounded-lg bg-slate-800/90 text-slate-200 border border-slate-700/60 leading-relaxed">
+                    <div className="p-2 rounded-none bg-slate-800/90 text-slate-200 border border-slate-700/60 leading-relaxed">
                       {m.text}
                     </div>
                   </div>
@@ -476,11 +476,11 @@ export const ClassroomCallOverlay: React.FC = () => {
                   placeholder="Send a message to class..."
                   value={chatInput}
                   onChange={(e) => setChatInput(e.target.value)}
-                  className="flex-1 px-3 py-1.5 text-xs bg-slate-950 border border-slate-700 rounded-lg text-white placeholder-slate-500 focus:outline-none focus:ring-1 focus:ring-indigo-500"
+                  className="flex-1 px-3 py-1.5 text-xs bg-slate-950 border border-slate-700 rounded-none text-white placeholder-slate-500 focus:outline-none focus:ring-1 focus:ring-slate-900"
                 />
                 <button
                   type="submit"
-                  className="p-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white cursor-pointer"
+                  className="p-2 rounded-none bg-slate-900 hover:bg-slate-900 text-white cursor-pointer"
                 >
                   <Send className="w-3.5 h-3.5" />
                 </button>
@@ -578,7 +578,7 @@ export const ClassroomCallOverlay: React.FC = () => {
               }}
               className={`p-3 rounded-full transition shadow-md cursor-pointer ${
                 isScreenSharing
-                  ? 'bg-indigo-600 hover:bg-indigo-700 text-white'
+                  ? 'bg-slate-900 hover:bg-slate-900 text-white'
                   : 'bg-slate-800 hover:bg-slate-700 text-white border border-slate-700'
               }`}
               title="Toggle screen share"
@@ -616,9 +616,9 @@ export const ClassroomCallOverlay: React.FC = () => {
                 setIsChatOpen(!isChatOpen);
                 if (isRosterOpen) setIsRosterOpen(false);
               }}
-              className={`p-2.5 rounded-lg border transition cursor-pointer ${
+              className={`p-2.5 rounded-none border transition cursor-pointer ${
                 isChatOpen
-                  ? 'bg-indigo-600 border-indigo-500 text-white'
+                  ? 'bg-slate-900 border-slate-300 text-white'
                   : 'bg-slate-800 border-slate-700 text-slate-300 hover:bg-slate-700'
               }`}
               title="Toggle chat"
@@ -631,9 +631,9 @@ export const ClassroomCallOverlay: React.FC = () => {
                 setIsRosterOpen(!isRosterOpen);
                 if (isChatOpen) setIsChatOpen(false);
               }}
-              className={`p-2.5 rounded-lg border transition cursor-pointer ${
+              className={`p-2.5 rounded-none border transition cursor-pointer ${
                 isRosterOpen
-                  ? 'bg-indigo-600 border-indigo-500 text-white'
+                  ? 'bg-slate-900 border-slate-300 text-white'
                   : 'bg-slate-800 border-slate-700 text-slate-300 hover:bg-slate-700'
               }`}
               title="Participants list"
@@ -650,7 +650,7 @@ export const ClassroomCallOverlay: React.FC = () => {
   return (
     <div
       data-testid="jitsi-persistent-container"
-      className="fixed bottom-6 right-6 w-[420px] h-[280px] rounded-2xl shadow-2xl z-50 overflow-hidden border border-slate-700 bg-slate-950 flex flex-col select-none"
+      className="fixed bottom-6 right-6 w-[420px] h-[280px] rounded-none shadow-2xl z-50 overflow-hidden border border-slate-700 bg-slate-950 flex flex-col select-none"
     >
       {/* Floating PiP Top Header */}
       <div className="bg-slate-900 border-b border-slate-800 px-3.5 py-2 flex items-center justify-between shrink-0">

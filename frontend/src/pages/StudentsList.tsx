@@ -136,7 +136,7 @@ export default function StudentsList() {
         <div className="flex items-center gap-2">
           <button
             onClick={exportStudentRoster}
-            className="flex items-center gap-1.5 px-3 py-1.5 bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 text-xs font-semibold rounded-lg shadow-sm transition-colors cursor-pointer"
+            className="flex items-center gap-1.5 px-3 py-1.5 bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 text-xs font-semibold rounded-none shadow-sm transition-colors cursor-pointer"
             title="Export filtered student roster to CSV"
           >
             <Download className="w-3.5 h-3.5 text-slate-600" />
@@ -144,7 +144,7 @@ export default function StudentsList() {
           </button>
           <button
             onClick={() => window.print()}
-            className="flex items-center gap-1.5 px-3 py-1.5 bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 text-xs font-semibold rounded-lg shadow-sm transition-colors cursor-pointer"
+            className="flex items-center gap-1.5 px-3 py-1.5 bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 text-xs font-semibold rounded-none shadow-sm transition-colors cursor-pointer"
             title="Print current student roster"
           >
             <Printer className="w-3.5 h-3.5 text-slate-600" />

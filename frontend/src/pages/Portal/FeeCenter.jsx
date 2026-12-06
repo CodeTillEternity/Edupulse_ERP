@@ -196,19 +196,19 @@ export default function FeeCenter() {
   return (
     <div className="space-y-6">
       {/* Header & Stats Banner */}
-      <div className="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200/80 shadow-xs">
+      <div className="bg-white rounded-none p-6 sm:p-8 border border-slate-200/80 shadow-xs">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-slate-100">
           <div>
             <div className="flex items-center space-x-2 flex-wrap gap-y-1">
               <span className="text-xs font-bold uppercase tracking-wider text-slate-500">
                 {institution.name || 'Institutional'} Student Finance
               </span>
-              <span className="inline-flex items-center space-x-1 px-2 py-0.5 rounded-md text-[11px] font-semibold bg-indigo-50 text-indigo-700">
+              <span className="inline-flex items-center space-x-1 px-2 py-0.5 rounded-none text-[11px] font-semibold bg-slate-100 text-slate-800">
                 <ShieldCheck className="w-3 h-3" />
                 <span>RBI Compliant Gateway</span>
               </span>
               {totalInvoiced > 0 && totalOutstanding === 0 && (
-                <span className="inline-flex items-center space-x-1 px-2 py-0.5 rounded-md text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                <span className="inline-flex items-center space-x-1 px-2 py-0.5 rounded-none text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
                   <CheckCircle2 className="w-3 h-3" />
                   <span>No-Dues Verified</span>
                 </span>
@@ -223,21 +223,21 @@ export default function FeeCenter() {
           <div className="flex items-center gap-2 flex-wrap self-start sm:self-auto">
             <button
               onClick={() => window.print()}
-              className="inline-flex items-center space-x-1.5 px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 hover:text-slate-900 hover:bg-slate-50 border border-slate-200 cursor-pointer"
+              className="inline-flex items-center space-x-1.5 px-3 py-2 rounded-none text-xs font-semibold text-slate-700 hover:text-slate-900 hover:bg-slate-50 border border-slate-200 cursor-pointer"
             >
               <Printer className="w-3.5 h-3.5 text-slate-500" />
               <span>Print Statement</span>
             </button>
             <button
               onClick={exportFeeStatementCsv}
-              className="inline-flex items-center space-x-1.5 px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 hover:text-slate-900 hover:bg-slate-50 border border-slate-200 cursor-pointer"
+              className="inline-flex items-center space-x-1.5 px-3 py-2 rounded-none text-xs font-semibold text-slate-700 hover:text-slate-900 hover:bg-slate-50 border border-slate-200 cursor-pointer"
             >
               <Download className="w-3.5 h-3.5 text-slate-500" />
               <span>Export CSV</span>
             </button>
             <button
               onClick={() => refetch()}
-              className="inline-flex items-center space-x-1.5 px-3 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-100 border border-slate-200 cursor-pointer"
+              className="inline-flex items-center space-x-1.5 px-3 py-2 rounded-none text-xs font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-100 border border-slate-200 cursor-pointer"
             >
               <RefreshCw className="w-3.5 h-3.5" />
               <span>Refresh</span>
@@ -247,21 +247,21 @@ export default function FeeCenter() {
 
         {/* Financial KPI Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-6">
-          <div className="p-4 rounded-xl bg-slate-50 border border-slate-200/60">
+          <div className="p-4 rounded-none bg-slate-50 border border-slate-200/60">
             <span className="text-xs font-semibold text-slate-500">Total Invoiced</span>
             <div className="text-xl font-bold text-slate-900 mt-1 font-mono">
               ₹{totalInvoiced.toLocaleString('en-IN', { minimumFractionDigits: 2 })}
             </div>
           </div>
 
-          <div className="p-4 rounded-xl bg-emerald-50/60 border border-emerald-200/60">
+          <div className="p-4 rounded-none bg-emerald-50/60 border border-emerald-200/60">
             <span className="text-xs font-semibold text-emerald-700">Total Settled</span>
             <div className="text-xl font-bold text-emerald-900 mt-1 font-mono">
               ₹{totalPaid.toLocaleString('en-IN', { minimumFractionDigits: 2 })}
             </div>
           </div>
 
-          <div className="p-4 rounded-xl bg-amber-50/60 border border-amber-200/60">
+          <div className="p-4 rounded-none bg-amber-50/60 border border-amber-200/60">
             <span className="text-xs font-semibold text-amber-700">Total Outstanding Due</span>
             <div className="text-xl font-bold text-amber-900 mt-1 font-mono">
               ₹{totalOutstanding.toLocaleString('en-IN', { minimumFractionDigits: 2 })}
@@ -271,10 +271,10 @@ export default function FeeCenter() {
       </div>
 
       {/* Invoices Table Card */}
-      <div className="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden">
+      <div className="bg-white rounded-none border border-slate-200/80 shadow-xs overflow-hidden">
         <div className="p-5 sm:p-6 border-b border-slate-100 flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="flex items-center space-x-3">
-            <div className="p-2 rounded-xl bg-indigo-50 text-indigo-600">
+            <div className="p-2 rounded-none bg-slate-100 text-slate-800">
               <FileText className="w-5 h-5" />
             </div>
             <div>
@@ -284,13 +284,13 @@ export default function FeeCenter() {
           </div>
 
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
-            <div className="flex bg-slate-100 p-1 rounded-xl border border-slate-200/80 text-xs font-semibold">
+            <div className="flex bg-slate-100 p-1 rounded-none border border-slate-200/80 text-xs font-semibold">
               {['ALL', 'PENDING', 'PAID'].map((f) => (
                 <button
                   key={f}
                   onClick={() => setStatusFilter(f)}
-                  className={`px-3 py-1 rounded-lg transition-all cursor-pointer ${
-                    statusFilter === f ? 'bg-white text-indigo-700 shadow-2xs' : 'text-slate-600 hover:text-slate-900'
+                  className={`px-3 py-1 rounded-none transition-all cursor-pointer ${
+                    statusFilter === f ? 'bg-white text-slate-800 shadow-2xs' : 'text-slate-600 hover:text-slate-900'
                   }`}
                 >
                   {f === 'ALL' ? 'All' : f === 'PENDING' ? 'Pending Dues' : 'Settled'}
@@ -305,7 +305,7 @@ export default function FeeCenter() {
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
                 placeholder="Search invoice number..."
-                className="w-full pl-9 pr-3 py-1.5 text-xs rounded-xl border border-slate-200 focus:outline-hidden focus:ring-2 focus:ring-indigo-500"
+                className="w-full pl-9 pr-3 py-1.5 text-xs rounded-none border border-slate-200 focus:outline-hidden focus:ring-2 focus:ring-slate-900"
               />
             </div>
           </div>
@@ -313,7 +313,7 @@ export default function FeeCenter() {
 
         {isLoading ? (
           <div className="p-12 text-center">
-            <div className="w-8 h-8 border-3 border-indigo-600 border-t-transparent rounded-full animate-spin mx-auto mb-2"></div>
+            <div className="w-8 h-8 border-3 border-slate-300 border-t-transparent rounded-full animate-spin mx-auto mb-2"></div>
             <p className="text-xs font-medium text-slate-500">Loading student invoices...</p>
           </div>
         ) : isError ? (
@@ -377,7 +377,7 @@ export default function FeeCenter() {
                               type="button"
                               onClick={() => handlePayNow(invoice)}
                               disabled={isProcessing}
-                              className="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white shadow-xs transition-all disabled:opacity-50 cursor-pointer"
+                              className="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-none text-xs font-bold bg-slate-900 hover:bg-slate-900 text-white shadow-xs transition-all disabled:opacity-50 cursor-pointer"
                             >
                               <CreditCard className="w-3.5 h-3.5" />
                               <span>{isProcessing ? 'Processing...' : 'Pay Now'}</span>
@@ -386,7 +386,7 @@ export default function FeeCenter() {
                             <button
                               type="button"
                               onClick={() => setReceiptInvoice(invoice)}
-                              className="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 transition-colors cursor-pointer"
+                              className="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-none text-xs font-semibold bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 transition-colors cursor-pointer"
                             >
                               <Receipt className="w-3.5 h-3.5" />
                               <span>Official Receipt</span>
@@ -406,9 +406,9 @@ export default function FeeCenter() {
       {/* Institutional Receipt Voucher Modal */}
       {receiptInvoice && (
         <div className="fixed inset-0 z-50 overflow-y-auto bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200">
+          <div className="bg-white rounded-none max-w-md w-full p-6 shadow-2xl border border-slate-200">
             <div className="flex justify-between items-center border-b border-slate-200 pb-3 mb-4">
-              <div className="flex items-center gap-2 text-indigo-700 font-bold text-sm">
+              <div className="flex items-center gap-2 text-slate-800 font-bold text-sm">
                 <Building2 className="w-5 h-5" />
                 <span>{institution.name || 'Institutional'} Fee Receipt</span>
               </div>
@@ -448,14 +448,14 @@ export default function FeeCenter() {
               <button
                 type="button"
                 onClick={() => setReceiptInvoice(null)}
-                className="px-3 py-1.5 border border-slate-300 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-50"
+                className="px-3 py-1.5 border border-slate-300 rounded-none text-xs font-semibold text-slate-600 hover:bg-slate-50"
               >
                 Close
               </button>
               <button
                 type="button"
                 onClick={() => window.print()}
-                className="px-3.5 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg text-xs font-bold flex items-center gap-1 shadow-sm"
+                className="px-3.5 py-1.5 bg-slate-900 hover:bg-slate-900 text-white rounded-none text-xs font-bold flex items-center gap-1 shadow-sm"
               >
                 <Printer className="w-3.5 h-3.5" /> Print Receipt
               </button>

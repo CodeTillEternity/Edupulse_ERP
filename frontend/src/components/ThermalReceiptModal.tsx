@@ -108,7 +108,7 @@ export const ThermalReceiptModal: React.FC<ThermalReceiptModalProps> = ({
       }}
     >
       <div
-        className="w-full max-w-md bg-white rounded-2xl shadow-2xl overflow-hidden flex flex-col border border-slate-200"
+        className="w-full max-w-md bg-white rounded-none shadow-2xl overflow-hidden flex flex-col border border-slate-200"
         role="dialog"
         aria-modal="true"
       >
@@ -122,7 +122,7 @@ export const ThermalReceiptModal: React.FC<ThermalReceiptModalProps> = ({
           </div>
           <button
             onClick={onClose}
-            className="p-1 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-200/60 transition-colors cursor-pointer"
+            className="p-1 rounded-none text-slate-400 hover:text-slate-700 hover:bg-slate-200/60 transition-colors cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>

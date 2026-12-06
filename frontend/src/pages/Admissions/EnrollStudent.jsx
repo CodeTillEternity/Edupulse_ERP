@@ -203,7 +203,7 @@ export default function EnrollStudent() {
         {/* Header */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 pb-5">
           <div className="flex items-center space-x-3">
-            <span className="p-2.5 bg-indigo-50 text-indigo-700 border border-indigo-200/60 rounded-xl shadow-sm">
+            <span className="p-2.5 bg-slate-100 text-slate-800 border border-slate-300/60 rounded-none shadow-sm">
               <UserPlus className="w-6 h-6" />
             </span>
             <div>
@@ -217,7 +217,7 @@ export default function EnrollStudent() {
             <button
               type="button"
               onClick={() => navigate('/dashboard/students')}
-              className="inline-flex items-center px-3.5 py-2 text-xs font-semibold text-slate-700 bg-white border border-slate-300 rounded-lg hover:bg-slate-50 shadow-sm transition"
+              className="inline-flex items-center px-3.5 py-2 text-xs font-semibold text-slate-700 bg-white border border-slate-300 rounded-none hover:bg-slate-50 shadow-sm transition"
             >
               Student Directory
             </button>
@@ -226,7 +226,7 @@ export default function EnrollStudent() {
 
         {/* Recently Enrolled Confirmation Banner */}
         {lastEnrolled && (
-          <div className="bg-emerald-50 border border-emerald-200 rounded-2xl p-5 text-emerald-950 shadow-sm">
+          <div className="bg-emerald-50 border border-emerald-200 rounded-none p-5 text-emerald-950 shadow-sm">
             <div className="flex items-start justify-between gap-4">
               <div className="flex items-start gap-3">
                 <CheckCircle className="w-5 h-5 text-emerald-600 mt-0.5 shrink-0" />
@@ -248,14 +248,14 @@ export default function EnrollStudent() {
                 <button
                   type="button"
                   onClick={() => window.print()}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white text-emerald-800 border border-emerald-300 text-xs font-semibold rounded-lg hover:bg-emerald-50 transition shadow-2xs shrink-0"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white text-emerald-800 border border-emerald-300 text-xs font-semibold rounded-none hover:bg-emerald-50 transition shadow-2xs shrink-0"
                 >
                   <Printer className="w-3.5 h-3.5 text-emerald-700" /> Print Admission Voucher
                 </button>
                 <button
                   type="button"
                   onClick={() => navigate('/dashboard/students')}
-                  className="inline-flex items-center gap-1 px-3 py-1.5 bg-emerald-700 text-white text-xs font-semibold rounded-lg hover:bg-emerald-800 transition shrink-0"
+                  className="inline-flex items-center gap-1 px-3 py-1.5 bg-emerald-700 text-white text-xs font-semibold rounded-none hover:bg-emerald-800 transition shrink-0"
                 >
                   View Profile <ArrowRight className="w-3.5 h-3.5" />
                 </button>
@@ -265,13 +265,13 @@ export default function EnrollStudent() {
         )}
 
         {/* Enrollment Form Card */}
-        <div className="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+        <div className="bg-white rounded-none shadow-sm border border-slate-200 overflow-hidden">
           <div className="border-b border-slate-100 px-6 py-4 bg-slate-50/70 flex justify-between items-center">
             <div className="flex items-center gap-2">
-              <User className="w-4 h-4 text-indigo-600" />
+              <User className="w-4 h-4 text-slate-800" />
               <h2 className="text-sm font-bold text-slate-800">Student Identity &amp; Academic Placement</h2>
             </div>
-            <span className="inline-flex items-center gap-1 text-[11px] bg-indigo-50 text-indigo-700 border border-indigo-200/50 px-2.5 py-0.5 rounded-full font-semibold">
+            <span className="inline-flex items-center gap-1 text-[11px] bg-slate-100 text-slate-800 border border-slate-300/50 px-2.5 py-0.5 rounded-full font-semibold">
               <ShieldCheck className="w-3 h-3" /> Multi-Tenant Scoped
             </span>
           </div>
@@ -287,7 +287,7 @@ export default function EnrollStudent() {
                   <button
                     type="button"
                     onClick={handleGenerateEnrollmentNo}
-                    className="text-[11px] font-semibold text-indigo-600 hover:text-indigo-800 underline"
+                    className="text-[11px] font-semibold text-slate-800 hover:text-slate-800 underline"
                   >
                     Auto-Generate Canonical ID
                   </button>
@@ -299,7 +299,7 @@ export default function EnrollStudent() {
                   value={formData.enrollmentNumber}
                   onChange={handleChange}
                   placeholder="e.g. ENR-2026-0842 (leave blank to auto-generate)"
-                  className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-slate-900 text-xs shadow-sm placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 font-mono transition"
+                  className="w-full px-3 py-2 bg-white border border-slate-300 rounded-none text-slate-900 text-xs shadow-sm placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-slate-900 font-mono transition"
                 />
                 <p className="mt-1 text-[11px] text-slate-500">Unique institutional identifier partitioned per tenant boundary.</p>
               </div>
@@ -317,7 +317,7 @@ export default function EnrollStudent() {
                   value={formData.firstName}
                   onChange={handleChange}
                   placeholder="e.g. Aarav"
-                  className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-slate-900 text-xs shadow-sm placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition"
+                  className="w-full px-3 py-2 bg-white border border-slate-300 rounded-none text-slate-900 text-xs shadow-sm placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-slate-900 transition"
                 />
               </div>
 
@@ -334,7 +334,7 @@ export default function EnrollStudent() {
                   value={formData.lastName}
                   onChange={handleChange}
                   placeholder="e.g. Sharma"
-                  className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-slate-900 text-xs shadow-sm placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition"
+                  className="w-full px-3 py-2 bg-white border border-slate-300 rounded-none text-slate-900 text-xs shadow-sm placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-slate-900 transition"
                 />
               </div>
 
@@ -351,7 +351,7 @@ export default function EnrollStudent() {
                   value={formData.email}
                   onChange={handleChange}
                   placeholder="e.g. aarav.sharma@college.edu"
-                  className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-slate-900 text-xs shadow-sm placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition"
+                  className="w-full px-3 py-2 bg-white border border-slate-300 rounded-none text-slate-900 text-xs shadow-sm placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-slate-900 transition"
                 />
               </div>
 
@@ -368,7 +368,7 @@ export default function EnrollStudent() {
                   value={formData.phone}
                   onChange={handleChange}
                   placeholder="e.g. +919876543210"
-                  className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-slate-900 text-xs shadow-sm placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition font-mono"
+                  className="w-full px-3 py-2 bg-white border border-slate-300 rounded-none text-slate-900 text-xs shadow-sm placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-slate-900 transition font-mono"
                 />
               </div>
 
@@ -383,7 +383,7 @@ export default function EnrollStudent() {
                   required
                   value={formData.gender}
                   onChange={handleChange}
-                  className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-slate-900 text-xs shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 transition"
+                  className="w-full px-3 py-2 bg-white border border-slate-300 rounded-none text-slate-900 text-xs shadow-sm focus:outline-none focus:ring-2 focus:ring-slate-900 transition"
                 >
                   <option value="MALE">Male</option>
                   <option value="FEMALE">Female</option>
@@ -403,7 +403,7 @@ export default function EnrollStudent() {
                   required
                   value={formData.dateOfBirth}
                   onChange={handleChange}
-                  className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-slate-900 text-xs shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 transition"
+                  className="w-full px-3 py-2 bg-white border border-slate-300 rounded-none text-slate-900 text-xs shadow-sm focus:outline-none focus:ring-2 focus:ring-slate-900 transition"
                 />
               </div>
 
@@ -418,7 +418,7 @@ export default function EnrollStudent() {
                   required
                   value={formData.departmentId}
                   onChange={handleChange}
-                  className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-slate-900 text-xs shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 transition"
+                  className="w-full px-3 py-2 bg-white border border-slate-300 rounded-none text-slate-900 text-xs shadow-sm focus:outline-none focus:ring-2 focus:ring-slate-900 transition"
                 >
                   {departments.map((dept) => (
                     <option key={dept.id} value={dept.id}>
@@ -439,7 +439,7 @@ export default function EnrollStudent() {
                   required
                   value={formData.batchId}
                   onChange={handleChange}
-                  className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-slate-900 text-xs shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 transition"
+                  className="w-full px-3 py-2 bg-white border border-slate-300 rounded-none text-slate-900 text-xs shadow-sm focus:outline-none focus:ring-2 focus:ring-slate-900 transition"
                 >
                   {batches.map((batch) => (
                     <option key={batch.id} value={batch.id}>
@@ -460,7 +460,7 @@ export default function EnrollStudent() {
                   required
                   value={formData.category}
                   onChange={handleChange}
-                  className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-slate-900 text-xs shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 transition"
+                  className="w-full px-3 py-2 bg-white border border-slate-300 rounded-none text-slate-900 text-xs shadow-sm focus:outline-none focus:ring-2 focus:ring-slate-900 transition"
                 >
                   <option value="GENERAL">General / Open Merit (GEN)</option>
                   <option value="OBC">Other Backward Classes (OBC-NCL)</option>
@@ -482,51 +482,51 @@ export default function EnrollStudent() {
                   required
                   value={formData.enrollmentDate}
                   onChange={handleChange}
-                  className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-slate-900 text-xs shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 transition"
+                  className="w-full px-3 py-2 bg-white border border-slate-300 rounded-none text-slate-900 text-xs shadow-sm focus:outline-none focus:ring-2 focus:ring-slate-900 transition"
                 />
               </div>
             </div>
 
             {/* Mandatory Document Verification Checklist */}
-            <div className="border border-slate-200 rounded-xl p-4 bg-slate-50/60 space-y-3">
+            <div className="border border-slate-200 rounded-none p-4 bg-slate-50/60 space-y-3">
               <div className="flex items-center gap-2 text-xs font-bold text-slate-800">
                 <FileCheck className="w-4 h-4 text-emerald-600" />
                 <span>Mandatory Statutory Document Verification Checklist (NAAC Criterion 2)</span>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-slate-700">
-                <label className="flex items-center gap-2 cursor-pointer bg-white p-2.5 rounded-lg border border-slate-200 shadow-2xs">
+                <label className="flex items-center gap-2 cursor-pointer bg-white p-2.5 rounded-none border border-slate-200 shadow-2xs">
                   <input
                     type="checkbox"
                     checked={docsVerified.tenthMarksheet}
                     onChange={(e) => setDocsVerified(prev => ({ ...prev, tenthMarksheet: e.target.checked }))}
-                    className="rounded text-indigo-600 focus:ring-indigo-500 w-3.5 h-3.5"
+                    className="rounded text-slate-800 focus:ring-slate-900 w-3.5 h-3.5"
                   />
                   <span>Class X Secondary Board Certificate / DOB Proof</span>
                 </label>
-                <label className="flex items-center gap-2 cursor-pointer bg-white p-2.5 rounded-lg border border-slate-200 shadow-2xs">
+                <label className="flex items-center gap-2 cursor-pointer bg-white p-2.5 rounded-none border border-slate-200 shadow-2xs">
                   <input
                     type="checkbox"
                     checked={docsVerified.twelfthMarksheet}
                     onChange={(e) => setDocsVerified(prev => ({ ...prev, twelfthMarksheet: e.target.checked }))}
-                    className="rounded text-indigo-600 focus:ring-indigo-500 w-3.5 h-3.5"
+                    className="rounded text-slate-800 focus:ring-slate-900 w-3.5 h-3.5"
                   />
                   <span>Class XII Senior Secondary Mark Sheet</span>
                 </label>
-                <label className="flex items-center gap-2 cursor-pointer bg-white p-2.5 rounded-lg border border-slate-200 shadow-2xs">
+                <label className="flex items-center gap-2 cursor-pointer bg-white p-2.5 rounded-none border border-slate-200 shadow-2xs">
                   <input
                     type="checkbox"
                     checked={docsVerified.transferCertificate}
                     onChange={(e) => setDocsVerified(prev => ({ ...prev, transferCertificate: e.target.checked }))}
-                    className="rounded text-indigo-600 focus:ring-indigo-500 w-3.5 h-3.5"
+                    className="rounded text-slate-800 focus:ring-slate-900 w-3.5 h-3.5"
                   />
                   <span>Transfer Certificate (TC) &amp; Migration Certificate</span>
                 </label>
-                <label className="flex items-center gap-2 cursor-pointer bg-white p-2.5 rounded-lg border border-slate-200 shadow-2xs">
+                <label className="flex items-center gap-2 cursor-pointer bg-white p-2.5 rounded-none border border-slate-200 shadow-2xs">
                   <input
                     type="checkbox"
                     checked={docsVerified.categoryCertificate}
                     onChange={(e) => setDocsVerified(prev => ({ ...prev, categoryCertificate: e.target.checked }))}
-                    className="rounded text-indigo-600 focus:ring-indigo-500 w-3.5 h-3.5"
+                    className="rounded text-slate-800 focus:ring-slate-900 w-3.5 h-3.5"
                   />
                   <span>Statutory Caste / Income Certificate (SC/ST/OBC/EWS)</span>
                 </label>
@@ -551,14 +551,14 @@ export default function EnrollStudent() {
                     enrollmentDate: new Date().toISOString().split('T')[0],
                   })
                 }
-                className="px-4 py-2 border border-slate-300 rounded-lg text-xs font-semibold text-slate-700 hover:bg-slate-50 transition"
+                className="px-4 py-2 border border-slate-300 rounded-none text-xs font-semibold text-slate-700 hover:bg-slate-50 transition"
               >
                 Clear Form
               </button>
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="inline-flex items-center px-5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg text-xs font-bold shadow-sm transition disabled:opacity-50 disabled:cursor-not-allowed"
+                className="inline-flex items-center px-5 py-2 bg-slate-900 hover:bg-slate-900 text-white rounded-none text-xs font-bold shadow-sm transition disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {isSubmitting ? (
                   <>

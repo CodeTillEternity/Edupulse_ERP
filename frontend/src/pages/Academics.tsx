@@ -712,11 +712,11 @@ export default function Academics() {
             <TableCell className="text-right px-6 py-4">
               {assigningFacultySectionId === s.id ? (
                 <form onSubmit={(e) => handleAssignFaculty(e, s.id)} className="flex items-center space-x-2">
-                  <select required className="h-8 rounded-md border border-slate-200 px-2 text-sm" value={secFacId} onChange={e => setSecFacId(e.target.value)}>
+                  <select required className="h-8 rounded-none border border-slate-200 px-2 text-sm" value={secFacId} onChange={e => setSecFacId(e.target.value)}>
                     <option value="">Select Faculty...</option>
                     {facultyList?.map(f => <option key={f.id} value={f.id}>{f.username} ({f.email})</option>)}
                   </select>
-                  <select required className="h-8 rounded-md border border-slate-200 px-2 text-sm" value={secFacRole} onChange={e => setSecFacRole(e.target.value)}>
+                  <select required className="h-8 rounded-none border border-slate-200 px-2 text-sm" value={secFacRole} onChange={e => setSecFacRole(e.target.value)}>
                     <option value="CLASS_TEACHER">Class Teacher</option>
                     <option value="SUBJECT_TEACHER">Subject Teacher</option>
                   </select>
@@ -781,7 +781,7 @@ export default function Academics() {
     <div className="p-4 md:p-8 space-y-6">
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6">
         <div>
-          <div className="flex items-center gap-2 text-indigo-600 font-semibold text-xs tracking-wider uppercase mb-1">
+          <div className="flex items-center gap-2 text-slate-800 font-semibold text-xs tracking-wider uppercase mb-1">
             <Award className="w-3.5 h-3.5" /> Choice-Based Credit System (CBCS)
             <span className="text-slate-300">•</span>
             <span className="text-slate-600 font-medium normal-case">{institution.name || 'EduPulse ERP'}</span>
@@ -857,16 +857,16 @@ export default function Academics() {
 
       {/* Curriculum Summary KPI Strip */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="bg-white border border-slate-200/80 rounded-2xl p-4 shadow-xs">
+        <div className="bg-white border border-slate-200/80 rounded-none p-4 shadow-xs">
           <div className="flex items-center justify-between text-slate-500 text-xs font-medium">
             <span>Degree Programs</span>
-            <GraduationCap className="w-4 h-4 text-indigo-600" />
+            <GraduationCap className="w-4 h-4 text-slate-800" />
           </div>
           <div className="text-2xl font-black text-slate-900 mt-1">{programs?.length || 0}</div>
           <p className="text-[11px] text-slate-500 mt-0.5">Across {departments.length} departments</p>
         </div>
 
-        <div className="bg-white border border-slate-200/80 rounded-2xl p-4 shadow-xs">
+        <div className="bg-white border border-slate-200/80 rounded-none p-4 shadow-xs">
           <div className="flex items-center justify-between text-slate-500 text-xs font-medium">
             <span>Catalog Courses &amp; Credits</span>
             <BookOpen className="w-4 h-4 text-emerald-600" />
@@ -877,7 +877,7 @@ export default function Academics() {
           <p className="text-[11px] text-slate-500 mt-0.5">CBCS approved syllabus bank</p>
         </div>
 
-        <div className="bg-white border border-slate-200/80 rounded-2xl p-4 shadow-xs">
+        <div className="bg-white border border-slate-200/80 rounded-none p-4 shadow-xs">
           <div className="flex items-center justify-between text-slate-500 text-xs font-medium">
             <span>Published Course Offerings</span>
             <Layers className="w-4 h-4 text-blue-600" />
@@ -888,7 +888,7 @@ export default function Academics() {
           <p className="text-[11px] text-slate-500 mt-0.5">Open for term registration</p>
         </div>
 
-        <div className="bg-white border border-slate-200/80 rounded-2xl p-4 shadow-xs">
+        <div className="bg-white border border-slate-200/80 rounded-none p-4 shadow-xs">
           <div className="flex items-center justify-between text-slate-500 text-xs font-medium">
             <span>Batches &amp; Sections</span>
             <Users className="w-4 h-4 text-amber-600" />
@@ -900,7 +900,7 @@ export default function Academics() {
         </div>
       </div>
 
-      <div className="bg-white border border-slate-100 rounded-3xl overflow-hidden shadow-sm">
+      <div className="bg-white border border-slate-100 rounded-none overflow-hidden shadow-sm">
         <div className="flex border-b border-slate-100 px-6 pt-4 space-x-8 overflow-x-auto whitespace-nowrap custom-scrollbar">
           {[
             { id: 'programs', label: '1. Programs', icon: GraduationCap },
@@ -940,7 +940,7 @@ export default function Academics() {
                 <label className="block text-xs font-bold text-slate-700 mb-1">Degree Title</label>
                 <select
                   required
-                  className="flex h-10 w-full rounded-md border border-slate-200 bg-white px-3 py-2 text-sm"
+                  className="flex h-10 w-full rounded-none border border-slate-200 bg-white px-3 py-2 text-sm"
                   value={progDegree}
                   onChange={e => setProgDegree(e.target.value)}
                 >
@@ -970,7 +970,7 @@ export default function Academics() {
                 </div>
                 <select
                   required
-                  className="flex h-10 w-full rounded-md border border-slate-200 bg-white px-3 py-2 text-sm"
+                  className="flex h-10 w-full rounded-none border border-slate-200 bg-white px-3 py-2 text-sm"
                   value={progDeptId}
                   onChange={e => setProgDeptId(e.target.value)}
                 >
@@ -1011,7 +1011,7 @@ export default function Academics() {
                 <label className="block text-xs font-bold text-slate-700 mb-1">Course Type</label>
                 <select
                   required
-                  className="flex h-10 w-full rounded-md border border-slate-200 bg-white px-3 py-2 text-sm"
+                  className="flex h-10 w-full rounded-none border border-slate-200 bg-white px-3 py-2 text-sm"
                   value={crsType}
                   onChange={e => setCrsType(e.target.value)}
                 >
@@ -1038,7 +1038,7 @@ export default function Academics() {
                 </div>
                 <select
                   required
-                  className="flex h-10 w-full rounded-md border border-slate-200 bg-white px-3 py-2 text-sm"
+                  className="flex h-10 w-full rounded-none border border-slate-200 bg-white px-3 py-2 text-sm"
                   value={crsDeptId}
                   onChange={e => setCrsDeptId(e.target.value)}
                 >
@@ -1051,7 +1051,7 @@ export default function Academics() {
               <div>
                 <label className="block text-xs font-bold text-slate-700 mb-1">Associated Program (Optional)</label>
                 <select
-                  className="flex h-10 w-full rounded-md border border-slate-200 bg-white px-3 py-2 text-sm"
+                  className="flex h-10 w-full rounded-none border border-slate-200 bg-white px-3 py-2 text-sm"
                   value={crsProgId}
                   onChange={e => setCrsProgId(e.target.value)}
                 >
@@ -1089,7 +1089,7 @@ export default function Academics() {
                 <label className="block text-xs font-bold text-slate-700 mb-1">Program</label>
                 <select
                   required
-                  className="flex h-10 w-full rounded-md border border-slate-200 bg-white px-3 py-2 text-sm"
+                  className="flex h-10 w-full rounded-none border border-slate-200 bg-white px-3 py-2 text-sm"
                   value={batchProgId}
                   onChange={e => setBatchProgId(e.target.value)}
                 >
@@ -1105,7 +1105,7 @@ export default function Academics() {
               <div>
                 <label className="block text-xs font-bold text-slate-700 mb-1">Academic Year (Optional)</label>
                 <select
-                  className="flex h-10 w-full rounded-md border border-slate-200 bg-white px-3 py-2 text-sm"
+                  className="flex h-10 w-full rounded-none border border-slate-200 bg-white px-3 py-2 text-sm"
                   value={batchAyId}
                   onChange={e => setBatchAyId(e.target.value)}
                 >
@@ -1158,7 +1158,7 @@ export default function Academics() {
                     + New Academic Year
                   </button>
                 </div>
-                <select required className="flex h-10 w-full rounded-md border border-slate-200 bg-white px-3 py-2 text-sm ring-offset-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-950" value={semAcademicYear} onChange={e => setSemAcademicYear(e.target.value)}>
+                <select required className="flex h-10 w-full rounded-none border border-slate-200 bg-white px-3 py-2 text-sm ring-offset-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-950" value={semAcademicYear} onChange={e => setSemAcademicYear(e.target.value)}>
                   <option value="">Select Academic Year...</option>
                   {academicYears?.map(ay => (
                     <option key={ay.id} value={ay.id}>{ay.name} ({ay.startDate} - {ay.endDate})</option>
@@ -1192,7 +1192,7 @@ export default function Academics() {
             <form onSubmit={handleCreateOffering} className="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-2xl">
               <div className="md:col-span-2">
                 <label className="block text-xs font-bold text-slate-700 mb-1">Select Course</label>
-                <select required className="flex h-10 w-full rounded-md border border-slate-200 bg-white px-3 py-2 text-sm" value={offCourseId} onChange={e => setOffCourseId(e.target.value)}>
+                <select required className="flex h-10 w-full rounded-none border border-slate-200 bg-white px-3 py-2 text-sm" value={offCourseId} onChange={e => setOffCourseId(e.target.value)}>
                   <option value="">Select Course...</option>
                   {courses?.map(c => <option key={c.id} value={c.id}>{c.code} - {c.name}</option>)}
                 </select>
@@ -1200,7 +1200,7 @@ export default function Academics() {
               </div>
               <div className="md:col-span-2">
                 <label className="block text-xs font-bold text-slate-700 mb-1">Select Semester</label>
-                <select required className="flex h-10 w-full rounded-md border border-slate-200 bg-white px-3 py-2 text-sm" value={offSemesterId} onChange={e => setOffSemesterId(e.target.value)}>
+                <select required className="flex h-10 w-full rounded-none border border-slate-200 bg-white px-3 py-2 text-sm" value={offSemesterId} onChange={e => setOffSemesterId(e.target.value)}>
                   <option value="">Select Semester...</option>
                   {semesters?.map(s => <option key={s.id} value={s.id}>{s.name} (Sem {s.semesterNumber})</option>)}
                 </select>
@@ -1236,7 +1236,7 @@ export default function Academics() {
               </div>
               <div className="md:col-span-2">
                 <label className="block text-xs font-bold text-slate-700 mb-1">Course Offering</label>
-                <select required className="flex h-10 w-full rounded-md border border-slate-200 bg-white px-3 py-2 text-sm" value={secCourseOfferingId} onChange={e => setSecCourseOfferingId(e.target.value)}>
+                <select required className="flex h-10 w-full rounded-none border border-slate-200 bg-white px-3 py-2 text-sm" value={secCourseOfferingId} onChange={e => setSecCourseOfferingId(e.target.value)}>
                   <option value="">Select Course Offering...</option>
                   {offerings?.map(o => (
                     <option key={o.id} value={o.id}>
@@ -1266,7 +1266,7 @@ export default function Academics() {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder={`Search ${activeTab}...`}
-                className="pl-9 pr-4 py-2 bg-white border-slate-200 rounded-lg text-sm w-full sm:w-72 h-10"
+                className="pl-9 pr-4 py-2 bg-white border-slate-200 rounded-none text-sm w-full sm:w-72 h-10"
               />
             </div>
             <span className="text-xs font-medium text-slate-500">

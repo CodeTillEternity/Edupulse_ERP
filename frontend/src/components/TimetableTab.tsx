@@ -160,11 +160,11 @@ export function TimetableTab() {
 
   return (
     <div className="space-y-6">
-      <div className="bg-white border border-slate-200 rounded-lg p-6 flex flex-col md:flex-row md:items-end gap-4">
+      <div className="bg-white border border-slate-200 rounded-none p-6 flex flex-col md:flex-row md:items-end gap-4">
         <div className="flex-1 max-w-md">
           <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Select Section</label>
           <select
-            className="w-full text-sm border-slate-200 rounded-md focus:ring-slate-900 focus:border-slate-900 h-10 px-3"
+            className="w-full text-sm border-slate-200 rounded-none focus:ring-slate-900 focus:border-slate-900 h-10 px-3"
             value={selectedSectionId}
             onChange={(e) => {
               setSelectedSectionId(e.target.value ? parseInt(e.target.value) : '');
@@ -212,7 +212,7 @@ export function TimetableTab() {
       </div>
 
       {isCreating && selectedSectionId && (
-        <div className="bg-slate-50 border border-slate-200 rounded-lg p-6">
+        <div className="bg-slate-50 border border-slate-200 rounded-none p-6">
           <h3 className="text-sm font-bold uppercase tracking-wider text-slate-800 mb-4 flex items-center">
             <CalendarIcon className="w-4 h-4 mr-2" />
             Allocate New Timetable Slot
@@ -220,7 +220,7 @@ export function TimetableTab() {
           <form onSubmit={handleAllocate} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             <div>
               <label className="block text-xs font-bold text-slate-700 mb-1">Faculty</label>
-              <select required className="flex h-10 w-full rounded-md border border-slate-200 bg-white px-3 py-2 text-sm" value={ttFacultyId} onChange={e => setTtFacultyId(e.target.value)}>
+              <select required className="flex h-10 w-full rounded-none border border-slate-200 bg-white px-3 py-2 text-sm" value={ttFacultyId} onChange={e => setTtFacultyId(e.target.value)}>
                 <option value="">Select Faculty...</option>
                 {facultyList?.map(f => <option key={f.id} value={f.id}>{f.username} ({f.email})</option>)}
               </select>
@@ -238,14 +238,14 @@ export function TimetableTab() {
                   </button>
                 )}
               </div>
-              <select required className="flex h-10 w-full rounded-md border border-slate-200 bg-white px-3 py-2 text-sm" value={ttRoomId} onChange={e => setTtRoomId(e.target.value)}>
+              <select required className="flex h-10 w-full rounded-none border border-slate-200 bg-white px-3 py-2 text-sm" value={ttRoomId} onChange={e => setTtRoomId(e.target.value)}>
                 <option value="">Select Room...</option>
                 {rooms?.map(r => <option key={r.id} value={r.id}>{r.name} (Cap: {r.capacity})</option>)}
               </select>
             </div>
             <div>
               <label className="block text-xs font-bold text-slate-700 mb-1">Day of Week</label>
-              <select required className="flex h-10 w-full rounded-md border border-slate-200 bg-white px-3 py-2 text-sm" value={ttDayOfWeek} onChange={e => setTtDayOfWeek(e.target.value)}>
+              <select required className="flex h-10 w-full rounded-none border border-slate-200 bg-white px-3 py-2 text-sm" value={ttDayOfWeek} onChange={e => setTtDayOfWeek(e.target.value)}>
                 {DAYS_OF_WEEK.map(d => <option key={d} value={d}>{d}</option>)}
               </select>
             </div>
@@ -270,7 +270,7 @@ export function TimetableTab() {
       )}
 
       {selectedSectionId && !isCreating && (
-        <div className="bg-white border border-slate-200 rounded-lg overflow-hidden shadow-sm">
+        <div className="bg-white border border-slate-200 rounded-none overflow-hidden shadow-sm">
           <Table>
             <TableHeader className="bg-slate-50">
               <TableRow>

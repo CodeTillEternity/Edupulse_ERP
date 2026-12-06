@@ -83,15 +83,15 @@ export default function AlumniManager() {
 
       {analytics && (
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div className="bg-white p-4 rounded-md border border-slate-200 ">
+          <div className="bg-white p-4 rounded-none border border-slate-200 ">
             <div className="text-xs text-slate-500 uppercase font-semibold">Registered Alumni</div>
             <div className="text-2xl font-bold text-slate-900 mt-1">{analytics.totalAlumni ?? profiles.length}</div>
           </div>
-          <div className="bg-white p-4 rounded-md border border-slate-200 ">
+          <div className="bg-white p-4 rounded-none border border-slate-200 ">
             <div className="text-xs text-slate-500 uppercase font-semibold">Upcoming Events</div>
             <div className="text-2xl font-bold text-slate-700 mt-1">{analytics.totalEvents ?? events.length}</div>
           </div>
-          <div className="bg-white p-4 rounded-md border border-slate-200 ">
+          <div className="bg-white p-4 rounded-none border border-slate-200 ">
             <div className="text-xs text-slate-500 uppercase font-semibold">Total Contributions</div>
             <div className="text-2xl font-bold text-emerald-600 mt-1">₹{Number(analytics.totalDonationsAmount ?? 0).toLocaleString()}</div>
           </div>
@@ -99,17 +99,17 @@ export default function AlumniManager() {
       )}
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <div className="bg-white p-5 rounded-md border border-slate-200  space-y-3">
+        <div className="bg-white p-5 rounded-none border border-slate-200  space-y-3">
           <h2 className="font-semibold text-slate-800 flex items-center gap-2">
             <GraduationCap className="h-4 w-4 text-slate-700" /> Register Alumni
           </h2>
-          <input value={fullName} onChange={(e) => setFullName(e.target.value)} placeholder="Full Name" className="w-full border border-slate-300 rounded-md px-3 py-2 text-sm" />
+          <input value={fullName} onChange={(e) => setFullName(e.target.value)} placeholder="Full Name" className="w-full border border-slate-300 rounded-none px-3 py-2 text-sm" />
           <div className="grid grid-cols-2 gap-2">
-            <input type="number" value={gradYear} onChange={(e) => setGradYear(e.target.value)} placeholder="Batch Year" className="border border-slate-300 rounded-md px-3 py-2 text-sm" />
-            <input value={programName} onChange={(e) => setProgramName(e.target.value)} placeholder="Program" className="border border-slate-300 rounded-md px-3 py-2 text-sm" />
+            <input type="number" value={gradYear} onChange={(e) => setGradYear(e.target.value)} placeholder="Batch Year" className="border border-slate-300 rounded-none px-3 py-2 text-sm" />
+            <input value={programName} onChange={(e) => setProgramName(e.target.value)} placeholder="Program" className="border border-slate-300 rounded-none px-3 py-2 text-sm" />
           </div>
-          <input value={currentCompany} onChange={(e) => setCurrentCompany(e.target.value)} placeholder="Current Organization" className="w-full border border-slate-300 rounded-md px-3 py-2 text-sm" />
-          <button onClick={() => addProfile.mutate()} disabled={!fullName} className="inline-flex items-center gap-1.5 bg-slate-900 text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-slate-800 disabled:opacity-50">
+          <input value={currentCompany} onChange={(e) => setCurrentCompany(e.target.value)} placeholder="Current Organization" className="w-full border border-slate-300 rounded-none px-3 py-2 text-sm" />
+          <button onClick={() => addProfile.mutate()} disabled={!fullName} className="inline-flex items-center gap-1.5 bg-slate-900 text-white px-4 py-2 rounded-none text-sm font-medium hover:bg-slate-800 disabled:opacity-50">
             <Plus className="h-4 w-4" /> Add Alumni
           </button>
           <div className="divide-y divide-slate-100 max-h-52 overflow-y-auto pt-2">
@@ -122,16 +122,16 @@ export default function AlumniManager() {
           </div>
         </div>
 
-        <div className="bg-white p-5 rounded-md border border-slate-200  space-y-3">
+        <div className="bg-white p-5 rounded-none border border-slate-200  space-y-3">
           <h2 className="font-semibold text-slate-800 flex items-center gap-2">
             <Calendar className="h-4 w-4 text-slate-700" /> Alumni Events
           </h2>
-          <input value={eventTitle} onChange={(e) => setEventTitle(e.target.value)} placeholder="Event Title" className="w-full border border-slate-300 rounded-md px-3 py-2 text-sm" />
+          <input value={eventTitle} onChange={(e) => setEventTitle(e.target.value)} placeholder="Event Title" className="w-full border border-slate-300 rounded-none px-3 py-2 text-sm" />
           <div className="grid grid-cols-2 gap-2">
-            <input type="date" value={eventDate} onChange={(e) => setEventDate(e.target.value)} className="border border-slate-300 rounded-md px-3 py-2 text-sm" />
-            <input value={eventLocation} onChange={(e) => setEventLocation(e.target.value)} placeholder="Venue" className="border border-slate-300 rounded-md px-3 py-2 text-sm" />
+            <input type="date" value={eventDate} onChange={(e) => setEventDate(e.target.value)} className="border border-slate-300 rounded-none px-3 py-2 text-sm" />
+            <input value={eventLocation} onChange={(e) => setEventLocation(e.target.value)} placeholder="Venue" className="border border-slate-300 rounded-none px-3 py-2 text-sm" />
           </div>
-          <button onClick={() => addEvent.mutate()} disabled={!eventTitle} className="inline-flex items-center gap-1.5 bg-slate-900 text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-slate-800 disabled:opacity-50">
+          <button onClick={() => addEvent.mutate()} disabled={!eventTitle} className="inline-flex items-center gap-1.5 bg-slate-900 text-white px-4 py-2 rounded-none text-sm font-medium hover:bg-slate-800 disabled:opacity-50">
             <Plus className="h-4 w-4" /> Schedule Event
           </button>
           <div className="divide-y divide-slate-100 max-h-52 overflow-y-auto pt-2">
@@ -144,14 +144,14 @@ export default function AlumniManager() {
           </div>
         </div>
 
-        <div className="bg-white p-5 rounded-md border border-slate-200  space-y-3">
+        <div className="bg-white p-5 rounded-none border border-slate-200  space-y-3">
           <h2 className="font-semibold text-slate-800 flex items-center gap-2">
             <HeartHandshake className="h-4 w-4 text-emerald-600" /> Record Contribution
           </h2>
-          <input value={donorName} onChange={(e) => setDonorName(e.target.value)} placeholder="Donor Name" className="w-full border border-slate-300 rounded-md px-3 py-2 text-sm" />
-          <input value={campaignName} onChange={(e) => setCampaignName(e.target.value)} placeholder="Campaign" className="w-full border border-slate-300 rounded-md px-3 py-2 text-sm" />
-          <input type="number" value={donationAmount} onChange={(e) => setDonationAmount(e.target.value)} placeholder="Amount (INR)" className="w-full border border-slate-300 rounded-md px-3 py-2 text-sm" />
-          <button onClick={() => addDonation.mutate()} disabled={!donorName} className="inline-flex items-center gap-1.5 bg-emerald-600 text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-emerald-700 disabled:opacity-50">
+          <input value={donorName} onChange={(e) => setDonorName(e.target.value)} placeholder="Donor Name" className="w-full border border-slate-300 rounded-none px-3 py-2 text-sm" />
+          <input value={campaignName} onChange={(e) => setCampaignName(e.target.value)} placeholder="Campaign" className="w-full border border-slate-300 rounded-none px-3 py-2 text-sm" />
+          <input type="number" value={donationAmount} onChange={(e) => setDonationAmount(e.target.value)} placeholder="Amount (INR)" className="w-full border border-slate-300 rounded-none px-3 py-2 text-sm" />
+          <button onClick={() => addDonation.mutate()} disabled={!donorName} className="inline-flex items-center gap-1.5 bg-emerald-600 text-white px-4 py-2 rounded-none text-sm font-medium hover:bg-emerald-700 disabled:opacity-50">
             <Plus className="h-4 w-4" /> Record Pledge
           </button>
           <div className="divide-y divide-slate-100 max-h-52 overflow-y-auto pt-2">

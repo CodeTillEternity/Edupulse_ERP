@@ -293,7 +293,7 @@ export default function OnboardingFlow() {
 
             {/* Right Provisioning Form Container */}
             <div className="lg:col-span-7 min-w-0">
-              <div className="max-w-xl lg:ml-auto rounded-xl border border-zinc-800 bg-zinc-950 overflow-hidden shadow-2xl">
+              <div className="max-w-xl lg:ml-auto rounded-none border border-zinc-800 bg-zinc-950 overflow-hidden shadow-2xl">
                 {/* Form Header */}
                 <div className="px-6 sm:px-8 py-5 border-b border-zinc-800 bg-[#09090B] flex items-center justify-between gap-4">
                   <div>
@@ -316,7 +316,7 @@ export default function OnboardingFlow() {
                 {/* Form Body */}
                 <div className="p-6 sm:p-8">
                   {errorMsg && (
-                    <div className="mb-6 p-3.5 rounded-lg bg-red-500/10 border border-red-500/30 text-red-300 text-xs sm:text-sm flex items-start gap-2.5">
+                    <div className="mb-6 p-3.5 rounded-none bg-red-500/10 border border-red-500/30 text-red-300 text-xs sm:text-sm flex items-start gap-2.5">
                       <AlertCircle className="w-4 h-4 text-red-400 shrink-0 mt-0.5" />
                       <span>{errorMsg}</span>
                     </div>
@@ -340,7 +340,7 @@ export default function OnboardingFlow() {
                             placeholder="e.g. Cambridge Academy of Sciences"
                             value={formData.institutionName}
                             onChange={(e) => handleChange('institutionName', e.target.value)}
-                            className="w-full h-11 pl-10 pr-4 rounded-lg bg-[#09090B] border border-zinc-800 text-sm text-white placeholder:text-zinc-600 focus:outline-none focus:border-zinc-500 transition-colors"
+                            className="w-full h-11 pl-10 pr-4 rounded-none bg-[#09090B] border border-zinc-800 text-sm text-white placeholder:text-zinc-600 focus:outline-none focus:border-zinc-500 transition-colors"
                             required
                           />
                         </div>
@@ -353,7 +353,7 @@ export default function OnboardingFlow() {
                         >
                           Workspace Subdomain
                         </label>
-                        <div className="flex rounded-lg overflow-hidden border border-zinc-800 focus-within:border-zinc-500 transition-colors">
+                        <div className="flex rounded-none overflow-hidden border border-zinc-800 focus-within:border-zinc-500 transition-colors">
                           <span className="inline-flex items-center px-3.5 bg-zinc-900 border-r border-zinc-800 text-zinc-400 text-xs font-mono">
                             https://
                           </span>
@@ -376,7 +376,7 @@ export default function OnboardingFlow() {
                         </div>
                       </div>
 
-                      <div className="rounded-lg border border-zinc-800 bg-[#09090B] p-4 flex items-center gap-3 text-xs text-zinc-400">
+                      <div className="rounded-none border border-zinc-800 bg-[#09090B] p-4 flex items-center gap-3 text-xs text-zinc-400">
                         <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />
                         <span>
                           Your institution&apos;s data stays in its own private campus
@@ -386,7 +386,7 @@ export default function OnboardingFlow() {
 
                       <button
                         type="submit"
-                        className="w-full h-11 inline-flex items-center justify-center gap-2 rounded-lg bg-white text-zinc-950 hover:bg-zinc-200 text-sm font-medium transition-colors cursor-pointer"
+                        className="w-full h-11 inline-flex items-center justify-center gap-2 rounded-none bg-white text-zinc-950 hover:bg-zinc-200 text-sm font-medium transition-colors cursor-pointer"
                       >
                         Continue to Admin Setup
                         <ArrowRight className="w-4 h-4" />
@@ -412,7 +412,7 @@ export default function OnboardingFlow() {
                             placeholder="e.g. Dr. Rajesh Verma"
                             value={formData.adminName}
                             onChange={(e) => handleChange('adminName', e.target.value)}
-                            className="w-full h-11 pl-10 pr-4 rounded-lg bg-[#09090B] border border-zinc-800 text-sm text-white placeholder:text-zinc-600 focus:outline-none focus:border-zinc-500 transition-colors"
+                            className="w-full h-11 pl-10 pr-4 rounded-none bg-[#09090B] border border-zinc-800 text-sm text-white placeholder:text-zinc-600 focus:outline-none focus:border-zinc-500 transition-colors"
                             required
                           />
                         </div>
@@ -433,7 +433,7 @@ export default function OnboardingFlow() {
                             placeholder="admin@institution.edu.in"
                             value={formData.adminEmail}
                             onChange={(e) => handleChange('adminEmail', e.target.value)}
-                            className="w-full h-11 pl-10 pr-4 rounded-lg bg-[#09090B] border border-zinc-800 text-sm text-white placeholder:text-zinc-600 focus:outline-none focus:border-zinc-500 transition-colors"
+                            className="w-full h-11 pl-10 pr-4 rounded-none bg-[#09090B] border border-zinc-800 text-sm text-white placeholder:text-zinc-600 focus:outline-none focus:border-zinc-500 transition-colors"
                             required
                           />
                         </div>
@@ -455,7 +455,7 @@ export default function OnboardingFlow() {
                               placeholder="••••••••"
                               value={formData.adminPassword}
                               onChange={(e) => handleChange('adminPassword', e.target.value)}
-                              className="w-full h-11 pl-10 pr-10 rounded-lg bg-[#09090B] border border-zinc-800 text-sm text-white placeholder:text-zinc-600 focus:outline-none focus:border-zinc-500 transition-colors"
+                              className="w-full h-11 pl-10 pr-10 rounded-none bg-[#09090B] border border-zinc-800 text-sm text-white placeholder:text-zinc-600 focus:outline-none focus:border-zinc-500 transition-colors"
                               required
                             />
                             <button
@@ -488,7 +488,7 @@ export default function OnboardingFlow() {
                               placeholder="••••••••"
                               value={formData.confirmPassword}
                               onChange={(e) => handleChange('confirmPassword', e.target.value)}
-                              className="w-full h-11 pl-10 pr-4 rounded-lg bg-[#09090B] border border-zinc-800 text-sm text-white placeholder:text-zinc-600 focus:outline-none focus:border-zinc-500 transition-colors"
+                              className="w-full h-11 pl-10 pr-4 rounded-none bg-[#09090B] border border-zinc-800 text-sm text-white placeholder:text-zinc-600 focus:outline-none focus:border-zinc-500 transition-colors"
                               required
                             />
                           </div>
@@ -499,14 +499,14 @@ export default function OnboardingFlow() {
                         <button
                           type="button"
                           onClick={handlePrevStep}
-                          className="h-11 px-4 inline-flex items-center gap-1.5 rounded-lg border border-zinc-800 bg-[#09090B] text-zinc-300 hover:text-white hover:border-zinc-700 text-sm font-medium transition-colors cursor-pointer"
+                          className="h-11 px-4 inline-flex items-center gap-1.5 rounded-none border border-zinc-800 bg-[#09090B] text-zinc-300 hover:text-white hover:border-zinc-700 text-sm font-medium transition-colors cursor-pointer"
                         >
                           <ArrowLeft className="w-4 h-4" />
                           Back
                         </button>
                         <button
                           type="submit"
-                          className="flex-1 h-11 inline-flex items-center justify-center gap-2 rounded-lg bg-white text-zinc-950 hover:bg-zinc-200 text-sm font-medium transition-colors cursor-pointer"
+                          className="flex-1 h-11 inline-flex items-center justify-center gap-2 rounded-none bg-white text-zinc-950 hover:bg-zinc-200 text-sm font-medium transition-colors cursor-pointer"
                         >
                           Launch 14-Day Trial
                           <ArrowRight className="w-4 h-4" />
@@ -559,7 +559,7 @@ export default function OnboardingFlow() {
                             <button
                               type="button"
                               onClick={() => setStep(2)}
-                              className="mt-1 px-4 py-2 rounded-lg bg-zinc-900 border border-zinc-800 hover:bg-zinc-800 text-white text-xs font-medium cursor-pointer"
+                              className="mt-1 px-4 py-2 rounded-none bg-zinc-900 border border-zinc-800 hover:bg-zinc-800 text-white text-xs font-medium cursor-pointer"
                             >
                               Retry Setup
                             </button>
@@ -568,7 +568,7 @@ export default function OnboardingFlow() {
                       </div>
 
                       {/* Provisioning Log */}
-                      <div className="bg-[#09090B] border border-zinc-800 rounded-lg p-4 font-mono text-xs text-zinc-400 space-y-2 max-h-48 overflow-y-auto">
+                      <div className="bg-[#09090B] border border-zinc-800 rounded-none p-4 font-mono text-xs text-zinc-400 space-y-2 max-h-48 overflow-y-auto">
                         <div className="text-zinc-500 text-[11px] border-b border-zinc-800 pb-1.5 flex items-center justify-between">
                           <span>Provisioning Log</span>
                           <span className="text-emerald-400">ACTIVE</span>

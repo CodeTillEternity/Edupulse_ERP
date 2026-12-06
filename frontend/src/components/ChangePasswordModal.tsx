@@ -110,7 +110,7 @@ export function ChangePasswordModal({ isOpen, onClose }: ChangePasswordModalProp
       <DialogContent className="sm:max-w-[480px]">
         <DialogHeader>
           <div className="flex items-center space-x-2 text-slate-900">
-            <div className="w-8 h-8 rounded-lg bg-slate-100 border border-slate-200 flex items-center justify-center text-slate-800">
+            <div className="w-8 h-8 rounded-none bg-slate-100 border border-slate-200 flex items-center justify-center text-slate-800">
               <KeyRound className="w-4 h-4" />
             </div>
             <div>

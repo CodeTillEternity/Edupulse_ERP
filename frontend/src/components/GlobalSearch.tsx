@@ -260,7 +260,7 @@ export function GlobalSearch() {
       />
 
       {/* Command Palette Card */}
-      <div className="relative w-full max-w-2xl bg-white rounded-xl shadow-2xl border border-slate-200 overflow-hidden z-10 animate-in fade-in-0 zoom-in-95">
+      <div className="relative w-full max-w-2xl bg-white rounded-none shadow-2xl border border-slate-200 overflow-hidden z-10 animate-in fade-in-0 zoom-in-95">
         <Command
           filter={(value, search) => {
             if (value.toLowerCase().includes(search.toLowerCase())) return 1;
@@ -280,7 +280,7 @@ export function GlobalSearch() {
             />
             <div className="flex items-center space-x-1.5 ml-2">
               {isSearching && (
-                <span className="text-[11px] text-indigo-600 animate-pulse font-medium">Searching...</span>
+                <span className="text-[11px] text-slate-800 animate-pulse font-medium">Searching...</span>
               )}
               <kbd className="hidden sm:inline-block font-mono text-[10px] px-1.5 py-0.5 bg-white text-slate-500 rounded border border-slate-200 shadow-2xs">
                 ESC
@@ -305,14 +305,14 @@ export function GlobalSearch() {
                     key={`student-${student.id}`}
                     value={`student ${student.firstName} ${student.lastName} ${student.enrollmentNumber || ''}`}
                     onSelect={() => handleSelect(`/dashboard/students/${student.id}`)}
-                    className="flex items-center justify-between px-3 py-2 text-xs rounded-lg cursor-pointer transition-colors text-slate-700 data-[selected=true]:bg-indigo-50 data-[selected=true]:text-indigo-900 group"
+                    className="flex items-center justify-between px-3 py-2 text-xs rounded-none cursor-pointer transition-colors text-slate-700 data-[selected=true]:bg-slate-100 data-[selected=true]:text-indigo-900 group"
                   >
                     <div className="flex items-center space-x-2.5">
-                      <div className="w-6 h-6 rounded-md bg-indigo-100 text-indigo-700 flex items-center justify-center font-bold text-[10px]">
+                      <div className="w-6 h-6 rounded-none bg-slate-100 text-slate-800 flex items-center justify-center font-bold text-[10px]">
                         {student.firstName[0]}
                       </div>
                       <div>
-                        <span className="font-semibold text-slate-900 group-hover:text-indigo-600">
+                        <span className="font-semibold text-slate-900 group-hover:text-slate-800">
                           {student.firstName} {student.lastName}
                         </span>
                         <span className="ml-2 font-mono text-[10px] text-slate-400">
@@ -320,7 +320,7 @@ export function GlobalSearch() {
                         </span>
                       </div>
                     </div>
-                    <span className="text-[11px] text-slate-400 group-hover:text-indigo-600 flex items-center">
+                    <span className="text-[11px] text-slate-400 group-hover:text-slate-800 flex items-center">
                       View Profile <ArrowRight className="w-3 h-3 ml-1" />
                     </span>
                   </Command.Item>
@@ -339,7 +339,7 @@ export function GlobalSearch() {
                     key={`inv-${inv.id}`}
                     value={`invoice ${inv.invoiceNumber} ${inv.studentName || ''}`}
                     onSelect={() => handleSelect('/dashboard/finance/fees')}
-                    className="flex items-center justify-between px-3 py-2 text-xs rounded-lg cursor-pointer transition-colors text-slate-700 data-[selected=true]:bg-indigo-50 data-[selected=true]:text-indigo-900 group"
+                    className="flex items-center justify-between px-3 py-2 text-xs rounded-none cursor-pointer transition-colors text-slate-700 data-[selected=true]:bg-slate-100 data-[selected=true]:text-indigo-900 group"
                   >
                     <div className="flex items-center space-x-2.5">
                       <FileText className="w-4 h-4 text-emerald-600 shrink-0" />
@@ -350,7 +350,7 @@ export function GlobalSearch() {
                         )}
                       </div>
                     </div>
-                    <span className="text-[11px] text-slate-400 group-hover:text-indigo-600 flex items-center">
+                    <span className="text-[11px] text-slate-400 group-hover:text-slate-800 flex items-center">
                       Open Billing <ArrowRight className="w-3 h-3 ml-1" />
                     </span>
                   </Command.Item>
@@ -371,16 +371,16 @@ export function GlobalSearch() {
                     key={mod.path}
                     value={searchString}
                     onSelect={() => handleSelect(mod.path)}
-                    className="flex items-center justify-between px-3 py-2 text-xs rounded-lg cursor-pointer transition-colors text-slate-700 data-[selected=true]:bg-indigo-50 data-[selected=true]:text-indigo-900 group"
+                    className="flex items-center justify-between px-3 py-2 text-xs rounded-none cursor-pointer transition-colors text-slate-700 data-[selected=true]:bg-slate-100 data-[selected=true]:text-indigo-900 group"
                   >
                     <div className="flex items-center space-x-2.5">
-                      <Icon className="w-4 h-4 text-slate-400 group-hover:text-indigo-600 group-data-[selected=true]:text-indigo-600 shrink-0" />
+                      <Icon className="w-4 h-4 text-slate-400 group-hover:text-slate-800 group-data-[selected=true]:text-slate-800 shrink-0" />
                       <span className="font-medium text-slate-800 group-data-[selected=true]:text-indigo-900">
                         {mod.name}
                       </span>
                     </div>
                     <div className="flex items-center space-x-2">
-                      <span className="text-[10px] text-slate-400 px-1.5 py-0.5 rounded bg-slate-100 group-data-[selected=true]:bg-indigo-100/60 group-data-[selected=true]:text-indigo-700">
+                      <span className="text-[10px] text-slate-400 px-1.5 py-0.5 rounded bg-slate-100 group-data-[selected=true]:bg-slate-100/60 group-data-[selected=true]:text-slate-800">
                         {mod.category}
                       </span>
                       <ExternalLink className="w-3 h-3 text-slate-300 opacity-0 group-hover:opacity-100 group-data-[selected=true]:opacity-100 transition-opacity" />

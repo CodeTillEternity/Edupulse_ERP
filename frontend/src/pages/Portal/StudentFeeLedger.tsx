@@ -471,27 +471,27 @@ No physical signature required.
         <div className="flex items-center gap-2 flex-wrap">
           <button
             onClick={() => window.print()}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold shadow-2xs transition-colors cursor-pointer"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-none border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold shadow-2xs transition-colors cursor-pointer"
           >
             <Printer className="w-3.5 h-3.5 text-slate-500" />
             <span>Print Statement</span>
           </button>
           <button
             onClick={exportLedgerStatementCsv}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold shadow-2xs transition-colors cursor-pointer"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-none border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold shadow-2xs transition-colors cursor-pointer"
           >
             <Download className="w-3.5 h-3.5 text-slate-500" />
             <span>Export CSV</span>
           </button>
           <button
             onClick={() => setIsOutboxOpen(true)}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold shadow-2xs transition-colors cursor-pointer"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-none border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold shadow-2xs transition-colors cursor-pointer"
             title="Open WhatsApp & SMS Outbox Logs"
           >
             <MessageSquare className="w-3.5 h-3.5 text-emerald-600" />
             <span>Communication Outbox</span>
           </button>
-          <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-semibold">
+          <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-none bg-slate-100 text-slate-700 text-xs font-semibold">
             <Building2 className="w-3.5 h-3.5 text-slate-500" />
             <span>{institution.name || 'Academic Year 2026-2027'}</span>
           </div>
@@ -500,10 +500,10 @@ No physical signature required.
     >
       <div className="space-y-6">
         {/* Header Profile Bar */}
-        <div className="bg-white border border-slate-200/80 rounded-2xl p-6 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div className="bg-white border border-slate-200/80 rounded-none p-6 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="space-y-1">
             <div className="flex items-center space-x-3">
-              <span className="text-xs font-mono text-slate-600 bg-slate-100 px-2.5 py-0.5 rounded-md font-semibold">
+              <span className="text-xs font-mono text-slate-600 bg-slate-100 px-2.5 py-0.5 rounded-none font-semibold">
                 Student ID: STU-2026-0842
               </span>
               {outstandingBalance === 0 && (
@@ -516,14 +516,14 @@ No physical signature required.
               Aarav Sharma — Student Fee Account
             </h2>
             <p className="text-xs text-slate-600">
-              Program: <strong className="text-slate-900">B.Tech Computer Science (2024-2028)</strong> • Section: <span className="font-mono text-indigo-600 font-semibold">CS-Fall-2026-A</span>
+              Program: <strong className="text-slate-900">B.Tech Computer Science (2024-2028)</strong> • Section: <span className="font-mono text-slate-800 font-semibold">CS-Fall-2026-A</span>
             </p>
           </div>
         </div>
 
         {/* KPI Summary Cards */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-          <div className="bg-white border border-slate-200/80 rounded-2xl p-5 shadow-xs flex items-center justify-between">
+          <div className="bg-white border border-slate-200/80 rounded-none p-5 shadow-xs flex items-center justify-between">
             <div>
               <div className="text-xs font-bold text-slate-500 uppercase tracking-wider">Total Invoiced</div>
               <div className="text-2xl font-bold text-slate-900 mt-1">
@@ -531,12 +531,12 @@ No physical signature required.
               </div>
               <div className="text-xs text-slate-500 mt-1">{invoices.length} Institutional Vouchers</div>
             </div>
-            <div className="p-3 bg-indigo-50 rounded-2xl text-indigo-600 border border-indigo-100">
+            <div className="p-3 bg-slate-100 rounded-none text-slate-800 border border-slate-300">
               <DollarSign className="w-6 h-6" />
             </div>
           </div>
 
-          <div className="bg-white border border-amber-200/80 rounded-2xl p-5 shadow-xs flex items-center justify-between">
+          <div className="bg-white border border-amber-200/80 rounded-none p-5 shadow-xs flex items-center justify-between">
             <div>
               <div className="text-xs font-bold text-amber-700 uppercase tracking-wider">Outstanding Balance</div>
               <div className="text-2xl font-bold text-amber-700 mt-1">
@@ -544,12 +544,12 @@ No physical signature required.
               </div>
               <div className="text-xs text-amber-600 mt-1">Pending Clearance</div>
             </div>
-            <div className="p-3 bg-amber-50 rounded-2xl text-amber-600 border border-amber-200">
+            <div className="p-3 bg-amber-50 rounded-none text-amber-600 border border-amber-200">
               <Clock className="w-6 h-6" />
             </div>
           </div>
 
-          <div className="bg-white border border-emerald-200/80 rounded-2xl p-5 shadow-xs flex items-center justify-between">
+          <div className="bg-white border border-emerald-200/80 rounded-none p-5 shadow-xs flex items-center justify-between">
             <div>
               <div className="text-xs font-bold text-emerald-700 uppercase tracking-wider">Settled & Paid</div>
               <div className="text-2xl font-bold text-emerald-700 mt-1">
@@ -557,26 +557,26 @@ No physical signature required.
               </div>
               <div className="text-xs text-emerald-600 mt-1">Reconciled Payments</div>
             </div>
-            <div className="p-3 bg-emerald-50 rounded-2xl text-emerald-600 border border-emerald-200">
+            <div className="p-3 bg-emerald-50 rounded-none text-emerald-600 border border-emerald-200">
               <CheckCircle2 className="w-6 h-6" />
             </div>
           </div>
         </div>
 
         {/* Invoice Ledger Vouchers Table */}
-        <div className="bg-white border border-slate-200/80 rounded-2xl overflow-hidden shadow-xs">
+        <div className="bg-white border border-slate-200/80 rounded-none overflow-hidden shadow-xs">
           <div className="p-5 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="flex items-center space-x-2">
-              <Receipt className="w-5 h-5 text-indigo-600" />
+              <Receipt className="w-5 h-5 text-slate-800" />
               <h3 className="text-base font-bold text-slate-900">Academic Vouchers & Fee Invoices</h3>
             </div>
-            <div className="flex bg-slate-100 p-1 rounded-xl border border-slate-200/80 text-xs font-semibold">
+            <div className="flex bg-slate-100 p-1 rounded-none border border-slate-200/80 text-xs font-semibold">
               {(['ALL', 'PENDING', 'PAID'] as const).map((tab) => (
                 <button
                   key={tab}
                   onClick={() => setStatusFilter(tab)}
-                  className={`px-3 py-1 rounded-lg transition-all cursor-pointer ${
-                    statusFilter === tab ? 'bg-white text-indigo-700 shadow-2xs' : 'text-slate-600 hover:text-slate-900'
+                  className={`px-3 py-1 rounded-none transition-all cursor-pointer ${
+                    statusFilter === tab ? 'bg-white text-slate-800 shadow-2xs' : 'text-slate-600 hover:text-slate-900'
                   }`}
                 >
                   {tab === 'ALL' ? `All (${invoices.length})` : tab === 'PENDING' ? 'Pending' : 'Paid'}
@@ -597,7 +597,7 @@ No physical signature required.
                     {/* Left: Invoice Info */}
                     <div className="space-y-1">
                       <div className="flex items-center space-x-3">
-                        <span className="font-mono text-xs font-semibold text-slate-700 bg-slate-100 px-2 py-0.5 rounded-md">
+                        <span className="font-mono text-xs font-semibold text-slate-700 bg-slate-100 px-2 py-0.5 rounded-none">
                           {invoice.invoiceNumber}
                         </span>
                         <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold ${
@@ -614,7 +614,7 @@ No physical signature required.
                         <span>Term: <strong className="text-slate-700">{invoice.term}</strong></span>
                         <span>Due: <strong className="text-slate-700">{invoice.dueDate}</strong></span>
                         {invoice.paymentReference && (
-                          <span>Ref: <strong className="font-mono text-indigo-600">{invoice.paymentReference}</strong></span>
+                          <span>Ref: <strong className="font-mono text-slate-800">{invoice.paymentReference}</strong></span>
                         )}
                       </div>
                     </div>
@@ -628,7 +628,7 @@ No physical signature required.
                         <button
                           data-testid="toggle-breakdown-btn"
                           onClick={() => toggleExpand(invoice.invoiceNumber)}
-                          className="text-xs text-indigo-600 hover:text-indigo-700 font-medium flex items-center gap-1 justify-end mt-0.5"
+                          className="text-xs text-slate-800 hover:text-slate-800 font-medium flex items-center gap-1 justify-end mt-0.5"
                         >
                           <span>Breakdown</span>
                           {isExpanded ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
@@ -642,7 +642,7 @@ No physical signature required.
                             {isStaff && (
                               <button
                                 onClick={() => handleOpenThermalReceipt(invoice)}
-                                className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold shadow-xs transition-colors cursor-pointer"
+                                className="flex items-center gap-1.5 px-3 py-1.5 rounded-none bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold shadow-xs transition-colors cursor-pointer"
                                 title="Print 80mm ESC/POS Thermal Receipt for Cashier Desk"
                               >
                                 <Printer className="w-3.5 h-3.5" />
@@ -651,7 +651,7 @@ No physical signature required.
                             )}
                             <button
                               onClick={() => handleDispatchReceiptWhatsApp(invoice)}
-                              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shadow-xs transition-colors cursor-pointer"
+                              className="flex items-center gap-1.5 px-3 py-1.5 rounded-none bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shadow-xs transition-colors cursor-pointer"
                               title="Dispatch verified payment receipt directly to parent WhatsApp"
                             >
                               <MessageSquare className="w-3.5 h-3.5" />
@@ -659,7 +659,7 @@ No physical signature required.
                             </button>
                             <button
                               onClick={() => downloadReceipt(invoice)}
-                              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition-colors border border-slate-200 cursor-pointer"
+                              className="flex items-center gap-1.5 px-3 py-1.5 rounded-none bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition-colors border border-slate-200 cursor-pointer"
                               title="Download official tax invoice and bursar clearance"
                             >
                               <Download className="w-3.5 h-3.5" />
@@ -672,7 +672,7 @@ No physical signature required.
                             <button
                               onClick={() => handleOpenRazorpayPayment(invoice)}
                               disabled={payingInvoiceNumber === invoice.invoiceNumber}
-                              className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-xs transition-colors cursor-pointer disabled:opacity-50"
+                              className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-none bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-xs transition-colors cursor-pointer disabled:opacity-50"
                               title="Settle online via official Razorpay Gateway (UPI, Cards, NetBanking, QR)"
                             >
                               {payingInvoiceNumber === invoice.invoiceNumber ? (
@@ -687,7 +687,7 @@ No physical signature required.
                             {isStudent && (
                               <button
                                 onClick={() => handleSendReminder(invoice)}
-                                className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-semibold border border-emerald-200 transition-colors cursor-pointer"
+                                className="flex items-center gap-1.5 px-3 py-1.5 rounded-none bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-semibold border border-emerald-200 transition-colors cursor-pointer"
                                 title="Send fee invoice details and payment link to guardian's WhatsApp"
                               >
                                 <MessageSquare className="w-3.5 h-3.5 text-emerald-600" />
@@ -701,7 +701,7 @@ No physical signature required.
                                 <button
                                   onClick={() => handleOpenManualPayment(invoice)}
                                   data-testid={`manual-pay-${invoice.invoiceNumber}`}
-                                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold shadow-xs transition-colors cursor-pointer"
+                                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-none bg-slate-900 hover:bg-slate-900 text-white text-xs font-semibold shadow-xs transition-colors cursor-pointer"
                                   title="Record counter settlement (Cash, Bank Wire, Cheque, DD)"
                                 >
                                   <FileCheck className="w-3.5 h-3.5" />
@@ -710,7 +710,7 @@ No physical signature required.
                                 <button
                                   onClick={() => handleSendReminder(invoice)}
                                   data-testid={`send-reminder-${invoice.invoiceNumber}`}
-                                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold border border-slate-300 shadow-2xs transition-colors cursor-pointer"
+                                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-none bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold border border-slate-300 shadow-2xs transition-colors cursor-pointer"
                                   title="Dispatch payment reminder notice to student/guardian WhatsApp"
                                 >
                                   <MessageSquare className="w-3.5 h-3.5 text-emerald-600" />
@@ -768,7 +768,7 @@ No physical signature required.
 
           {selectedInvoiceForManual && (
             <form onSubmit={handleConfirmManualPayment} className="space-y-4 pt-2">
-              <div className="p-3 bg-slate-50 border border-slate-200 rounded-lg space-y-1">
+              <div className="p-3 bg-slate-50 border border-slate-200 rounded-none space-y-1">
                 <div className="flex justify-between text-xs">
                   <span className="text-slate-500">Invoice:</span>
                   <span className="font-mono font-semibold text-slate-800">{selectedInvoiceForManual.invoiceNumber}</span>
@@ -786,7 +786,7 @@ No physical signature required.
                 <select
                   value={paymentMode}
                   onChange={(e) => setPaymentMode(e.target.value)}
-                  className="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg bg-white text-slate-800 focus:outline-none focus:ring-1 focus:ring-indigo-500"
+                  className="w-full px-3 py-2 text-xs border border-slate-300 rounded-none bg-white text-slate-800 focus:outline-none focus:ring-1 focus:ring-slate-900"
                 >
                   <option value="BANK_WIRE">Bank Wire / NEFT / RTGS</option>
                   <option value="CASH">Cash Deposit</option>
@@ -803,7 +803,7 @@ No physical signature required.
                   placeholder="e.g. UTR-202611-98213 or CHQ-00291"
                   value={manualReference}
                   onChange={(e) => setManualReference(e.target.value)}
-                  className="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg bg-white text-slate-800 focus:outline-none focus:ring-1 focus:ring-indigo-500"
+                  className="w-full px-3 py-2 text-xs border border-slate-300 rounded-none bg-white text-slate-800 focus:outline-none focus:ring-1 focus:ring-slate-900"
                 />
               </div>
 
@@ -811,14 +811,14 @@ No physical signature required.
                 <button
                   type="button"
                   onClick={() => setSelectedInvoiceForManual(null)}
-                  className="px-4 py-2 text-xs font-medium text-slate-700 hover:bg-slate-100 rounded-lg"
+                  className="px-4 py-2 text-xs font-medium text-slate-700 hover:bg-slate-100 rounded-none"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   data-testid="confirm-manual-payment"
-                  className="px-4 py-2 text-xs font-semibold bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg shadow-xs"
+                  className="px-4 py-2 text-xs font-semibold bg-slate-900 hover:bg-slate-900 text-white rounded-none shadow-xs"
                 >
                   Confirm Manual Payment
                 </button>

@@ -75,7 +75,7 @@ export default function ForgotPassword() {
             />
           ) : (
             <div
-              className="w-14 h-14 rounded-2xl mx-auto mb-3 flex items-center justify-center text-white shadow-xl"
+              className="w-14 h-14 rounded-none mx-auto mb-3 flex items-center justify-center text-white shadow-xl"
               style={{ backgroundColor: primaryColor }}
             >
               <Building2 className="w-7 h-7" />
@@ -90,7 +90,7 @@ export default function ForgotPassword() {
         </div>
 
         {/* Recovery Card */}
-        <div className="bg-white/95 backdrop-blur-md rounded-2xl shadow-2xl border border-slate-200/80 p-6 sm:p-8">
+        <div className="bg-white/95 backdrop-blur-md rounded-none shadow-2xl border border-slate-200/80 p-6 sm:p-8">
           {!submitted ? (
             <>
               <div className="mb-6">
@@ -112,7 +112,7 @@ export default function ForgotPassword() {
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="student@institution.edu or staff@institution.edu"
                     required
-                    className="h-11 bg-slate-50 border-slate-200 focus-visible:ring-indigo-600 text-slate-900 rounded-xl text-sm"
+                    className="h-11 bg-slate-50 border-slate-200 focus-visible:ring-indigo-600 text-slate-900 rounded-none text-sm"
                   />
                 </div>
 
@@ -127,7 +127,7 @@ export default function ForgotPassword() {
                     onChange={(e) => setInstitutionalId(e.target.value)}
                     placeholder="e.g. ENR-2026-001, EMP-1042, or Roll No."
                     required
-                    className="h-11 bg-slate-50 border-slate-200 focus-visible:ring-indigo-600 text-slate-900 rounded-xl text-sm font-mono"
+                    className="h-11 bg-slate-50 border-slate-200 focus-visible:ring-indigo-600 text-slate-900 rounded-none text-sm font-mono"
                   />
                   <p className="text-[11px] text-slate-500">
                     Your canonical identifier assigned by the academic registrar or human resources.
@@ -139,7 +139,7 @@ export default function ForgotPassword() {
                   <Button
                     type="submit"
                     disabled={loading}
-                    className="w-full h-11 text-white font-bold rounded-xl text-sm shadow-md transition-all hover:opacity-95"
+                    className="w-full h-11 text-white font-bold rounded-none text-sm shadow-md transition-all hover:opacity-95"
                     style={{ backgroundColor: primaryColor }}
                   >
                     {loading ? (
@@ -170,7 +170,7 @@ export default function ForgotPassword() {
               <p className="text-xs text-slate-600 leading-relaxed max-w-sm mx-auto">
                 If those credentials match an active account in our registry, a cryptographically signed recovery link has been dispatched.
               </p>
-              <div className="bg-slate-50 border border-slate-200 rounded-xl p-3 text-left space-y-1.5 text-xs text-slate-600">
+              <div className="bg-slate-50 border border-slate-200 rounded-none p-3 text-left space-y-1.5 text-xs text-slate-600">
                 <p className="font-semibold text-slate-800 flex items-center gap-1.5">
                   <ShieldCheck className="w-4 h-4 text-emerald-600" /> Security Guarantee
                 </p>

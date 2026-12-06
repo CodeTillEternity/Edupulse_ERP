@@ -133,7 +133,7 @@ export default function BillingDashboard({ onSelectPlan, isLoadingPlan = null }:
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-200 pb-6">
         <div>
-          <div className="flex items-center gap-2 text-indigo-600 font-semibold text-xs tracking-wider uppercase">
+          <div className="flex items-center gap-2 text-slate-800 font-semibold text-xs tracking-wider uppercase">
             <CreditCard className="w-4 h-4" /> Subscription & Monetization
           </div>
           <h1 className="text-2xl md:text-3xl font-extrabold text-slate-900 tracking-tight mt-1">
@@ -145,7 +145,7 @@ export default function BillingDashboard({ onSelectPlan, isLoadingPlan = null }:
         </div>
 
         {/* Tenant Reference Badge */}
-        <div className="flex items-center gap-3 bg-slate-100 border border-slate-200 px-4 py-2 rounded-xl text-xs font-mono">
+        <div className="flex items-center gap-3 bg-slate-100 border border-slate-200 px-4 py-2 rounded-none text-xs font-mono">
           <Building2 className="w-4 h-4 text-slate-500" />
           <span className="text-slate-500">Tenant:</span>
           <span className="font-semibold text-slate-800">{tenantId || 'apex-univ-demo'}</span>
@@ -154,7 +154,7 @@ export default function BillingDashboard({ onSelectPlan, isLoadingPlan = null }:
 
       {/* Subscription Status Card */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <Card className="md:col-span-2 bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 text-white border-slate-800 shadow-xl">
+        <Card className="md:col-span-2 bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 text-white border-slate-800 shadow-xl">
           <CardHeader className="pb-3">
             <div className="flex items-center justify-between">
               <span className="text-xs uppercase tracking-wider text-indigo-400 font-bold flex items-center gap-1.5">
@@ -165,7 +165,7 @@ export default function BillingDashboard({ onSelectPlan, isLoadingPlan = null }:
                   ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30'
                   : isGrace
                   ? 'bg-amber-500/20 text-amber-300 border-amber-500/30'
-                  : 'bg-indigo-500/20 text-indigo-300 border-indigo-500/30'
+                  : 'bg-slate-900/20 text-indigo-300 border-slate-300/30'
               }`}>
                 {tenantStatus || 'TRIAL_ACTIVE'}
               </span>
@@ -184,9 +184,9 @@ export default function BillingDashboard({ onSelectPlan, isLoadingPlan = null }:
 
           <CardContent className="pt-2">
             {!isActive && (
-              <div className="rounded-xl bg-slate-950/60 border border-slate-800/80 p-4 flex items-center justify-between">
+              <div className="rounded-none bg-slate-950/60 border border-slate-800/80 p-4 flex items-center justify-between">
                 <div className="flex items-center gap-3">
-                  <div className="p-2.5 rounded-lg bg-indigo-500/20 text-indigo-400">
+                  <div className="p-2.5 rounded-none bg-slate-900/20 text-indigo-400">
                     <Clock className="w-5 h-5" />
                   </div>
                   <div>
@@ -210,7 +210,7 @@ export default function BillingDashboard({ onSelectPlan, isLoadingPlan = null }:
         <Card className="border-slate-200">
           <CardHeader className="pb-3">
             <CardTitle className="text-base font-semibold text-slate-900 flex items-center gap-2">
-              <Zap className="w-4 h-4 text-indigo-600" />
+              <Zap className="w-4 h-4 text-slate-800" />
               SaaS Assurance
             </CardTitle>
           </CardHeader>
@@ -246,11 +246,11 @@ export default function BillingDashboard({ onSelectPlan, isLoadingPlan = null }:
           </p>
 
           {/* Billing Cycle Toggle */}
-          <div className="inline-flex items-center p-1 rounded-xl bg-slate-100 border border-slate-200 mt-2">
+          <div className="inline-flex items-center p-1 rounded-none bg-slate-100 border border-slate-200 mt-2">
             <button
               type="button"
               onClick={() => setBillingCycle('MONTHLY')}
-              className={`px-4 py-1.5 rounded-lg text-xs font-semibold transition-all ${
+              className={`px-4 py-1.5 rounded-none text-xs font-semibold transition-all ${
                 billingCycle === 'MONTHLY'
                   ? 'bg-white text-slate-900 shadow-sm'
                   : 'text-slate-600 hover:text-slate-900'
@@ -261,7 +261,7 @@ export default function BillingDashboard({ onSelectPlan, isLoadingPlan = null }:
             <button
               type="button"
               onClick={() => setBillingCycle('ANNUAL')}
-              className={`px-4 py-1.5 rounded-lg text-xs font-semibold transition-all flex items-center gap-1.5 ${
+              className={`px-4 py-1.5 rounded-none text-xs font-semibold transition-all flex items-center gap-1.5 ${
                 billingCycle === 'ANNUAL'
                   ? 'bg-white text-slate-900 shadow-sm'
                   : 'text-slate-600 hover:text-slate-900'
@@ -286,13 +286,13 @@ export default function BillingDashboard({ onSelectPlan, isLoadingPlan = null }:
                 key={plan.id}
                 className={`flex flex-col relative transition-all duration-200 ${
                   plan.popular
-                    ? 'border-2 border-indigo-600 shadow-xl shadow-indigo-100'
+                    ? 'border-2 border-slate-300 shadow-xl shadow-none'
                     : 'border-slate-200 hover:border-slate-300 shadow-sm'
                 }`}
               >
                 {plan.popular && (
                   <div className="absolute -top-3.5 left-1/2 -translate-x-1/2">
-                    <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold bg-indigo-600 text-white shadow-md">
+                    <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold bg-slate-900 text-white shadow-md">
                       <Sparkles className="w-3.5 h-3.5" /> Most Popular
                     </span>
                   </div>
@@ -330,9 +330,9 @@ export default function BillingDashboard({ onSelectPlan, isLoadingPlan = null }:
                   <Button
                     onClick={() => handlePlanClick(plan.name)}
                     disabled={isPlanLoading}
-                    className={`w-full py-2.5 rounded-lg font-semibold text-sm transition-all flex items-center justify-center gap-2 ${
+                    className={`w-full py-2.5 rounded-none font-semibold text-sm transition-all flex items-center justify-center gap-2 ${
                       plan.popular
-                        ? 'bg-indigo-600 hover:bg-indigo-700 text-white shadow-md shadow-indigo-200'
+                        ? 'bg-slate-900 hover:bg-slate-900 text-white shadow-md shadow-none'
                         : 'bg-slate-900 hover:bg-slate-800 text-white'
                     }`}
                   >

@@ -44,30 +44,30 @@ export default function ProcurementManager() {
       </div>
 
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-        <div className="bg-white border rounded-md p-4"><div className="text-xs text-slate-500">Vendors</div><div className="text-2xl font-bold">{analytics?.totalVendors ?? vendors.length}</div></div>
-        <div className="bg-white border rounded-md p-4"><div className="text-xs text-slate-500">SKUs</div><div className="text-2xl font-bold">{analytics?.totalSkus ?? inventory.length}</div></div>
-        <div className="bg-white border rounded-md p-4"><div className="text-xs text-slate-500">Low Stock</div><div className="text-2xl font-bold text-rose-600">{analytics?.lowStockItems ?? 0}</div></div>
-        <div className="bg-white border rounded-md p-4"><div className="text-xs text-slate-500">Purchase Orders</div><div className="text-2xl font-bold">{analytics?.totalPurchaseOrders ?? orders.length}</div></div>
+        <div className="bg-white border rounded-none p-4"><div className="text-xs text-slate-500">Vendors</div><div className="text-2xl font-bold">{analytics?.totalVendors ?? vendors.length}</div></div>
+        <div className="bg-white border rounded-none p-4"><div className="text-xs text-slate-500">SKUs</div><div className="text-2xl font-bold">{analytics?.totalSkus ?? inventory.length}</div></div>
+        <div className="bg-white border rounded-none p-4"><div className="text-xs text-slate-500">Low Stock</div><div className="text-2xl font-bold text-rose-600">{analytics?.lowStockItems ?? 0}</div></div>
+        <div className="bg-white border rounded-none p-4"><div className="text-xs text-slate-500">Purchase Orders</div><div className="text-2xl font-bold">{analytics?.totalPurchaseOrders ?? orders.length}</div></div>
       </div>
 
       <div className="grid md:grid-cols-2 gap-6">
-        <div className="bg-white border rounded-md p-5 space-y-3">
+        <div className="bg-white border rounded-none p-5 space-y-3">
           <h2 className="font-semibold text-slate-800">Vendors</h2>
           <div className="flex gap-2">
-            <input value={vendorName} onChange={(e) => setVendorName(e.target.value)} placeholder="Vendor Name" className="border rounded-md px-3 py-2 text-sm flex-1" />
-            <button onClick={() => addVendor.mutate()} disabled={!vendorName} className="bg-slate-900 text-white px-4 py-2 rounded-md text-sm font-medium inline-flex items-center gap-1 disabled:opacity-50"><Plus className="w-4 h-4" /> Add</button>
+            <input value={vendorName} onChange={(e) => setVendorName(e.target.value)} placeholder="Vendor Name" className="border rounded-none px-3 py-2 text-sm flex-1" />
+            <button onClick={() => addVendor.mutate()} disabled={!vendorName} className="bg-slate-900 text-white px-4 py-2 rounded-none text-sm font-medium inline-flex items-center gap-1 disabled:opacity-50"><Plus className="w-4 h-4" /> Add</button>
           </div>
           <div className="divide-y text-sm">
             {vendors.map((v: any) => <div key={v.id} className="py-2 flex justify-between"><span className="font-medium">{v.name}</span><span className="text-xs text-slate-500">{v.category}</span></div>)}
           </div>
         </div>
 
-        <div className="bg-white border rounded-md p-5 space-y-3">
+        <div className="bg-white border rounded-none p-5 space-y-3">
           <h2 className="font-semibold text-slate-800">Inventory Catalog</h2>
           <div className="flex gap-2">
-            <input value={sku} onChange={(e) => setSku(e.target.value)} placeholder="SKU" className="border rounded-md px-3 py-2 text-sm w-28" />
-            <input value={itemName} onChange={(e) => setItemName(e.target.value)} placeholder="Item Name" className="border rounded-md px-3 py-2 text-sm flex-1" />
-            <button onClick={() => addItem.mutate()} disabled={!sku || !itemName} className="bg-slate-900 text-white px-4 py-2 rounded-md text-sm font-medium disabled:opacity-50">Add</button>
+            <input value={sku} onChange={(e) => setSku(e.target.value)} placeholder="SKU" className="border rounded-none px-3 py-2 text-sm w-28" />
+            <input value={itemName} onChange={(e) => setItemName(e.target.value)} placeholder="Item Name" className="border rounded-none px-3 py-2 text-sm flex-1" />
+            <button onClick={() => addItem.mutate()} disabled={!sku || !itemName} className="bg-slate-900 text-white px-4 py-2 rounded-none text-sm font-medium disabled:opacity-50">Add</button>
           </div>
           <div className="divide-y text-sm">
             {inventory.map((i: any) => <div key={i.id} className="py-2 flex justify-between"><span>{i.sku} · {i.name}</span><span className="font-semibold">{i.quantityOnHand} {i.unit}</span></div>)}
@@ -75,7 +75,7 @@ export default function ProcurementManager() {
         </div>
       </div>
 
-      <div className="bg-white border rounded-md p-5">
+      <div className="bg-white border rounded-none p-5">
         <h2 className="font-semibold text-slate-800 mb-3">Purchase Orders</h2>
         <div className="divide-y text-sm">
           {orders.length === 0 ? <p className="text-slate-400 py-4">No purchase orders created yet.</p> : orders.map((o: any) => (

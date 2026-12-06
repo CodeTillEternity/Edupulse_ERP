@@ -94,12 +94,12 @@ export function CoursePrerequisitesDialog({
               Loading prerequisites...
             </div>
           ) : prerequisites.length === 0 ? (
-            <div className="border border-dashed border-slate-200 rounded-lg p-6 text-center text-slate-500 text-sm">
+            <div className="border border-dashed border-slate-200 rounded-none p-6 text-center text-slate-500 text-sm">
               <AlertCircle className="w-6 h-6 mx-auto mb-1 text-slate-400" />
               No prerequisites assigned. Students can directly register for this course.
             </div>
           ) : (
-            <div className="border border-slate-200 rounded-lg overflow-hidden">
+            <div className="border border-slate-200 rounded-none overflow-hidden">
               <table className="w-full text-sm">
                 <thead className="bg-slate-50 border-b border-slate-200 text-xs font-semibold text-slate-600">
                   <tr>
@@ -137,7 +137,7 @@ export function CoursePrerequisitesDialog({
           )}
 
           {isAdmin && (
-            <form onSubmit={handleAdd} className="bg-slate-50 border border-slate-200 rounded-lg p-4 space-y-3">
+            <form onSubmit={handleAdd} className="bg-slate-50 border border-slate-200 rounded-none p-4 space-y-3">
               <h4 className="text-xs font-bold uppercase tracking-wider text-slate-700 flex items-center gap-1.5">
                 <Plus className="w-3.5 h-3.5" />
                 Add Required Prerequisite
@@ -145,7 +145,7 @@ export function CoursePrerequisitesDialog({
               <div className="flex gap-2">
                 <select
                   required
-                  className="flex-1 h-9 rounded-md border border-slate-200 bg-white px-3 text-sm focus:outline-none focus:ring-1 focus:ring-black"
+                  className="flex-1 h-9 rounded-none border border-slate-200 bg-white px-3 text-sm focus:outline-none focus:ring-1 focus:ring-black"
                   value={selectedPrereqId}
                   onChange={(e) => setSelectedPrereqId(e.target.value)}
                 >

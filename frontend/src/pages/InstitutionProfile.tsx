@@ -325,7 +325,7 @@ export default function InstitutionProfile() {
           <form onSubmit={handleSubmit} className="space-y-6">
             
             {/* Identity Card */}
-            <div className="bg-white border border-slate-200 shadow-sm rounded-xl p-6 space-y-5">
+            <div className="bg-white border border-slate-200 shadow-sm rounded-none p-6 space-y-5">
               <div className="border-b border-slate-100 pb-3 flex items-center justify-between">
                 <div>
                   <h3 className="text-base font-bold text-slate-900">Institutional Identity</h3>
@@ -393,7 +393,7 @@ export default function InstitutionProfile() {
             </div>
 
             {/* Logo & Crest Card */}
-            <div className="bg-white border border-slate-200 shadow-sm rounded-xl p-6 space-y-5">
+            <div className="bg-white border border-slate-200 shadow-sm rounded-none p-6 space-y-5">
               <div className="border-b border-slate-100 pb-3 flex items-center justify-between">
                 <div>
                   <h3 className="text-base font-bold text-slate-900">Institution Logo & Crest</h3>
@@ -405,7 +405,7 @@ export default function InstitutionProfile() {
               <div className="flex flex-col sm:flex-row items-center gap-6">
                 {/* Logo Display Box */}
                 <div 
-                  className="w-28 h-28 rounded-2xl bg-white flex items-center justify-center overflow-hidden shrink-0 shadow-md p-2 transition-all"
+                  className="w-28 h-28 rounded-none bg-white flex items-center justify-center overflow-hidden shrink-0 shadow-md p-2 transition-all"
                   style={{
                     boxShadow: previewTheme.boxShadowStyle,
                     border: `2px solid rgba(${previewTheme.secondaryRgb}, 0.5)`
@@ -478,7 +478,7 @@ export default function InstitutionProfile() {
             </div>
 
             {/* Brand Colors & Gradient Atmosphere Card */}
-            <div className="bg-white border border-slate-200 shadow-sm rounded-xl p-6 space-y-5">
+            <div className="bg-white border border-slate-200 shadow-sm rounded-none p-6 space-y-5">
               <div className="border-b border-slate-100 pb-3 flex items-center justify-between">
                 <div>
                   <h3 className="text-base font-bold text-slate-900">Personalized Atmosphere & Brand Gradient</h3>
@@ -503,7 +503,7 @@ export default function InstitutionProfile() {
                           key={preset.label}
                           type="button"
                           onClick={() => handleSelectPreset(preset)}
-                          className={`flex items-center space-x-2.5 p-2 rounded-lg border text-left transition-all cursor-pointer ${
+                          className={`flex items-center space-x-2.5 p-2 rounded-none border text-left transition-all cursor-pointer ${
                             isSelected 
                               ? 'border-slate-900 bg-slate-50 ring-2 ring-slate-900/10 font-bold' 
                               : 'border-slate-200 hover:border-slate-300 hover:bg-slate-50/50'
@@ -534,7 +534,7 @@ export default function InstitutionProfile() {
                       id="custom-primary-picker"
                       value={formData.brandPrimary}
                       onChange={(e) => handleCustomPrimaryChange(e.target.value)}
-                      className="w-10 h-10 rounded-lg border border-slate-300 p-0.5 cursor-pointer"
+                      className="w-10 h-10 rounded-none border border-slate-300 p-0.5 cursor-pointer"
                     />
                     <div>
                       <Label htmlFor="custom-primary-picker" className="text-xs font-bold text-slate-800 cursor-pointer block">
@@ -555,7 +555,7 @@ export default function InstitutionProfile() {
                       id="custom-secondary-picker"
                       value={formData.brandSecondary}
                       onChange={(e) => handleCustomSecondaryChange(e.target.value)}
-                      className="w-10 h-10 rounded-lg border border-slate-300 p-0.5 cursor-pointer"
+                      className="w-10 h-10 rounded-none border border-slate-300 p-0.5 cursor-pointer"
                     />
                     <div>
                       <Label htmlFor="custom-secondary-picker" className="text-xs font-bold text-slate-800 cursor-pointer block">
@@ -574,7 +574,7 @@ export default function InstitutionProfile() {
             </div>
 
             {/* Official Contact & Location Card */}
-            <div className="bg-white border border-slate-200 shadow-sm rounded-xl p-6 space-y-5">
+            <div className="bg-white border border-slate-200 shadow-sm rounded-none p-6 space-y-5">
               <div className="border-b border-slate-100 pb-3 flex items-center justify-between">
                 <div>
                   <h3 className="text-base font-bold text-slate-900">Official Contact & Campus Location</h3>
@@ -673,7 +673,7 @@ export default function InstitutionProfile() {
         <div className="xl:col-span-5 space-y-6">
           
           {/* Card: Live Login Screen Preview */}
-          <div className="bg-slate-950 text-white border border-slate-800 shadow-xl rounded-2xl p-6 relative overflow-hidden">
+          <div className="bg-slate-950 text-white border border-slate-800 shadow-xl rounded-none p-6 relative overflow-hidden">
             <div className="flex items-center justify-between mb-4 pb-3 border-b border-slate-800">
               <div className="flex items-center space-x-2">
                 <Eye className="w-4 h-4 text-amber-400" />
@@ -689,7 +689,7 @@ export default function InstitutionProfile() {
 
             {/* Preview Canvas with Dynamic Radial Gradient matching Login Screen */}
             <div 
-              className="rounded-xl p-8 border flex flex-col items-center text-center my-2 relative overflow-hidden transition-all duration-700"
+              className="rounded-none p-8 border flex flex-col items-center text-center my-2 relative overflow-hidden transition-all duration-700"
               style={{
                 background: previewTheme.gradientStyle,
                 borderColor: `rgba(${previewTheme.primaryRgb}, 0.25)`
@@ -713,7 +713,7 @@ export default function InstitutionProfile() {
 
               {/* Crest Preview - Clean White Card Container matching Login Screen */}
               <div 
-                className="w-24 h-24 rounded-2xl bg-white flex items-center justify-center mb-5 overflow-hidden p-2 relative z-10 transition-transform duration-300 hover:scale-105"
+                className="w-24 h-24 rounded-none bg-white flex items-center justify-center mb-5 overflow-hidden p-2 relative z-10 transition-transform duration-300 hover:scale-105"
                 style={{
                   boxShadow: previewTheme.boxShadowStyle,
                   border: `2px solid rgba(${previewTheme.secondaryRgb}, 0.5)`
@@ -754,7 +754,7 @@ export default function InstitutionProfile() {
           </div>
 
           {/* Card: Institutional Overview Summary */}
-          <div className="bg-white border border-slate-200 shadow-sm rounded-xl p-6 space-y-4">
+          <div className="bg-white border border-slate-200 shadow-sm rounded-none p-6 space-y-4">
             <h4 className="text-sm font-bold uppercase tracking-wider text-slate-700 border-b border-slate-100 pb-2">
               System Configuration Summary
             </h4>
@@ -798,7 +798,7 @@ export default function InstitutionProfile() {
           </div>
 
           {/* Card: Official Institutional Letterhead Preview */}
-          <div className="bg-white border border-slate-200 shadow-sm rounded-xl p-6 space-y-4">
+          <div className="bg-white border border-slate-200 shadow-sm rounded-none p-6 space-y-4">
             <div className="flex items-center justify-between border-b border-slate-100 pb-2">
               <h4 className="text-sm font-bold uppercase tracking-wider text-slate-700 flex items-center gap-1.5">
                 <FileCheck className="w-4 h-4 text-emerald-600" />
@@ -810,7 +810,7 @@ export default function InstitutionProfile() {
             </div>
 
             <div
-              className="rounded-lg border border-slate-200 bg-slate-50/70 p-4 space-y-3"
+              className="rounded-none border border-slate-200 bg-slate-50/70 p-4 space-y-3"
               style={{ borderTop: `4px solid ${previewTheme.primary}` }}
             >
               <div className="flex items-center gap-3">
@@ -818,11 +818,11 @@ export default function InstitutionProfile() {
                   <img
                     src={formData.logoUrl}
                     alt={`${formData.name} Crest`}
-                    className="w-11 h-11 rounded-lg object-contain bg-white border border-slate-200 p-1 shrink-0"
+                    className="w-11 h-11 rounded-none object-contain bg-white border border-slate-200 p-1 shrink-0"
                   />
                 ) : (
                   <div
-                    className="w-11 h-11 rounded-lg flex items-center justify-center text-white font-bold text-sm shrink-0"
+                    className="w-11 h-11 rounded-none flex items-center justify-center text-white font-bold text-sm shrink-0"
                     style={{ backgroundColor: previewTheme.primary }}
                   >
                     {(formData.code || 'IN').slice(0, 3).toUpperCase()}

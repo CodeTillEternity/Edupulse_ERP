@@ -39,10 +39,10 @@ export default function PaymentSuccess() {
   }, [navigate, queryClient, setTenantStatus]);
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 flex flex-col justify-center items-center p-4 text-slate-100">
+    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 flex flex-col justify-center items-center p-4 text-slate-100">
       <div className="w-full max-w-lg">
         <Card className="bg-slate-900/90 border-slate-800 backdrop-blur-xl shadow-2xl text-slate-100 overflow-hidden">
-          <div className="h-2 bg-gradient-to-r from-emerald-500 via-teal-500 to-indigo-600" />
+          <div className="h-2 bg-gradient-to-r from-emerald-500 via-teal-500 to-slate-900" />
 
           <CardHeader className="text-center pb-4">
             <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 mx-auto mb-3 shadow-lg shadow-emerald-500/10">
@@ -64,7 +64,7 @@ export default function PaymentSuccess() {
           </CardHeader>
 
           <CardContent className="space-y-4 pt-2">
-            <div className="rounded-xl bg-slate-950/70 border border-slate-800 p-4 space-y-2.5 text-xs text-slate-300 font-mono">
+            <div className="rounded-none bg-slate-950/70 border border-slate-800 p-4 space-y-2.5 text-xs text-slate-300 font-mono">
               <div className="flex items-center justify-between">
                 <span className="text-slate-500 flex items-center gap-1.5">
                   <Building2 className="w-3.5 h-3.5" /> Tenant Partition:
@@ -91,7 +91,7 @@ export default function PaymentSuccess() {
           <CardFooter className="flex flex-col gap-3 pt-2 pb-6">
             <Button
               onClick={() => navigate('/dashboard')}
-              className="w-full bg-indigo-600 hover:bg-indigo-500 text-white font-medium py-2.5 rounded-lg transition-all shadow-lg shadow-indigo-600/30 flex items-center justify-center gap-2"
+              className="w-full bg-slate-900 hover:bg-slate-900 text-white font-medium py-2.5 rounded-none transition-all shadow-lg shadow-none flex items-center justify-center gap-2"
             >
               <LayoutDashboard className="w-4 h-4" /> Go to ERP Dashboard ({countdown}s) <ArrowRight className="w-4 h-4" />
             </Button>

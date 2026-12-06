@@ -73,7 +73,7 @@ const VALID_TRANSITIONS: Record<StudentStatus, { status: StudentStatus; label: s
     { status: 'TRANSFERRED', label: 'Transfer Out', className: 'text-blue-600' },
   ],
   GRADUATED: [
-    { status: 'ALUMNI', label: 'Transition to Alumni', className: 'text-purple-600 font-bold' },
+    { status: 'ALUMNI', label: 'Transition to Alumni', className: 'text-slate-800 font-bold' },
   ],
   ALUMNI: [],
   DROPPED: [],
@@ -537,7 +537,7 @@ export default function StudentProfile() {
                 <div className="grid grid-cols-1 sm:grid-cols-2">
                   <div className="p-4 border-b sm:border-r border-slate-200/50">
                     <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500">Reservation Quota / Category</p>
-                    <p className="font-semibold text-indigo-700 font-mono mt-0.5">{(student as any).category || 'GENERAL (MERIT)'}</p>
+                    <p className="font-semibold text-slate-800 font-mono mt-0.5">{(student as any).category || 'GENERAL (MERIT)'}</p>
                   </div>
                   <div className="p-4 border-b border-slate-200/50">
                     <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500">Nationality &amp; Domicile</p>
@@ -594,7 +594,7 @@ export default function StudentProfile() {
                       <CreateGuardianDialog
                         studentId={student.id}
                         size="sm"
-                        triggerClassName="h-7 text-xs px-2.5 bg-primary text-white hover:bg-primary/90 flex items-center space-x-1 rounded-md"
+                        triggerClassName="h-7 text-xs px-2.5 bg-primary text-white hover:bg-primary/90 flex items-center space-x-1 rounded-none"
                       />
                     </div>
                   )}
@@ -852,7 +852,7 @@ export default function StudentProfile() {
               firstName={student.firstName}
               lastName={student.lastName}
               photoTimestamp={photoTimestamp}
-              sizeClassName="w-32 h-32 rounded-2xl"
+              sizeClassName="w-32 h-32 rounded-none"
               textClassName="text-2xl"
               className="border-2 border-slate-200 bg-slate-100 shadow-xs relative group"
               onLoad={() => setPhotoError(false)}

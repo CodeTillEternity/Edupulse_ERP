@@ -91,7 +91,7 @@ export function EditProgramDialog({ program, departments, open, onOpenChange, on
               <label className="block text-xs font-bold text-slate-700 mb-1">Degree Title</label>
               <select
                 required
-                className="flex h-10 w-full rounded-md border border-slate-200 bg-white px-3 py-2 text-sm"
+                className="flex h-10 w-full rounded-none border border-slate-200 bg-white px-3 py-2 text-sm"
                 value={degree}
                 onChange={(e) => setDegree(e.target.value)}
               >
@@ -131,7 +131,7 @@ export function EditProgramDialog({ program, departments, open, onOpenChange, on
             <div>
               <label className="block text-xs font-bold text-slate-700 mb-1">Status</label>
               <select
-                className="flex h-10 w-full rounded-md border border-slate-200 bg-white px-3 py-2 text-sm"
+                className="flex h-10 w-full rounded-none border border-slate-200 bg-white px-3 py-2 text-sm"
                 value={isActive ? 'true' : 'false'}
                 onChange={(e) => setIsActive(e.target.value === 'true')}
               >
@@ -145,7 +145,7 @@ export function EditProgramDialog({ program, departments, open, onOpenChange, on
             <label className="block text-xs font-bold text-slate-700 mb-1">Department</label>
             <select
               required
-              className="flex h-10 w-full rounded-md border border-slate-200 bg-white px-3 py-2 text-sm"
+              className="flex h-10 w-full rounded-none border border-slate-200 bg-white px-3 py-2 text-sm"
               value={deptId}
               onChange={(e) => setDeptId(e.target.value)}
             >

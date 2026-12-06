@@ -100,7 +100,7 @@ export function CreateGuardianDialog({
           size={size || (studentId ? 'sm' : 'default')}
           className={
             triggerClassName ||
-            'flex items-center space-x-2 bg-red-50 text-primary hover:bg-red-100 hover:text-primary rounded-xl'
+            'flex items-center space-x-2 bg-red-50 text-primary hover:bg-red-100 hover:text-primary rounded-none'
           }
         >
           {studentId ? <UserPlus className="w-4 h-4 text-primary" /> : <PlusCircle className="w-4 h-4 text-primary" />}
@@ -222,7 +222,7 @@ export function CreateGuardianDialog({
               control={form.control}
               name="isEmergencyContact"
               render={({ field }) => (
-                <FormItem className="flex flex-row items-start space-x-3 space-y-0 rounded-md border p-4 shadow-sm">
+                <FormItem className="flex flex-row items-start space-x-3 space-y-0 rounded-none border p-4 shadow-sm">
                   <FormControl>
                     <Checkbox
                       checked={field.value}

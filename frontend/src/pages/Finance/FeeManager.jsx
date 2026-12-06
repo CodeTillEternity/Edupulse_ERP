@@ -296,16 +296,16 @@ export default function FeeManager() {
               type="button"
               onClick={exportFeeBlueprintCsv}
               disabled={feeStructures.length === 0}
-              className="inline-flex items-center gap-1.5 px-3 py-2 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold rounded-lg border border-slate-300 shadow-2xs transition-all disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 px-3 py-2 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold rounded-none border border-slate-300 shadow-2xs transition-all disabled:opacity-50"
               title="Export fee blueprints to CSV"
             >
-              <Download className="w-3.5 h-3.5 text-indigo-600" /> Export CSV
+              <Download className="w-3.5 h-3.5 text-slate-800" /> Export CSV
             </button>
             <button
               type="button"
               onClick={handlePrint}
               disabled={feeStructures.length === 0}
-              className="inline-flex items-center gap-1.5 px-3 py-2 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold rounded-lg border border-slate-300 shadow-2xs transition-all disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 px-3 py-2 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold rounded-none border border-slate-300 shadow-2xs transition-all disabled:opacity-50"
               title="Print official fee circular"
             >
               <Printer className="w-3.5 h-3.5 text-slate-600" /> Print Blueprint
@@ -313,21 +313,21 @@ export default function FeeManager() {
             <button
               type="button"
               onClick={() => setShowHeadModal(true)}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold rounded-lg border border-slate-300 shadow-sm transition-all"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold rounded-none border border-slate-300 shadow-sm transition-all"
             >
               <Plus className="w-4 h-4 text-slate-500" /> New Fee Head
             </button>
             <button
               type="button"
               onClick={() => setShowStructureModal(true)}
-              className="inline-flex items-center gap-1.5 px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold rounded-lg shadow-sm transition-all focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500"
+              className="inline-flex items-center gap-1.5 px-4 py-2 bg-slate-900 hover:bg-slate-900 text-white text-xs font-semibold rounded-none shadow-sm transition-all focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-slate-900"
             >
               <Layers className="w-4 h-4" /> Create Fee Structure
             </button>
             <button
               type="button"
               onClick={() => setShowGenerateModal(true)}
-              className="inline-flex items-center gap-1.5 px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold rounded-lg shadow-sm transition-all focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-emerald-500"
+              className="inline-flex items-center gap-1.5 px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold rounded-none shadow-sm transition-all focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-emerald-500"
             >
               <Send className="w-4 h-4" /> Generate Invoices
             </button>
@@ -336,16 +336,16 @@ export default function FeeManager() {
 
         {/* Financial KPI Summary Cards */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-          <div className="bg-white border border-slate-200/80 rounded-xl p-4 shadow-sm">
+          <div className="bg-white border border-slate-200/80 rounded-none p-4 shadow-sm">
             <div className="text-xs font-semibold text-slate-500 uppercase tracking-wider flex items-center justify-between">
               <span>Active Blueprints</span>
-              <Layers className="w-4 h-4 text-indigo-500" />
+              <Layers className="w-4 h-4 text-slate-800" />
             </div>
             <div className="text-2xl font-bold text-slate-900 mt-2">{feeStructures.length}</div>
             <div className="text-[11px] text-slate-500 mt-0.5">Cohort Fee Schedules</div>
           </div>
 
-          <div className="bg-white border border-slate-200/80 rounded-xl p-4 shadow-sm">
+          <div className="bg-white border border-slate-200/80 rounded-none p-4 shadow-sm">
             <div className="text-xs font-semibold text-slate-500 uppercase tracking-wider flex items-center justify-between">
               <span>Configured Heads</span>
               <Tag className="w-4 h-4 text-emerald-500" />
@@ -354,7 +354,7 @@ export default function FeeManager() {
             <div className="text-[11px] text-slate-500 mt-0.5">Statutory Fee Categories</div>
           </div>
 
-          <div className="bg-white border border-slate-200/80 rounded-xl p-4 shadow-sm">
+          <div className="bg-white border border-slate-200/80 rounded-none p-4 shadow-sm">
             <div className="text-xs font-semibold text-slate-500 uppercase tracking-wider flex items-center justify-between">
               <span>Avg Cohort Fee</span>
               <IndianRupee className="w-4 h-4 text-amber-500" />
@@ -365,7 +365,7 @@ export default function FeeManager() {
             <div className="text-[11px] text-slate-500 mt-0.5">Mean Blueprint Rate</div>
           </div>
 
-          <div className="bg-white border border-slate-200/80 rounded-xl p-4 shadow-sm">
+          <div className="bg-white border border-slate-200/80 rounded-none p-4 shadow-sm">
             <div className="text-xs font-semibold text-slate-500 uppercase tracking-wider flex items-center justify-between">
               <span>Statutory Alignment</span>
               <Landmark className="w-4 h-4 text-blue-500" />
@@ -382,7 +382,7 @@ export default function FeeManager() {
             onClick={() => setActiveTab('structures')}
             className={`pb-3 text-sm font-semibold border-b-2 transition-colors ${
               activeTab === 'structures'
-                ? 'border-indigo-600 text-indigo-600'
+                ? 'border-slate-300 text-slate-800'
                 : 'border-transparent text-slate-500 hover:text-slate-700'
             }`}
           >
@@ -393,7 +393,7 @@ export default function FeeManager() {
             onClick={() => setActiveTab('heads')}
             className={`pb-3 text-sm font-semibold border-b-2 transition-colors ${
               activeTab === 'heads'
-                ? 'border-indigo-600 text-indigo-600'
+                ? 'border-slate-300 text-slate-800'
                 : 'border-transparent text-slate-500 hover:text-slate-700'
             }`}
           >
@@ -404,7 +404,7 @@ export default function FeeManager() {
             onClick={() => setActiveTab('invoices')}
             className={`pb-3 text-sm font-semibold border-b-2 transition-colors ${
               activeTab === 'invoices'
-                ? 'border-indigo-600 text-indigo-600'
+                ? 'border-slate-300 text-slate-800'
                 : 'border-transparent text-slate-500 hover:text-slate-700'
             }`}
           >
@@ -420,7 +420,7 @@ export default function FeeManager() {
                 Loading fee structures...
               </div>
             ) : feeStructures.length === 0 ? (
-              <div className="bg-white border border-slate-200 rounded-xl p-12 text-center">
+              <div className="bg-white border border-slate-200 rounded-none p-12 text-center">
                 <Layers className="w-12 h-12 mx-auto text-slate-300 stroke-[1.5] mb-3" />
                 <h3 className="text-sm font-bold text-slate-800">No Fee Structures Configured</h3>
                 <p className="text-xs text-slate-500 mt-1 max-w-sm mx-auto">
@@ -429,7 +429,7 @@ export default function FeeManager() {
                 <button
                   type="button"
                   onClick={() => setShowStructureModal(true)}
-                  className="mt-4 inline-flex items-center gap-1.5 px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold rounded-lg shadow-sm"
+                  className="mt-4 inline-flex items-center gap-1.5 px-4 py-2 bg-slate-900 hover:bg-slate-900 text-white text-xs font-semibold rounded-none shadow-sm"
                 >
                   <Plus className="w-4 h-4" /> Create Fee Structure
                 </button>
@@ -439,11 +439,11 @@ export default function FeeManager() {
                 {feeStructures.map((structure) => (
                   <div
                     key={structure.id}
-                    className="bg-white border border-slate-200 rounded-xl shadow-sm p-5 flex flex-col justify-between hover:border-indigo-200 transition-all"
+                    className="bg-white border border-slate-200 rounded-none shadow-sm p-5 flex flex-col justify-between hover:border-slate-300 transition-all"
                   >
                     <div>
                       <div className="flex items-start justify-between gap-2 mb-2">
-                        <span className="text-[11px] font-bold font-mono uppercase bg-indigo-50 text-indigo-700 px-2.5 py-0.5 rounded-full border border-indigo-200/50">
+                        <span className="text-[11px] font-bold font-mono uppercase bg-slate-100 text-slate-800 px-2.5 py-0.5 rounded-full border border-slate-300/50">
                           {structure.batchName || 'Academic Batch'}
                         </span>
                         <span className="text-lg font-extrabold text-slate-900">
@@ -479,7 +479,7 @@ export default function FeeManager() {
                           }));
                           setShowGenerateModal(true);
                         }}
-                        className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-semibold rounded-lg border border-emerald-200 transition-colors"
+                        className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-semibold rounded-none border border-emerald-200 transition-colors"
                       >
                         <Send className="w-3.5 h-3.5" /> Generate Invoices for Batch
                       </button>
@@ -493,7 +493,7 @@ export default function FeeManager() {
 
         {/* Tab 2: Fee Heads Table */}
         {activeTab === 'heads' && (
-          <div className="bg-white border border-slate-200 rounded-xl shadow-sm overflow-hidden">
+          <div className="bg-white border border-slate-200 rounded-none shadow-sm overflow-hidden">
             <div className="p-4 border-b border-slate-200 flex items-center justify-between">
               <div>
                 <h2 className="text-sm font-bold text-slate-900">Configured Fee Heads</h2>
@@ -502,7 +502,7 @@ export default function FeeManager() {
               <button
                 type="button"
                 onClick={() => setShowHeadModal(true)}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold rounded-lg shadow-sm"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-slate-900 hover:bg-slate-900 text-white text-xs font-semibold rounded-none shadow-sm"
               >
                 <Plus className="w-3.5 h-3.5" /> Add Fee Head
               </button>
@@ -554,10 +554,10 @@ export default function FeeManager() {
         {/* Modal: New Fee Head */}
         {showHeadModal && (
           <div className="fixed inset-0 z-50 overflow-y-auto bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
-            <div className="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-100">
+            <div className="bg-white rounded-none max-w-md w-full p-6 shadow-2xl border border-slate-100">
               <div className="flex items-center justify-between border-b border-slate-100 pb-4 mb-4">
                 <div className="flex items-center gap-2">
-                  <div className="p-2 bg-indigo-50 text-indigo-600 rounded-lg">
+                  <div className="p-2 bg-slate-100 text-slate-800 rounded-none">
                     <Tag className="w-5 h-5" />
                   </div>
                   <div>
@@ -585,7 +585,7 @@ export default function FeeManager() {
                     placeholder="e.g. Tuition Fee, Hostel Fee"
                     value={headForm.name}
                     onChange={(e) => setHeadForm({ ...headForm, name: e.target.value })}
-                    className="w-full text-sm border border-slate-300 rounded-lg p-2.5 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+                    className="w-full text-sm border border-slate-300 rounded-none p-2.5 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-slate-900 focus:outline-none"
                     required
                   />
                 </div>
@@ -600,7 +600,7 @@ export default function FeeManager() {
                     placeholder="Brief description of the fee category"
                     value={headForm.description}
                     onChange={(e) => setHeadForm({ ...headForm, description: e.target.value })}
-                    className="w-full text-sm border border-slate-300 rounded-lg p-2.5 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+                    className="w-full text-sm border border-slate-300 rounded-none p-2.5 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-slate-900 focus:outline-none"
                   />
                 </div>
 
@@ -608,14 +608,14 @@ export default function FeeManager() {
                   <button
                     type="button"
                     onClick={() => setShowHeadModal(false)}
-                    className="px-4 py-2 border border-slate-300 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-50"
+                    className="px-4 py-2 border border-slate-300 rounded-none text-xs font-semibold text-slate-600 hover:bg-slate-50"
                   >
                     Cancel
                   </button>
                   <button
                     type="submit"
                     disabled={createHeadMutation.isPending}
-                    className="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold rounded-lg shadow-sm disabled:opacity-50"
+                    className="px-4 py-2 bg-slate-900 hover:bg-slate-900 text-white text-xs font-semibold rounded-none shadow-sm disabled:opacity-50"
                   >
                     {createHeadMutation.isPending ? 'Saving...' : 'Save Fee Head'}
                   </button>
@@ -628,10 +628,10 @@ export default function FeeManager() {
         {/* Modal: Create Fee Structure */}
         {showStructureModal && (
           <div className="fixed inset-0 z-50 overflow-y-auto bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
-            <div className="bg-white rounded-2xl max-w-xl w-full p-6 shadow-2xl border border-slate-100">
+            <div className="bg-white rounded-none max-w-xl w-full p-6 shadow-2xl border border-slate-100">
               <div className="flex items-center justify-between border-b border-slate-100 pb-4 mb-4">
                 <div className="flex items-center gap-2">
-                  <div className="p-2 bg-indigo-50 text-indigo-600 rounded-lg">
+                  <div className="p-2 bg-slate-100 text-slate-800 rounded-none">
                     <Layers className="w-5 h-5" />
                   </div>
                   <div>
@@ -660,7 +660,7 @@ export default function FeeManager() {
                       placeholder="e.g. CS 2026 Annual Fee"
                       value={structureForm.name}
                       onChange={(e) => setStructureForm({ ...structureForm, name: e.target.value })}
-                      className="w-full text-sm border border-slate-300 rounded-lg p-2.5 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+                      className="w-full text-sm border border-slate-300 rounded-none p-2.5 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-slate-900 focus:outline-none"
                       required
                     />
                   </div>
@@ -673,7 +673,7 @@ export default function FeeManager() {
                       id="structureBatchSelect"
                       value={structureForm.batchId}
                       onChange={(e) => setStructureForm({ ...structureForm, batchId: Number(e.target.value) })}
-                      className="w-full text-sm border border-slate-300 rounded-lg p-2.5 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+                      className="w-full text-sm border border-slate-300 rounded-none p-2.5 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-slate-900 focus:outline-none"
                     >
                       <option value={1}>Batch 1 (CS 2026-A)</option>
                       <option value={2}>Batch 2 (EE 2026-B)</option>
@@ -684,13 +684,13 @@ export default function FeeManager() {
                 </div>
 
                 {/* Line Items List */}
-                <div className="border border-slate-200 rounded-xl p-3 bg-slate-50/50 space-y-3">
+                <div className="border border-slate-200 rounded-none p-3 bg-slate-50/50 space-y-3">
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-bold text-slate-800">Fee Breakdown Line Items</span>
                     <button
                       type="button"
                       onClick={handleAddItem}
-                      className="inline-flex items-center gap-1 text-[11px] font-semibold text-indigo-600 hover:text-indigo-800"
+                      className="inline-flex items-center gap-1 text-[11px] font-semibold text-slate-800 hover:text-slate-800"
                     >
                       <Plus className="w-3.5 h-3.5" /> Add Item
                     </button>
@@ -702,7 +702,7 @@ export default function FeeManager() {
                         aria-label={`Fee Head Item ${idx + 1}`}
                         value={item.feeHeadId}
                         onChange={(e) => handleItemChange(idx, 'feeHeadId', e.target.value)}
-                        className="flex-1 text-xs border border-slate-300 rounded-lg p-2 bg-white focus:ring-1 focus:ring-indigo-500 focus:outline-none"
+                        className="flex-1 text-xs border border-slate-300 rounded-none p-2 bg-white focus:ring-1 focus:ring-slate-900 focus:outline-none"
                         required
                       >
                         <option value="">-- Select Fee Head --</option>
@@ -726,7 +726,7 @@ export default function FeeManager() {
                           step="0.01"
                           value={item.amount}
                           onChange={(e) => handleItemChange(idx, 'amount', e.target.value)}
-                          className="w-full pl-6 pr-2 py-2 text-xs border border-slate-300 rounded-lg bg-white focus:ring-1 focus:ring-indigo-500 focus:outline-none"
+                          className="w-full pl-6 pr-2 py-2 text-xs border border-slate-300 rounded-none bg-white focus:ring-1 focus:ring-slate-900 focus:outline-none"
                           required
                         />
                       </div>
@@ -745,7 +745,7 @@ export default function FeeManager() {
                   {/* Calculated Total preview */}
                   <div className="flex justify-between items-center pt-2 border-t border-slate-200 text-xs font-bold text-slate-800">
                     <span>Total Computed Fee:</span>
-                    <span className="text-sm font-extrabold text-indigo-700 font-mono">
+                    <span className="text-sm font-extrabold text-slate-800 font-mono">
                       ₹{calculatedTotal.toLocaleString('en-IN', { minimumFractionDigits: 2 })}
                     </span>
                   </div>
@@ -755,14 +755,14 @@ export default function FeeManager() {
                   <button
                     type="button"
                     onClick={() => setShowStructureModal(false)}
-                    className="px-4 py-2 border border-slate-300 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-50"
+                    className="px-4 py-2 border border-slate-300 rounded-none text-xs font-semibold text-slate-600 hover:bg-slate-50"
                   >
                     Cancel
                   </button>
                   <button
                     type="submit"
                     disabled={createStructureMutation.isPending}
-                    className="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold rounded-lg shadow-sm disabled:opacity-50"
+                    className="px-4 py-2 bg-slate-900 hover:bg-slate-900 text-white text-xs font-semibold rounded-none shadow-sm disabled:opacity-50"
                   >
                     {createStructureMutation.isPending ? 'Saving...' : 'Save Structure'}
                   </button>
@@ -775,10 +775,10 @@ export default function FeeManager() {
         {/* Modal: Generate Invoices for Batch */}
         {showGenerateModal && (
           <div className="fixed inset-0 z-50 overflow-y-auto bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
-            <div className="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-100">
+            <div className="bg-white rounded-none max-w-md w-full p-6 shadow-2xl border border-slate-100">
               <div className="flex items-center justify-between border-b border-slate-100 pb-4 mb-4">
                 <div className="flex items-center gap-2">
-                  <div className="p-2 bg-emerald-50 text-emerald-600 rounded-lg">
+                  <div className="p-2 bg-emerald-50 text-emerald-600 rounded-none">
                     <Send className="w-5 h-5" />
                   </div>
                   <div>
@@ -804,7 +804,7 @@ export default function FeeManager() {
                     id="invoiceBatchSelect"
                     value={generateForm.batchId}
                     onChange={(e) => setGenerateForm({ ...generateForm, batchId: Number(e.target.value) })}
-                    className="w-full text-sm border border-slate-300 rounded-lg p-2.5 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+                    className="w-full text-sm border border-slate-300 rounded-none p-2.5 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-slate-900 focus:outline-none"
                   >
                     <option value={1}>Batch 1 (CS 2026-A)</option>
                     <option value={2}>Batch 2 (EE 2026-B)</option>
@@ -821,7 +821,7 @@ export default function FeeManager() {
                     id="invoiceStructureSelect"
                     value={generateForm.feeStructureId}
                     onChange={(e) => setGenerateForm({ ...generateForm, feeStructureId: e.target.value })}
-                    className="w-full text-sm border border-slate-300 rounded-lg p-2.5 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+                    className="w-full text-sm border border-slate-300 rounded-none p-2.5 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-slate-900 focus:outline-none"
                     required
                   >
                     <option value="">-- Choose Fee Structure --</option>
@@ -843,7 +843,7 @@ export default function FeeManager() {
                       type="date"
                       value={generateForm.dueDate}
                       onChange={(e) => setGenerateForm({ ...generateForm, dueDate: e.target.value })}
-                      className="w-full text-sm border border-slate-300 rounded-lg p-2.5 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+                      className="w-full text-sm border border-slate-300 rounded-none p-2.5 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-slate-900 focus:outline-none"
                       required
                     />
                   </div>
@@ -859,7 +859,7 @@ export default function FeeManager() {
                       step="0.01"
                       value={generateForm.discount}
                       onChange={(e) => setGenerateForm({ ...generateForm, discount: e.target.value })}
-                      className="w-full text-sm border border-slate-300 rounded-lg p-2.5 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+                      className="w-full text-sm border border-slate-300 rounded-none p-2.5 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-slate-900 focus:outline-none"
                     />
                   </div>
                 </div>
@@ -868,14 +868,14 @@ export default function FeeManager() {
                   <button
                     type="button"
                     onClick={() => setShowGenerateModal(false)}
-                    className="px-4 py-2 border border-slate-300 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-50"
+                    className="px-4 py-2 border border-slate-300 rounded-none text-xs font-semibold text-slate-600 hover:bg-slate-50"
                   >
                     Cancel
                   </button>
                   <button
                     type="submit"
                     disabled={generateInvoicesMutation.isPending}
-                    className="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold rounded-lg shadow-sm disabled:opacity-50"
+                    className="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold rounded-none shadow-sm disabled:opacity-50"
                   >
                     {generateInvoicesMutation.isPending ? 'Generating...' : 'Generate Invoices Now'}
                   </button>

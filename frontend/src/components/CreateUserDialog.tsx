@@ -104,7 +104,7 @@ export function CreateUserDialog() {
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        <Button className="flex items-center space-x-2 bg-slate-900 text-white hover:bg-black rounded-xl">
+        <Button className="flex items-center space-x-2 bg-slate-900 text-white hover:bg-black rounded-none">
           <UserPlus className="w-4 h-4 text-primary" />
           <span>Provision New User</span>
         </Button>

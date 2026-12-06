@@ -125,7 +125,7 @@ export function RecordPaymentDialog({ fee, trigger, onSuccess }: RecordPaymentDi
               <p className="text-xs text-slate-500">Official Institutional Fee Receipt</p>
             </div>
 
-            <div className="bg-slate-50 border border-slate-200 rounded-lg p-4 space-y-2 text-xs">
+            <div className="bg-slate-50 border border-slate-200 rounded-none p-4 space-y-2 text-xs">
               <div className="flex justify-between py-1 border-b border-slate-200">
                 <span className="text-slate-500 font-medium">Receipt Number</span>
                 <span className="font-mono font-bold text-slate-900">{completedReceipt.receiptNumber}</span>

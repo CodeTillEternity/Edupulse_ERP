@@ -99,7 +99,7 @@ export default function ResetPassword() {
             />
           ) : (
             <div
-              className="w-14 h-14 rounded-2xl mx-auto mb-3 flex items-center justify-center text-white shadow-xl"
+              className="w-14 h-14 rounded-none mx-auto mb-3 flex items-center justify-center text-white shadow-xl"
               style={{ backgroundColor: primaryColor }}
             >
               <Building2 className="w-7 h-7" />
@@ -114,7 +114,7 @@ export default function ResetPassword() {
         </div>
 
         {/* Reset Card */}
-        <div className="bg-white/95 backdrop-blur-md rounded-2xl shadow-2xl border border-slate-200/80 p-6 sm:p-8">
+        <div className="bg-white/95 backdrop-blur-md rounded-none shadow-2xl border border-slate-200/80 p-6 sm:p-8">
           {!token ? (
             /* Missing Token State */
             <div className="text-center py-4 space-y-4">
@@ -128,7 +128,7 @@ export default function ResetPassword() {
               <div className="pt-2">
                 <Link
                   to="/forgot-password"
-                  className="inline-flex items-center justify-center w-full h-11 text-white font-bold rounded-xl text-sm shadow-md transition-all hover:opacity-95"
+                  className="inline-flex items-center justify-center w-full h-11 text-white font-bold rounded-none text-sm shadow-md transition-all hover:opacity-95"
                   style={{ backgroundColor: primaryColor }}
                 >
                   Request New Recovery Link
@@ -151,7 +151,7 @@ export default function ResetPassword() {
               <div className="pt-3">
                 <Button
                   onClick={() => navigate('/login')}
-                  className="w-full h-11 text-white font-bold rounded-xl text-sm shadow-md transition-all hover:opacity-95"
+                  className="w-full h-11 text-white font-bold rounded-none text-sm shadow-md transition-all hover:opacity-95"
                   style={{ backgroundColor: primaryColor }}
                 >
                   <LogIn className="w-4 h-4 mr-2" />
@@ -170,7 +170,7 @@ export default function ResetPassword() {
               </div>
 
               {errorMessage && (
-                <div className="mb-4 p-3 bg-red-50 border border-red-200 rounded-xl text-xs text-red-700 flex items-start gap-2">
+                <div className="mb-4 p-3 bg-red-50 border border-red-200 rounded-none text-xs text-red-700 flex items-start gap-2">
                   <AlertCircle className="w-4 h-4 text-red-500 shrink-0 mt-0.5" />
                   <span>{errorMessage}</span>
                 </div>
@@ -190,7 +190,7 @@ export default function ResetPassword() {
                       placeholder="Minimum 8 characters"
                       required
                       minLength={8}
-                      className="h-11 bg-slate-50 border-slate-200 focus-visible:ring-indigo-600 text-slate-900 rounded-xl text-sm pr-10"
+                      className="h-11 bg-slate-50 border-slate-200 focus-visible:ring-indigo-600 text-slate-900 rounded-none text-sm pr-10"
                     />
                     <button
                       type="button"
@@ -216,7 +216,7 @@ export default function ResetPassword() {
                       placeholder="Re-type your new password"
                       required
                       minLength={8}
-                      className="h-11 bg-slate-50 border-slate-200 focus-visible:ring-indigo-600 text-slate-900 rounded-xl text-sm pr-10"
+                      className="h-11 bg-slate-50 border-slate-200 focus-visible:ring-indigo-600 text-slate-900 rounded-none text-sm pr-10"
                     />
                     <button
                       type="button"
@@ -234,7 +234,7 @@ export default function ResetPassword() {
                   <Button
                     type="submit"
                     disabled={loading}
-                    className="w-full h-11 text-white font-bold rounded-xl text-sm shadow-md transition-all hover:opacity-95"
+                    className="w-full h-11 text-white font-bold rounded-none text-sm shadow-md transition-all hover:opacity-95"
                     style={{ backgroundColor: primaryColor }}
                   >
                     {loading ? (

@@ -85,7 +85,7 @@ export function NewApplicationDialog({ isOpen, onClose }: NewApplicationDialogPr
 
   return (
     <Dialog open={isOpen} onOpenChange={(open) => !open && handleClose()}>
-      <DialogContent className="sm:max-w-lg bg-white rounded-xl shadow-2xl p-6">
+      <DialogContent className="sm:max-w-lg bg-white rounded-none shadow-2xl p-6">
         <DialogHeader>
           <div className="flex items-center space-x-2 text-slate-900">
             <PlusCircle className="w-5 h-5 text-slate-700" />

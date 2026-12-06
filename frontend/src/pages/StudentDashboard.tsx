@@ -238,7 +238,7 @@ export default function StudentDashboard() {
         {/* UGC 75% Attendance Clearance / Debarment Alert */}
         {attendancePercentage !== null && (
           isUgcDebarred ? (
-            <div className="bg-rose-50 border border-rose-200 rounded-xl p-4 flex items-center justify-between gap-3">
+            <div className="bg-rose-50 border border-rose-200 rounded-none p-4 flex items-center justify-between gap-3">
               <div className="flex items-start space-x-3">
                 <AlertCircle className="w-5 h-5 text-rose-600 shrink-0 mt-0.5" />
                 <div>
@@ -252,7 +252,7 @@ export default function StudentDashboard() {
               </div>
             </div>
           ) : (
-            <div className="bg-emerald-50 border border-emerald-200 rounded-xl px-4 py-2.5 flex items-center justify-between gap-3">
+            <div className="bg-emerald-50 border border-emerald-200 rounded-none px-4 py-2.5 flex items-center justify-between gap-3">
               <div className="flex items-center space-x-2">
                 <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
                 <span className="text-xs font-bold text-emerald-800">
@@ -284,7 +284,7 @@ export default function StudentDashboard() {
                 <span>Roll No: <strong className="text-slate-800">{student.rollNumber}</strong></span>
                 <span>Department: <strong className="text-slate-800">{student.department || 'N/A'}</strong></span>
                 <span>Batch: <strong className="text-slate-800">{student.batch || 'N/A'}</strong></span>
-                <span>Registered Credits: <strong className="text-indigo-700">{totalRegisteredCredits}</strong></span>
+                <span>Registered Credits: <strong className="text-slate-800">{totalRegisteredCredits}</strong></span>
               </div>
             </div>
           </div>

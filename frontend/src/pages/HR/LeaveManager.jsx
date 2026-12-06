@@ -205,8 +205,8 @@ export default function LeaveManager() {
     }
     if (isEarned) {
       return (
-        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-bold bg-purple-50 text-purple-700 border border-purple-200">
-          <BookmarkCheck className="w-3 h-3 text-purple-600" /> Earned (EL)
+        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-bold bg-slate-100 text-slate-800 border border-slate-300">
+          <BookmarkCheck className="w-3 h-3 text-slate-800" /> Earned (EL)
         </span>
       );
     }
@@ -219,8 +219,8 @@ export default function LeaveManager() {
     }
     if (isStudy) {
       return (
-        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-bold bg-indigo-50 text-indigo-700 border border-indigo-200">
-          <FileText className="w-3 h-3 text-indigo-600" /> Research (SCL)
+        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-bold bg-slate-100 text-slate-800 border border-slate-300">
+          <FileText className="w-3 h-3 text-slate-800" /> Research (SCL)
         </span>
       );
     }
@@ -265,7 +265,7 @@ export default function LeaveManager() {
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 border-b border-slate-200 pb-5">
         <div>
           <h1 className="text-2xl font-bold text-slate-900 tracking-tight flex items-center gap-2">
-            <CalendarRange className="w-7 h-7 text-indigo-600" />
+            <CalendarRange className="w-7 h-7 text-slate-800" />
             Staff Leave Management
           </h1>
           <p className="text-sm text-slate-500 mt-1">
@@ -278,28 +278,28 @@ export default function LeaveManager() {
             type="button"
             onClick={exportLeaveLedgerCsv}
             disabled={allLeaves.length === 0}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold rounded-lg border border-slate-300 shadow-2xs transition-all disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold rounded-none border border-slate-300 shadow-2xs transition-all disabled:opacity-50"
             title="Export staff leave ledger to CSV"
           >
-            <Download className="w-3.5 h-3.5 text-indigo-600" /> Export CSV
+            <Download className="w-3.5 h-3.5 text-slate-800" /> Export CSV
           </button>
           <button
             type="button"
             onClick={handlePrint}
             disabled={allLeaves.length === 0}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold rounded-lg border border-slate-300 shadow-2xs transition-all disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold rounded-none border border-slate-300 shadow-2xs transition-all disabled:opacity-50"
             title="Print official staff leave register"
           >
             <Printer className="w-3.5 h-3.5 text-slate-600" /> Print Register
           </button>
 
           {/* Tab Switcher */}
-          <div className="flex bg-slate-100 p-1 rounded-xl border border-slate-200">
+          <div className="flex bg-slate-100 p-1 rounded-none border border-slate-200">
             <button
               onClick={() => setActiveTab('my-leaves')}
-              className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-all ${
+              className={`flex items-center gap-2 px-4 py-2 rounded-none text-sm font-medium transition-all ${
                 activeTab === 'my-leaves'
-                  ? 'bg-white text-indigo-600 shadow-sm'
+                  ? 'bg-white text-slate-800 shadow-sm'
                   : 'text-slate-600 hover:text-slate-900'
               }`}
             >
@@ -308,16 +308,16 @@ export default function LeaveManager() {
             </button>
             <button
               onClick={() => setActiveTab('pending')}
-              className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-all relative ${
+              className={`flex items-center gap-2 px-4 py-2 rounded-none text-sm font-medium transition-all relative ${
                 activeTab === 'pending'
-                  ? 'bg-white text-indigo-600 shadow-sm'
+                  ? 'bg-white text-slate-800 shadow-sm'
                   : 'text-slate-600 hover:text-slate-900'
               }`}
             >
               <UserCheck className="w-4 h-4" />
               Pending Approvals
               {pendingLeaves.length > 0 && (
-                <span className="inline-flex items-center justify-center px-2 py-0.5 text-xs font-bold leading-none text-white bg-indigo-600 rounded-full">
+                <span className="inline-flex items-center justify-center px-2 py-0.5 text-xs font-bold leading-none text-white bg-slate-900 rounded-full">
                   {pendingLeaves.length}
                 </span>
               )}
@@ -328,8 +328,8 @@ export default function LeaveManager() {
 
       {/* Metrics Banner */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex items-center gap-4">
-          <div className="p-3 bg-amber-50 text-amber-600 rounded-lg border border-amber-100">
+        <div className="bg-white p-5 rounded-none border border-slate-200 shadow-sm flex items-center gap-4">
+          <div className="p-3 bg-amber-50 text-amber-600 rounded-none border border-amber-100">
             <Clock className="w-6 h-6" />
           </div>
           <div>
@@ -338,8 +338,8 @@ export default function LeaveManager() {
           </div>
         </div>
 
-        <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex items-center gap-4">
-          <div className="p-3 bg-emerald-50 text-emerald-600 rounded-lg border border-emerald-100">
+        <div className="bg-white p-5 rounded-none border border-slate-200 shadow-sm flex items-center gap-4">
+          <div className="p-3 bg-emerald-50 text-emerald-600 rounded-none border border-emerald-100">
             <CheckCircle2 className="w-6 h-6" />
           </div>
           <div>
@@ -350,8 +350,8 @@ export default function LeaveManager() {
           </div>
         </div>
 
-        <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex items-center gap-4">
-          <div className="p-3 bg-indigo-50 text-indigo-600 rounded-lg border border-indigo-100">
+        <div className="bg-white p-5 rounded-none border border-slate-200 shadow-sm flex items-center gap-4">
+          <div className="p-3 bg-slate-100 text-slate-800 rounded-none border border-slate-300">
             <FileText className="w-6 h-6" />
           </div>
           <div>
@@ -365,9 +365,9 @@ export default function LeaveManager() {
       {activeTab === 'my-leaves' && (
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           {/* Application Form */}
-          <div className="lg:col-span-1 bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+          <div className="lg:col-span-1 bg-white p-6 rounded-none border border-slate-200 shadow-sm">
             <h2 className="text-lg font-semibold text-slate-900 mb-1 flex items-center gap-2">
-              <Calendar className="w-5 h-5 text-indigo-600" />
+              <Calendar className="w-5 h-5 text-slate-800" />
               Apply for Leave
             </h2>
             <p className="text-xs text-slate-500 mb-6">
@@ -385,7 +385,7 @@ export default function LeaveManager() {
                     name="facultyId"
                     value={leaveForm.facultyId}
                     onChange={(e) => setLeaveForm({ ...leaveForm, facultyId: e.target.value })}
-                    className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white"
+                    className="w-full px-3 py-2 border border-slate-300 rounded-none text-sm focus:outline-none focus:ring-2 focus:ring-slate-900 bg-white"
                     required
                   >
                     <option value="">-- Select Faculty --</option>
@@ -403,7 +403,7 @@ export default function LeaveManager() {
                     placeholder="Enter Faculty ID (e.g. 1)"
                     value={leaveForm.facultyId}
                     onChange={(e) => setLeaveForm({ ...leaveForm, facultyId: e.target.value })}
-                    className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                    className="w-full px-3 py-2 border border-slate-300 rounded-none text-sm focus:outline-none focus:ring-2 focus:ring-slate-900"
                     required
                   />
                 )}
@@ -418,7 +418,7 @@ export default function LeaveManager() {
                   name="leaveType"
                   value={leaveForm.leaveType}
                   onChange={(e) => setLeaveForm({ ...leaveForm, leaveType: e.target.value })}
-                  className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white"
+                  className="w-full px-3 py-2 border border-slate-300 rounded-none text-sm focus:outline-none focus:ring-2 focus:ring-slate-900 bg-white"
                   required
                 >
                   <option value="CASUAL_LEAVE">Casual Leave (CL) - Routine Personal Absence</option>
@@ -440,7 +440,7 @@ export default function LeaveManager() {
                     type="date"
                     value={leaveForm.startDate}
                     onChange={(e) => setLeaveForm({ ...leaveForm, startDate: e.target.value })}
-                    className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                    className="w-full px-3 py-2 border border-slate-300 rounded-none text-sm focus:outline-none focus:ring-2 focus:ring-slate-900"
                     required
                   />
                 </div>
@@ -454,7 +454,7 @@ export default function LeaveManager() {
                     type="date"
                     value={leaveForm.endDate}
                     onChange={(e) => setLeaveForm({ ...leaveForm, endDate: e.target.value })}
-                    className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                    className="w-full px-3 py-2 border border-slate-300 rounded-none text-sm focus:outline-none focus:ring-2 focus:ring-slate-900"
                     required
                   />
                 </div>
@@ -469,7 +469,7 @@ export default function LeaveManager() {
                   placeholder="Medical leave, personal matters, research conference..."
                   value={leaveForm.reason}
                   onChange={(e) => setLeaveForm({ ...leaveForm, reason: e.target.value })}
-                  className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 resize-none"
+                  className="w-full px-3 py-2 border border-slate-300 rounded-none text-sm focus:outline-none focus:ring-2 focus:ring-slate-900 resize-none"
                   required
                 />
               </div>
@@ -477,7 +477,7 @@ export default function LeaveManager() {
               <button
                 type="submit"
                 disabled={applyMutation.isPending}
-                className="w-full py-2.5 px-4 bg-indigo-600 hover:bg-indigo-700 text-white font-medium rounded-lg text-sm transition-colors shadow-sm disabled:opacity-50 flex items-center justify-center gap-2"
+                className="w-full py-2.5 px-4 bg-slate-900 hover:bg-slate-900 text-white font-medium rounded-none text-sm transition-colors shadow-sm disabled:opacity-50 flex items-center justify-center gap-2"
               >
                 <Send className="w-4 h-4" />
                 {applyMutation.isPending ? 'Submitting Application...' : 'Submit Application'}
@@ -486,7 +486,7 @@ export default function LeaveManager() {
           </div>
 
           {/* Leave History List */}
-          <div className="lg:col-span-2 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
+          <div className="lg:col-span-2 bg-white rounded-none border border-slate-200 shadow-sm overflow-hidden flex flex-col">
             <div className="p-5 border-b border-slate-200 flex items-center justify-between">
               <div>
                 <h3 className="font-semibold text-slate-900">Recent Applications</h3>
@@ -553,7 +553,7 @@ export default function LeaveManager() {
 
       {/* TAB 2: PENDING APPROVALS */}
       {activeTab === 'pending' && (
-        <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div className="bg-white rounded-none border border-slate-200 shadow-sm overflow-hidden">
           <div className="p-5 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
             <div>
               <h2 className="text-lg font-semibold text-slate-900 flex items-center gap-2">
@@ -614,7 +614,7 @@ export default function LeaveManager() {
                         <div>{leave.startDate}</div>
                         <div className="text-slate-400">to {leave.endDate}</div>
                       </td>
-                      <td className="py-4 px-4 text-xs font-bold text-indigo-700">
+                      <td className="py-4 px-4 text-xs font-bold text-slate-800">
                         {leave.daysCount} {leave.daysCount === 1 ? 'day' : 'days'}
                       </td>
                       <td className="py-4 px-4 text-xs text-slate-600 max-w-sm">
@@ -627,7 +627,7 @@ export default function LeaveManager() {
                           <button
                             onClick={() => handleReview(leave.id, 'APPROVED')}
                             disabled={reviewMutation.isPending}
-                            className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg text-xs font-medium transition-colors shadow-sm disabled:opacity-50"
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-none text-xs font-medium transition-colors shadow-sm disabled:opacity-50"
                           >
                             <CheckCircle2 className="w-3.5 h-3.5" />
                             Approve
@@ -635,7 +635,7 @@ export default function LeaveManager() {
                           <button
                             onClick={() => handleReview(leave.id, 'REJECTED')}
                             disabled={reviewMutation.isPending}
-                            className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-rose-600 hover:bg-rose-700 text-white rounded-lg text-xs font-medium transition-colors shadow-sm disabled:opacity-50"
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-rose-600 hover:bg-rose-700 text-white rounded-none text-xs font-medium transition-colors shadow-sm disabled:opacity-50"
                           >
                             <XCircle className="w-3.5 h-3.5" />
                             Reject

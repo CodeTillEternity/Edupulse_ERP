@@ -277,7 +277,7 @@ export function AdminAttendanceWorkspace() {
   return (
     <div className="space-y-6">
       {/* 1. Level: Section Selection & Date Filter */}
-      <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+      <div className="bg-white p-5 rounded-none border border-slate-200 shadow-sm space-y-4">
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
           <div>
             <h2 className="text-base font-bold text-slate-900 flex items-center gap-2">
@@ -290,7 +290,7 @@ export function AdminAttendanceWorkspace() {
           </div>
 
           <div className="flex items-center gap-3 w-full sm:w-auto">
-            <div className="flex items-center gap-2 bg-slate-50 border border-slate-200 rounded-lg px-3 py-1.5 text-xs">
+            <div className="flex items-center gap-2 bg-slate-50 border border-slate-200 rounded-none px-3 py-1.5 text-xs">
               <Calendar className="w-4 h-4 text-slate-500" />
               <input
                 type="date"
@@ -318,7 +318,7 @@ export function AdminAttendanceWorkspace() {
                     setSelectedSectionId(sec.id);
                     setSelectedScheduleId('');
                   }}
-                  className={`p-3.5 rounded-xl border text-left cursor-pointer transition-all ${
+                  className={`p-3.5 rounded-none border text-left cursor-pointer transition-all ${
                     isSelected
                       ? 'border-black bg-slate-900 text-white shadow-md'
                       : 'border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50/60'
@@ -351,7 +351,7 @@ export function AdminAttendanceWorkspace() {
 
       {/* 2. Level: Lecture / Session Overview */}
       {selectedSection && (
-        <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+        <div className="bg-white p-5 rounded-none border border-slate-200 shadow-sm space-y-4">
           <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
             <div>
               <h3 className="text-base font-bold text-slate-900 flex items-center gap-2">
@@ -380,7 +380,7 @@ export function AdminAttendanceWorkspace() {
             {loadingTimetable ? (
               <div className="col-span-full p-4 text-center text-xs text-slate-400">Loading timetable...</div>
             ) : timetable.length === 0 ? (
-              <div className="col-span-full p-4 text-center text-xs text-slate-500 bg-slate-50 rounded-xl">
+              <div className="col-span-full p-4 text-center text-xs text-slate-500 bg-slate-50 rounded-none">
                 No timetable schedule configured for this section.
               </div>
             ) : (
@@ -390,7 +390,7 @@ export function AdminAttendanceWorkspace() {
                   <div
                     key={slot.id}
                     onClick={() => setSelectedScheduleId(slot.id)}
-                    className={`p-3.5 rounded-xl border cursor-pointer transition-all ${
+                    className={`p-3.5 rounded-none border cursor-pointer transition-all ${
                       isSelected
                         ? 'border-blue-600 bg-blue-50/50 shadow-sm ring-1 ring-blue-600'
                         : 'border-slate-200 bg-white hover:bg-slate-50'
@@ -419,27 +419,27 @@ export function AdminAttendanceWorkspace() {
 
           {/* Attendance Metrics Bar */}
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 pt-2">
-            <div className="bg-slate-50 p-3 rounded-xl border border-slate-200 text-center">
+            <div className="bg-slate-50 p-3 rounded-none border border-slate-200 text-center">
               <span className="text-[10px] font-bold text-slate-500 uppercase">Enrolled Students</span>
               <p className="text-lg font-bold text-slate-900 mt-0.5">{stats.total}</p>
             </div>
-            <div className="bg-emerald-50 p-3 rounded-xl border border-emerald-200 text-center">
+            <div className="bg-emerald-50 p-3 rounded-none border border-emerald-200 text-center">
               <span className="text-[10px] font-bold text-emerald-700 uppercase">Present</span>
               <p className="text-lg font-bold text-emerald-800 mt-0.5">{stats.present}</p>
             </div>
-            <div className="bg-red-50 p-3 rounded-xl border border-red-200 text-center">
+            <div className="bg-red-50 p-3 rounded-none border border-red-200 text-center">
               <span className="text-[10px] font-bold text-red-700 uppercase">Absent</span>
               <p className="text-lg font-bold text-red-800 mt-0.5">{stats.absent}</p>
             </div>
-            <div className="bg-amber-50 p-3 rounded-xl border border-amber-200 text-center">
+            <div className="bg-amber-50 p-3 rounded-none border border-amber-200 text-center">
               <span className="text-[10px] font-bold text-amber-700 uppercase">Late</span>
               <p className="text-lg font-bold text-amber-800 mt-0.5">{stats.late}</p>
             </div>
-            <div className="bg-blue-50 p-3 rounded-xl border border-blue-200 text-center">
+            <div className="bg-blue-50 p-3 rounded-none border border-blue-200 text-center">
               <span className="text-[10px] font-bold text-blue-700 uppercase">Excused</span>
               <p className="text-lg font-bold text-blue-800 mt-0.5">{stats.excused}</p>
             </div>
-            <div className="bg-slate-100 p-3 rounded-xl border border-slate-200 text-center">
+            <div className="bg-slate-100 p-3 rounded-none border border-slate-200 text-center">
               <span className="text-[10px] font-bold text-slate-600 uppercase">Attendance Rate</span>
               <p className="text-lg font-bold text-slate-800 mt-0.5">
                 {stats.attendancePercentage !== null ? `${stats.attendancePercentage}%` : 'N/A'}
@@ -451,7 +451,7 @@ export function AdminAttendanceWorkspace() {
 
       {/* 3. Level: Student Roster */}
       {selectedSection && (
-        <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div className="bg-white rounded-none border border-slate-200 shadow-sm overflow-hidden">
           <div className="p-5 border-b border-slate-200 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
             <div>
               <h3 className="text-base font-bold text-slate-900 flex items-center gap-2">
@@ -471,14 +471,14 @@ export function AdminAttendanceWorkspace() {
                   placeholder="Filter student name or roll..."
                   value={rosterSearch}
                   onChange={(e) => setRosterSearch(e.target.value)}
-                  className="pl-9 bg-slate-50 border-slate-200 text-xs h-9 rounded-lg"
+                  className="pl-9 bg-slate-50 border-slate-200 text-xs h-9 rounded-none"
                 />
               </div>
 
               <select
                 value={statusFilter}
                 onChange={(e) => setStatusFilter(e.target.value)}
-                className="bg-slate-50 border border-slate-200 text-xs text-slate-700 rounded-lg px-2.5 h-9 focus:outline-none"
+                className="bg-slate-50 border border-slate-200 text-xs text-slate-700 rounded-none px-2.5 h-9 focus:outline-none"
               >
                 <option value="ALL">All Statuses</option>
                 <option value="PRESENT">Present</option>
@@ -491,7 +491,7 @@ export function AdminAttendanceWorkspace() {
               <button
                 type="button"
                 onClick={() => window.print()}
-                className="inline-flex items-center gap-1.5 px-3 h-9 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3 h-9 rounded-none border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold cursor-pointer"
               >
                 <Printer className="w-3.5 h-3.5 text-slate-500" /> Print
               </button>
@@ -499,7 +499,7 @@ export function AdminAttendanceWorkspace() {
                 type="button"
                 onClick={exportOversightRosterCsv}
                 disabled={filteredRoster.length === 0}
-                className="inline-flex items-center gap-1.5 px-3 h-9 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold cursor-pointer disabled:opacity-50"
+                className="inline-flex items-center gap-1.5 px-3 h-9 rounded-none border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold cursor-pointer disabled:opacity-50"
               >
                 <Download className="w-3.5 h-3.5 text-slate-500" /> Export CSV
               </button>

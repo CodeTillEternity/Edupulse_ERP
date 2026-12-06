@@ -314,9 +314,9 @@ export default function TransportManager() {
   return (
     <div className="min-h-screen bg-slate-50 p-6 space-y-6">
       {/* Header Banner */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white p-6 rounded-none border border-slate-200 shadow-sm">
         <div className="flex items-center gap-4">
-          <div className="w-14 h-14 bg-blue-50 border border-blue-100 rounded-2xl flex items-center justify-center text-blue-600 shadow-sm">
+          <div className="w-14 h-14 bg-blue-50 border border-blue-100 rounded-none flex items-center justify-center text-blue-600 shadow-sm">
             <Bus className="w-7 h-7" />
           </div>
           <div>
@@ -335,23 +335,23 @@ export default function TransportManager() {
         <div className="flex items-center gap-2 flex-wrap">
           <button
             onClick={() => window.print()}
-            className="inline-flex items-center gap-1.5 px-3 py-2 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold rounded-xl border border-slate-300 shadow-sm transition-all"
+            className="inline-flex items-center gap-1.5 px-3 py-2 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold rounded-none border border-slate-300 shadow-sm transition-all"
           >
             <Printer className="w-3.5 h-3.5 text-slate-500" /> Print Manifest
           </button>
 
           <button
             onClick={exportTransportCsv}
-            className="inline-flex items-center gap-1.5 px-3 py-2 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold rounded-xl border border-slate-300 shadow-sm transition-all"
+            className="inline-flex items-center gap-1.5 px-3 py-2 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold rounded-none border border-slate-300 shadow-sm transition-all"
           >
             <Download className="w-3.5 h-3.5 text-slate-500" /> Export CSV
           </button>
 
           {/* Tab Navigation */}
-          <div className="flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200">
+          <div className="flex items-center bg-slate-100 p-1 rounded-none border border-slate-200">
             <button
               onClick={() => setActiveTab('routes')}
-              className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition-all ${
+              className={`flex items-center gap-2 px-4 py-2 rounded-none text-sm font-semibold transition-all ${
                 activeTab === 'routes'
                   ? 'bg-white text-blue-700 shadow-sm'
                   : 'text-slate-600 hover:text-slate-900'
@@ -362,7 +362,7 @@ export default function TransportManager() {
             </button>
             <button
               onClick={() => setActiveTab('vehicles')}
-              className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition-all ${
+              className={`flex items-center gap-2 px-4 py-2 rounded-none text-sm font-semibold transition-all ${
                 activeTab === 'vehicles'
                   ? 'bg-white text-blue-700 shadow-sm'
                   : 'text-slate-600 hover:text-slate-900'
@@ -373,7 +373,7 @@ export default function TransportManager() {
             </button>
             <button
               onClick={() => setActiveTab('assignments')}
-              className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition-all ${
+              className={`flex items-center gap-2 px-4 py-2 rounded-none text-sm font-semibold transition-all ${
                 activeTab === 'assignments'
                   ? 'bg-white text-blue-700 shadow-sm'
                   : 'text-slate-600 hover:text-slate-900'
@@ -388,8 +388,8 @@ export default function TransportManager() {
 
       {/* KPI Metrics Snapshot Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex items-center gap-4">
-          <div className="p-3 bg-blue-50 text-blue-600 rounded-xl">
+        <div className="bg-white p-5 rounded-none border border-slate-200 shadow-sm flex items-center gap-4">
+          <div className="p-3 bg-blue-50 text-blue-600 rounded-none">
             <Bus className="w-6 h-6" />
           </div>
           <div>
@@ -399,8 +399,8 @@ export default function TransportManager() {
           </div>
         </div>
 
-        <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex items-center gap-4">
-          <div className="p-3 bg-emerald-50 text-emerald-600 rounded-xl">
+        <div className="bg-white p-5 rounded-none border border-slate-200 shadow-sm flex items-center gap-4">
+          <div className="p-3 bg-emerald-50 text-emerald-600 rounded-none">
             <Compass className="w-6 h-6" />
           </div>
           <div>
@@ -410,19 +410,19 @@ export default function TransportManager() {
           </div>
         </div>
 
-        <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex items-center gap-4">
-          <div className="p-3 bg-purple-50 text-purple-600 rounded-xl">
+        <div className="bg-white p-5 rounded-none border border-slate-200 shadow-sm flex items-center gap-4">
+          <div className="p-3 bg-slate-100 text-slate-800 rounded-none">
             <Users className="w-6 h-6" />
           </div>
           <div>
             <p className="text-xs font-medium text-slate-500 uppercase tracking-wider">Total Fleet Seats</p>
             <p className="text-2xl font-bold text-slate-900">{totalCapacity} Capacity</p>
-            <p className="text-[10px] text-purple-600 font-semibold mt-0.5">Certified Seating Units</p>
+            <p className="text-[10px] text-slate-800 font-semibold mt-0.5">Certified Seating Units</p>
           </div>
         </div>
 
-        <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex items-center gap-4">
-          <div className="p-3 bg-amber-50 text-amber-600 rounded-xl">
+        <div className="bg-white p-5 rounded-none border border-slate-200 shadow-sm flex items-center gap-4">
+          <div className="p-3 bg-amber-50 text-amber-600 rounded-none">
             <Gauge className="w-6 h-6" />
           </div>
           <div>
@@ -434,7 +434,7 @@ export default function TransportManager() {
       </div>
 
       {/* Action Toolbar */}
-      <div className="flex flex-col sm:flex-row items-center justify-between gap-4 bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+      <div className="flex flex-col sm:flex-row items-center justify-between gap-4 bg-white p-4 rounded-none border border-slate-200 shadow-sm">
         <div className="relative w-full sm:w-96">
           <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
           <input
@@ -442,28 +442,28 @@ export default function TransportManager() {
             value={searchFilter}
             onChange={(e) => setSearchFilter(e.target.value)}
             placeholder="Search routes by name, stop, or vehicle..."
-            className="w-full pl-9 pr-4 py-2 text-sm bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
+            className="w-full pl-9 pr-4 py-2 text-sm bg-slate-50 border border-slate-200 rounded-none focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
           />
         </div>
 
         <div className="flex items-center gap-2.5 w-full sm:w-auto">
           <button
             onClick={() => setIsVehicleModalOpen(true)}
-            className="flex-1 sm:flex-initial flex items-center justify-center gap-2 px-3.5 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-sm font-semibold transition-colors cursor-pointer"
+            className="flex-1 sm:flex-initial flex items-center justify-center gap-2 px-3.5 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-none text-sm font-semibold transition-colors cursor-pointer"
           >
             <Plus className="w-4 h-4" />
             New Vehicle
           </button>
           <button
             onClick={() => setIsRouteModalOpen(true)}
-            className="flex-1 sm:flex-initial flex items-center justify-center gap-2 px-3.5 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-sm font-semibold transition-colors cursor-pointer"
+            className="flex-1 sm:flex-initial flex items-center justify-center gap-2 px-3.5 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-none text-sm font-semibold transition-colors cursor-pointer"
           >
             <Plus className="w-4 h-4" />
             Map Route
           </button>
           <button
             onClick={() => setIsAssignModalOpen(true)}
-            className="flex-1 sm:flex-initial flex items-center justify-center gap-2 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-sm font-semibold shadow-sm transition-colors cursor-pointer"
+            className="flex-1 sm:flex-initial flex items-center justify-center gap-2 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-none text-sm font-semibold shadow-sm transition-colors cursor-pointer"
           >
             <UserCheck className="w-4 h-4" />
             Assign Student
@@ -477,12 +477,12 @@ export default function TransportManager() {
       {activeTab === 'routes' && (
         <div>
           {isLoadingRoutes ? (
-            <div className="bg-white p-12 text-center rounded-xl border border-slate-200 text-slate-400">
+            <div className="bg-white p-12 text-center rounded-none border border-slate-200 text-slate-400">
               <div className="inline-block animate-spin rounded-full h-6 w-6 border-b-2 border-blue-600 mr-2" />
               Loading transport routes...
             </div>
           ) : filteredRoutes.length === 0 ? (
-            <div className="bg-white p-12 text-center rounded-xl border border-slate-200 text-slate-400">
+            <div className="bg-white p-12 text-center rounded-none border border-slate-200 text-slate-400">
               <Bus className="w-10 h-10 mx-auto text-slate-300 mb-2" />
               <p className="font-semibold text-slate-600">No transport routes configured.</p>
               <p className="text-xs text-slate-400 mt-1">Register a vehicle and map your first commuter route above.</p>
@@ -508,7 +508,7 @@ export default function TransportManager() {
                 return (
                   <div
                     key={route.id}
-                    className="bg-white rounded-xl border border-slate-200 shadow-sm p-5 flex flex-col justify-between hover:shadow-md transition-shadow space-y-4"
+                    className="bg-white rounded-none border border-slate-200 shadow-sm p-5 flex flex-col justify-between hover:shadow-md transition-shadow space-y-4"
                   >
                     <div>
                       <div className="flex items-center justify-between mb-2">
@@ -558,7 +558,7 @@ export default function TransportManager() {
                         <button
                           type="button"
                           onClick={() => setPreviewRoute(route)}
-                          className="w-full py-2 rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 bg-slate-50 text-slate-700 hover:bg-slate-100 border border-slate-200 transition-colors cursor-pointer"
+                          className="w-full py-2 rounded-none text-xs font-semibold flex items-center justify-center gap-1.5 bg-slate-50 text-slate-700 hover:bg-slate-100 border border-slate-200 transition-colors cursor-pointer"
                         >
                           <MapPin className="w-3.5 h-3.5 text-blue-600" />
                           View Map
@@ -566,7 +566,7 @@ export default function TransportManager() {
                         <button
                           onClick={() => handleOpenAssignModalForRoute(route.id)}
                           disabled={isFull}
-                          className={`w-full py-2 rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors ${
+                          className={`w-full py-2 rounded-none text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors ${
                             isFull
                               ? 'bg-slate-100 text-slate-400 cursor-not-allowed border border-slate-200'
                               : 'bg-blue-50 text-blue-700 hover:bg-blue-100 border border-blue-200 cursor-pointer'
@@ -589,7 +589,7 @@ export default function TransportManager() {
       {/* TAB 2: FLEET VEHICLES REGISTER                                            */}
       {/* ========================================================================= */}
       {activeTab === 'vehicles' && (
-        <div className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+        <div className="bg-white rounded-none border border-slate-200 shadow-sm overflow-hidden">
           <div className="p-4 border-b border-slate-100 flex items-center justify-between">
             <h2 className="text-base font-bold text-slate-900 flex items-center gap-2">
               <Bus className="w-5 h-5 text-blue-600" />
@@ -597,7 +597,7 @@ export default function TransportManager() {
             </h2>
             <button
               onClick={() => setIsVehicleModalOpen(true)}
-              className="flex items-center gap-1.5 px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-xs font-semibold shadow-sm transition-colors cursor-pointer"
+              className="flex items-center gap-1.5 px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded-none text-xs font-semibold shadow-sm transition-colors cursor-pointer"
             >
               <Plus className="w-3.5 h-3.5" /> Register Vehicle
             </button>
@@ -658,7 +658,7 @@ export default function TransportManager() {
       {/* TAB 3: STUDENT COMMUTER PASSENGER ASSIGNMENTS                              */}
       {/* ========================================================================= */}
       {activeTab === 'assignments' && (
-        <div className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+        <div className="bg-white rounded-none border border-slate-200 shadow-sm overflow-hidden">
           <div className="p-4 border-b border-slate-100 flex items-center justify-between">
             <h2 className="text-base font-bold text-slate-900 flex items-center gap-2">
               <UserCheck className="w-5 h-5 text-blue-600" />
@@ -666,7 +666,7 @@ export default function TransportManager() {
             </h2>
             <button
               onClick={() => setIsAssignModalOpen(true)}
-              className="flex items-center gap-1.5 px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-xs font-semibold shadow-sm transition-colors cursor-pointer"
+              className="flex items-center gap-1.5 px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded-none text-xs font-semibold shadow-sm transition-colors cursor-pointer"
             >
               <Plus className="w-3.5 h-3.5" /> Assign Pass
             </button>
@@ -728,10 +728,10 @@ export default function TransportManager() {
       {/* ========================================================================= */}
       {isVehicleModalOpen && (
         <div className="fixed inset-0 z-50 overflow-y-auto bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-100">
+          <div className="bg-white rounded-none max-w-md w-full p-6 shadow-2xl border border-slate-100">
             <div className="flex items-center justify-between border-b border-slate-100 pb-4 mb-5">
               <div className="flex items-center gap-2">
-                <div className="p-2 bg-blue-50 text-blue-600 rounded-lg">
+                <div className="p-2 bg-blue-50 text-blue-600 rounded-none">
                   <Bus className="w-5 h-5" />
                 </div>
                 <div>
@@ -742,7 +742,7 @@ export default function TransportManager() {
               <button
                 type="button"
                 onClick={() => setIsVehicleModalOpen(false)}
-                className="text-slate-400 hover:text-slate-600 p-1 rounded-lg"
+                className="text-slate-400 hover:text-slate-600 p-1 rounded-none"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -759,7 +759,7 @@ export default function TransportManager() {
                   placeholder="e.g. DL-01-AB-1234"
                   value={vehicleForm.registrationNumber}
                   onChange={(e) => setVehicleForm({ ...vehicleForm, registrationNumber: e.target.value })}
-                  className="w-full text-sm border border-slate-300 rounded-lg p-2.5 font-mono uppercase focus:ring-2 focus:ring-blue-500 focus:outline-none"
+                  className="w-full text-sm border border-slate-300 rounded-none p-2.5 font-mono uppercase focus:ring-2 focus:ring-blue-500 focus:outline-none"
                 />
               </div>
 
@@ -773,7 +773,7 @@ export default function TransportManager() {
                   placeholder="e.g. Rajesh Kumar"
                   value={vehicleForm.driverName}
                   onChange={(e) => setVehicleForm({ ...vehicleForm, driverName: e.target.value })}
-                  className="w-full text-sm border border-slate-300 rounded-lg p-2.5 focus:ring-2 focus:ring-blue-500 focus:outline-none"
+                  className="w-full text-sm border border-slate-300 rounded-none p-2.5 focus:ring-2 focus:ring-blue-500 focus:outline-none"
                 />
               </div>
 
@@ -788,7 +788,7 @@ export default function TransportManager() {
                   required
                   value={vehicleForm.capacity}
                   onChange={(e) => setVehicleForm({ ...vehicleForm, capacity: Number(e.target.value) })}
-                  className="w-full text-sm border border-slate-300 rounded-lg p-2.5 font-mono focus:ring-2 focus:ring-blue-500 focus:outline-none"
+                  className="w-full text-sm border border-slate-300 rounded-none p-2.5 font-mono focus:ring-2 focus:ring-blue-500 focus:outline-none"
                 />
                 <p className="text-xs text-slate-400 mt-1">Certified seating units without standing allowance.</p>
               </div>
@@ -797,14 +797,14 @@ export default function TransportManager() {
                 <button
                   type="button"
                   onClick={() => setIsVehicleModalOpen(false)}
-                  className="px-4 py-2 border border-slate-300 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-50 cursor-pointer"
+                  className="px-4 py-2 border border-slate-300 rounded-none text-xs font-semibold text-slate-600 hover:bg-slate-50 cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={createVehicleMutation.isPending}
-                  className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold rounded-lg shadow-sm disabled:opacity-50 flex items-center gap-1.5 cursor-pointer"
+                  className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold rounded-none shadow-sm disabled:opacity-50 flex items-center gap-1.5 cursor-pointer"
                 >
                   {createVehicleMutation.isPending ? 'Registering...' : 'Register Vehicle'}
                 </button>
@@ -819,10 +819,10 @@ export default function TransportManager() {
       {/* ========================================================================= */}
       {isRouteModalOpen && (
         <div className="fixed inset-0 z-50 overflow-y-auto bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-100">
+          <div className="bg-white rounded-none max-w-md w-full p-6 shadow-2xl border border-slate-100">
             <div className="flex items-center justify-between border-b border-slate-100 pb-4 mb-5">
               <div className="flex items-center gap-2">
-                <div className="p-2 bg-blue-50 text-blue-600 rounded-lg">
+                <div className="p-2 bg-blue-50 text-blue-600 rounded-none">
                   <Compass className="w-5 h-5" />
                 </div>
                 <div>
@@ -833,7 +833,7 @@ export default function TransportManager() {
               <button
                 type="button"
                 onClick={() => setIsRouteModalOpen(false)}
-                className="text-slate-400 hover:text-slate-600 p-1 rounded-lg"
+                className="text-slate-400 hover:text-slate-600 p-1 rounded-none"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -850,7 +850,7 @@ export default function TransportManager() {
                   placeholder="e.g. North Campus - Downtown Express"
                   value={routeForm.routeName}
                   onChange={(e) => setRouteForm({ ...routeForm, routeName: e.target.value })}
-                  className="w-full text-sm border border-slate-300 rounded-lg p-2.5 focus:ring-2 focus:ring-blue-500 focus:outline-none"
+                  className="w-full text-sm border border-slate-300 rounded-none p-2.5 focus:ring-2 focus:ring-blue-500 focus:outline-none"
                 />
               </div>
 
@@ -862,7 +862,7 @@ export default function TransportManager() {
                   required
                   value={routeForm.vehicleId}
                   onChange={(e) => setRouteForm({ ...routeForm, vehicleId: e.target.value })}
-                  className="w-full text-sm border border-slate-300 rounded-lg p-2.5 bg-white focus:ring-2 focus:ring-blue-500 focus:outline-none"
+                  className="w-full text-sm border border-slate-300 rounded-none p-2.5 bg-white focus:ring-2 focus:ring-blue-500 focus:outline-none"
                 >
                   <option value="">-- Choose Vehicle --</option>
                   {vehicles.map((v) => (
@@ -883,7 +883,7 @@ export default function TransportManager() {
                   placeholder="e.g. Metro Station, Central Square, Hospital Crossing, Campus Gate"
                   value={routeForm.stops}
                   onChange={(e) => setRouteForm({ ...routeForm, stops: e.target.value })}
-                  className="w-full text-sm border border-slate-300 rounded-lg p-2.5 focus:ring-2 focus:ring-blue-500 focus:outline-none"
+                  className="w-full text-sm border border-slate-300 rounded-none p-2.5 focus:ring-2 focus:ring-blue-500 focus:outline-none"
                 />
               </div>
 
@@ -899,7 +899,7 @@ export default function TransportManager() {
                     required
                     value={routeForm.monthlyFee}
                     onChange={(e) => setRouteForm({ ...routeForm, monthlyFee: e.target.value })}
-                    className="w-full pl-8 pr-3 py-2 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none font-mono"
+                    className="w-full pl-8 pr-3 py-2 text-sm border border-slate-300 rounded-none focus:ring-2 focus:ring-blue-500 focus:outline-none font-mono"
                   />
                 </div>
               </div>
@@ -908,14 +908,14 @@ export default function TransportManager() {
                 <button
                   type="button"
                   onClick={() => setIsRouteModalOpen(false)}
-                  className="px-4 py-2 border border-slate-300 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-50 cursor-pointer"
+                  className="px-4 py-2 border border-slate-300 rounded-none text-xs font-semibold text-slate-600 hover:bg-slate-50 cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={createRouteMutation.isPending}
-                  className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold rounded-lg shadow-sm disabled:opacity-50 flex items-center gap-1.5 cursor-pointer"
+                  className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold rounded-none shadow-sm disabled:opacity-50 flex items-center gap-1.5 cursor-pointer"
                 >
                   {createRouteMutation.isPending ? 'Mapping Route...' : 'Create Route'}
                 </button>
@@ -930,10 +930,10 @@ export default function TransportManager() {
       {/* ========================================================================= */}
       {isAssignModalOpen && (
         <div className="fixed inset-0 z-50 overflow-y-auto bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-100">
+          <div className="bg-white rounded-none max-w-md w-full p-6 shadow-2xl border border-slate-100">
             <div className="flex items-center justify-between border-b border-slate-100 pb-4 mb-5">
               <div className="flex items-center gap-2">
-                <div className="p-2 bg-blue-50 text-blue-600 rounded-lg">
+                <div className="p-2 bg-blue-50 text-blue-600 rounded-none">
                   <UserCheck className="w-5 h-5" />
                 </div>
                 <div>
@@ -944,7 +944,7 @@ export default function TransportManager() {
               <button
                 type="button"
                 onClick={() => setIsAssignModalOpen(false)}
-                className="text-slate-400 hover:text-slate-600 p-1 rounded-lg"
+                className="text-slate-400 hover:text-slate-600 p-1 rounded-none"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -959,7 +959,7 @@ export default function TransportManager() {
                   required
                   value={assignForm.routeId}
                   onChange={(e) => setAssignForm({ ...assignForm, routeId: e.target.value })}
-                  className="w-full text-sm border border-slate-300 rounded-lg p-2.5 bg-white focus:ring-2 focus:ring-blue-500 focus:outline-none"
+                  className="w-full text-sm border border-slate-300 rounded-none p-2.5 bg-white focus:ring-2 focus:ring-blue-500 focus:outline-none"
                 >
                   <option value="">-- Choose Route --</option>
                   {routes.map((r) => {
@@ -983,7 +983,7 @@ export default function TransportManager() {
                   placeholder="e.g. 1"
                   value={assignForm.studentId}
                   onChange={(e) => setAssignForm({ ...assignForm, studentId: e.target.value })}
-                  className="w-full text-sm border border-slate-300 rounded-lg p-2.5 font-mono focus:ring-2 focus:ring-blue-500 focus:outline-none"
+                  className="w-full text-sm border border-slate-300 rounded-none p-2.5 font-mono focus:ring-2 focus:ring-blue-500 focus:outline-none"
                 />
               </div>
 
@@ -997,7 +997,7 @@ export default function TransportManager() {
                   placeholder="e.g. Sector 14 Metro Crossing"
                   value={assignForm.pickupStop}
                   onChange={(e) => setAssignForm({ ...assignForm, pickupStop: e.target.value })}
-                  className="w-full text-sm border border-slate-300 rounded-lg p-2.5 focus:ring-2 focus:ring-blue-500 focus:outline-none"
+                  className="w-full text-sm border border-slate-300 rounded-none p-2.5 focus:ring-2 focus:ring-blue-500 focus:outline-none"
                 />
               </div>
 
@@ -1005,14 +1005,14 @@ export default function TransportManager() {
                 <button
                   type="button"
                   onClick={() => setIsAssignModalOpen(false)}
-                  className="px-4 py-2 border border-slate-300 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-50 cursor-pointer"
+                  className="px-4 py-2 border border-slate-300 rounded-none text-xs font-semibold text-slate-600 hover:bg-slate-50 cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={assignStudentMutation.isPending}
-                  className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold rounded-lg shadow-sm disabled:opacity-50 flex items-center gap-1.5 cursor-pointer"
+                  className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold rounded-none shadow-sm disabled:opacity-50 flex items-center gap-1.5 cursor-pointer"
                 >
                   {assignStudentMutation.isPending ? 'Assigning...' : 'Allocate Seat'}
                 </button>
@@ -1027,7 +1027,7 @@ export default function TransportManager() {
       {/* ========================================================================= */}
       {previewRoute && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 backdrop-blur-sm p-4">
-          <div className="bg-white rounded-2xl border border-slate-200 shadow-2xl w-full max-w-2xl overflow-hidden">
+          <div className="bg-white rounded-none border border-slate-200 shadow-2xl w-full max-w-2xl overflow-hidden">
             <div className="flex items-center justify-between px-6 py-4 border-b border-slate-100">
               <div>
                 <h3 className="text-lg font-bold text-slate-900 flex items-center gap-2">
@@ -1041,14 +1041,14 @@ export default function TransportManager() {
               <button
                 type="button"
                 onClick={() => setPreviewRoute(null)}
-                className="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100 cursor-pointer"
+                className="p-1.5 rounded-none text-slate-400 hover:text-slate-600 hover:bg-slate-100 cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
             <div className="p-4 bg-slate-50">
-              <div className="rounded-xl overflow-hidden border border-slate-200 bg-white h-80">
+              <div className="rounded-none overflow-hidden border border-slate-200 bg-white h-80">
                 <iframe
                   title={`Google Maps preview for ${previewRoute.routeName}`}
                   src={buildGoogleMapsEmbedUrl(previewRoute.stops)}
@@ -1067,7 +1067,7 @@ export default function TransportManager() {
                 href={buildGoogleMapsDirectionsUrl(previewRoute.stops)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold rounded-lg shadow-sm"
+                className="inline-flex items-center gap-1.5 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold rounded-none shadow-sm"
               >
                 Open Full Route in Google Maps
                 <ExternalLink className="w-3.5 h-3.5" />

@@ -378,10 +378,10 @@ export default function AttendanceTracker() {
               type="button"
               onClick={exportAttendanceCsv}
               disabled={filteredStudents.length === 0}
-              className="inline-flex items-center gap-1.5 px-3 py-2 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold rounded-lg border border-slate-200 shadow-2xs transition-colors cursor-pointer disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 px-3 py-2 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold rounded-none border border-slate-200 shadow-2xs transition-colors cursor-pointer disabled:opacity-50"
               title="Export official attendance sheet to CSV"
             >
-              <Download className="w-3.5 h-3.5 text-indigo-600" />
+              <Download className="w-3.5 h-3.5 text-slate-800" />
               <span>Export CSV</span>
             </button>
 
@@ -389,14 +389,14 @@ export default function AttendanceTracker() {
               type="button"
               onClick={handlePrint}
               disabled={filteredStudents.length === 0}
-              className="inline-flex items-center gap-1.5 px-3 py-2 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold rounded-lg border border-slate-200 shadow-2xs transition-colors cursor-pointer disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 px-3 py-2 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold rounded-none border border-slate-200 shadow-2xs transition-colors cursor-pointer disabled:opacity-50"
               title="Print official attendance register"
             >
               <Printer className="w-3.5 h-3.5 text-slate-600" />
               <span>Print Register</span>
             </button>
 
-            <label className="flex items-center gap-2 cursor-pointer bg-white border border-slate-200 px-3 py-2 rounded-lg text-xs font-medium text-slate-700 hover:bg-slate-50 shadow-2xs transition-colors">
+            <label className="flex items-center gap-2 cursor-pointer bg-white border border-slate-200 px-3 py-2 rounded-none text-xs font-medium text-slate-700 hover:bg-slate-50 shadow-2xs transition-colors">
               <input
                 type="checkbox"
                 checked={autoNotifyAbsent}
@@ -412,7 +412,7 @@ export default function AttendanceTracker() {
             <button
               type="button"
               onClick={() => setIsOutboxOpen(true)}
-              className="inline-flex items-center gap-1.5 px-3 py-2 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold rounded-lg border border-slate-200 shadow-2xs transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 py-2 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold rounded-none border border-slate-200 shadow-2xs transition-colors cursor-pointer"
               title="Open Parent WhatsApp Communication Outbox"
             >
               <Send className="w-3.5 h-3.5 text-emerald-600" />
@@ -423,7 +423,7 @@ export default function AttendanceTracker() {
               type="button"
               onClick={handleMarkAllPresent}
               disabled={students.length === 0}
-              className="inline-flex items-center gap-1.5 px-3 py-2 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-semibold rounded-lg border border-emerald-200 transition-colors disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 px-3 py-2 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-semibold rounded-none border border-emerald-200 transition-colors disabled:opacity-50"
             >
               <CheckCheck className="w-4 h-4" /> Mark All Present
             </button>
@@ -431,7 +431,7 @@ export default function AttendanceTracker() {
               type="button"
               onClick={handleSaveAttendance}
               disabled={saveMutation.isPending || students.length === 0 || !activeTimetableId}
-              className="inline-flex items-center gap-2 px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold rounded-lg shadow-sm transition-all focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 disabled:opacity-50"
+              className="inline-flex items-center gap-2 px-5 py-2.5 bg-slate-900 hover:bg-slate-900 text-white text-sm font-semibold rounded-none shadow-sm transition-all focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-slate-900 disabled:opacity-50"
             >
               <Save className="w-4 h-4" />
               {saveMutation.isPending ? 'Saving...' : 'Save Attendance'}
@@ -440,7 +440,7 @@ export default function AttendanceTracker() {
         </div>
 
         {/* Filter Controls Bar */}
-        <div className="bg-white border border-slate-200 rounded-xl p-4 shadow-sm grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 items-end">
+        <div className="bg-white border border-slate-200 rounded-none p-4 shadow-sm grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 items-end">
           {/* Batch Selector */}
           <div>
             <label htmlFor="batchSelectInput" className="block text-xs font-semibold text-slate-700 mb-1 flex items-center gap-1.5">
@@ -454,7 +454,7 @@ export default function AttendanceTracker() {
                 setSelectedTimetableId('');
                 setAttendanceOverrides({});
               }}
-              className="w-full text-xs font-medium border border-slate-300 rounded-lg p-2.5 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+              className="w-full text-xs font-medium border border-slate-300 rounded-none p-2.5 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-slate-900 focus:outline-none"
             >
               <option value={1}>Batch 1 (CS 2026-A)</option>
               <option value={2}>Batch 2 (EE 2026-B)</option>
@@ -476,7 +476,7 @@ export default function AttendanceTracker() {
                 setSelectedDate(e.target.value);
                 setAttendanceOverrides({});
               }}
-              className="w-full text-xs font-medium border border-slate-300 rounded-lg p-2.5 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+              className="w-full text-xs font-medium border border-slate-300 rounded-none p-2.5 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-slate-900 focus:outline-none"
             />
           </div>
 
@@ -492,7 +492,7 @@ export default function AttendanceTracker() {
                 setSelectedTimetableId(e.target.value);
                 setAttendanceOverrides({});
               }}
-              className="w-full text-xs font-medium border border-slate-300 rounded-lg p-2.5 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+              className="w-full text-xs font-medium border border-slate-300 rounded-none p-2.5 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-slate-900 focus:outline-none"
             >
               {timetable.length === 0 ? (
                 <option value="">No classes scheduled for this batch</option>
@@ -509,7 +509,7 @@ export default function AttendanceTracker() {
 
         {/* Real-time Stats Cards */}
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
-          <div className="bg-white border border-slate-200 rounded-xl p-3.5 shadow-sm">
+          <div className="bg-white border border-slate-200 rounded-none p-3.5 shadow-sm">
             <div className="flex items-center justify-between text-slate-500 text-xs font-medium">
               <span>Total Roster</span>
               <Users className="w-4 h-4 text-slate-400" />
@@ -522,7 +522,7 @@ export default function AttendanceTracker() {
             <div className="text-[11px] text-slate-400 mt-0.5">Enrolled students</div>
           </div>
 
-          <div className="bg-emerald-50/50 border border-emerald-200/60 rounded-xl p-3.5 shadow-sm">
+          <div className="bg-emerald-50/50 border border-emerald-200/60 rounded-none p-3.5 shadow-sm">
             <div className="flex items-center justify-between text-emerald-700 text-xs font-semibold">
               <span>Present</span>
               <UserCheck className="w-4 h-4 text-emerald-600" />
@@ -540,7 +540,7 @@ export default function AttendanceTracker() {
             <div className="text-[11px] text-emerald-600/70 mt-0.5">In attendance</div>
           </div>
 
-          <div className="bg-rose-50/50 border border-rose-200/60 rounded-xl p-3.5 shadow-sm">
+          <div className="bg-rose-50/50 border border-rose-200/60 rounded-none p-3.5 shadow-sm">
             <div className="flex items-center justify-between text-rose-700 text-xs font-semibold">
               <span>Absent</span>
               <UserX className="w-4 h-4 text-rose-600" />
@@ -553,7 +553,7 @@ export default function AttendanceTracker() {
             <div className="text-[11px] text-rose-600/70 mt-0.5">Not present</div>
           </div>
 
-          <div className="bg-amber-50/50 border border-amber-200/60 rounded-xl p-3.5 shadow-sm">
+          <div className="bg-amber-50/50 border border-amber-200/60 rounded-none p-3.5 shadow-sm">
             <div className="flex items-center justify-between text-amber-700 text-xs font-semibold">
               <span>Late</span>
               <Clock3 className="w-4 h-4 text-amber-600" />
@@ -566,7 +566,7 @@ export default function AttendanceTracker() {
             <div className="text-[11px] text-amber-600/70 mt-0.5">Tardy arrival</div>
           </div>
 
-          <div className="bg-blue-50/50 border border-blue-200/60 rounded-xl p-3.5 shadow-sm">
+          <div className="bg-blue-50/50 border border-blue-200/60 rounded-none p-3.5 shadow-sm">
             <div className="flex items-center justify-between text-blue-700 text-xs font-semibold">
               <span>Excused</span>
               <HelpCircle className="w-4 h-4 text-blue-600" />
@@ -582,9 +582,9 @@ export default function AttendanceTracker() {
 
         {/* Active Session Banner */}
         {activeSlot && (
-          <div className="bg-indigo-50 border border-indigo-200/70 rounded-xl p-3.5 flex flex-wrap items-center justify-between gap-3 text-xs text-indigo-950">
+          <div className="bg-slate-100 border border-slate-300/70 rounded-none p-3.5 flex flex-wrap items-center justify-between gap-3 text-xs text-indigo-950">
             <div className="flex items-center gap-2">
-              <span className="font-bold text-indigo-800 uppercase px-2 py-0.5 rounded bg-indigo-100 font-mono">
+              <span className="font-bold text-slate-800 uppercase px-2 py-0.5 rounded bg-slate-100 font-mono">
                 {activeSlot.courseCode || 'COURSE'}
               </span>
               <span className="font-semibold text-slate-800">{activeSlot.courseName || 'Lecture'}</span>
@@ -599,7 +599,7 @@ export default function AttendanceTracker() {
         )}
 
         {/* Student Roster Table */}
-        <div className="bg-white border border-slate-200 rounded-xl shadow-sm overflow-hidden">
+        <div className="bg-white border border-slate-200 rounded-none shadow-sm overflow-hidden">
           {/* Table Toolbar */}
           <div className="p-4 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
             <div className="flex items-center gap-2">
@@ -615,7 +615,7 @@ export default function AttendanceTracker() {
                 <select
                   value={complianceFilter}
                   onChange={(e) => setComplianceFilter(e.target.value)}
-                  className="text-xs font-semibold border border-slate-300 rounded-lg px-2.5 py-1.5 bg-slate-50 text-slate-700 focus:bg-white focus:ring-1 focus:ring-indigo-500"
+                  className="text-xs font-semibold border border-slate-300 rounded-none px-2.5 py-1.5 bg-slate-50 text-slate-700 focus:bg-white focus:ring-1 focus:ring-slate-900"
                 >
                   <option value="ALL">All Students ({students.length})</option>
                   <option value="CRITICAL">⚠️ Debarment Risk (&lt;75%)</option>
@@ -630,7 +630,7 @@ export default function AttendanceTracker() {
                   placeholder="Filter student or ID..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="pl-8 pr-3 py-1.5 text-xs border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-indigo-500 w-44 sm:w-56"
+                  className="pl-8 pr-3 py-1.5 text-xs border border-slate-300 rounded-none focus:outline-none focus:ring-1 focus:ring-slate-900 w-44 sm:w-56"
                 />
               </div>
             </div>
@@ -702,7 +702,7 @@ export default function AttendanceTracker() {
                           </span>
                         </td>
                         <td className="px-4 py-3 text-right">
-                          <div className="inline-flex rounded-lg border border-slate-200 bg-slate-100/60 p-0.5 gap-0.5">
+                          <div className="inline-flex rounded-none border border-slate-200 bg-slate-100/60 p-0.5 gap-0.5">
                             {Object.keys(STATUS_CONFIG).map((statusKey) => {
                               const isActive = currentStatus === statusKey;
                               const statusItem = STATUS_CONFIG[statusKey];
@@ -711,7 +711,7 @@ export default function AttendanceTracker() {
                                   key={statusKey}
                                   type="button"
                                   onClick={() => handleStatusChange(student.id, statusKey)}
-                                  className={`px-2.5 py-1 text-[11px] font-semibold rounded-md transition-all ${
+                                  className={`px-2.5 py-1 text-[11px] font-semibold rounded-none transition-all ${
                                     isActive
                                       ? statusItem.activeBtn
                                       : 'text-slate-600 hover:text-slate-900 hover:bg-white/80'

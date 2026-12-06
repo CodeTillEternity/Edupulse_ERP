@@ -43,7 +43,7 @@ export const calculateUgcGrade = (marks, totalMarks = 100) => {
   const pct = (numMarks / max) * 100;
 
   if (pct >= 90) return { letter: 'O', point: 10.0, description: 'Outstanding', badge: 'bg-emerald-50 text-emerald-800 border-emerald-200' };
-  if (pct >= 80) return { letter: 'A+', point: 9.0, description: 'Excellent', badge: 'bg-indigo-50 text-indigo-700 border-indigo-200' };
+  if (pct >= 80) return { letter: 'A+', point: 9.0, description: 'Excellent', badge: 'bg-slate-100 text-slate-800 border-slate-300' };
   if (pct >= 70) return { letter: 'A', point: 8.0, description: 'Very Good', badge: 'bg-blue-50 text-blue-700 border-blue-200' };
   if (pct >= 60) return { letter: 'B+', point: 7.0, description: 'Good', badge: 'bg-cyan-50 text-cyan-800 border-cyan-200' };
   if (pct >= 55) return { letter: 'B', point: 6.0, description: 'Above Average', badge: 'bg-amber-50 text-amber-800 border-amber-200' };
@@ -330,13 +330,13 @@ export default function ExamManager() {
       {/* Header */}
       <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 border-b border-slate-200 pb-5">
         <div className="min-w-0">
-          <div className="flex items-center gap-2 text-indigo-600 font-semibold text-xs tracking-wider uppercase mb-1">
+          <div className="flex items-center gap-2 text-slate-800 font-semibold text-xs tracking-wider uppercase mb-1">
             <Award className="w-3.5 h-3.5" /> Office of the Controller of Examinations
             <span className="text-slate-300">•</span>
             <span className="text-slate-600 font-medium normal-case">{institution.name || 'Central University'}</span>
           </div>
           <h1 className="text-2xl font-bold text-slate-900 tracking-tight flex items-center gap-2">
-            <GraduationCap className="w-7 h-7 text-indigo-600" />
+            <GraduationCap className="w-7 h-7 text-slate-800" />
             Examinations &amp; Evaluation Center
           </h1>
           <p className="text-sm text-slate-500 mt-1">
@@ -347,7 +347,7 @@ export default function ExamManager() {
         <div className="flex items-center gap-2 flex-wrap xl:flex-nowrap shrink-0">
           <button
             onClick={() => window.print()}
-            className="flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold shadow-sm transition-colors cursor-pointer whitespace-nowrap"
+            className="flex items-center gap-1.5 px-3 py-2 rounded-none border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold shadow-sm transition-colors cursor-pointer whitespace-nowrap"
           >
             <Printer className="w-3.5 h-3.5 text-slate-500" />
             <span>Print Register</span>
@@ -355,7 +355,7 @@ export default function ExamManager() {
 
           <button
             onClick={activeTab === 'exams' ? exportExamScheduleCsv : exportGradeLedgerCsv}
-            className="flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold shadow-sm transition-colors cursor-pointer whitespace-nowrap"
+            className="flex items-center gap-1.5 px-3 py-2 rounded-none border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold shadow-sm transition-colors cursor-pointer whitespace-nowrap"
           >
             <Download className="w-3.5 h-3.5 text-slate-500" />
             <span>{activeTab === 'exams' ? 'Export CSV' : 'Export Grades'}</span>
@@ -363,7 +363,7 @@ export default function ExamManager() {
 
           <button
             onClick={() => setIsOutboxOpen(true)}
-            className="flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold shadow-sm transition-colors cursor-pointer whitespace-nowrap"
+            className="flex items-center gap-1.5 px-3 py-2 rounded-none border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold shadow-sm transition-colors cursor-pointer whitespace-nowrap"
             title="Open WhatsApp & SMS Outbox Logs"
           >
             <MessageSquare className="w-3.5 h-3.5 text-emerald-600" />
@@ -371,12 +371,12 @@ export default function ExamManager() {
           </button>
 
           {/* Tab Controls */}
-          <div className="flex bg-slate-100 p-1 rounded-xl border border-slate-200 shrink-0">
+          <div className="flex bg-slate-100 p-1 rounded-none border border-slate-200 shrink-0">
             <button
               onClick={() => setActiveTab('exams')}
-              className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-all ${
+              className={`flex items-center gap-2 px-4 py-2 rounded-none text-sm font-medium transition-all ${
                 activeTab === 'exams'
-                  ? 'bg-white text-indigo-600 shadow-sm'
+                  ? 'bg-white text-slate-800 shadow-sm'
                   : 'text-slate-600 hover:text-slate-900'
               }`}
             >
@@ -385,9 +385,9 @@ export default function ExamManager() {
             </button>
             <button
               onClick={() => setActiveTab('grades')}
-              className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-all ${
+              className={`flex items-center gap-2 px-4 py-2 rounded-none text-sm font-medium transition-all ${
                 activeTab === 'grades'
-                  ? 'bg-white text-indigo-600 shadow-sm'
+                  ? 'bg-white text-slate-800 shadow-sm'
                   : 'text-slate-600 hover:text-slate-900'
               }`}
             >
@@ -400,16 +400,16 @@ export default function ExamManager() {
 
       {/* Institutional Examination Metrics Strip */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="bg-white border border-slate-200 rounded-xl p-4 shadow-sm">
+        <div className="bg-white border border-slate-200 rounded-none p-4 shadow-sm">
           <div className="flex items-center justify-between text-slate-500 text-xs font-medium">
             <span>Scheduled Examinations</span>
-            <Calendar className="w-4 h-4 text-indigo-600" />
+            <Calendar className="w-4 h-4 text-slate-800" />
           </div>
           <div className="text-2xl font-black text-slate-900 mt-1">{exams.length} Papers</div>
           <p className="text-[11px] text-slate-500 mt-0.5">End-semester &amp; mid-term tests</p>
         </div>
 
-        <div className="bg-white border border-slate-200 rounded-xl p-4 shadow-sm">
+        <div className="bg-white border border-slate-200 rounded-none p-4 shadow-sm">
           <div className="flex items-center justify-between text-slate-500 text-xs font-medium">
             <span>Course Offerings Assessed</span>
             <BookOpen className="w-4 h-4 text-emerald-600" />
@@ -420,7 +420,7 @@ export default function ExamManager() {
           </p>
         </div>
 
-        <div className="bg-white border border-slate-200 rounded-xl p-4 shadow-sm">
+        <div className="bg-white border border-slate-200 rounded-none p-4 shadow-sm">
           <div className="flex items-center justify-between text-slate-500 text-xs font-medium">
             <span>Grading Scale</span>
             <Award className="w-4 h-4 text-cyan-600" />
@@ -429,7 +429,7 @@ export default function ExamManager() {
           <p className="text-[11px] text-slate-500 font-medium mt-0.5">O through F grade point bands</p>
         </div>
 
-        <div className="bg-white border border-slate-200 rounded-xl p-4 shadow-sm">
+        <div className="bg-white border border-slate-200 rounded-none p-4 shadow-sm">
           <div className="flex items-center justify-between text-slate-500 text-xs font-medium">
             <span>Enrolled Candidates</span>
             <MessageSquare className="w-4 h-4 text-emerald-600" />
@@ -443,9 +443,9 @@ export default function ExamManager() {
       {activeTab === 'exams' && (
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           {/* Scheduling Form */}
-          <div className="lg:col-span-1 bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+          <div className="lg:col-span-1 bg-white p-6 rounded-none border border-slate-200 shadow-sm">
             <h2 className="text-lg font-semibold text-slate-900 mb-1 flex items-center gap-2">
-              <Plus className="w-5 h-5 text-indigo-600" />
+              <Plus className="w-5 h-5 text-slate-800" />
               Schedule New Exam
             </h2>
             <p className="text-xs text-slate-500 mb-6">
@@ -463,7 +463,7 @@ export default function ExamManager() {
                   placeholder="e.g. Midterm 1, Final Exam"
                   value={examForm.name}
                   onChange={(e) => setExamForm({ ...examForm, name: e.target.value })}
-                  className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  className="w-full px-3 py-2 border border-slate-300 rounded-none text-sm focus:outline-none focus:ring-2 focus:ring-slate-900"
                   required
                 />
               </div>
@@ -476,7 +476,7 @@ export default function ExamManager() {
                   aria-label="Course Offering"
                   value={examForm.courseOfferingId}
                   onChange={(e) => setExamForm({ ...examForm, courseOfferingId: e.target.value })}
-                  className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white"
+                  className="w-full px-3 py-2 border border-slate-300 rounded-none text-sm focus:outline-none focus:ring-2 focus:ring-slate-900 bg-white"
                   required
                 >
                   <option value="">-- Select Course Offering --</option>
@@ -498,7 +498,7 @@ export default function ExamManager() {
                     type="date"
                     value={examForm.examDate}
                     onChange={(e) => setExamForm({ ...examForm, examDate: e.target.value })}
-                    className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                    className="w-full px-3 py-2 border border-slate-300 rounded-none text-sm focus:outline-none focus:ring-2 focus:ring-slate-900"
                     required
                   />
                 </div>
@@ -513,7 +513,7 @@ export default function ExamManager() {
                     min="1"
                     value={examForm.totalMarks}
                     onChange={(e) => setExamForm({ ...examForm, totalMarks: e.target.value })}
-                    className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                    className="w-full px-3 py-2 border border-slate-300 rounded-none text-sm focus:outline-none focus:ring-2 focus:ring-slate-900"
                     required
                   />
                 </div>
@@ -522,7 +522,7 @@ export default function ExamManager() {
               <button
                 type="submit"
                 disabled={createExamMutation.isPending}
-                className="w-full py-2.5 px-4 bg-indigo-600 hover:bg-indigo-700 text-white font-medium rounded-lg text-sm transition-colors shadow-sm disabled:opacity-50 flex items-center justify-center gap-2"
+                className="w-full py-2.5 px-4 bg-slate-900 hover:bg-slate-900 text-white font-medium rounded-none text-sm transition-colors shadow-sm disabled:opacity-50 flex items-center justify-center gap-2"
               >
                 <Plus className="w-4 h-4" />
                 {createExamMutation.isPending ? 'Scheduling Exam...' : 'Schedule Exam'}
@@ -531,7 +531,7 @@ export default function ExamManager() {
           </div>
 
           {/* Scheduled Exams List */}
-          <div className="lg:col-span-2 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
+          <div className="lg:col-span-2 bg-white rounded-none border border-slate-200 shadow-sm overflow-hidden flex flex-col">
             <div className="p-5 border-b border-slate-200 flex items-center justify-between">
               <div>
                 <h3 className="font-semibold text-slate-900">Scheduled Examinations</h3>
@@ -582,7 +582,7 @@ export default function ExamManager() {
                         <td className="py-3.5 px-4 text-xs font-medium text-slate-700">
                           {exam.examDate}
                         </td>
-                        <td className="py-3.5 px-4 text-xs font-bold text-right text-indigo-700">
+                        <td className="py-3.5 px-4 text-xs font-bold text-right text-slate-800">
                           {exam.totalMarks} pts
                         </td>
                         <td className="py-3.5 px-4 text-center">
@@ -590,7 +590,7 @@ export default function ExamManager() {
                             <button
                               onClick={() => handleBulkDispatchHallTickets(exam)}
                               disabled={dispatchingExamId === exam.id}
-                              className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-semibold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 rounded-md border border-emerald-200 transition-colors cursor-pointer disabled:opacity-50"
+                              className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-semibold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 rounded-none border border-emerald-200 transition-colors cursor-pointer disabled:opacity-50"
                               title="1-Click WhatsApp Bulk Dispatch of Admit Cards to all candidates"
                             >
                               {dispatchingExamId === exam.id ? (
@@ -605,7 +605,7 @@ export default function ExamManager() {
                                 setSelectedExamId(String(exam.id));
                                 setActiveTab('grades');
                               }}
-                              className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium text-indigo-600 bg-indigo-50 hover:bg-indigo-100 rounded-md transition-colors cursor-pointer"
+                              className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium text-slate-800 bg-slate-100 hover:bg-slate-100 rounded-none transition-colors cursor-pointer"
                             >
                               <Award className="w-3.5 h-3.5" />
                               Enter Grades
@@ -624,7 +624,7 @@ export default function ExamManager() {
 
       {/* TAB 2: GRADE ENTRY */}
       {activeTab === 'grades' && (
-        <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div className="bg-white rounded-none border border-slate-200 shadow-sm overflow-hidden">
           {/* Top Control Bar */}
           <div className="p-5 border-b border-slate-200 bg-slate-50/50 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
             <div className="flex-1 max-w-md">
@@ -635,7 +635,7 @@ export default function ExamManager() {
                 aria-label="Select Exam"
                 value={selectedExamId}
                 onChange={(e) => setSelectedExamId(e.target.value)}
-                className="w-full px-3 py-2 border border-slate-300 rounded-xl text-sm font-medium text-slate-800 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                className="w-full px-3 py-2 border border-slate-300 rounded-none text-sm font-medium text-slate-800 bg-white focus:outline-none focus:ring-2 focus:ring-slate-900"
               >
                 <option value="">-- Choose Exam --</option>
                 {exams.map((exam) => (
@@ -647,14 +647,14 @@ export default function ExamManager() {
             </div>
 
             {activeExam && (
-              <div className="flex items-center gap-4 bg-white p-3 rounded-xl border border-slate-200 text-xs">
+              <div className="flex items-center gap-4 bg-white p-3 rounded-none border border-slate-200 text-xs">
                 <div>
                   <span className="text-slate-400 block">Course</span>
                   <span className="font-semibold text-slate-800">{activeExam.courseCode}</span>
                 </div>
                 <div className="border-l pl-4 border-slate-200">
                   <span className="text-slate-400 block">Total Marks</span>
-                  <span className="font-semibold text-indigo-700">{activeExam.totalMarks}</span>
+                  <span className="font-semibold text-slate-800">{activeExam.totalMarks}</span>
                 </div>
                 <div className="border-l pl-4 border-slate-200">
                   <span className="text-slate-400 block">Exam Date</span>
@@ -666,7 +666,7 @@ export default function ExamManager() {
             <button
               onClick={handleSubmitGrades}
               disabled={submitGradesMutation.isPending || !selectedExamId || enrolledStudents.length === 0}
-              className="flex items-center gap-2 px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-medium text-sm rounded-xl shadow-sm transition-colors disabled:opacity-50"
+              className="flex items-center gap-2 px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-medium text-sm rounded-none shadow-sm transition-colors disabled:opacity-50"
             >
               <Send className="w-4 h-4" />
               {submitGradesMutation.isPending ? 'Submitting Grades...' : 'Submit Grades'}
@@ -740,10 +740,10 @@ export default function ExamManager() {
                               onChange={(e) =>
                                 handleMarkChange(student.id, 'marksObtained', e.target.value)
                               }
-                              className={`w-28 px-3 py-1.5 border rounded-lg text-sm font-semibold focus:outline-none transition-all ${
+                              className={`w-28 px-3 py-1.5 border rounded-none text-sm font-semibold focus:outline-none transition-all ${
                                 isExceeding
                                   ? 'border-rose-400 bg-rose-50 text-rose-700 focus:ring-2 focus:ring-rose-500'
-                                  : 'border-slate-300 text-indigo-700 focus:ring-2 focus:ring-indigo-500 bg-white'
+                                  : 'border-slate-300 text-slate-800 focus:ring-2 focus:ring-slate-900 bg-white'
                               }`}
                             />
                             {isExceeding && (
@@ -772,7 +772,7 @@ export default function ExamManager() {
                             onChange={(e) =>
                               handleMarkChange(student.id, 'remarks', e.target.value)
                             }
-                            className="w-full max-w-xs px-3 py-1.5 border border-slate-300 rounded-lg text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white"
+                            className="w-full max-w-xs px-3 py-1.5 border border-slate-300 rounded-none text-xs focus:outline-none focus:ring-2 focus:ring-slate-900 bg-white"
                           />
                         </td>
                       </tr>

@@ -56,14 +56,14 @@ export const OfflineSyncBadge: React.FC = () => {
           }}
         >
           <div 
-            className="w-full max-w-lg bg-slate-900 border border-slate-700 rounded-2xl shadow-2xl overflow-hidden flex flex-col text-slate-100"
+            className="w-full max-w-lg bg-slate-900 border border-slate-700 rounded-none shadow-2xl overflow-hidden flex flex-col text-slate-100"
             role="dialog"
             aria-modal="true"
           >
             {/* Modal Header */}
             <div className="flex items-center justify-between px-6 py-4 border-b border-slate-800 bg-slate-950/40">
               <div className="flex items-center space-x-3">
-                <div className="p-2 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-400">
+                <div className="p-2 rounded-none bg-amber-500/10 border border-amber-500/20 text-amber-400">
                   <CloudOff className="w-5 h-5" />
                 </div>
                 <div>
@@ -77,7 +77,7 @@ export const OfflineSyncBadge: React.FC = () => {
               </div>
               <button
                 onClick={() => setIsOpen(false)}
-                className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer"
+                className="p-1.5 rounded-none text-slate-400 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -88,7 +88,7 @@ export const OfflineSyncBadge: React.FC = () => {
               {queue.map((item) => (
                 <div
                   key={item.id}
-                  className="p-3.5 rounded-xl bg-slate-800/60 border border-slate-700/60 flex items-start justify-between gap-3 text-xs"
+                  className="p-3.5 rounded-none bg-slate-800/60 border border-slate-700/60 flex items-start justify-between gap-3 text-xs"
                 >
                   <div className="space-y-1">
                     <div className="flex items-center space-x-2">
@@ -131,7 +131,7 @@ export const OfflineSyncBadge: React.FC = () => {
                 variant="outline"
                 size="sm"
                 onClick={clearQueue}
-                className="h-9 px-3 border-slate-700 hover:bg-slate-800 text-slate-300 text-xs rounded-xl cursor-pointer"
+                className="h-9 px-3 border-slate-700 hover:bg-slate-800 text-slate-300 text-xs rounded-none cursor-pointer"
               >
                 <Trash2 className="w-3.5 h-3.5 mr-1.5 text-rose-400" />
                 Clear Queue
@@ -143,7 +143,7 @@ export const OfflineSyncBadge: React.FC = () => {
                   variant="ghost"
                   size="sm"
                   onClick={() => setIsOpen(false)}
-                  className="h-9 px-4 text-slate-400 hover:text-white hover:bg-slate-800 text-xs rounded-xl cursor-pointer"
+                  className="h-9 px-4 text-slate-400 hover:text-white hover:bg-slate-800 text-xs rounded-none cursor-pointer"
                 >
                   Close
                 </Button>
@@ -152,7 +152,7 @@ export const OfflineSyncBadge: React.FC = () => {
                   size="sm"
                   onClick={syncNow}
                   disabled={isSyncing}
-                  className="h-9 px-5 bg-amber-600 hover:bg-amber-500 text-white font-bold text-xs rounded-xl shadow-lg shadow-amber-600/20 cursor-pointer"
+                  className="h-9 px-5 bg-amber-600 hover:bg-amber-500 text-white font-bold text-xs rounded-none shadow-lg shadow-amber-600/20 cursor-pointer"
                 >
                   {isSyncing ? (
                     <>

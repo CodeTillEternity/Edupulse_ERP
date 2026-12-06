@@ -44,7 +44,7 @@ export default function ReadOnlyBanner({ onUpgradeClick }: ReadOnlyBannerProps) 
         <button
           type="button"
           onClick={handleUpgrade}
-          className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-slate-950 text-amber-300 hover:bg-slate-900 font-semibold text-xs transition-colors shadow-sm"
+          className="inline-flex items-center gap-1.5 px-3 py-1 rounded-none bg-slate-950 text-amber-300 hover:bg-slate-900 font-semibold text-xs transition-colors shadow-sm"
         >
           <Sparkles className="w-3.5 h-3.5 text-amber-400" /> Upgrade Plan <ArrowRight className="w-3.5 h-3.5" />
         </button>

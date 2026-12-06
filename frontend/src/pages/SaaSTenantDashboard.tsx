@@ -162,7 +162,7 @@ export default function SaaSTenantDashboard() {
           const tenant = row.original;
           return (
             <div className="flex items-center gap-3">
-              <div className="w-9 h-9 rounded-xl bg-indigo-50 border border-indigo-100 flex items-center justify-center text-indigo-600 font-bold">
+              <div className="w-9 h-9 rounded-none bg-slate-100 border border-slate-300 flex items-center justify-center text-slate-800 font-bold">
                 <Building2 className="w-5 h-5" />
               </div>
               <div>
@@ -187,14 +187,14 @@ export default function SaaSTenantDashboard() {
           const subdomain = getValue<string>();
           return (
             <div className="flex items-center gap-1.5">
-              <span className="font-mono text-xs font-semibold text-indigo-700 bg-indigo-50/80 border border-indigo-200/60 px-2 py-0.5 rounded-md">
+              <span className="font-mono text-xs font-semibold text-slate-800 bg-slate-100/80 border border-slate-300/60 px-2 py-0.5 rounded-none">
                 {subdomain || 'default'}
               </span>
               <a
                 href={`https://${subdomain || 'default'}.edupulse.com`}
                 target="_blank"
                 rel="noreferrer"
-                className="text-slate-400 hover:text-indigo-600 transition-colors"
+                className="text-slate-400 hover:text-slate-800 transition-colors"
                 title={`Open https://${subdomain}.edupulse.com`}
               >
                 <ExternalLink className="w-3.5 h-3.5" />
@@ -229,8 +229,8 @@ export default function SaaSTenantDashboard() {
           if (isDedicated) {
             return (
               <div className="flex flex-col gap-1 items-start">
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold bg-violet-100 text-violet-800 border border-violet-300">
-                  <Database className="w-3.5 h-3.5 text-violet-600" /> Dedicated DB
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-800 border border-slate-300">
+                  <Database className="w-3.5 h-3.5 text-slate-800" /> Dedicated DB
                 </span>
                 <span className="font-mono text-[10px] text-slate-500 bg-slate-100 px-1.5 py-0.5 rounded border border-slate-200">
                   {tenant.databaseRoutingKey || 'dedicated-vip-1'}
@@ -344,9 +344,9 @@ export default function SaaSTenantDashboard() {
                     setSelectedTenantForMigration(tenant);
                     setTargetRoutingKey('dedicated-vip-1');
                   }}
-                  className="h-8 border-violet-300 text-violet-700 hover:bg-violet-50 hover:text-violet-800 text-xs font-bold gap-1 rounded-lg shadow-sm"
+                  className="h-8 border-slate-300 text-slate-800 hover:bg-slate-100 hover:text-slate-800 text-xs font-bold gap-1 rounded-none shadow-sm"
                 >
-                  <Server className="w-3.5 h-3.5 text-violet-600" />
+                  <Server className="w-3.5 h-3.5 text-slate-800" />
                   Migrate to Dedicated Infrastructure
                 </Button>
               )}
@@ -357,7 +357,7 @@ export default function SaaSTenantDashboard() {
                   variant="outline"
                   disabled={isMutating}
                   onClick={() => statusMutation.mutate({ tenantId: tenant.tenantId, newStatus: 'ACTIVE' })}
-                  className="h-8 border-emerald-300 text-emerald-700 hover:bg-emerald-50 hover:text-emerald-800 text-xs font-bold gap-1 rounded-lg shadow-sm"
+                  className="h-8 border-emerald-300 text-emerald-700 hover:bg-emerald-50 hover:text-emerald-800 text-xs font-bold gap-1 rounded-none shadow-sm"
                 >
                   {isMutating ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <ShieldCheck className="w-3.5 h-3.5" />}
                   Restore Access
@@ -368,7 +368,7 @@ export default function SaaSTenantDashboard() {
                   variant="outline"
                   disabled={isMutating}
                   onClick={() => statusMutation.mutate({ tenantId: tenant.tenantId, newStatus: 'SUSPENDED' })}
-                  className="h-8 border-rose-300 text-rose-700 hover:bg-rose-50 hover:text-rose-800 text-xs font-bold gap-1 rounded-lg shadow-sm"
+                  className="h-8 border-rose-300 text-rose-700 hover:bg-rose-50 hover:text-rose-800 text-xs font-bold gap-1 rounded-none shadow-sm"
                 >
                   {isMutating ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Ban className="w-3.5 h-3.5" />}
                   Suspend Tenant
@@ -415,15 +415,15 @@ export default function SaaSTenantDashboard() {
   return (
     <div className="min-h-screen bg-slate-50/60 p-6 md:p-8 space-y-6">
       {/* Top Banner & Control Plane Header */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white rounded-none p-6 border border-slate-200/80 shadow-sm">
         <div className="flex items-center gap-4">
-          <div className="w-12 h-12 rounded-2xl bg-indigo-600 text-white flex items-center justify-center shadow-lg shadow-indigo-600/20">
+          <div className="w-12 h-12 rounded-none bg-slate-900 text-white flex items-center justify-center shadow-lg shadow-none">
             <Building2 className="w-6 h-6" />
           </div>
           <div>
             <div className="flex items-center gap-2">
               <h1 className="text-xl font-black text-slate-900 tracking-tight">SaaS Central Control Plane</h1>
-              <span className="px-2 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-indigo-50 text-indigo-700 border border-indigo-200">
+              <span className="px-2 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-slate-100 text-slate-800 border border-slate-300">
                 Founder Mode
               </span>
             </div>
@@ -439,7 +439,7 @@ export default function SaaSTenantDashboard() {
             size="sm"
             onClick={() => refetch()}
             disabled={isRefetching}
-            className="h-10 text-xs font-semibold gap-1.5 rounded-xl border-slate-200"
+            className="h-10 text-xs font-semibold gap-1.5 rounded-none border-slate-200"
           >
             <RefreshCw className={`w-3.5 h-3.5 ${isRefetching ? 'animate-spin' : ''}`} />
             Refresh
@@ -448,7 +448,7 @@ export default function SaaSTenantDashboard() {
           <Button
             size="sm"
             onClick={() => setIsProvisionModalOpen(true)}
-            className="h-10 text-xs font-bold gap-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white shadow-md shadow-indigo-600/20"
+            className="h-10 text-xs font-bold gap-1.5 rounded-none bg-slate-900 hover:bg-slate-900 text-white shadow-md shadow-none"
           >
             <PlusCircle className="w-4 h-4" />
             Provision Institution
@@ -458,13 +458,13 @@ export default function SaaSTenantDashboard() {
 
       {/* KPI Overview Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm">
+        <div className="bg-white p-5 rounded-none border border-slate-200/80 shadow-sm">
           <p className="text-xs font-bold text-slate-500 uppercase tracking-wider">Total Registered</p>
           <p className="text-2xl font-black text-slate-900 mt-1">{tenants.length}</p>
           <span className="text-[11px] text-slate-400 font-medium">All tenant namespaces</span>
         </div>
 
-        <div className="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm">
+        <div className="bg-white p-5 rounded-none border border-slate-200/80 shadow-sm">
           <p className="text-xs font-bold text-amber-600 uppercase tracking-wider flex items-center gap-1.5">
             <Clock className="w-3.5 h-3.5" /> Active Trials
           </p>
@@ -472,7 +472,7 @@ export default function SaaSTenantDashboard() {
           <span className="text-[11px] text-amber-700/80 font-medium">14-day evaluation window</span>
         </div>
 
-        <div className="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm">
+        <div className="bg-white p-5 rounded-none border border-slate-200/80 shadow-sm">
           <p className="text-xs font-bold text-emerald-600 uppercase tracking-wider flex items-center gap-1.5">
             <ShieldCheck className="w-3.5 h-3.5" /> Active Paid / Live
           </p>
@@ -480,7 +480,7 @@ export default function SaaSTenantDashboard() {
           <span className="text-[11px] text-emerald-700/80 font-medium">Unrestricted institutional access</span>
         </div>
 
-        <div className="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm">
+        <div className="bg-white p-5 rounded-none border border-slate-200/80 shadow-sm">
           <p className="text-xs font-bold text-rose-600 uppercase tracking-wider flex items-center gap-1.5">
             <Ban className="w-3.5 h-3.5" /> Suspended Accounts
           </p>
@@ -490,13 +490,13 @@ export default function SaaSTenantDashboard() {
       </div>
 
       {/* Controls: Search & Tabs */}
-      <div className="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-4 flex flex-col md:flex-row items-center justify-between gap-3">
+      <div className="bg-white rounded-none border border-slate-200/80 shadow-sm p-4 flex flex-col md:flex-row items-center justify-between gap-3">
         <div className="flex items-center gap-2 w-full md:w-auto">
           {(['ALL', 'TRIAL', 'ACTIVE', 'SUSPENDED'] as const).map((status) => (
             <button
               key={status}
               onClick={() => setStatusFilter(status)}
-              className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all ${
+              className={`px-3 py-1.5 rounded-none text-xs font-bold transition-all ${
                 statusFilter === status
                   ? 'bg-slate-900 text-white shadow-sm'
                   : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
@@ -513,13 +513,13 @@ export default function SaaSTenantDashboard() {
             value={globalFilter ?? ''}
             onChange={(e) => setGlobalFilter(e.target.value)}
             placeholder="Search institution, subdomain, or ID..."
-            className="h-9 pl-9 text-xs bg-slate-50 border-slate-200 rounded-xl w-full"
+            className="h-9 pl-9 text-xs bg-slate-50 border-slate-200 rounded-none w-full"
           />
         </div>
       </div>
 
       {/* TanStack Table Data Grid */}
-      <div className="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
+      <div className="bg-white rounded-none border border-slate-200/80 shadow-sm overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
@@ -537,7 +537,7 @@ export default function SaaSTenantDashboard() {
               {isLoading ? (
                 <tr>
                   <td colSpan={columns.length} className="py-12 text-center text-slate-400">
-                    <Loader2 className="w-6 h-6 animate-spin mx-auto text-indigo-600 mb-2" />
+                    <Loader2 className="w-6 h-6 animate-spin mx-auto text-slate-800 mb-2" />
                     <p className="text-xs font-semibold">Loading Central Tenant Registry...</p>
                   </td>
                 </tr>
@@ -572,10 +572,10 @@ export default function SaaSTenantDashboard() {
       {/* Provisioning Modal */}
       {isProvisionModalOpen && (
         <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl shadow-2xl border border-slate-200 max-w-md w-full p-6 animate-in zoom-in-95">
+          <div className="bg-white rounded-none shadow-2xl border border-slate-200 max-w-md w-full p-6 animate-in zoom-in-95">
             <div className="flex items-center justify-between pb-3 border-b border-slate-100 mb-4">
               <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center">
+                <div className="w-8 h-8 rounded-none bg-slate-100 text-slate-800 flex items-center justify-center">
                   <Sparkles className="w-4 h-4" />
                 </div>
                 <h3 className="font-bold text-slate-900 text-base">Provision New Institution</h3>
@@ -598,7 +598,7 @@ export default function SaaSTenantDashboard() {
                   onChange={(e) => setProvisionName(e.target.value)}
                   placeholder="e.g. Stanford University or Delhi Public School"
                   required
-                  className="h-10 text-xs rounded-xl"
+                  className="h-10 text-xs rounded-none"
                 />
               </div>
 
@@ -612,7 +612,7 @@ export default function SaaSTenantDashboard() {
                   onChange={(e) => setProvisionEmail(e.target.value)}
                   placeholder="e.g. principal@school.edu"
                   required
-                  className="h-10 text-xs rounded-xl"
+                  className="h-10 text-xs rounded-none"
                 />
                 <p className="text-[11px] text-slate-500 mt-1">
                   An initial SUPERADMIN credential will be seeded and bound to this tenant namespace.
@@ -624,14 +624,14 @@ export default function SaaSTenantDashboard() {
                   type="button"
                   variant="outline"
                   onClick={() => setIsProvisionModalOpen(false)}
-                  className="text-xs font-bold h-10 rounded-xl"
+                  className="text-xs font-bold h-10 rounded-none"
                 >
                   Cancel
                 </Button>
                 <Button
                   type="submit"
                   disabled={provisionMutation.isPending}
-                  className="text-xs font-bold h-10 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white"
+                  className="text-xs font-bold h-10 rounded-none bg-slate-900 hover:bg-slate-900 text-white"
                 >
                   {provisionMutation.isPending ? (
                     <>
@@ -651,11 +651,11 @@ export default function SaaSTenantDashboard() {
       {/* Dedicated Infrastructure Migration Modal */}
       {selectedTenantForMigration && (
         <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl shadow-2xl border border-slate-200 max-w-lg w-full p-6 animate-in zoom-in-95">
+          <div className="bg-white rounded-none shadow-2xl border border-slate-200 max-w-lg w-full p-6 animate-in zoom-in-95">
             {/* Modal Header */}
             <div className="flex items-center justify-between pb-3 border-b border-slate-100 mb-4">
               <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-xl bg-violet-100 text-violet-700 flex items-center justify-center">
+                <div className="w-8 h-8 rounded-none bg-slate-100 text-slate-800 flex items-center justify-center">
                   <Database className="w-4 h-4" />
                 </div>
                 <div>
@@ -676,11 +676,11 @@ export default function SaaSTenantDashboard() {
             {/* If pending: Loading Skeleton */}
             {migrationMutation.isPending ? (
               <div className="space-y-4 py-2" data-testid="migration-loading-skeleton">
-                <div className="flex items-center gap-3 p-4 rounded-xl bg-violet-50 border border-violet-200 text-violet-800">
-                  <Loader2 className="w-6 h-6 animate-spin text-violet-600 flex-shrink-0" />
+                <div className="flex items-center gap-3 p-4 rounded-none bg-slate-100 border border-slate-300 text-slate-800">
+                  <Loader2 className="w-6 h-6 animate-spin text-slate-800 flex-shrink-0" />
                   <div>
                     <p className="font-bold text-sm">Automated Migration In Progress</p>
-                    <p className="text-xs text-violet-600">
+                    <p className="text-xs text-slate-800">
                       Copying partition rows, executing Flyway migrations, and updating dynamic routing keys...
                     </p>
                   </div>
@@ -688,19 +688,19 @@ export default function SaaSTenantDashboard() {
 
                 {/* Skeletons using animate-pulse */}
                 <div className="space-y-3 animate-pulse">
-                  <div className="flex items-center justify-between p-3 rounded-lg bg-slate-100">
+                  <div className="flex items-center justify-between p-3 rounded-none bg-slate-100">
                     <div className="h-4 w-48 bg-slate-300 rounded"></div>
                     <div className="h-4 w-16 bg-slate-300 rounded"></div>
                   </div>
-                  <div className="flex items-center justify-between p-3 rounded-lg bg-slate-100">
+                  <div className="flex items-center justify-between p-3 rounded-none bg-slate-100">
                     <div className="h-4 w-56 bg-slate-300 rounded"></div>
                     <div className="h-4 w-20 bg-slate-300 rounded"></div>
                   </div>
-                  <div className="flex items-center justify-between p-3 rounded-lg bg-slate-100">
+                  <div className="flex items-center justify-between p-3 rounded-none bg-slate-100">
                     <div className="h-4 w-40 bg-slate-300 rounded"></div>
                     <div className="h-4 w-12 bg-slate-300 rounded"></div>
                   </div>
-                  <div className="flex items-center justify-between p-3 rounded-lg bg-slate-100">
+                  <div className="flex items-center justify-between p-3 rounded-none bg-slate-100">
                     <div className="h-4 w-52 bg-slate-300 rounded"></div>
                     <div className="h-4 w-24 bg-slate-300 rounded"></div>
                   </div>
@@ -713,7 +713,7 @@ export default function SaaSTenantDashboard() {
             ) : (
               /* Confirmation Form */
               <div className="space-y-4">
-                <div className="p-3.5 bg-slate-50 border border-slate-200 rounded-xl space-y-2">
+                <div className="p-3.5 bg-slate-50 border border-slate-200 rounded-none space-y-2">
                   <div className="flex justify-between items-center text-xs">
                     <span className="text-slate-500 font-medium">Institution:</span>
                     <span className="font-bold text-slate-800">{selectedTenantForMigration.institutionName}</span>
@@ -726,7 +726,7 @@ export default function SaaSTenantDashboard() {
                   </div>
                   <div className="flex justify-between items-center text-xs">
                     <span className="text-slate-500 font-medium">Subscription Tier:</span>
-                    <span className="font-bold text-violet-700 bg-violet-50 px-2 py-0.5 rounded border border-violet-200">
+                    <span className="font-bold text-slate-800 bg-slate-100 px-2 py-0.5 rounded border border-slate-300">
                       {selectedTenantForMigration.subscriptionTier}
                     </span>
                   </div>
@@ -736,7 +736,7 @@ export default function SaaSTenantDashboard() {
                   </div>
                 </div>
 
-                <div className="p-3.5 bg-amber-50 border border-amber-200 rounded-xl flex items-start gap-3 text-amber-800">
+                <div className="p-3.5 bg-amber-50 border border-amber-200 rounded-none flex items-start gap-3 text-amber-800">
                   <AlertTriangle className="w-5 h-5 text-amber-600 flex-shrink-0 mt-0.5" />
                   <div className="text-xs space-y-1">
                     <p className="font-bold">Automated 5-Step Pipeline Notice:</p>
@@ -758,7 +758,7 @@ export default function SaaSTenantDashboard() {
                     value={targetRoutingKey}
                     onChange={(e) => setTargetRoutingKey(e.target.value)}
                     placeholder="e.g. dedicated-vip-1"
-                    className="h-10 text-xs rounded-xl font-mono"
+                    className="h-10 text-xs rounded-none font-mono"
                   />
                   <p className="text-[11px] text-slate-500 mt-1">
                     Pre-configured HikariCP database pool identifier for this dedicated client.
@@ -770,7 +770,7 @@ export default function SaaSTenantDashboard() {
                     type="button"
                     variant="outline"
                     onClick={() => setSelectedTenantForMigration(null)}
-                    className="text-xs font-bold h-10 rounded-xl"
+                    className="text-xs font-bold h-10 rounded-none"
                   >
                     Cancel
                   </Button>
@@ -782,7 +782,7 @@ export default function SaaSTenantDashboard() {
                         targetRoutingKey,
                       })
                     }
-                    className="text-xs font-bold h-10 rounded-xl bg-violet-600 hover:bg-violet-700 text-white gap-1.5 shadow-md shadow-violet-600/20"
+                    className="text-xs font-bold h-10 rounded-none bg-slate-900 hover:bg-slate-900 text-white gap-1.5 shadow-md shadow-none"
                   >
                     <Server className="w-3.5 h-3.5" />
                     Confirm & Execute Migration
