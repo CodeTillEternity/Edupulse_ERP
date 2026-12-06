@@ -1,11 +1,24 @@
-import { useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { PageFrame } from '../ui/PageFrame';
 import { Button } from '../ui/button';
 import { apiClient } from '../../config/api';
 import { useVideo, type VideoSession } from '../../context/VideoContext';
 import { useAuthStore } from '../../store/useAuthStore';
-import { Plus, Play, Video, Users, RefreshCw, CalendarPlus, Download, Bell, ExternalLink, Clock } from 'lucide-react';
+import {
+  Plus,
+  Play,
+  Video,
+  Users,
+  RefreshCw,
+  Calendar as CalendarIcon,
+  List,
+  ChevronLeft,
+  ChevronRight,
+  Bell,
+  ExternalLink,
+  Clock,
+} from 'lucide-react';
 import { toast } from 'sonner';
 import {
   Dialog,
@@ -23,13 +36,17 @@ interface ClassroomItem extends VideoSession {
   durationMinutes?: number;
 }
 
-const formatGCalUtc = (date: Date) =>
-  date.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}Z$/, 'Z');
+const WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 
 export function VirtualClassroom() {
   const queryClient = useQueryClient();
   const { activeSession, joinSession } = useVideo();
   const { user } = useAuthStore();
+  const [viewMode, setViewMode] = useState<'calendar' | 'list'>('calendar');
+  const [calendarDate, setCalendarDate] = useState(() => new Date());
+  const [selectedDayKey, setSelectedDayKey] = useState<string>(() => new Date().toISOString().slice(0, 10));
+  const [notifiedIds, setNotifiedIds] = useState<Record<string, boolean>>({});
+
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [courseCode, setCourseCode] = useState('');
   const [courseName, setCourseName] = useState('');
@@ -66,6 +83,25 @@ export function VirtualClassroom() {
     retry: false,
   });
 
+  // In-app automatic meeting reminder check every 30s
+  useEffect(() => {
+    if (!sessions.length) return;
+    const checkUpcoming = () => {
+      const now = Date.now();
+      sessions.forEach((s) => {
+        if (!s.startTime || notifiedIds[s.roomName]) return;
+        const diffMs = new Date(s.startTime).getTime() - now;
+        if (diffMs > -60000 && diffMs <= 10 * 60000) {
+          setNotifiedIds((prev) => ({ ...prev, [s.roomName]: true }));
+          toast.info(`Meeting starting soon: ${s.courseCode} — ${s.courseName || s.title}`);
+        }
+      });
+    };
+    checkUpcoming();
+    const id = setInterval(checkUpcoming, 30000);
+    return () => clearInterval(id);
+  }, [sessions, notifiedIds]);
+
   const createRoom = useMutation({
     mutationFn: async () => {
       const cleanCode = courseCode.trim().toUpperCase().replace(/[^A-Z0-9-]/g, '');
@@ -84,79 +120,20 @@ export function VirtualClassroom() {
       return res.data;
     },
     onSuccess: (room: any) => {
-      toast.success('Meeting scheduled');
+      toast.success('Meeting added to EduPulse Calendar');
       setIsModalOpen(false);
       setCourseCode('');
       setCourseName('');
       setGoogleMeetUrl('');
       queryClient.invalidateQueries({ queryKey: ['virtual-classrooms-active'] });
-      if (room.provider !== 'GOOGLE_MEET') {
-        joinSession({
-          id: room.id,
-          courseCode: room.courseCode || 'MEET',
-          title: room.courseName || room.roomName,
-          courseName: room.courseName || room.roomName,
-          instructor: room.instructorName || user?.username || 'Instructor',
-          instructorName: room.instructorName || user?.username || 'Instructor',
-          roomName: room.roomName,
-        });
+      if (room.startTime) {
+        setSelectedDayKey(new Date(room.startTime).toISOString().slice(0, 10));
       }
     },
     onError: (err: any) => {
       toast.error(err?.response?.data?.message || 'Could not schedule meeting');
     },
   });
-
-  const buildGoogleCalendarUrl = (session: ClassroomItem) => {
-    const start = session.startTime ? new Date(session.startTime) : new Date();
-    const end = new Date(start.getTime() + (session.durationMinutes || 60) * 60000);
-    const joinLink = session.roomUrl || `https://meet.jit.si/${session.roomName}`;
-    const title = `${session.courseCode}: ${session.courseName || session.title}`;
-    const details = `Instructor: ${session.instructorName || session.instructor}\nJoin Link: ${joinLink}`;
-    const params = new URLSearchParams({
-      action: 'TEMPLATE',
-      text: title,
-      dates: `${formatGCalUtc(start)}/${formatGCalUtc(end)}`,
-      details,
-      location: joinLink,
-    });
-    return `https://calendar.google.com/calendar/render?${params.toString()}`;
-  };
-
-  const downloadIcsInvite = (session: ClassroomItem) => {
-    const start = session.startTime ? new Date(session.startTime) : new Date();
-    const end = new Date(start.getTime() + (session.durationMinutes || 60) * 60000);
-    const joinLink = session.roomUrl || `https://meet.jit.si/${session.roomName}`;
-    const ics = [
-      'BEGIN:VCALENDAR',
-      'VERSION:2.0',
-      'PRODID:-//EduPulse ERP//Virtual Classroom//EN',
-      'BEGIN:VEVENT',
-      `UID:${session.roomName}@edupulse.edu`,
-      `DTSTAMP:${formatGCalUtc(new Date())}`,
-      `DTSTART:${formatGCalUtc(start)}`,
-      `DTEND:${formatGCalUtc(end)}`,
-      `SUMMARY:${session.courseCode}: ${session.courseName || session.title}`,
-      `DESCRIPTION:Join meeting: ${joinLink}`,
-      `LOCATION:${joinLink}`,
-      'BEGIN:VALARM',
-      'TRIGGER:-PT10M',
-      'ACTION:DISPLAY',
-      'DESCRIPTION:Meeting starts in 10 minutes',
-      'END:VALARM',
-      'END:VEVENT',
-      'END:VCALENDAR',
-    ].join('\r\n');
-
-    const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `${session.roomName}.ics`;
-    a.click();
-    URL.revokeObjectURL(url);
-    toast.success('Calendar invite (.ics) downloaded');
-  };
 
   const scheduleReminder = async (session: ClassroomItem) => {
     const title = `${session.courseCode}: ${session.courseName || session.title}`;
@@ -172,24 +149,75 @@ export function VirtualClassroom() {
             body: `Join via ${session.provider === 'GOOGLE_MEET' ? 'Google Meet' : 'Jitsi Meet'}`,
           });
         }, Math.min(delayMs, 2147483647));
-        toast.success(`Browser reminder set for ${title}`);
-        return;
       }
     }
-    toast.success(`In-app reminder armed for ${title}`);
+    toast.success(`Reminder armed for ${title}`);
   };
+
+  const openScheduleForDate = (dayKey: string) => {
+    setSelectedDayKey(dayKey);
+    setScheduledAt(`${dayKey}T10:00`);
+    setIsModalOpen(true);
+  };
+
+  const sessionsByDay = useMemo(() => {
+    const map: Record<string, ClassroomItem[]> = {};
+    sessions.forEach((s) => {
+      const key = s.startTime ? new Date(s.startTime).toISOString().slice(0, 10) : new Date().toISOString().slice(0, 10);
+      if (!map[key]) map[key] = [];
+      map[key].push(s);
+    });
+    return map;
+  }, [sessions]);
+
+  const calendarCells = useMemo(() => {
+    const year = calendarDate.getFullYear();
+    const month = calendarDate.getMonth();
+    const firstDay = new Date(year, month, 1).getDay();
+    const daysInMonth = new Date(year, month + 1, 0).getDate();
+    const cells: Array<{ day: number | null; key: string }> = [];
+    for (let i = 0; i < firstDay; i++) cells.push({ day: null, key: `empty-start-${i}` });
+    for (let d = 1; d <= daysInMonth; d++) {
+      const key = `${year}-${String(month + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+      cells.push({ day: d, key });
+    }
+    return cells;
+  }, [calendarDate]);
 
   if (activeSession) {
     return null;
   }
 
+  const selectedDaySessions = sessionsByDay[selectedDayKey] || [];
+  const monthLabel = calendarDate.toLocaleString('default', { month: 'long', year: 'numeric' });
+
   return (
     <PageFrame
-      title="Virtual Classroom & Meetings"
-      description="Schedule and join live lectures on Jitsi Meet or Google Meet with Google Calendar sync."
+      title="Virtual Classroom & Meeting Calendar"
+      description="Schedule, track, get notified, and join lectures on Jitsi Meet or Google Meet directly inside EduPulse."
       breadcrumbs={[{ label: 'Academics' }, { label: 'Virtual Classroom' }]}
       actions={
         <div className="flex items-center gap-2">
+          <div className="inline-flex border border-slate-300 bg-white">
+            <button
+              type="button"
+              onClick={() => setViewMode('calendar')}
+              className={`inline-flex items-center gap-1 px-2.5 h-8 text-xs font-medium cursor-pointer ${
+                viewMode === 'calendar' ? 'bg-slate-900 text-white' : 'text-slate-700 hover:bg-slate-50'
+              }`}
+            >
+              <CalendarIcon className="w-3.5 h-3.5" /> Calendar
+            </button>
+            <button
+              type="button"
+              onClick={() => setViewMode('list')}
+              className={`inline-flex items-center gap-1 px-2.5 h-8 text-xs font-medium cursor-pointer ${
+                viewMode === 'list' ? 'bg-slate-900 text-white' : 'text-slate-700 hover:bg-slate-50'
+              }`}
+            >
+              <List className="w-3.5 h-3.5" /> List
+            </button>
+          </div>
           <Button variant="outline" size="sm" onClick={() => refetch()} className="h-8 text-xs border-slate-300 bg-white">
             <RefreshCw className="w-3.5 h-3.5 mr-1 text-slate-500" /> Refresh
           </Button>
@@ -199,7 +227,181 @@ export function VirtualClassroom() {
         </div>
       }
     >
-      {isLoading ? (
+      {viewMode === 'calendar' ? (
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          {/* In-App Monthly Calendar Grid */}
+          <div className="lg:col-span-2 bg-white border border-slate-200">
+            <div className="px-4 py-3 border-b border-slate-200 flex items-center justify-between">
+              <h2 className="text-sm font-bold text-slate-900">{monthLabel}</h2>
+              <div className="flex items-center gap-1">
+                <button
+                  type="button"
+                  onClick={() => setCalendarDate(new Date(calendarDate.getFullYear(), calendarDate.getMonth() - 1, 1))}
+                  className="p-1.5 border border-slate-200 hover:bg-slate-50 text-slate-700 cursor-pointer"
+                  aria-label="Previous Month"
+                >
+                  <ChevronLeft className="w-4 h-4" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    const now = new Date();
+                    setCalendarDate(now);
+                    setSelectedDayKey(now.toISOString().slice(0, 10));
+                  }}
+                  className="px-2.5 py-1 text-xs font-medium border border-slate-200 hover:bg-slate-50 text-slate-700 cursor-pointer"
+                >
+                  Today
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setCalendarDate(new Date(calendarDate.getFullYear(), calendarDate.getMonth() + 1, 1))}
+                  className="p-1.5 border border-slate-200 hover:bg-slate-50 text-slate-700 cursor-pointer"
+                  aria-label="Next Month"
+                >
+                  <ChevronRight className="w-4 h-4" />
+                </button>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-7 border-b border-slate-200 bg-slate-50 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+              {WEEKDAYS.map((w) => (
+                <div key={w} className="py-2 text-center border-r last:border-r-0 border-slate-200">
+                  {w}
+                </div>
+              ))}
+            </div>
+
+            <div className="grid grid-cols-7">
+              {calendarCells.map((cell) => {
+                if (cell.day === null) {
+                  return <div key={cell.key} className="min-h-[84px] border-r border-b border-slate-100 bg-slate-50/40" />;
+                }
+                const dayMeetings = sessionsByDay[cell.key] || [];
+                const isSelected = selectedDayKey === cell.key;
+                const isToday = cell.key === new Date().toISOString().slice(0, 10);
+                return (
+                  <div
+                    key={cell.key}
+                    onClick={() => setSelectedDayKey(cell.key)}
+                    onDoubleClick={() => openScheduleForDate(cell.key)}
+                    className={`min-h-[84px] p-1.5 border-r border-b border-slate-200 cursor-pointer transition-colors ${
+                      isSelected ? 'bg-slate-100 ring-1 ring-inset ring-slate-900' : 'bg-white hover:bg-slate-50'
+                    }`}
+                  >
+                    <div className="flex items-center justify-between mb-1">
+                      <span
+                        className={`text-xs font-mono px-1.5 py-0.5 ${
+                          isToday ? 'bg-slate-900 text-white font-bold' : 'text-slate-700 font-medium'
+                        }`}
+                      >
+                        {cell.day}
+                      </span>
+                      {dayMeetings.length > 0 && (
+                        <span className="text-[10px] font-mono text-slate-500">{dayMeetings.length}</span>
+                      )}
+                    </div>
+                    <div className="space-y-1">
+                      {dayMeetings.slice(0, 2).map((m) => (
+                        <div
+                          key={m.roomName}
+                          className="text-[10px] font-medium px-1.5 py-0.5 bg-slate-900 text-white truncate"
+                          title={`${m.courseCode}: ${m.courseName}`}
+                        >
+                          {m.courseCode}
+                        </div>
+                      ))}
+                      {dayMeetings.length > 2 && (
+                        <div className="text-[10px] text-slate-500 font-medium px-1">+{dayMeetings.length - 2} more</div>
+                      )}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Selected Day Agenda & Quick Actions */}
+          <div className="bg-white border border-slate-200 flex flex-col">
+            <div className="px-4 py-3 border-b border-slate-200 flex items-center justify-between">
+              <div>
+                <div className="text-xs font-bold uppercase tracking-wider text-slate-500">Day Agenda</div>
+                <div className="text-sm font-bold text-slate-900 font-mono">{selectedDayKey}</div>
+              </div>
+              <Button
+                size="sm"
+                variant="outline"
+                onClick={() => openScheduleForDate(selectedDayKey)}
+                className="h-7 px-2.5 text-xs border-slate-300"
+              >
+                <Plus className="w-3 h-3 mr-1" /> Add
+              </Button>
+            </div>
+
+            <div className="p-4 flex-1 space-y-3 overflow-y-auto">
+              {selectedDaySessions.length === 0 ? (
+                <div className="border border-dashed border-slate-200 p-6 text-center space-y-2">
+                  <Video className="w-6 h-6 text-slate-400 mx-auto" />
+                  <div className="text-xs font-semibold text-slate-800">No live lectures at the moment</div>
+                  <p className="text-[11px] text-slate-500">
+                    Click Add or Start New Lecture to schedule a Jitsi or Google Meet session on this day.
+                  </p>
+                </div>
+              ) : (
+                selectedDaySessions.map((session) => {
+                  const isGMeet = session.provider === 'GOOGLE_MEET';
+                  const timeStr = session.startTime
+                    ? new Date(session.startTime).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+                    : 'Live';
+                  return (
+                    <div key={session.roomName} className="border border-slate-200 p-3 space-y-2.5">
+                      <div className="flex items-center justify-between">
+                        <span className="font-mono text-[11px] font-semibold px-1.5 py-0.5 bg-slate-100 border border-slate-200">
+                          {session.courseCode} • {isGMeet ? 'GOOGLE MEET' : 'JITSI'}
+                        </span>
+                        <span className="text-[11px] font-mono text-slate-500">{timeStr}</span>
+                      </div>
+                      <div>
+                        <div className="text-xs font-bold text-slate-900">{session.courseName || session.title}</div>
+                        <div className="text-[11px] text-slate-500">
+                          {session.instructorName} • {session.durationMinutes || 60} mins
+                        </div>
+                      </div>
+                      <div className="flex items-center gap-2 pt-1">
+                        {isGMeet ? (
+                          <a
+                            href={session.roomUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="flex-1 inline-flex items-center justify-center gap-1 h-7 text-xs font-medium bg-slate-900 text-white hover:bg-slate-800"
+                          >
+                            <ExternalLink className="w-3 h-3" /> Join Google Meet
+                          </a>
+                        ) : (
+                          <Button
+                            size="sm"
+                            onClick={() => joinSession(session)}
+                            className="flex-1 h-7 text-xs bg-slate-900 text-white hover:bg-slate-800"
+                          >
+                            <Play className="w-3 h-3 mr-1" /> Join Room
+                          </Button>
+                        )}
+                        <button
+                          type="button"
+                          onClick={() => scheduleReminder(session)}
+                          className="h-7 px-2.5 border border-slate-200 hover:bg-slate-50 text-xs text-slate-700 inline-flex items-center gap-1 cursor-pointer"
+                        >
+                          <Bell className="w-3 h-3" /> Notify
+                        </button>
+                      </div>
+                    </div>
+                  );
+                })
+              )}
+            </div>
+          </div>
+        </div>
+      ) : isLoading ? (
         <div className="bg-white border border-slate-200 p-8 text-center text-xs text-slate-500">
           Loading active classrooms...
         </div>
@@ -240,11 +442,18 @@ export function VirtualClassroom() {
                   </p>
                 </div>
 
-                <div className="pt-3 border-t border-slate-100 space-y-2.5">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="inline-flex items-center gap-1 text-xs text-slate-500">
-                      <Users className="w-3.5 h-3.5" /> {session.participants ?? 1} active
-                    </span>
+                <div className="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+                  <span className="inline-flex items-center gap-1 text-xs text-slate-500">
+                    <Users className="w-3.5 h-3.5" /> {session.participants ?? 1} active
+                  </span>
+                  <div className="flex items-center gap-1.5">
+                    <button
+                      type="button"
+                      onClick={() => scheduleReminder(session)}
+                      className="h-7 px-2 border border-slate-200 hover:bg-slate-50 text-xs text-slate-700 inline-flex items-center gap-1 cursor-pointer"
+                    >
+                      <Bell className="w-3 h-3" /> Notify
+                    </button>
                     {isGMeet ? (
                       <a
                         href={session.roomUrl}
@@ -264,33 +473,6 @@ export function VirtualClassroom() {
                       </Button>
                     )}
                   </div>
-
-                  <div className="flex items-center gap-1.5 pt-1">
-                    <a
-                      href={buildGoogleCalendarUrl(session)}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex-1 inline-flex items-center justify-center gap-1 px-2 py-1 text-[11px] font-medium border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700"
-                    >
-                      <CalendarPlus className="w-3 h-3" /> Google Calendar
-                    </a>
-                    <button
-                      type="button"
-                      onClick={() => downloadIcsInvite(session)}
-                      className="inline-flex items-center justify-center gap-1 px-2 py-1 text-[11px] font-medium border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 cursor-pointer"
-                      title="Download .ics invite"
-                    >
-                      <Download className="w-3 h-3" /> .ics
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => scheduleReminder(session)}
-                      className="inline-flex items-center justify-center gap-1 px-2 py-1 text-[11px] font-medium border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 cursor-pointer"
-                      title="Notify me before meeting"
-                    >
-                      <Bell className="w-3 h-3" /> Notify
-                    </button>
-                  </div>
                 </div>
               </div>
             );
@@ -302,7 +484,7 @@ export function VirtualClassroom() {
         <DialogContent className="rounded-none border border-slate-200 bg-white">
           <DialogHeader>
             <DialogTitle>Schedule or Start Meeting</DialogTitle>
-            <DialogDescription>Choose Jitsi Meet (embedded) or Google Meet and mark it on Google Calendar.</DialogDescription>
+            <DialogDescription>Choose Jitsi Meet (embedded) or Google Meet and save it to your EduPulse Calendar.</DialogDescription>
           </DialogHeader>
           <div className="space-y-3 py-2">
             <div>
@@ -408,7 +590,7 @@ export function VirtualClassroom() {
               disabled={!courseName.trim() || createRoom.isPending}
               className="text-xs bg-slate-900 text-white hover:bg-slate-800"
             >
-              {createRoom.isPending ? 'Scheduling...' : provider === 'GOOGLE_MEET' ? 'Schedule Meeting' : 'Launch Classroom'}
+              {createRoom.isPending ? 'Scheduling...' : 'Save to Calendar'}
             </Button>
           </DialogFooter>
         </DialogContent>

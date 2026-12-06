@@ -73,6 +73,7 @@ describe('VirtualClassroom & ClassroomCallOverlay', () => {
           courseName: 'Algorithms',
           instructorName: 'Prof. Kumar',
           roomName: 'EduPulse-CS101-Live',
+          startTime: new Date().toISOString(),
           participantsCount: 12,
         },
       ],
@@ -89,9 +90,8 @@ describe('VirtualClassroom & ClassroomCallOverlay', () => {
     );
 
     await waitFor(() => {
-      expect(screen.getByTestId('active-sessions-grid')).toBeInTheDocument();
+      expect(screen.getByText('Algorithms')).toBeInTheDocument();
     });
-    expect(screen.getByText('Algorithms')).toBeInTheDocument();
     expect(screen.getByText(/Prof\. Kumar/)).toBeInTheDocument();
   });
 
