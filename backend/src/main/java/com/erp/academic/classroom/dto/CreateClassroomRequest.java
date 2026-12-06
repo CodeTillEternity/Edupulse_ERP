@@ -20,5 +20,6 @@ public class CreateClassroomRequest {
     private Boolean recordingEnabled;
     private String provider;
     private String roomUrl;
+    private java.time.Instant startTime;
 }
 

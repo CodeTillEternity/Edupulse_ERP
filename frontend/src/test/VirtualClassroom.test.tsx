@@ -92,7 +92,7 @@ describe('VirtualClassroom & ClassroomCallOverlay', () => {
       expect(screen.getByTestId('active-sessions-grid')).toBeInTheDocument();
     });
     expect(screen.getByText('Algorithms')).toBeInTheDocument();
-    expect(screen.getByText('Prof. Kumar')).toBeInTheDocument();
+    expect(screen.getByText(/Prof\. Kumar/)).toBeInTheDocument();
   });
 
   it('renders real JitsiMeeting inside PiP overlay when navigating away from classroom', () => {

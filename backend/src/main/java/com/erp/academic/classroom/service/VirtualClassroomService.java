@@ -8,7 +8,6 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
-import jakarta.annotation.PostConstruct;
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
 import java.util.*;
@@ -23,35 +22,6 @@ public class VirtualClassroomService {
     private String jitsiDomain;
 
     private final Map<String, VirtualClassroomDto> classroomRegistry = new ConcurrentHashMap<>();
-
-    @PostConstruct
-    public void init() {
-        seedInitialClassroom("EduPulse-CS302-DistributedSystems", "CS-302", "Advanced Distributed Systems", "Dr. Aris Thorne", 90);
-        seedInitialClassroom("EduPulse-SE404-CloudArchitecture", "SE-404", "Cloud Systems Engineering", "Prof. Elena Rostova", 60);
-        seedInitialClassroom("EduPulse-MA201-LinearAlgebra", "MA-201", "Applied Linear Algebra", "Dr. Marcus Vance", 75);
-    }
-
-    private void seedInitialClassroom(String roomName, String courseCode, String courseName, String instructor, int durationMinutes) {
-        String roomUrl = "https://" + jitsiDomain + "/" + roomName;
-        VirtualClassroomDto dto = VirtualClassroomDto.builder()
-                .roomId(UUID.randomUUID().toString())
-                .roomName(roomName)
-                .roomUrl(roomUrl)
-                .token("jitsi-token-" + roomName)
-                .courseCode(courseCode)
-                .courseName(courseName)
-                .instructorName(instructor)
-                .topic("Scheduled Lecture")
-                .sectionName("A")
-                .startTime(Instant.now())
-                .durationMinutes(durationMinutes)
-                .isLive(true)
-                .activeParticipants(0)
-                .recordingEnabled(true)
-                .provider("JITSI_MEET")
-                .build();
-        classroomRegistry.put(roomName, dto);
-    }
 
     /**
      * Creates or retrieves a Jitsi WebRTC room.
@@ -90,8 +60,8 @@ public class VirtualClassroomService {
                 .instructorName(request.getInstructorName() != null ? request.getInstructorName() : "Faculty Instructor")
                 .topic(request.getTopic() != null ? request.getTopic() : "Lecture Session")
                 .sectionName(request.getSectionName() != null ? request.getSectionName() : "A")
-                .startTime(Instant.now())
-                .durationMinutes(request.getDurationMinutes() > 0 ? request.getDurationMinutes() : 60)
+                .startTime(request.getStartTime() != null ? request.getStartTime() : Instant.now())
+                .durationMinutes(request.getDurationMinutes() != null && request.getDurationMinutes() > 0 ? request.getDurationMinutes() : 60)
                 .isLive(true)
                 .activeParticipants(0)
                 .recordingEnabled(true)
