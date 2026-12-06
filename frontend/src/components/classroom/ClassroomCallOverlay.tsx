@@ -105,9 +105,18 @@ export const ClassroomCallOverlay: React.FC = () => {
             startWithAudioMuted: true,
             disableModeratorIndicator: false,
             prejoinPageEnabled: false,
+            enableClosePage: false,
           }}
           interfaceConfigOverwrite={{
             DISABLE_JOIN_LEAVE_NOTIFICATIONS: true,
+            SHOW_JITSI_WATERMARK: false,
+            SHOW_BRAND_WATERMARK: false,
+            SHOW_POWERED_BY: false,
+          }}
+          onApiReady={(externalApi) => {
+            externalApi.addEventListener('videoConferenceLeft', () => {
+              leaveSession();
+            });
           }}
           getIFrameRef={(iframeRef) => {
             iframeRef.style.height = '100%';
