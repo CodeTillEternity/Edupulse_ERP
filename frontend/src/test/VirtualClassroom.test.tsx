@@ -133,4 +133,23 @@ describe('VirtualClassroom & ClassroomCallOverlay', () => {
     expect(screen.getByText('Room: EduPulse-CS302-Live')).toBeInTheDocument();
     expect(screen.getByText('PiP')).toBeInTheDocument();
   });
+
+  it('switches to list view when List button is clicked', async () => {
+    vi.mocked(apiClient.get).mockResolvedValue({ data: [] });
+    render(
+      <QueryClientProvider client={queryClient}>
+        <VideoProvider>
+          <MemoryRouter>
+            <VirtualClassroom />
+          </MemoryRouter>
+        </VideoProvider>
+      </QueryClientProvider>
+    );
+
+    const listBtn = screen.getByRole('button', { name: /List/i });
+    listBtn.click();
+    await waitFor(() => {
+      expect(screen.getByText(/No live lectures at the moment/i)).toBeInTheDocument();
+    });
+  });
 });
