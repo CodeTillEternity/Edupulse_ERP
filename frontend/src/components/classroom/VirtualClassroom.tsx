@@ -113,7 +113,7 @@ export function VirtualClassroom() {
         courseName: courseName.trim(),
         instructorName: instructorName.trim() || user?.username || 'Instructor',
         provider,
-        roomUrl: provider === 'GOOGLE_MEET' ? googleMeetUrl.trim() || 'https://meet.google.com/new' : undefined,
+        roomUrl: provider === 'GOOGLE_MEET' ? googleMeetUrl.trim() : undefined,
         startTime: isoStart,
         durationMinutes: Number(durationMinutes) || 60,
       });
@@ -587,7 +587,7 @@ export function VirtualClassroom() {
             </Button>
             <Button
               onClick={() => createRoom.mutate()}
-              disabled={!courseName.trim() || createRoom.isPending}
+              disabled={!courseName.trim() || (provider === 'GOOGLE_MEET' && !googleMeetUrl.trim()) || createRoom.isPending}
               className="text-xs bg-slate-900 text-white hover:bg-slate-800"
             >
               {createRoom.isPending ? 'Scheduling...' : 'Save to Calendar'}
