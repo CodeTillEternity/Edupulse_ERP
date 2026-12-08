@@ -8,7 +8,7 @@ import {
   flexRender,
 } from '@tanstack/react-table';
 import type { ColumnDef, SortingState } from '@tanstack/react-table';
-import { toast } from 'react-hot-toast';
+import { toast } from 'sonner';
 import { apiClient } from '../config/api';
 import { Button } from '../components/ui/button';
 import { Input } from '../components/ui/input';

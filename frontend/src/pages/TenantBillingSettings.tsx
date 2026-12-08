@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { axiosClient } from '../api/axiosClient';
 import { useAuthStore } from '../store/useAuthStore';
-import { toast } from 'react-hot-toast';
+import { toast } from 'sonner';
 import {
   CreditCard,
   ShieldCheck,

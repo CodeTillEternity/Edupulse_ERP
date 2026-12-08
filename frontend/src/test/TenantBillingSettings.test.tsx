@@ -3,7 +3,7 @@ import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import { BrowserRouter } from 'react-router-dom';
 import TenantBillingSettings from '../pages/TenantBillingSettings';
 import { axiosClient } from '../api/axiosClient';
-import toast from 'react-hot-toast';
+import { toast } from 'sonner';
 
 vi.mock('../api/axiosClient', () => ({
   axiosClient: {
@@ -12,13 +12,7 @@ vi.mock('../api/axiosClient', () => ({
   },
 }));
 
-vi.mock('react-hot-toast', () => ({
-  default: {
-    success: vi.fn(),
-    error: vi.fn(),
-    loading: vi.fn(),
-    dismiss: vi.fn(),
-  },
+vi.mock('sonner', () => ({
   toast: {
     success: vi.fn(),
     error: vi.fn(),

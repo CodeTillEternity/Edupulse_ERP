@@ -28,7 +28,6 @@ import java.util.zip.GZIPOutputStream;
  * compresses output into a .gz stream, and pipes directly to S3StorageService without writing to ephemeral disk.
  */
 @Service
-@EnableScheduling
 public class DatabaseBackupScheduler {
 
     private static final Logger log = LoggerFactory.getLogger(DatabaseBackupScheduler.class);

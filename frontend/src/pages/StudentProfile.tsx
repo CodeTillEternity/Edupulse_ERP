@@ -4,6 +4,7 @@ import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useAuthStore } from '../store/useAuthStore';
 import { useInstitutionStore } from '../store/useInstitutionStore';
 import { apiClient } from '../config/api';
+import { formatDateDisplay } from '../lib/formatters';
 import { StudentAvatar } from '../components/StudentAvatar';
 import type { Student, StudentStatus } from '../types/student';
 import type { GuardianResponseDto } from '../types/guardian';
@@ -79,16 +80,6 @@ const VALID_TRANSITIONS: Record<StudentStatus, { status: StudentStatus; label: s
   DROPPED: [],
   TRANSFERRED: [],
 };
-
-function formatDateDisplay(val: any): string {
-  if (!val) return 'N/A';
-  if (Array.isArray(val) && val.length >= 3) {
-    const [y, m, d] = val;
-    return `${String(y).padStart(4, '0')}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
-  }
-  const d = new Date(val);
-  return isNaN(d.getTime()) ? String(val) : d.toLocaleDateString();
-}
 
 export default function StudentProfile() {
   const { id } = useParams<{ id: string }>();

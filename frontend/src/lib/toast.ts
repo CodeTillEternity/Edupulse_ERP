@@ -1,11 +1,11 @@
-import toast from 'react-hot-toast';
+import { toast } from 'sonner';
 
 export const notify = {
   success: (msg: string) => toast.success(msg),
   error: (msg: string) => toast.error(msg),
-  info: (msg: string) => toast(msg, { icon: 'ℹ️' }),
+  info: (msg: string) => toast.info(msg),
   loading: (msg: string) => toast.loading(msg),
-  dismiss: (id?: string) => toast.dismiss(id),
+  dismiss: (id?: string | number) => toast.dismiss(id),
 };
 
 export { toast };

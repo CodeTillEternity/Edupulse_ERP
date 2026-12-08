@@ -1,0 +1,73 @@
+[ {
+  "id" : 1,
+  "username" : "superadmin",
+  "email" : "superadmin@erp.com",
+  "passwordHash" : "$2a$10$TdK4yGWcpsNij5cJarmsi.pHaiLIE/IGWQbA.aKAPe4y/XUOIijPa",
+  "role" : "SUPER_ADMIN",
+  "enabled" : true,
+  "createdAt" : "2026-12-02T21:03:15.7716479",
+  "updatedAt" : "2026-12-02T21:03:15.7716479"
+}, {
+  "id" : 2,
+  "username" : "admin",
+  "email" : "admin@erp.com",
+  "passwordHash" : "$2a$10$uh9r7isweyPhkahHfuRfWOeiRzlZBDt8p.shDI6Gmhtrraf92po.m",
+  "role" : "ADMIN",
+  "enabled" : true,
+  "createdAt" : "2026-12-02T21:03:15.8796196",
+  "updatedAt" : "2026-12-02T21:03:15.8796196"
+}, {
+  "id" : 3,
+  "username" : "faculty",
+  "email" : "faculty@erp.com",
+  "passwordHash" : "$2a$10$XjaGnsJX.sdYWIoHdLudnuQdhit26IKH5CkDU.kdiTZXU1DTk8t1e",
+  "role" : "FACULTY",
+  "enabled" : true,
+  "createdAt" : "2026-12-02T21:03:15.9353439",
+  "updatedAt" : "2026-12-02T21:03:15.9353439"
+}, {
+  "id" : 4,
+  "username" : "student",
+  "email" : "student@erp.com",
+  "passwordHash" : "$2a$10$Bf/TP2TeEKbDDKt2CMUnKOnak/0TkyKS6CEVZ3EWHW3GHHEQ7LpcG",
+  "role" : "STUDENT",
+  "enabled" : true,
+  "createdAt" : "2026-12-02T21:03:15.9901426",
+  "updatedAt" : "2026-12-02T21:03:15.9901426"
+}, {
+  "id" : 5,
+  "username" : "parent",
+  "email" : "parent@erp.com",
+  "passwordHash" : "$2a$10$LaKPfFPmB2/NBmSdiNE/1u.TXMW5PGWWk6XxwosY/skcMqDGBEAui",
+  "role" : "PARENT",
+  "enabled" : true,
+  "createdAt" : "2026-12-02T21:03:16.0436867",
+  "updatedAt" : "2026-12-02T21:03:16.0436867"
+}, {
+  "id" : 6,
+  "username" : "finance",
+  "email" : "finance@erp.com",
+  "passwordHash" : "$2a$10$4ETwDBcqncB2moOtbXbiIOXwUt0HqGl6ZRmlCMeifp0.BjlEnzdOK",
+  "role" : "FINANCE",
+  "enabled" : true,
+  "createdAt" : "2026-12-02T21:03:16.0992",
+  "updatedAt" : "2026-12-02T21:03:16.0992"
+}, {
+  "id" : 7,
+  "username" : "user",
+  "email" : "user@erp.com",
+  "passwordHash" : "$2a$10$KUH1K3W9suqsw6JTy.F3I.01tbOai/YVbI4qcKdHVOuID8p6tTtEa",
+  "role" : "STUDENT",
+  "enabled" : true,
+  "createdAt" : "2026-12-02T21:03:16.1526484",
+  "updatedAt" : "2026-12-02T21:03:16.1526484"
+}, {
+  "id" : 8,
+  "username" : "disabled_user",
+  "email" : "disabled@erp.com",
+  "passwordHash" : "$2a$10$NzKbJqSrJznK.c6hGPNtFOTZRB5FDrFizp5UPihJG4bkiITwTHEYq",
+  "role" : "STUDENT",
+  "enabled" : false,
+  "createdAt" : "2026-12-02T21:03:16.2057921",
+  "updatedAt" : "2026-12-02T21:03:16.2057921"
+} ]

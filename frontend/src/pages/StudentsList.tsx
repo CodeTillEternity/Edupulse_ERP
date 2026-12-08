@@ -11,16 +11,7 @@ import { CreateStudentDialog } from '../components/CreateStudentDialog';
 import type { PaginatedResponse, Student } from '../types/student';
 import { useAuthStore } from '../store/useAuthStore';
 import { toast } from 'sonner';
-
-function formatDateDisplay(val: any): string {
-  if (!val) return 'N/A';
-  if (Array.isArray(val) && val.length >= 3) {
-    const [y, m, d] = val;
-    return `${String(y).padStart(4, '0')}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
-  }
-  const d = new Date(val);
-  return isNaN(d.getTime()) ? String(val) : d.toLocaleDateString();
-}
+import { formatDateDisplay, exportToCsv } from '../lib/formatters';
 
 export default function StudentsList() {
   const { user } = useAuthStore();
@@ -98,32 +89,24 @@ export default function StudentsList() {
     ];
 
     const rows = students.map((s) => [
-      `"#${s.id}"`,
-      `"${s.enrollmentNumber || 'Pending'}"`,
-      `"${s.rollNumber || 'N/A'}"`,
-      `"${s.firstName}"`,
-      `"${s.lastName}"`,
-      `"${s.email}"`,
-      `"${s.phone || 'N/A'}"`,
-      `"${s.department || 'General'}"`,
-      `"${s.batch || 'Current'}"`,
-      `"${s.status}"`,
-      `"${formatDateDisplay(s.enrollmentDate || s.createdAt)}"`,
+      `#${s.id}`,
+      s.enrollmentNumber || 'Pending',
+      s.rollNumber || 'N/A',
+      s.firstName,
+      s.lastName,
+      s.email,
+      s.phone || 'N/A',
+      s.department || 'General',
+      s.batch || 'Current',
+      s.status,
+      formatDateDisplay(s.enrollmentDate || s.createdAt),
     ]);
 
-    const csvContent =
-      'data:text/csv;charset=utf-8,' +
-      [headers.map((h) => `"${h}"`).join(','), ...rows.map((r) => r.join(','))].join('\n');
-    const encodedUri = encodeURI(csvContent);
-    const link = document.createElement('a');
-    link.setAttribute('href', encodedUri);
-    link.setAttribute(
-      'download',
-      `Student_Roster_${statusFilter || 'ALL'}_${new Date().toISOString().slice(0, 10)}.csv`
+    exportToCsv(
+      `Student_Roster_${statusFilter || 'ALL'}_${new Date().toISOString().slice(0, 10)}.csv`,
+      headers,
+      rows
     );
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
     toast.success(`Exported ${students.length} student records to CSV.`);
   };
 
