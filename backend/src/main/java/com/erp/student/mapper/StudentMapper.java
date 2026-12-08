@@ -94,8 +94,6 @@ public class StudentMapper {
         dto.setUpdatedAt(entity.getUpdatedAt());
         if (entity.getPhotoUrl() != null && !entity.getPhotoUrl().isBlank()) {
             dto.setPhotoUrl(entity.getPhotoUrl());
-        } else if (entity.getId() != null) {
-            dto.setPhotoUrl("/api/v1/students/" + entity.getId() + "/photo");
         }
 
         if (entity.getGuardians() != null) {

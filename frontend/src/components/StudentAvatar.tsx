@@ -6,6 +6,7 @@ export interface StudentAvatarProps {
   firstName?: string;
   lastName?: string;
   fullName?: string;
+  photoUrl?: string | null;
   photoTimestamp?: number;
   className?: string;
   sizeClassName?: string;
@@ -21,6 +22,7 @@ export const StudentAvatar: React.FC<StudentAvatarProps> = ({
   firstName,
   lastName,
   fullName,
+  photoUrl: propPhotoUrl,
   photoTimestamp,
   className = '',
   sizeClassName = 'h-8 w-8 rounded',
@@ -55,13 +57,17 @@ export const StudentAvatar: React.FC<StudentAvatarProps> = ({
 
   const initials = computeInitials();
 
-  // Reset loading & error states when studentId or photoTimestamp changes
+  // Reset loading & error states when studentId, photoUrl, or photoTimestamp changes
   useEffect(() => {
     setHasError(false);
     setIsLoaded(false);
-  }, [studentId, photoTimestamp]);
+  }, [studentId, propPhotoUrl, photoTimestamp]);
 
-  const photoUrl = studentId ? getStudentPhotoUrl(studentId, photoTimestamp) : null;
+  const photoUrl = propPhotoUrl !== undefined
+    ? (propPhotoUrl
+        ? (propPhotoUrl.startsWith('http') ? propPhotoUrl : getStudentPhotoUrl(studentId, photoTimestamp))
+        : null)
+    : (studentId ? getStudentPhotoUrl(studentId, photoTimestamp) : null);
   const showImage = Boolean(photoUrl && !hasError);
 
   return (

@@ -166,7 +166,7 @@ export default function Login() {
   const handleDemoFill = () => {
     switch (activeTab) {
       case 'ADMIN':
-        setUsername(username === 'superadmin' ? 'admin' : 'superadmin');
+        setUsername((prev) => (prev === 'superadmin' ? 'admin' : 'superadmin'));
         setPassword('Admin@123');
         break;
       case 'FACULTY':
@@ -329,8 +329,9 @@ export default function Login() {
                 {import.meta.env.DEV && (
                   <button
                     type="button"
+                    data-testid="demo-login-btn"
                     onClick={handleDemoFill}
-                    className="text-xs font-bold text-amber-600 hover:text-amber-700 cursor-pointer"
+                    className="text-xs font-bold text-amber-600 hover:text-amber-700 cursor-pointer py-0.5 px-1.5 -mr-1.5"
                   >
                     Use Demo Login
                   </button>

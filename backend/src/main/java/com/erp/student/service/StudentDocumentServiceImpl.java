@@ -170,6 +170,9 @@ public class StudentDocumentServiceImpl implements StudentDocumentService {
             if (storagePath != null && storagePath.startsWith("http")) {
                 student.setPhotoUrl(storagePath);
                 studentRepository.save(student);
+            } else {
+                student.setPhotoUrl("/api/v1/students/" + studentId + "/photo");
+                studentRepository.save(student);
             }
 
             // Optional local cache copy on disk

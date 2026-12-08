@@ -105,6 +105,7 @@ export function StudentDirectory({ onSelectStudent }: StudentDirectoryProps) {
                 studentId={student.id}
                 firstName={student.firstName}
                 lastName={student.lastName}
+                photoUrl={student.photoUrl ?? null}
                 sizeClassName="h-8 w-8 rounded-none shadow-xs"
                 textClassName="text-[11px] font-bold"
               />

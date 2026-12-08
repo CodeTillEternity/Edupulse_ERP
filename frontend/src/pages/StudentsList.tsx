@@ -240,6 +240,7 @@ export default function StudentsList() {
                           studentId={student.id}
                           firstName={student.firstName}
                           lastName={student.lastName}
+                          photoUrl={student.photoUrl ?? null}
                           sizeClassName="h-7 w-7 rounded"
                           textClassName="text-[10px]"
                         />

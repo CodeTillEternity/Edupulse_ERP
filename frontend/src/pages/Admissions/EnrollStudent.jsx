@@ -20,25 +20,12 @@ import {
 } from 'lucide-react';
 import { useInstitutionStore } from '../../store/useInstitutionStore';
 
-const DEFAULT_DEPARTMENTS = [
-  { id: 1, name: 'Computer Science & Engineering', code: 'CSE' },
-  { id: 2, name: 'Information Technology', code: 'IT' },
-  { id: 3, name: 'Electronics & Communication', code: 'ECE' },
-  { id: 4, name: 'Mechanical Engineering', code: 'ME' },
-];
-
-const DEFAULT_BATCHES = [
-  { id: 1, name: '2024-2028 (Semester 5)' },
-  { id: 2, name: '2023-2027 (Semester 7)' },
-  { id: 3, name: '2025-2029 (Semester 3)' },
-];
-
 export default function EnrollStudent() {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
   const { institution } = useInstitutionStore();
-  const [departments, setDepartments] = useState(DEFAULT_DEPARTMENTS);
-  const [batches, setBatches] = useState(DEFAULT_BATCHES);
+  const [departments, setDepartments] = useState([]);
+  const [batches, setBatches] = useState([]);
 
   const [formData, setFormData] = useState({
     enrollmentNumber: '',
@@ -49,8 +36,8 @@ export default function EnrollStudent() {
     gender: 'MALE',
     dateOfBirth: '2005-06-15',
     category: 'GENERAL',
-    departmentId: '1',
-    batchId: '1',
+    departmentId: '',
+    batchId: '',
     enrollmentDate: new Date().toISOString().split('T')[0],
   });
 
@@ -71,27 +58,37 @@ export default function EnrollStudent() {
         const deptRes = await apiClient.get('/api/v1/departments');
         const deptData = deptRes.data?.data || deptRes.data;
         if (Array.isArray(deptData) && deptData.length > 0) {
-          setDepartments(deptData.map((d) => ({
+          const mappedDepts = deptData.map((d) => ({
             id: d.id,
             name: d.name,
             code: d.code,
-          })));
+          }));
+          setDepartments(mappedDepts);
+          setFormData((prev) => ({
+            ...prev,
+            departmentId: prev.departmentId || String(mappedDepts[0].id),
+          }));
         }
       } catch {
-        // Fallback to presets
+        setDepartments([]);
       }
 
       try {
-        const batchRes = await apiClient.get('/api/v1/academic/batches');
+        const batchRes = await apiClient.get('/api/v1/batches');
         const batchData = batchRes.data?.data || batchRes.data;
         if (Array.isArray(batchData) && batchData.length > 0) {
-          setBatches(batchData.map((b) => ({
+          const mappedBatches = batchData.map((b) => ({
             id: b.id,
             name: b.name || b.academicYear || `Batch ${b.id}`,
-          })));
+          }));
+          setBatches(mappedBatches);
+          setFormData((prev) => ({
+            ...prev,
+            batchId: prev.batchId || String(mappedBatches[0].id),
+          }));
         }
       } catch {
-        // Fallback to presets
+        setBatches([]);
       }
     };
     fetchMetadata();

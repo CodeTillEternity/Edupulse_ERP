@@ -851,6 +851,7 @@ export default function StudentProfile() {
               studentId={student.id}
               firstName={student.firstName}
               lastName={student.lastName}
+              photoUrl={student.photoUrl ?? null}
               photoTimestamp={photoTimestamp}
               sizeClassName="w-32 h-32 rounded-none"
               textClassName="text-2xl"

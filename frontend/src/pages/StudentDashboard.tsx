@@ -58,6 +58,7 @@ interface StudentMeResponse {
   batch: string;
   status: string;
   enrollmentDate: string;
+  photoUrl?: string | null;
 }
 
 export default function StudentDashboard() {
@@ -272,6 +273,7 @@ export default function StudentDashboard() {
               firstName={student.firstName}
               lastName={student.lastName}
               fullName={student.fullName}
+              photoUrl={student.photoUrl ?? null}
               sizeClassName="w-14 h-14 rounded-full"
               textClassName="text-xl"
             />

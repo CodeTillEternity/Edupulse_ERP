@@ -25,6 +25,7 @@ export interface Student {
   semesterId?: number;
   enrollmentDate: string; // ISO format date string (YYYY-MM-DD)
   status: StudentStatus;
+  photoUrl?: string | null;
   createdAt?: string;
   updatedAt?: string;
 }
