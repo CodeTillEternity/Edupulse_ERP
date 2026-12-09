@@ -170,8 +170,8 @@ export default function EnrollStudent() {
         gender: 'MALE',
         dateOfBirth: '2005-06-15',
         category: 'GENERAL',
-        departmentId: departments[0] ? String(departments[0].id) : '1',
-        batchId: batches[0] ? String(batches[0].id) : '1',
+        departmentId: departments[0] ? String(departments[0].id) : '',
+        batchId: batches[0] ? String(batches[0].id) : '',
         enrollmentDate: new Date().toISOString().split('T')[0],
       });
     } catch (err) {
@@ -417,11 +417,15 @@ export default function EnrollStudent() {
                   onChange={handleChange}
                   className="w-full px-3 py-2 bg-white border border-slate-300 rounded-none text-slate-900 text-xs shadow-sm focus:outline-none focus:ring-2 focus:ring-slate-900 transition"
                 >
-                  {departments.map((dept) => (
-                    <option key={dept.id} value={dept.id}>
-                      {dept.name} {dept.code ? `(${dept.code})` : ''}
-                    </option>
-                  ))}
+                  {departments.length === 0 ? (
+                    <option value="">No departments found — create one in Academics</option>
+                  ) : (
+                    departments.map((dept) => (
+                      <option key={dept.id} value={dept.id}>
+                        {dept.name} {dept.code ? `(${dept.code})` : ''}
+                      </option>
+                    ))
+                  )}
                 </select>
               </div>
 
@@ -438,11 +442,15 @@ export default function EnrollStudent() {
                   onChange={handleChange}
                   className="w-full px-3 py-2 bg-white border border-slate-300 rounded-none text-slate-900 text-xs shadow-sm focus:outline-none focus:ring-2 focus:ring-slate-900 transition"
                 >
-                  {batches.map((batch) => (
-                    <option key={batch.id} value={batch.id}>
-                      {batch.name}
-                    </option>
-                  ))}
+                  {batches.length === 0 ? (
+                    <option value="">No batches found — create one in Academics</option>
+                  ) : (
+                    batches.map((batch) => (
+                      <option key={batch.id} value={batch.id}>
+                        {batch.name}
+                      </option>
+                    ))
+                  )}
                 </select>
               </div>
 
@@ -543,8 +551,8 @@ export default function EnrollStudent() {
                     phone: '+919876543210',
                     gender: 'MALE',
                     dateOfBirth: '2005-06-15',
-                    departmentId: departments[0] ? String(departments[0].id) : '1',
-                    batchId: batches[0] ? String(batches[0].id) : '1',
+                    departmentId: departments[0] ? String(departments[0].id) : '',
+                    batchId: batches[0] ? String(batches[0].id) : '',
                     enrollmentDate: new Date().toISOString().split('T')[0],
                   })
                 }

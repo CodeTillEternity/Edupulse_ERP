@@ -4,6 +4,7 @@ import { MemoryRouter } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import EnrollStudent from '../pages/Admissions/EnrollStudent.jsx';
 import * as studentService from '../services/studentService.js';
+import { apiClient } from '../config/api';
 import { toast } from 'sonner';
 
 const renderWithProviders = (ui: React.ReactElement) => {
@@ -21,6 +22,20 @@ vi.mock('../services/studentService.js', () => ({
   enrollStudent: vi.fn(),
 }));
 
+vi.mock('../config/api', () => ({
+  apiClient: {
+    get: vi.fn((url: string) => {
+      if (url.includes('/departments')) {
+        return Promise.resolve({ data: [{ id: 1, name: 'Computer Science & Engineering', code: 'CSE' }] });
+      }
+      if (url.includes('/batches')) {
+        return Promise.resolve({ data: [{ id: 2, name: '2024-2028' }] });
+      }
+      return Promise.resolve({ data: [] });
+    }),
+  },
+}));
+
 vi.mock('sonner', () => ({
   toast: {
     success: vi.fn(),
@@ -33,16 +48,19 @@ describe('EnrollStudent Component', () => {
     vi.clearAllMocks();
   });
 
-  it('renders enrollment form inputs correctly', () => {
+  it('renders enrollment form inputs correctly', async () => {
     renderWithProviders(<EnrollStudent />);
 
     expect(screen.getByLabelText(/Enrollment \/ Roll Number/i)).toBeInTheDocument();
     expect(screen.getByLabelText(/First Name/i)).toBeInTheDocument();
     expect(screen.getByLabelText(/Last Name/i)).toBeInTheDocument();
     expect(screen.getByLabelText(/Institutional Email/i)).toBeInTheDocument();
-    expect(screen.getByLabelText(/Department ID/i)).toBeInTheDocument();
-    expect(screen.getByLabelText(/Batch ID/i)).toBeInTheDocument();
+    expect(screen.getByLabelText(/Academic Department \/ Branch/i)).toBeInTheDocument();
+    expect(screen.getByLabelText(/Academic Batch \/ Cohort/i)).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /Enroll Student/i })).toBeInTheDocument();
+    await waitFor(() => {
+      expect(apiClient.get).toHaveBeenCalledWith('/api/v1/batches');
+    });
   });
 
   it('submits form data and fires success toast on 201 Created', async () => {
@@ -58,6 +76,11 @@ describe('EnrollStudent Component', () => {
 
     renderWithProviders(<EnrollStudent />);
 
+    await waitFor(() => {
+      expect(screen.getByRole('option', { name: /Computer Science & Engineering/i })).toBeInTheDocument();
+      expect(screen.getByRole('option', { name: /2024-2028/i })).toBeInTheDocument();
+    });
+
     fireEvent.change(screen.getByLabelText(/Enrollment \/ Roll Number/i), {
       target: { value: 'ENR-2026-001' },
     });
@@ -70,26 +93,29 @@ describe('EnrollStudent Component', () => {
     fireEvent.change(screen.getByLabelText(/Institutional Email/i), {
       target: { value: 'ada@institution.edu' },
     });
-    fireEvent.change(screen.getByLabelText(/Department ID/i), {
+    fireEvent.change(screen.getByLabelText(/Academic Department \/ Branch/i), {
       target: { value: '1' },
     });
-    fireEvent.change(screen.getByLabelText(/Batch ID/i), {
+    fireEvent.change(screen.getByLabelText(/Academic Batch \/ Cohort/i), {
       target: { value: '2' },
     });
 
     fireEvent.click(screen.getByRole('button', { name: /Enroll Student/i }));
 
     await waitFor(() => {
-      expect(studentService.enrollStudent).toHaveBeenCalledWith({
-        enrollmentNumber: 'ENR-2026-001',
-        firstName: 'Ada',
-        lastName: 'Lovelace',
-        email: 'ada@institution.edu',
-        departmentId: 1,
-        batchId: 2,
-      });
+      expect(studentService.enrollStudent).toHaveBeenCalledWith(
+        expect.objectContaining({
+          enrollmentNumber: 'ENR-2026-001',
+          firstName: 'Ada',
+          lastName: 'Lovelace',
+          email: 'ada@institution.edu',
+          departmentId: 1,
+          batchId: 2,
+          status: 'ACTIVE',
+        })
+      );
       expect(toast.success).toHaveBeenCalledWith(
-        expect.stringContaining('Student enrolled successfully')
+        expect.stringContaining('enrolled successfully')
       );
     });
   });
@@ -104,6 +130,11 @@ describe('EnrollStudent Component', () => {
 
     renderWithProviders(<EnrollStudent />);
 
+    await waitFor(() => {
+      expect(screen.getByRole('option', { name: /Computer Science & Engineering/i })).toBeInTheDocument();
+      expect(screen.getByRole('option', { name: /2024-2028/i })).toBeInTheDocument();
+    });
+
     fireEvent.change(screen.getByLabelText(/Enrollment \/ Roll Number/i), {
       target: { value: 'ENR-2026-001' },
     });
@@ -116,10 +147,10 @@ describe('EnrollStudent Component', () => {
     fireEvent.change(screen.getByLabelText(/Institutional Email/i), {
       target: { value: 'ada@institution.edu' },
     });
-    fireEvent.change(screen.getByLabelText(/Department ID/i), {
+    fireEvent.change(screen.getByLabelText(/Academic Department \/ Branch/i), {
       target: { value: '1' },
     });
-    fireEvent.change(screen.getByLabelText(/Batch ID/i), {
+    fireEvent.change(screen.getByLabelText(/Academic Batch \/ Cohort/i), {
       target: { value: '2' },
     });
 

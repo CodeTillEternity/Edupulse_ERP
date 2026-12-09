@@ -1,6 +1,7 @@
 import { useState, useMemo, useEffect } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { getInvoices } from '../api/financeService';
+import { formatCurrencyINR, formatDateDisplay } from '../lib/formatters';
 import { Input } from './ui/input';
 import {
   Search,
@@ -42,19 +43,10 @@ export interface FeeInvoiceItem {
   createdAt: string;
 }
 
-function formatINR(val: any): string {
-  const num = Number(val) || 0;
-  return `₹${num.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
-}
+const formatINR = formatCurrencyINR;
 
 function formatDate(val: any): string {
-  if (!val) return '—';
-  if (Array.isArray(val) && val.length >= 3) {
-    const [y, m, d] = val;
-    return `${String(y).padStart(4, '0')}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
-  }
-  const d = new Date(val);
-  return isNaN(d.getTime()) ? String(val) : d.toLocaleDateString();
+  return val ? formatDateDisplay(val) : '—';
 }
 
 function InvoiceStatusBadge({ status }: { status: string }) {

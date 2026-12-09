@@ -170,10 +170,6 @@ public class RateLimitInterceptor implements HandlerInterceptor {
         if (tenantId != null && !tenantId.isBlank()) {
             return tenantId;
         }
-        String coreTenant = com.edupulse.core.domain.base.TenantContext.getTenantId();
-        if (coreTenant != null && !coreTenant.isBlank()) {
-            return coreTenant;
-        }
         String headerTenant = request.getHeader("X-Tenant-ID");
         if (headerTenant != null && !headerTenant.isBlank()) {
             return headerTenant;

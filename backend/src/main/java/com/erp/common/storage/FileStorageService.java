@@ -45,9 +45,6 @@ public class FileStorageService {
      */
     public String resolveActiveTenantId() {
         String tenantId = TenantContext.getTenantId();
-        if (tenantId == null || tenantId.isBlank()) {
-            tenantId = com.edupulse.core.domain.base.TenantContext.getTenantId();
-        }
 
         if (tenantId == null || tenantId.isBlank()) {
             log.error("Attempted file operation without active tenant context.");

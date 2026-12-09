@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import { getNaacMetrics, getNirfSummary, type NaacMetrics, type NirfSummary } from '../api/complianceService';
 import { useInstitutionStore } from '../store/useInstitutionStore';
+import { exportToCsv } from '../lib/formatters';
 import { toast } from 'sonner';
 
 export const ComplianceDashboard: React.FC = () => {
@@ -99,14 +100,11 @@ export const ComplianceDashboard: React.FC = () => {
       ])
     ];
 
-    const csvContent = 'data:text/csv;charset=utf-8,' + rows.map(e => e.map(cell => `"${(cell || '').replace(/"/g, '""')}"`).join(',')).join('\n');
-    const encodedUri = encodeURI(csvContent);
-    const link = document.createElement('a');
-    link.setAttribute('href', encodedUri);
-    link.setAttribute('download', `NAAC_SSR_NIRF_Dossier_${institution.code || 'INST'}_${new Date().toISOString().slice(0, 10)}.csv`);
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
+    exportToCsv(
+      `NAAC_SSR_NIRF_Dossier_${institution.code || 'INST'}_${new Date().toISOString().slice(0, 10)}.csv`,
+      rows[0],
+      rows.slice(1)
+    );
     toast.success('Downloaded official Statutory NAAC SSR & NIRF compliance dossier.');
   };
 

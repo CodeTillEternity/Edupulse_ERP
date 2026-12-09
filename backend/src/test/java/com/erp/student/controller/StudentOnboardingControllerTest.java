@@ -1,5 +1,9 @@
 package com.erp.student.controller;
 
+import com.erp.admission.elegibility.service.EligibilityCheckService;
+import com.erp.admission.merit.service.MeritListService;
+import com.erp.admission.workflow.controller.AdmissionWorkflowController;
+import com.erp.admission.workflow.service.AdmissionWorkflowService;
 import com.erp.student.entity.Student;
 import com.erp.student.service.StudentOnboardingService;
 import com.erp.common.exception.BusinessException;
@@ -24,14 +28,23 @@ public class StudentOnboardingControllerTest {
     private MockMvc mockMvc;
 
     @Mock
+    private AdmissionWorkflowService workflowService;
+
+    @Mock
+    private EligibilityCheckService eligibilityService;
+
+    @Mock
+    private MeritListService meritListService;
+
+    @Mock
     private StudentOnboardingService onboardingService;
 
     @InjectMocks
-    private StudentOnboardingController studentOnboardingController;
+    private AdmissionWorkflowController admissionWorkflowController;
 
     @BeforeEach
     public void setup() {
-        mockMvc = MockMvcBuilders.standaloneSetup(studentOnboardingController).build();
+        mockMvc = MockMvcBuilders.standaloneSetup(admissionWorkflowController).build();
     }
 
     @Test

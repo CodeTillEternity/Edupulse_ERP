@@ -1,6 +1,6 @@
 package com.erp.auth.service;
 
-import com.edupulse.core.domain.base.TenantContext;
+import com.erp.multitenancy.TenantContext;
 import com.erp.auth.entity.AppUser;
 import com.erp.auth.entity.RefreshToken;
 import com.erp.auth.repository.RefreshTokenRepository;

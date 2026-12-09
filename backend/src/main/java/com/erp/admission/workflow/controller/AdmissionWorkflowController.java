@@ -5,6 +5,8 @@ import com.erp.admission.application.entity.ApplicationStatus;
 import com.erp.admission.elegibility.service.EligibilityCheckService;
 import com.erp.admission.merit.service.MeritListService;
 import com.erp.admission.workflow.service.AdmissionWorkflowService;
+import com.erp.student.entity.Student;
+import com.erp.student.service.StudentOnboardingService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -20,6 +22,18 @@ public class AdmissionWorkflowController {
     private final AdmissionWorkflowService workflowService;
     private final EligibilityCheckService eligibilityService;
     private final MeritListService meritListService;
+    private final StudentOnboardingService onboardingService;
+
+    @PostMapping("/applications/{id}/onboard")
+    @PreAuthorize("hasAnyRole('ADMIN', 'SUPER_ADMIN')")
+    public ResponseEntity<Student> onboardStudent(
+            @PathVariable Long id,
+            @RequestBody(required = false) StudentOnboardingService.OnboardingReviewRequest reviewRequest) {
+        Student student = reviewRequest != null
+                ? onboardingService.onboardStudent(id, reviewRequest)
+                : onboardingService.onboardStudent(id);
+        return ResponseEntity.ok(student);
+    }
 
     @PatchMapping("/applications/{id}/process")
     @PreAuthorize("hasAnyRole('ADMIN', 'SUPER_ADMIN')")
