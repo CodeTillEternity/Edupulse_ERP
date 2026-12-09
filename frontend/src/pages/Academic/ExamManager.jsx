@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { toast } from 'sonner';
+import { exportToCsv } from '../../lib/formatters';
 import {
   FileText,
   Calendar,
@@ -269,15 +270,11 @@ export default function ExamManager() {
       ['Generated On', new Date().toLocaleDateString('en-IN', { year: 'numeric', month: 'long', day: 'numeric' }), '', '', '', '', ''],
       ['', '', '', '', '', '', '']
     ];
-    const all = [...metaRows, headers, ...rows];
-    const csvContent = 'data:text/csv;charset=utf-8,' + all.map(r => r.map(c => `"${(c || '').replace(/"/g, '""')}"`).join(',')).join('\n');
-    const encoded = encodeURI(csvContent);
-    const link = document.createElement('a');
-    link.setAttribute('href', encoded);
-    link.setAttribute('download', `Exam_Schedule_${institution.code || 'INST'}_${new Date().toISOString().slice(0, 10)}.csv`);
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
+    exportToCsv(
+      `Exam_Schedule_${institution.code || 'INST'}_${new Date().toISOString().slice(0, 10)}.csv`,
+      metaRows[0],
+      [...metaRows.slice(1), headers, ...rows]
+    );
     toast.success('Downloaded examination schedule register (CSV).');
   };
 
@@ -313,15 +310,11 @@ export default function ExamManager() {
       ['Timestamp', new Date().toISOString(), '', '', '', '', '', ''],
       ['', '', '', '', '', '', '', '']
     ];
-    const all = [...metaRows, headers, ...rows];
-    const csvContent = 'data:text/csv;charset=utf-8,' + all.map(r => r.map(c => `"${(c || '').replace(/"/g, '""')}"`).join(',')).join('\n');
-    const encoded = encodeURI(csvContent);
-    const link = document.createElement('a');
-    link.setAttribute('href', encoded);
-    link.setAttribute('download', `Grade_Ledger_${activeExam.courseCode || 'EXAM'}_${new Date().toISOString().slice(0, 10)}.csv`);
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
+    exportToCsv(
+      `Grade_Ledger_${activeExam.courseCode || 'EXAM'}_${new Date().toISOString().slice(0, 10)}.csv`,
+      metaRows[0],
+      [...metaRows.slice(1), headers, ...rows]
+    );
     toast.success('Downloaded official grade award ledger (CSV).');
   };
 

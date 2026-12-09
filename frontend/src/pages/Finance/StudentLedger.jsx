@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { toast } from 'sonner';
+import { exportToCsv } from '../../lib/formatters';
 import {
   Search,
   CreditCard,
@@ -236,15 +237,11 @@ export default function StudentLedger() {
       ['', '', '', '', '', '', '', '', '']
     ];
 
-    const all = [...metaRows, invHeaders, ...invRows];
-    const csvContent = 'data:text/csv;charset=utf-8,' + all.map((r) => r.map((c) => `"${(c || '').replace(/"/g, '""')}"`).join(',')).join('\n');
-    const encoded = encodeURI(csvContent);
-    const link = document.createElement('a');
-    link.setAttribute('href', encoded);
-    link.setAttribute('download', `Fee_Ledger_${activeEnrollment}_${new Date().toISOString().slice(0, 10)}.csv`);
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
+    exportToCsv(
+      `Fee_Ledger_${activeEnrollment}_${new Date().toISOString().slice(0, 10)}.csv`,
+      metaRows[0],
+      [...metaRows.slice(1), invHeaders, ...invRows]
+    );
     toast.success('Downloaded student fee ledger statement (CSV).');
   };
 

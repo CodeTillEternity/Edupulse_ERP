@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { toast } from 'sonner';
+import { exportToCsv } from '../../lib/formatters';
 import {
   IndianRupee,
   Plus,
@@ -250,19 +251,11 @@ export default function FeeManager() {
       }
     });
 
-    const csvContent =
-      'data:text/csv;charset=utf-8,' +
-      [headers, ...rows]
-        .map((e) => e.map((cell) => `"${(cell ?? '').toString().replace(/"/g, '""')}"`).join(','))
-        .join('\n');
-
-    const encodedUri = encodeURI(csvContent);
-    const link = document.createElement('a');
-    link.setAttribute('href', encodedUri);
-    link.setAttribute('download', `Fee_Blueprints_Master_${new Date().toISOString().split('T')[0]}.csv`);
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
+    exportToCsv(
+      `Fee_Blueprints_Master_${new Date().toISOString().split('T')[0]}.csv`,
+      headers,
+      rows
+    );
     toast.success('Statutory fee structure blueprints exported to CSV.');
   };
 
