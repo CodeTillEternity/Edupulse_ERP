@@ -26,6 +26,7 @@ export function CreateAcademicYearDialog({ open, onOpenChange, onSuccess }: Prop
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (createAcademicYear.isPending) return;
     if (!name.trim() || !startDate || !endDate) {
       toast.error('All fields are required');
       return;
@@ -38,7 +39,7 @@ export function CreateAcademicYearDialog({ open, onOpenChange, onSuccess }: Prop
         endDate,
         isActive: true,
       });
-      toast.success('Academic Year created successfully');
+      toast.success('Academic Year created successfully', { id: 'create-academic-year' });
       setName('');
       setStartDate('');
       setEndDate('');

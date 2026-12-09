@@ -25,6 +25,7 @@ export default function EnrollStudent() {
   const queryClient = useQueryClient();
   const { institution } = useInstitutionStore();
   const [departments, setDepartments] = useState([]);
+  const [programs, setPrograms] = useState([]);
   const [batches, setBatches] = useState([]);
 
   const [formData, setFormData] = useState({
@@ -37,6 +38,7 @@ export default function EnrollStudent() {
     dateOfBirth: '2005-06-15',
     category: 'GENERAL',
     departmentId: '',
+    programId: '',
     batchId: '',
     enrollmentDate: new Date().toISOString().split('T')[0],
   });
@@ -71,6 +73,25 @@ export default function EnrollStudent() {
         }
       } catch {
         setDepartments([]);
+      }
+
+      try {
+        const progRes = await apiClient.get('/api/v1/programs');
+        const progData = progRes.data?.data || progRes.data;
+        if (Array.isArray(progData) && progData.length > 0) {
+          const mappedProgs = progData.map((p) => ({
+            id: p.id,
+            name: p.name,
+            code: p.code,
+          }));
+          setPrograms(mappedProgs);
+          setFormData((prev) => ({
+            ...prev,
+            programId: prev.programId || String(mappedProgs[0].id),
+          }));
+        }
+      } catch {
+        setPrograms([]);
       }
 
       try {
@@ -120,6 +141,7 @@ export default function EnrollStudent() {
     }
 
     const selectedDept = departments.find((d) => String(d.id) === String(formData.departmentId));
+    const selectedProg = programs.find((p) => String(p.id) === String(formData.programId));
     const selectedBatch = batches.find((b) => String(b.id) === String(formData.batchId));
 
     setIsSubmitting(true);
@@ -136,9 +158,10 @@ export default function EnrollStudent() {
         category: formData.category || 'GENERAL',
         enrollmentDate: formData.enrollmentDate || new Date().toISOString().split('T')[0],
         departmentId: Number(formData.departmentId),
-        department: selectedDept ? selectedDept.name : 'Computer Science and Engineering',
+        department: selectedDept ? selectedDept.name : '',
+        ...(selectedProg ? { programId: Number(selectedProg.id), program: selectedProg.name } : {}),
         batchId: Number(formData.batchId),
-        batch: selectedBatch ? selectedBatch.name : '2024-2028',
+        batch: selectedBatch ? selectedBatch.name : '',
         status: 'ACTIVE',
       };
 
@@ -171,6 +194,7 @@ export default function EnrollStudent() {
         dateOfBirth: '2005-06-15',
         category: 'GENERAL',
         departmentId: departments[0] ? String(departments[0].id) : '',
+        programId: programs[0] ? String(programs[0].id) : '',
         batchId: batches[0] ? String(batches[0].id) : '',
         enrollmentDate: new Date().toISOString().split('T')[0],
       });
@@ -429,6 +453,30 @@ export default function EnrollStudent() {
                 </select>
               </div>
 
+              {/* Academic Program */}
+              <div>
+                <label htmlFor="programId" className="block text-xs font-bold text-slate-700 mb-1">
+                  Degree Program
+                </label>
+                <select
+                  name="programId"
+                  id="programId"
+                  value={formData.programId}
+                  onChange={handleChange}
+                  className="w-full px-3 py-2 bg-white border border-slate-300 rounded-none text-slate-900 text-xs shadow-sm focus:outline-none focus:ring-2 focus:ring-slate-900 transition"
+                >
+                  {programs.length === 0 ? (
+                    <option value="">No programs configured (optional)</option>
+                  ) : (
+                    programs.map((prog) => (
+                      <option key={prog.id} value={prog.id}>
+                        {prog.name} {prog.code ? `(${prog.code})` : ''}
+                      </option>
+                    ))
+                  )}
+                </select>
+              </div>
+
               {/* Academic Cohort / Batch */}
               <div>
                 <label htmlFor="batchId" className="block text-xs font-bold text-slate-700 mb-1">
@@ -552,6 +600,7 @@ export default function EnrollStudent() {
                     gender: 'MALE',
                     dateOfBirth: '2005-06-15',
                     departmentId: departments[0] ? String(departments[0].id) : '',
+                    programId: programs[0] ? String(programs[0].id) : '',
                     batchId: batches[0] ? String(batches[0].id) : '',
                     enrollmentDate: new Date().toISOString().split('T')[0],
                   })
