@@ -32,10 +32,10 @@ describe('OnboardingFlow Component', () => {
   it('renders Step 1: Institution Details with input fields and subdomain preview', () => {
     render(<OnboardingFlow />, { wrapper: createWrapper() });
 
-    expect(screen.getByText(/Launch Your Institutional ERP/i)).toBeInTheDocument();
-    expect(screen.getByText(/Step 1: Institution Details/i)).toBeInTheDocument();
+    expect(screen.getByText(/Launch your isolated campus workspace/i)).toBeInTheDocument();
+    expect(screen.getByText(/Institution details/i)).toBeInTheDocument();
     expect(screen.getByPlaceholderText(/e.g. Cambridge Academy of Sciences/i)).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /Continue to Admin User Setup/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Continue to Admin Setup/i })).toBeInTheDocument();
   });
 
   it('validates Step 1 and advances to Step 2 upon entering valid institution name', async () => {
@@ -44,14 +44,14 @@ describe('OnboardingFlow Component', () => {
     const instInput = screen.getByPlaceholderText(/e.g. Cambridge Academy of Sciences/i);
     fireEvent.change(instInput, { target: { value: 'Oxford Science Academy' } });
 
-    const nextBtn = screen.getByRole('button', { name: /Continue to Admin User Setup/i });
+    const nextBtn = screen.getByRole('button', { name: /Continue to Admin Setup/i });
     fireEvent.click(nextBtn);
 
     await waitFor(() => {
-      expect(screen.getByText(/Step 2: Administrator Credentials/i)).toBeInTheDocument();
-      expect(screen.getByPlaceholderText(/e.g. Dr. Arthur Pendelton/i)).toBeInTheDocument();
-      expect(screen.getByPlaceholderText(/admin@cambridge.edu/i)).toBeInTheDocument();
-      expect(screen.getByRole('button', { name: /Launch 14-Day Institutional Trial/i })).toBeInTheDocument();
+      expect(screen.getByText(/Administrator credentials/i)).toBeInTheDocument();
+      expect(screen.getByPlaceholderText(/e.g. Dr. Rajesh Verma/i)).toBeInTheDocument();
+      expect(screen.getByPlaceholderText(/admin@institution\.edu\.in/i)).toBeInTheDocument();
+      expect(screen.getByRole('button', { name: /Launch 14-Day Trial/i })).toBeInTheDocument();
     });
   });
 
@@ -93,17 +93,17 @@ describe('OnboardingFlow Component', () => {
     fireEvent.change(screen.getByPlaceholderText(/e.g. Cambridge Academy of Sciences/i), {
       target: { value: 'Oxford Science Academy' },
     });
-    fireEvent.click(screen.getByRole('button', { name: /Continue to Admin User Setup/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Continue to Admin Setup/i }));
 
     // Step 2
     await waitFor(() => {
-      expect(screen.getByPlaceholderText(/e.g. Dr. Arthur Pendelton/i)).toBeInTheDocument();
+      expect(screen.getByPlaceholderText(/e.g. Dr. Rajesh Verma/i)).toBeInTheDocument();
     });
 
-    fireEvent.change(screen.getByPlaceholderText(/e.g. Dr. Arthur Pendelton/i), {
+    fireEvent.change(screen.getByPlaceholderText(/e.g. Dr. Rajesh Verma/i), {
       target: { value: 'Dr. Arthur Pendelton' },
     });
-    fireEvent.change(screen.getByPlaceholderText(/admin@cambridge.edu/i), {
+    fireEvent.change(screen.getByPlaceholderText(/admin@institution\.edu\.in/i), {
       target: { value: 'provost@oxford.edu' },
     });
 
@@ -111,7 +111,7 @@ describe('OnboardingFlow Component', () => {
     fireEvent.change(passwordInputs[0], { target: { value: 'SecretPass123!' } });
     fireEvent.change(passwordInputs[1], { target: { value: 'SecretPass123!' } });
 
-    fireEvent.click(screen.getByRole('button', { name: /Launch 14-Day Institutional Trial/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Launch 14-Day Trial/i }));
 
     // Step 3
     await waitFor(() => {

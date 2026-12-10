@@ -13,7 +13,7 @@ describe('AcademicMaterialView Notion Component', () => {
     );
 
     expect(screen.getAllByText(/Faculty Notes/i).length).toBeGreaterThan(0);
-    expect(screen.getByText(/No Notion Document Loaded/i)).toBeInTheDocument();
+    expect(screen.getByText(/Select a Course Handout or Sync Notion Page/i)).toBeInTheDocument();
     expect(screen.queryByText(/NATIVE NOTION WORKSPACE SYNC/i)).not.toBeInTheDocument();
     expect(screen.queryByText(/FACULTY NOTE:/i)).not.toBeInTheDocument();
   });

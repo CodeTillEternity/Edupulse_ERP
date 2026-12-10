@@ -12,6 +12,13 @@ vi.mock('sonner', () => ({
   }
 }));
 
+vi.mock('../store/useAuthStore', () => ({
+  useAuthStore: (selector?: (s: any) => any) => {
+    const state = { user: { username: 'admin', role: 'ADMIN' } };
+    return selector ? selector(state) : state;
+  },
+}));
+
 describe('Admin Tuition Ledger Utilitarian Refactor (Stage 4)', () => {
   it('renders student ledger header and KPI summary cards without marketing fluff', () => {
     render(

@@ -85,10 +85,9 @@ describe('TransportManager Component', () => {
 
     await waitFor(() => {
       expect(screen.getByText('Route 4 - North Campus Express')).toBeInTheDocument();
-      expect(screen.getByText('KA-01-EQ-9876')).toBeInTheDocument();
-      expect(screen.getByText('Robert Vance')).toBeInTheDocument();
-      expect(screen.getByText('42/50 Seats Filled')).toBeInTheDocument();
-      expect(screen.getByText('84% Occupancy')).toBeInTheDocument();
+      expect(screen.getByText(/KA-01-EQ-9876/)).toBeInTheDocument();
+      expect(screen.getByText(/Robert Vance/)).toBeInTheDocument();
+      expect(screen.getByText(/42 \/ 50 Seats \(84%\)/)).toBeInTheDocument();
     });
   });
 
@@ -100,8 +99,8 @@ describe('TransportManager Component', () => {
     fireEvent.click(vehiclesTabBtn);
 
     await waitFor(() => {
-      expect(screen.getByText('Registered Fleet Vehicles')).toBeInTheDocument();
-      expect(screen.getByText('50 Seats')).toBeInTheDocument();
+      expect(screen.getByText('Institutional Fleet Vehicle Registry')).toBeInTheDocument();
+      expect(screen.getByText('50 Passengers')).toBeInTheDocument();
     });
 
     // Switch to Passengers tab
@@ -109,8 +108,9 @@ describe('TransportManager Component', () => {
     fireEvent.click(passengersTabBtn);
 
     await waitFor(() => {
-      expect(screen.getByText('Student Commuter Seat Assignments')).toBeInTheDocument();
-      expect(screen.getByText('Katherine Johnson')).toBeInTheDocument();
+      expect(screen.getByRole('heading', { name: 'Registered Student Commuters' })).toBeInTheDocument();
+      expect(screen.getByText('Student #7')).toBeInTheDocument();
+      expect(screen.getByText('Central Station')).toBeInTheDocument();
     });
   });
 

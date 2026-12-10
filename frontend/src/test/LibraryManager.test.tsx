@@ -75,7 +75,7 @@ describe('LibraryManager Component', () => {
   it('renders library header, metric cards, and book inventory list', async () => {
     render(<LibraryManager />, { wrapper: createWrapper() });
 
-    expect(screen.getByText('Library & Resource Center')).toBeInTheDocument();
+    expect(screen.getByText('Institutional Library & Resource Center')).toBeInTheDocument();
 
     await waitFor(() => {
       expect(screen.getByText('Introduction to Algorithms')).toBeInTheDocument();
@@ -96,8 +96,9 @@ describe('LibraryManager Component', () => {
 
     await waitFor(() => {
       expect(screen.getByText('Issue Book to Student')).toBeInTheDocument();
-      expect(screen.getByText('Active Lending Circulation')).toBeInTheDocument();
-      expect(screen.getByText('Alan Turing')).toBeInTheDocument();
+      expect(screen.getByText('Active Student Circulation Loans')).toBeInTheDocument();
+      expect(screen.getByText('Issue #101')).toBeInTheDocument();
+      expect(screen.getByText('Student #5')).toBeInTheDocument();
       expect(screen.getByRole('button', { name: /Return Book/i })).toBeInTheDocument();
     });
   });
@@ -108,7 +109,7 @@ describe('LibraryManager Component', () => {
     const addBookBtn = screen.getByRole('button', { name: /Add Book Asset/i });
     fireEvent.click(addBookBtn);
 
-    expect(screen.getByText('Catalog New Book')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Add Book Asset' })).toBeInTheDocument();
 
     const cancelBtn = screen.getByRole('button', { name: /Cancel/i });
     fireEvent.click(cancelBtn);

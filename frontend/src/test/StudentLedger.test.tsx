@@ -31,14 +31,20 @@ const createWrapper = () => {
 
 describe('StudentLedger Component', () => {
   const mockLedgerData = {
-    studentId: 101,
-    studentName: 'Ada Lovelace',
-    enrollmentNumber: 'ENR-2026-001',
-    email: 'ada@university.edu',
-    batchName: 'Batch 1 (CS 2026-A)',
-    totalInvoiced: 50000,
-    totalPaid: 20000,
-    totalOutstanding: 30000,
+    student: {
+      id: 101,
+      firstName: 'Ada',
+      lastName: 'Lovelace',
+      enrollmentNumber: 'ENR-2026-001',
+      email: 'ada@university.edu',
+      batch: 'Batch 1 (CS 2026-A)',
+      department: 'Computer Science',
+    },
+    summary: {
+      totalBilled: 50000,
+      totalPaid: 20000,
+      totalOutstanding: 30000,
+    },
     invoices: [
       {
         id: 501,
@@ -74,7 +80,12 @@ describe('StudentLedger Component', () => {
   it('renders student ledger KPIs, invoice records, and switches to payment history', async () => {
     render(<StudentLedger />, { wrapper: createWrapper() });
 
-    expect(screen.getByText('Student Fee Ledger')).toBeInTheDocument();
+    expect(screen.getByText('Institutional Student Fee Ledger')).toBeInTheDocument();
+
+    fireEvent.change(screen.getByLabelText('Student Enrollment Number'), {
+      target: { value: 'ENR-2026-001' },
+    });
+    fireEvent.click(screen.getByRole('button', { name: /Search Ledger/i }));
 
     await waitFor(() => {
       expect(screen.getByText('Ada Lovelace')).toBeInTheDocument();
@@ -83,8 +94,8 @@ describe('StudentLedger Component', () => {
       expect(screen.getByText('PARTIAL')).toBeInTheDocument();
     });
 
-    // Switch to Payment History tab
-    const paymentsTab = screen.getByRole('button', { name: /Payment History/i });
+    // Switch to Payment Receipts tab
+    const paymentsTab = screen.getByRole('button', { name: /Payment Receipts/i });
     fireEvent.click(paymentsTab);
 
     await waitFor(() => {
@@ -108,6 +119,11 @@ describe('StudentLedger Component', () => {
 
     render(<StudentLedger />, { wrapper: createWrapper() });
 
+    fireEvent.change(screen.getByLabelText('Student Enrollment Number'), {
+      target: { value: 'ENR-2026-001' },
+    });
+    fireEvent.click(screen.getByRole('button', { name: /Search Ledger/i }));
+
     await waitFor(() => {
       expect(screen.getByText('INV-2026-001')).toBeInTheDocument();
     });
@@ -116,19 +132,19 @@ describe('StudentLedger Component', () => {
     const collectBtn = screen.getByRole('button', { name: /Collect Payment/i });
     fireEvent.click(collectBtn);
 
-    expect(screen.getByText('Collect Fee Payment')).toBeInTheDocument();
+    expect(screen.getByRole('dialog', { name: 'Record Fee Collection' })).toBeInTheDocument();
     expect(screen.getByText(/Invoice: INV-2026-001/i)).toBeInTheDocument();
 
     // Change amount to 15000
-    const amountInput = screen.getByLabelText(/Payment Collection Amount/i);
+    const amountInput = screen.getByLabelText(/Amount to Collect/i);
     fireEvent.change(amountInput, { target: { value: '15000' } });
 
     // Change payment method to CASH
-    const methodSelect = screen.getByLabelText(/Payment Method/i);
+    const methodSelect = screen.getByLabelText(/Payment Instrument/i);
     fireEvent.change(methodSelect, { target: { value: 'CASH' } });
 
     // Submit payment
-    const processBtn = screen.getByRole('button', { name: /Process Payment/i });
+    const processBtn = screen.getByRole('button', { name: /Confirm Fee Settlement/i });
     fireEvent.click(processBtn);
 
     await waitFor(() => {
@@ -145,7 +161,7 @@ describe('StudentLedger Component', () => {
   it('searches for different student enrollment number', async () => {
     render(<StudentLedger />, { wrapper: createWrapper() });
 
-    const searchInput = screen.getByPlaceholderText(/Search Enrollment/i);
+    const searchInput = screen.getByLabelText('Student Enrollment Number');
     fireEvent.change(searchInput, { target: { value: 'ENR-2026-002' } });
 
     const searchBtn = screen.getByRole('button', { name: /Search Ledger/i });

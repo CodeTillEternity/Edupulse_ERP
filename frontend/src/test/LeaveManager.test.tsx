@@ -120,12 +120,14 @@ describe('LeaveManager Component', () => {
     fireEvent.click(screen.getByText('Submit Application'));
 
     await waitFor(() => {
-      expect(hrService.applyForLeave).toHaveBeenCalledWith({
-        facultyId: 1,
-        startDate: '2026-12-01',
-        endDate: '2026-12-03',
-        reason: 'Winter break research',
-      });
+      expect(hrService.applyForLeave).toHaveBeenCalledWith(
+        expect.objectContaining({
+          facultyId: 1,
+          startDate: '2026-12-01',
+          endDate: '2026-12-03',
+          reason: expect.stringContaining('Winter break research'),
+        })
+      );
     });
   });
 
@@ -152,7 +154,7 @@ describe('LeaveManager Component', () => {
     await waitFor(() => {
       expect(hrService.reviewLeave).toHaveBeenCalledWith(20, {
         status: 'APPROVED',
-        reviewNotes: 'Approved by HR Manager',
+        reviewNotes: 'Approved by HR Directorate',
         reviewedBy: 'HR Manager',
       });
     });

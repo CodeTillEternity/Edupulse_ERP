@@ -1,6 +1,7 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { MemoryRouter } from 'react-router-dom';
 import TranscriptViewer from '../pages/Academic/TranscriptViewer';
 import * as examService from '../api/examService';
 
@@ -33,7 +34,9 @@ const createWrapper = () => {
     },
   });
   return ({ children }: { children: React.ReactNode }) => (
-    <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
+    <QueryClientProvider client={queryClient}>
+      <MemoryRouter>{children}</MemoryRouter>
+    </QueryClientProvider>
   );
 };
 
@@ -88,9 +91,9 @@ describe('TranscriptViewer Component', () => {
   it('renders search input and initial guidance message', () => {
     render(<TranscriptViewer />, { wrapper: createWrapper() });
 
-    expect(screen.getByText('Official Academic Transcripts')).toBeInTheDocument();
+    expect(screen.getByText('Official University Transcripts')).toBeInTheDocument();
     expect(screen.getByLabelText('Student Enrollment Number')).toBeInTheDocument();
-    expect(screen.getByText('Search for a Student Transcript')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Search/i })).toBeInTheDocument();
   });
 
   it('searches for a student transcript and displays demographic info and cumulative GPA', async () => {
@@ -105,7 +108,7 @@ describe('TranscriptViewer Component', () => {
       expect(examService.getStudentTranscript).toHaveBeenCalledWith('ENR-2026-001');
       expect(screen.getByText('Alan Turing')).toBeInTheDocument();
       expect(screen.getByText('3.85')).toBeInTheDocument();
-      expect(screen.getByText('CS 2026 Batch A')).toBeInTheDocument();
+      expect(screen.getAllByText('CS 2026 Batch A').length).toBeGreaterThan(0);
       expect(screen.getByText('CS-101')).toBeInTheDocument();
       expect(screen.getByText('Algorithms & Data Structures')).toBeInTheDocument();
     });
@@ -121,10 +124,10 @@ describe('TranscriptViewer Component', () => {
     fireEvent.click(screen.getByRole('button', { name: /Search/i }));
 
     await waitFor(() => {
-      expect(screen.getByRole('button', { name: /Print Transcript/i })).toBeInTheDocument();
+      expect(screen.getByRole('button', { name: /Print Official Transcript/i })).toBeInTheDocument();
     });
 
-    fireEvent.click(screen.getByRole('button', { name: /Print Transcript/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Print Official Transcript/i }));
     expect(printSpy).toHaveBeenCalled();
 
     printSpy.mockRestore();

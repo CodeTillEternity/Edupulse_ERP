@@ -69,7 +69,7 @@ describe('TimetableManager Component', () => {
   it('renders weekly timetable grid and displays scheduled slots', async () => {
     render(<TimetableManager />, { wrapper: createWrapper() });
 
-    expect(screen.getByText('Class Timetable Manager')).toBeInTheDocument();
+    expect(screen.getByText('Institutional Timetable & Workload Matrix')).toBeInTheDocument();
     expect(screen.getByText('MONDAY')).toBeInTheDocument();
     expect(screen.getByText('TUESDAY')).toBeInTheDocument();
     expect(screen.getByText('SATURDAY')).toBeInTheDocument();

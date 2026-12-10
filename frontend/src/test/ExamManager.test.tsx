@@ -86,7 +86,7 @@ describe('ExamManager Component', () => {
   it('renders header, tabs, and scheduled exams table', async () => {
     render(<ExamManager />, { wrapper: createWrapper() });
 
-    expect(screen.getByText('Examinations & Grade Management')).toBeInTheDocument();
+    expect(screen.getByText('Examinations & Evaluation Center')).toBeInTheDocument();
     expect(screen.getByText('Exams')).toBeInTheDocument();
     expect(screen.getByText('Grade Entry')).toBeInTheDocument();
 
