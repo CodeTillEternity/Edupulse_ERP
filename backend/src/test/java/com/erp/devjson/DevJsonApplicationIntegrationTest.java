@@ -80,7 +80,8 @@ import static org.junit.jupiter.api.Assertions.*;
 @SpringBootTest
 @ActiveProfiles("dev-json")
 @TestPropertySource(properties = {
-        "erp.devjson.enabled=true"
+        "erp.devjson.enabled=true",
+        "erp.devjson.storage-dir=${java.io.tmpdir}/edupulse-integration-devjson"
 })
 public class DevJsonApplicationIntegrationTest {
 

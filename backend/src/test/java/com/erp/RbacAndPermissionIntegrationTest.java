@@ -129,44 +129,44 @@ class RbacAndPermissionIntegrationTest {
         // Transactionally provision prerequisite section, faculty, timetable slot, and student for course CS-301
         try {
             Long facultyUserId = jdbcTemplate.queryForObject("SELECT id FROM users WHERE username = 'faculty'", Long.class);
-            jdbcTemplate.execute("INSERT INTO faculty (faculty_id, first_name, last_name, official_email, user_id, is_active) " +
-                    "VALUES (101, 'Faculty', 'Member', 'faculty@erp.com', " + (facultyUserId != null ? facultyUserId : "NULL") + ", true)");
+            jdbcTemplate.execute("INSERT INTO faculty (faculty_id, first_name, last_name, official_email, user_id, is_active, tenant_id) " +
+                    "VALUES (101, 'Faculty', 'Member', 'faculty@erp.com', " + (facultyUserId != null ? facultyUserId : "NULL") + ", true, 'default')");
         } catch (Exception ignored) {}
         try {
-            jdbcTemplate.execute("INSERT INTO students (id, roll_number, first_name, last_name, email, phone, date_of_birth, gender, department, batch, enrollment_date, status) " +
-                    "VALUES (101, 'ROLL101', 'Test', 'Student', 'student101@erp.com', '1234567890', DATE '2004-01-01', 'MALE', 'CSE', '2024-2028', DATE '2024-08-01', 'ACTIVE')");
+            jdbcTemplate.execute("INSERT INTO students (id, roll_number, first_name, last_name, email, phone, date_of_birth, gender, department, batch, enrollment_date, status, tenant_id) " +
+                    "VALUES (101, 'ROLL101', 'Test', 'Student', 'student101@erp.com', '1234567890', DATE '2004-01-01', 'MALE', 'CSE', '2024-2028', DATE '2024-08-01', 'ACTIVE', 'default')");
         } catch (Exception ignored) {}
         try {
-            jdbcTemplate.execute("INSERT INTO course (id, code, name, department_id, credits, is_active) " +
-                    "VALUES (301, 'CS-301', 'Computer Systems', 1, 4, true)");
+            jdbcTemplate.execute("INSERT INTO course (id, code, name, department_id, credits, is_active, tenant_id) " +
+                    "VALUES (301, 'CS-301', 'Computer Systems', 1, 4, true, 'default')");
         } catch (Exception ignored) {}
         try {
-            jdbcTemplate.execute("INSERT INTO semester (id, name, is_active) " +
-                    "VALUES (301, 'Fall 2026 CS', true)");
+            jdbcTemplate.execute("INSERT INTO semester (id, name, is_active, tenant_id) " +
+                    "VALUES (301, 'Fall 2026 CS', true, 'default')");
         } catch (Exception ignored) {}
         try {
-            jdbcTemplate.execute("INSERT INTO course_offering (id, course_id, semester_id, max_capacity, is_published) " +
-                    "VALUES (301, 301, 301, 60, true)");
+            jdbcTemplate.execute("INSERT INTO course_offering (id, course_id, semester_id, max_capacity, is_published, tenant_id) " +
+                    "VALUES (301, 301, 301, 60, true, 'default')");
         } catch (Exception ignored) {}
         try {
-            jdbcTemplate.execute("INSERT INTO section (id, name, course_offering_id, capacity, current_enrollment, is_active) " +
-                    "VALUES (301, 'CS-301-A', 301, 60, 1, true)");
+            jdbcTemplate.execute("INSERT INTO section (id, name, course_offering_id, capacity, current_enrollment, is_active, tenant_id) " +
+                    "VALUES (301, 'CS-301-A', 301, 60, 1, true, 'default')");
         } catch (Exception ignored) {}
         try {
-            jdbcTemplate.execute("INSERT INTO room (id, name, capacity, is_active) " +
-                    "VALUES (301, 'R301', 60, true)");
+            jdbcTemplate.execute("INSERT INTO room (id, name, capacity, is_active, tenant_id) " +
+                    "VALUES (301, 'R301', 60, true, 'default')");
         } catch (Exception ignored) {}
         try {
-            jdbcTemplate.execute("INSERT INTO section_faculty (id, section_id, faculty_id, subject_id, role) " +
-                    "VALUES (301, 301, 101, 1, 'PRIMARY')");
+            jdbcTemplate.execute("INSERT INTO section_faculty (id, section_id, faculty_id, subject_id, role, tenant_id) " +
+                    "VALUES (301, 301, 101, 1, 'PRIMARY', 'default')");
         } catch (Exception ignored) {}
         try {
-            jdbcTemplate.execute("INSERT INTO section_student (id, section_id, student_id, is_active) " +
-                    "VALUES (301, 301, 101, true)");
+            jdbcTemplate.execute("INSERT INTO section_student (id, section_id, student_id, is_active, tenant_id) " +
+                    "VALUES (301, 301, 101, true, 'default')");
         } catch (Exception ignored) {}
         try {
-            jdbcTemplate.execute("INSERT INTO timetable_slot (id, section_id, faculty_id, room_id, day_of_week, start_time, end_time, is_active) " +
-                    "VALUES (301, 301, 101, 301, 'MONDAY', '09:00:00', '10:00:00', true)");
+            jdbcTemplate.execute("INSERT INTO timetable_slot (id, section_id, faculty_id, room_id, day_of_week, start_time, end_time, is_active, tenant_id) " +
+                    "VALUES (301, 301, 101, 301, 'MONDAY', '09:00:00', '10:00:00', true, 'default')");
         } catch (Exception ignored) {}
 
         String token = obtainAccessToken("faculty", "Faculty@123");

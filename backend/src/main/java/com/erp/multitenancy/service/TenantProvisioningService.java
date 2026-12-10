@@ -230,19 +230,27 @@ public class TenantProvisioningService {
      */
     @Transactional
     public TenantRegistrationResponse provisionNewTenant(TenantRegistrationRequest request) {
+        String normalizedName = request.getInstitutionName() != null ? request.getInstitutionName().trim() : "";
+        String normalizedEmail = request.getAdminEmail() != null ? request.getAdminEmail().trim().toLowerCase() : "";
+        boolean alreadyExists = (!normalizedName.isBlank() && tenantRegistryRepository.findByInstitutionNameIgnoreCase(normalizedName).isPresent())
+                || (!normalizedEmail.isBlank() && tenantRegistryRepository.findByAdminEmailIgnoreCase(normalizedEmail).isPresent());
+
         TenantRegistry registry = provisionNewInstitution(
                 request.getInstitutionName(),
                 request.getAdminEmail(),
                 request.getAdminPassword(),
                 request.getAdminName()
         );
+        String message = alreadyExists
+                ? "Tenant already registered"
+                : "Tenant successfully provisioned with active 14-day trial";
         return new TenantRegistrationResponse(
                 registry.getTenantId(),
                 registry.getStatus(),
                 registry.getTrialEndDate(),
                 registry.getInstitutionName(),
                 registry.getAdminEmail(),
-                "Tenant successfully provisioned with active 14-day trial"
+                message
         );
     }
 

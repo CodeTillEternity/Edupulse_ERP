@@ -275,81 +275,10 @@ public class ExamServiceImpl implements ExamService {
 
         List<StudentResult> results = studentResultRepository.findByStudentIdAndTenantId(student.getId(), tenantId);
 
-        // Build base semester course map
-        Map<String, ResultResponseDTO> courseResultMap = new LinkedHashMap<>();
-        courseResultMap.put("CS301", ResultResponseDTO.builder()
-                .courseCode("CS301")
-                .courseName("Advanced Distributed Systems")
-                .examName("End-Semester Examination")
-                .totalMarks(BigDecimal.valueOf(100))
-                .marksObtained(BigDecimal.valueOf(88))
-                .gradeLabel("A+")
-                .gradePoint(BigDecimal.valueOf(9.00))
-                .remarks("Theory & Implementation in Raft Consensus")
-                .build());
-        courseResultMap.put("CS302", ResultResponseDTO.builder()
-                .courseCode("CS302")
-                .courseName("Database Internals & Query Optimization")
-                .examName("End-Semester Examination")
-                .totalMarks(BigDecimal.valueOf(100))
-                .marksObtained(BigDecimal.valueOf(92))
-                .gradeLabel("O")
-                .gradePoint(BigDecimal.valueOf(10.00))
-                .remarks("Storage Engines & WAL Concurrency")
-                .build());
-        courseResultMap.put("CS303", ResultResponseDTO.builder()
-                .courseCode("CS303")
-                .courseName("Operating Systems & Kernel Architecture")
-                .examName("End-Semester Examination")
-                .totalMarks(BigDecimal.valueOf(100))
-                .marksObtained(BigDecimal.valueOf(85))
-                .gradeLabel("A")
-                .gradePoint(BigDecimal.valueOf(8.50))
-                .remarks("Virtual Memory & Multi-Core Scheduling")
-                .build());
-        courseResultMap.put("CS304", ResultResponseDTO.builder()
-                .courseCode("CS304")
-                .courseName("Compiler Design & Code Generation")
-                .examName("End-Semester Examination")
-                .totalMarks(BigDecimal.valueOf(100))
-                .marksObtained(BigDecimal.valueOf(86))
-                .gradeLabel("A")
-                .gradePoint(BigDecimal.valueOf(8.50))
-                .remarks("Lexical Analysis & LLVM Target Synthesis")
-                .build());
-        courseResultMap.put("CS305P", ResultResponseDTO.builder()
-                .courseCode("CS305P")
-                .courseName("Cloud & Distributed Systems Laboratory")
-                .examName("Practical Evaluation & Defense")
-                .totalMarks(BigDecimal.valueOf(100))
-                .marksObtained(BigDecimal.valueOf(96))
-                .gradeLabel("O")
-                .gradePoint(BigDecimal.valueOf(10.00))
-                .remarks("Kubernetes Cluster & Microservices Benchmark")
-                .build());
-        courseResultMap.put("HS301", ResultResponseDTO.builder()
-                .courseCode("HS301")
-                .courseName("Engineering Ethics & Professional Practice")
-                .examName("Internal Comprehensive Evaluation")
-                .totalMarks(BigDecimal.valueOf(100))
-                .marksObtained(BigDecimal.valueOf(84))
-                .gradeLabel("A")
-                .gradePoint(BigDecimal.valueOf(8.00))
-                .remarks("Statutory Engineering Compliance & IP Rights")
-                .build());
-
-        // Overlay with actual recorded exam results from database
-        for (StudentResult sr : results) {
-            ResultResponseDTO dto = mapToResultResponse(sr);
-            if (dto.getCourseCode() != null && !dto.getCourseCode().isBlank()) {
-                courseResultMap.put(dto.getCourseCode(), dto);
-            } else if (dto.getExamName() != null && !dto.getExamName().isBlank()) {
-                courseResultMap.put(dto.getExamName(), dto);
-            } else {
-                courseResultMap.put("RESULT-" + sr.getId(), dto);
-            }
-        }
-        List<ResultResponseDTO> mappedResults = new ArrayList<>(courseResultMap.values());
+        // Build transcript entries strictly from recorded exam results
+        List<ResultResponseDTO> mappedResults = results.stream()
+                .map(this::mapToResultResponse)
+                .toList();
 
         BigDecimal cumulativeGpa = BigDecimal.ZERO;
         if (!mappedResults.isEmpty()) {

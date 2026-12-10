@@ -271,6 +271,7 @@ public class TenantIsolationIntegrationTest {
             // Execution 1: Normal successful request processing
             Future<?> task1 = singleWorkerPool.submit(() -> {
                 MockHttpServletRequest request = new MockHttpServletRequest();
+                request.setRequestURI("/api/public/ping");
                 request.addHeader("X-Tenant-ID", TENANT_A);
                 MockHttpServletResponse response = new MockHttpServletResponse();
 
@@ -304,6 +305,7 @@ public class TenantIsolationIntegrationTest {
                         .isNull();
 
                 MockHttpServletRequest request = new MockHttpServletRequest();
+                request.setRequestURI("/api/public/ping");
                 request.addHeader("X-Tenant-ID", TENANT_B);
                 MockHttpServletResponse response = new MockHttpServletResponse();
 

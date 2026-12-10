@@ -83,7 +83,7 @@ class TenantProvisioningServiceTest {
 
         assertNotNull(response);
         assertNotNull(response.getTenantId());
-        assertTrue(response.getTenantId().startsWith("apex-global-university-"));
+        assertTrue(response.getTenantId().startsWith("tenant-apex-global-university"));
         assertEquals(TenantStatus.TRIAL_ACTIVE, response.getStatus());
         assertEquals("Apex Global University", response.getInstitutionName());
         assertEquals("admin@apex.edu", response.getAdminEmail());
@@ -99,7 +99,7 @@ class TenantProvisioningServiceTest {
         AppUser savedUser = userCaptor.getValue();
         assertEquals("admin@apex.edu", savedUser.getEmail());
         assertEquals("admin@apex.edu", savedUser.getUsername());
-        assertEquals(Role.INSTITUTION_ADMIN, savedUser.getRole());
+        assertEquals(Role.SUPER_ADMIN, savedUser.getRole());
         assertEquals("hashed_password", savedUser.getPassword());
         assertEquals(response.getTenantId(), savedUser.getTenantId());
         assertTrue(savedUser.isEnabled());

@@ -47,6 +47,7 @@ public class GlobalExceptionHandler {
         problem.setProperty("message", detail);
         if (errorCode != null) {
             problem.setProperty("errorCode", errorCode);
+            problem.setProperty("code", errorCode);
         }
         return problem;
     }

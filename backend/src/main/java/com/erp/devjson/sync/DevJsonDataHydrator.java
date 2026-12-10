@@ -158,6 +158,19 @@ public class DevJsonDataHydrator {
         this.attendanceRecordRepository = attendanceRecordRepository;
     }
 
+    private boolean isDirectoryWritable(Path dir) {
+        if (Files.isWritable(dir)) {
+            return true;
+        }
+        try {
+            Path probe = Files.createTempFile(dir, ".write-probe-", ".tmp");
+            Files.deleteIfExists(probe);
+            return true;
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
     @EventListener(ApplicationReadyEvent.class)
     public void hydrateOnStartup() {
         if (!Files.exists(storageDir)) {
@@ -175,7 +188,7 @@ public class DevJsonDataHydrator {
             throw new IllegalStateException("Configured dev-json storage path is not a directory: " + storageDir);
         }
 
-        if (!Files.isWritable(storageDir)) {
+        if (!isDirectoryWritable(storageDir)) {
             log.error("CRITICAL: Configured dev-json storage directory {} is not writable.", storageDir);
             throw new IllegalStateException("Configured dev-json storage directory is not writable: " + storageDir);
         }

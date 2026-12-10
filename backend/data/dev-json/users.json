@@ -2,72 +2,72 @@
   "id" : 1,
   "username" : "superadmin",
   "email" : "superadmin@erp.com",
-  "passwordHash" : "$2a$10$TdK4yGWcpsNij5cJarmsi.pHaiLIE/IGWQbA.aKAPe4y/XUOIijPa",
+  "passwordHash" : "$2a$10$/VKJt7iwbUkocOL7UytaJOtzz3ZruNtht9nQWUFzi8/VWBTlJoWv2",
   "role" : "SUPER_ADMIN",
   "enabled" : true,
-  "createdAt" : "2026-12-02T21:03:15.7716479",
-  "updatedAt" : "2026-12-02T21:03:15.7716479"
+  "createdAt" : "2026-12-10T11:51:14.4477972",
+  "updatedAt" : "2026-12-10T11:51:14.4477972"
 }, {
   "id" : 2,
   "username" : "admin",
   "email" : "admin@erp.com",
-  "passwordHash" : "$2a$10$uh9r7isweyPhkahHfuRfWOeiRzlZBDt8p.shDI6Gmhtrraf92po.m",
+  "passwordHash" : "$2a$10$WCUvBCBxtTsdIV2wezR.kugL7L1GSNSwUghzx1/B2e2N8plzKiJf2",
   "role" : "ADMIN",
   "enabled" : true,
-  "createdAt" : "2026-12-02T21:03:15.8796196",
-  "updatedAt" : "2026-12-02T21:03:15.8796196"
+  "createdAt" : "2026-12-10T11:51:14.5595893",
+  "updatedAt" : "2026-12-10T11:51:14.5595893"
 }, {
   "id" : 3,
   "username" : "faculty",
   "email" : "faculty@erp.com",
-  "passwordHash" : "$2a$10$XjaGnsJX.sdYWIoHdLudnuQdhit26IKH5CkDU.kdiTZXU1DTk8t1e",
+  "passwordHash" : "$2a$10$ofWcXaoHfjCnhhIDtwnEieRYrPebEvyqGhSqwuENop25yku0ATE3i",
   "role" : "FACULTY",
   "enabled" : true,
-  "createdAt" : "2026-12-02T21:03:15.9353439",
-  "updatedAt" : "2026-12-02T21:03:15.9353439"
+  "createdAt" : "2026-12-10T11:51:14.624399",
+  "updatedAt" : "2026-12-10T11:51:14.624399"
 }, {
   "id" : 4,
   "username" : "student",
   "email" : "student@erp.com",
-  "passwordHash" : "$2a$10$Bf/TP2TeEKbDDKt2CMUnKOnak/0TkyKS6CEVZ3EWHW3GHHEQ7LpcG",
+  "passwordHash" : "$2a$10$8jKWbfpOdA5QAPGw6AI2zO/C/ge3FK9L4cGw8VAKLxZAREhPXGMVq",
   "role" : "STUDENT",
   "enabled" : true,
-  "createdAt" : "2026-12-02T21:03:15.9901426",
-  "updatedAt" : "2026-12-02T21:03:15.9901426"
+  "createdAt" : "2026-12-10T11:51:14.6799873",
+  "updatedAt" : "2026-12-10T11:51:14.6799873"
 }, {
   "id" : 5,
   "username" : "parent",
   "email" : "parent@erp.com",
-  "passwordHash" : "$2a$10$LaKPfFPmB2/NBmSdiNE/1u.TXMW5PGWWk6XxwosY/skcMqDGBEAui",
+  "passwordHash" : "$2a$10$fQvVTvtsTbr/5G.96BQqduBybYFJOi7dbYnqpshn0deV.v2kcLW2.",
   "role" : "PARENT",
   "enabled" : true,
-  "createdAt" : "2026-12-02T21:03:16.0436867",
-  "updatedAt" : "2026-12-02T21:03:16.0436867"
+  "createdAt" : "2026-12-10T11:51:14.7351611",
+  "updatedAt" : "2026-12-10T11:51:14.7351611"
 }, {
   "id" : 6,
   "username" : "finance",
   "email" : "finance@erp.com",
-  "passwordHash" : "$2a$10$4ETwDBcqncB2moOtbXbiIOXwUt0HqGl6ZRmlCMeifp0.BjlEnzdOK",
+  "passwordHash" : "$2a$10$tFl1m49okDlXps4zWFHfD.I9NQ5u41oLwja1A5ZIXdklyF9ilHXWq",
   "role" : "FINANCE",
   "enabled" : true,
-  "createdAt" : "2026-12-02T21:03:16.0992",
-  "updatedAt" : "2026-12-02T21:03:16.0992"
+  "createdAt" : "2026-12-10T11:51:14.7986149",
+  "updatedAt" : "2026-12-10T11:51:14.7986149"
 }, {
   "id" : 7,
   "username" : "user",
   "email" : "user@erp.com",
-  "passwordHash" : "$2a$10$KUH1K3W9suqsw6JTy.F3I.01tbOai/YVbI4qcKdHVOuID8p6tTtEa",
+  "passwordHash" : "$2a$10$yMv6p6zYTGZXNwFqnbbMSel/wqQFcuCnpvLrpGpS/dmtrswRde/i.",
   "role" : "STUDENT",
   "enabled" : true,
-  "createdAt" : "2026-12-02T21:03:16.1526484",
-  "updatedAt" : "2026-12-02T21:03:16.1526484"
+  "createdAt" : "2026-12-10T11:51:14.8533603",
+  "updatedAt" : "2026-12-10T11:51:14.8533603"
 }, {
   "id" : 8,
   "username" : "disabled_user",
   "email" : "disabled@erp.com",
-  "passwordHash" : "$2a$10$NzKbJqSrJznK.c6hGPNtFOTZRB5FDrFizp5UPihJG4bkiITwTHEYq",
+  "passwordHash" : "$2a$10$6gcUeDv0bF.zGEq7runkZukReXaQvLR0Tjtc5PwE4u9za5U0wXH0i",
   "role" : "STUDENT",
   "enabled" : false,
-  "createdAt" : "2026-12-02T21:03:16.2057921",
-  "updatedAt" : "2026-12-02T21:03:16.2057921"
+  "createdAt" : "2026-12-10T11:51:14.9089953",
+  "updatedAt" : "2026-12-10T11:51:14.9089953"
 } ]

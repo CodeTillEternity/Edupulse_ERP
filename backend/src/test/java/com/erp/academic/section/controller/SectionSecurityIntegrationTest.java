@@ -67,12 +67,12 @@ public class SectionSecurityIntegrationTest {
         jdbcTemplate.execute("DELETE FROM faculty");
 
         // Insert dummy course, semester and offering
-        jdbcTemplate.execute("INSERT INTO course (id, code, name, department_id, credits, is_active) VALUES (999, 'SEC101', 'Security', 1, 3, true)");
-        jdbcTemplate.execute("INSERT INTO semester (id, name, is_active) VALUES (999, 'Spring 2026', true)");
-        jdbcTemplate.execute("INSERT INTO course_offering (id, course_id, semester_id, max_capacity, is_published) VALUES (999, 999, 999, 60, true)");
-        jdbcTemplate.execute("INSERT INTO faculty (faculty_id, first_name, last_name, official_email) VALUES (100, 'Test', 'FacultyA', 'testfacA@erp.com')");
-        jdbcTemplate.execute("INSERT INTO faculty (faculty_id, first_name, last_name, official_email) VALUES (200, 'Test', 'FacultyB', 'testfacB@erp.com')");
-        jdbcTemplate.execute("INSERT INTO faculty (faculty_id, first_name, last_name, official_email) VALUES (300, 'Test', 'FacultyC', 'testfacC@erp.com')");
+        jdbcTemplate.execute("INSERT INTO course (id, code, name, department_id, credits, is_active, tenant_id) VALUES (999, 'SEC101', 'Security', 1, 3, true, 'default')");
+        jdbcTemplate.execute("INSERT INTO semester (id, name, is_active, tenant_id) VALUES (999, 'Spring 2026', true, 'default')");
+        jdbcTemplate.execute("INSERT INTO course_offering (id, course_id, semester_id, max_capacity, is_published, tenant_id) VALUES (999, 999, 999, 60, true, 'default')");
+        jdbcTemplate.execute("INSERT INTO faculty (faculty_id, first_name, last_name, official_email, is_active, tenant_id) VALUES (100, 'Test', 'FacultyA', 'testfacA@erp.com', true, 'default')");
+        jdbcTemplate.execute("INSERT INTO faculty (faculty_id, first_name, last_name, official_email, is_active, tenant_id) VALUES (200, 'Test', 'FacultyB', 'testfacB@erp.com', true, 'default')");
+        jdbcTemplate.execute("INSERT INTO faculty (faculty_id, first_name, last_name, official_email, is_active, tenant_id) VALUES (300, 'Test', 'FacultyC', 'testfacC@erp.com', true, 'default')");
 
         offering = courseOfferingRepo.findById(999L).orElse(null);
 
