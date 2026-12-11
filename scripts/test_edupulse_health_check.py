@@ -4,8 +4,11 @@
 from __future__ import annotations
 
 import io
+import json
+import sys
 import unittest
 import urllib.error
+from contextlib import redirect_stdout
 from unittest.mock import MagicMock, patch
 
 import edupulse_health_check as hc
@@ -41,6 +44,27 @@ class TestHealthCheck(unittest.TestCase):
 
         self.assertFalse(ok)
         self.assertEqual(status, 503)
+
+    def test_main_json_output_and_retries(self) -> None:
+        side_effects = [
+            (False, None, "booting"),
+            (True, 200, {"status": "UP"}),
+            (True, 200, "<html></html>"),
+        ]
+        buf = io.StringIO()
+        with (
+            patch.object(hc, "check_endpoint", side_effect=side_effects) as mocked,
+            patch("time.sleep"),
+            patch.object(sys, "argv", ["edupulse_health_check.py", "--retries", "2", "--json"]),
+            redirect_stdout(buf),
+        ):
+            exit_code = hc.main()
+
+        self.assertEqual(exit_code, 0)
+        self.assertEqual(mocked.call_count, 3)
+        payload = json.loads(buf.getvalue())
+        self.assertTrue(payload["ok"])
+        self.assertEqual(len(payload["checks"]), 2)
 
 
 if __name__ == "__main__":
