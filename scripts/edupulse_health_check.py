@@ -33,6 +33,7 @@ def main() -> int:
     parser.add_argument("--backend", default="http://localhost:8081", help="Backend base URL")
     parser.add_argument("--frontend", default="http://localhost:5173", help="Frontend base URL")
     parser.add_argument("--timeout", type=float, default=5.0, help="Request timeout in seconds")
+    parser.add_argument("--json", action="store_true", help="Emit results as JSON")
     args = parser.parse_args()
 
     targets = [
@@ -41,12 +42,19 @@ def main() -> int:
     ]
 
     all_ok = True
+    results = []
     for name, url in targets:
         ok, status, detail = check_endpoint(url, timeout=args.timeout)
-        state = "OK" if ok else "FAIL"
-        print(f"[{state}] {name} ({url}) -> status={status} detail={detail}")
+        results.append({"name": name, "url": url, "ok": ok, "status": status, "detail": detail})
         if not ok:
             all_ok = False
+
+    if args.json:
+        print(json.dumps({"ok": all_ok, "checks": results}, indent=2))
+    else:
+        for item in results:
+            state = "OK" if item["ok"] else "FAIL"
+            print(f"[{state}] {item['name']} ({item['url']}) -> status={item['status']} detail={item['detail']}")
 
     return 0 if all_ok else 1
 
