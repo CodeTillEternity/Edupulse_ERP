@@ -6,6 +6,7 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+import time
 import urllib.error
 import urllib.request
 from typing import Any
@@ -33,6 +34,7 @@ def main() -> int:
     parser.add_argument("--backend", default="http://localhost:8081", help="Backend base URL")
     parser.add_argument("--frontend", default="http://localhost:5173", help="Frontend base URL")
     parser.add_argument("--timeout", type=float, default=5.0, help="Request timeout in seconds")
+    parser.add_argument("--retries", type=int, default=1, help="Number of attempts per endpoint")
     parser.add_argument("--json", action="store_true", help="Emit results as JSON")
     args = parser.parse_args()
 
@@ -41,10 +43,17 @@ def main() -> int:
         ("Frontend App", args.frontend.rstrip("/")),
     ]
 
+    attempts = max(1, args.retries)
     all_ok = True
     results = []
     for name, url in targets:
-        ok, status, detail = check_endpoint(url, timeout=args.timeout)
+        ok, status, detail = False, None, None
+        for attempt in range(attempts):
+            ok, status, detail = check_endpoint(url, timeout=args.timeout)
+            if ok:
+                break
+            if attempt + 1 < attempts:
+                time.sleep(0.5)
         results.append({"name": name, "url": url, "ok": ok, "status": status, "detail": detail})
         if not ok:
             all_ok = False
