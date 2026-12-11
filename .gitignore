@@ -91,3 +91,8 @@ dist-installer/
 release-bundle/
 
 start-desktop.bat
+
+
+# Python caches
+__pycache__/
+*.py[cod]
