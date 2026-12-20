@@ -1,5 +1,6 @@
-import React, { useState, useMemo } from 'react';
+import { useState, useMemo, type FormEvent } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
+import type { AxiosError } from 'axios';
 import { toast } from 'sonner';
 import {
   Calendar,
@@ -14,11 +15,44 @@ import {
   Download,
   Users,
   Award,
-  Layers
+  Layers,
 } from 'lucide-react';
 import { getTimetableByBatch, scheduleClass } from '../../api/operationsService';
 import { getCourseOfferings } from '../../api/academicService';
 import { useInstitutionStore } from '../../store/useInstitutionStore';
+import { sanitizeCsvCell } from '../../lib/formatters';
+
+interface TimetableEntry {
+  id: number | string;
+  dayOfWeek?: string;
+  startTime?: string;
+  endTime?: string;
+  courseCode?: string;
+  courseName?: string;
+  facultyName?: string;
+  roomNumber?: string;
+  semester?: string;
+}
+
+interface CourseOfferingItem {
+  id: number | string;
+  course?: {
+    code?: string;
+    name?: string;
+  };
+  faculty?: {
+    firstName?: string;
+    lastName?: string;
+  };
+}
+
+interface SchedulePayload {
+  courseOfferingId: number;
+  dayOfWeek: string;
+  startTime: string;
+  endTime: string;
+  roomNumber: string;
+}
 
 const DAYS_OF_WEEK = [
   'MONDAY',
@@ -27,7 +61,7 @@ const DAYS_OF_WEEK = [
   'THURSDAY',
   'FRIDAY',
   'SATURDAY',
-];
+] as const;
 
 export default function TimetableManager() {
   const queryClient = useQueryClient();
@@ -46,22 +80,20 @@ export default function TimetableManager() {
   });
 
   // Queries
-  const {
-    data: timetable = [],
-  } = useQuery({
+  const { data: timetable = [] } = useQuery<TimetableEntry[]>({
     queryKey: ['timetable', selectedBatchId],
-    queryFn: () => getTimetableByBatch(selectedBatchId),
+    queryFn: async () => (await getTimetableByBatch(selectedBatchId)) as TimetableEntry[],
     enabled: Boolean(selectedBatchId),
   });
 
-  const { data: offerings = [] } = useQuery({
+  const { data: offerings = [] } = useQuery<CourseOfferingItem[]>({
     queryKey: ['courseOfferings'],
-    queryFn: getCourseOfferings,
+    queryFn: async () => (await getCourseOfferings()) as CourseOfferingItem[],
   });
 
   // Mutation
-  const scheduleMutation = useMutation({
-    mutationFn: (data) => scheduleClass(data),
+  const scheduleMutation = useMutation<unknown, AxiosError<{ message?: string; error?: string }>, SchedulePayload>({
+    mutationFn: async (data) => scheduleClass(data),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['timetable', selectedBatchId] });
       queryClient.invalidateQueries({ queryKey: ['naacMetrics'] });
@@ -85,7 +117,7 @@ export default function TimetableManager() {
     },
   });
 
-  const handleSubmit = (e) => {
+  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!formData.courseOfferingId) {
       toast.error('Please select an active Course Offering');
@@ -111,17 +143,17 @@ export default function TimetableManager() {
 
   // Group entries by day
   const timetableByDay = useMemo(() => {
-    return DAYS_OF_WEEK.reduce((acc, day) => {
+    return DAYS_OF_WEEK.reduce<Record<string, TimetableEntry[]>>((acc, day) => {
       acc[day] = timetable
         .filter((entry) => entry.dayOfWeek?.toUpperCase() === day)
-        .sort((a, b) => (a.startTime > b.startTime ? 1 : -1));
+        .sort((a, b) => ((a.startTime ?? '') > (b.startTime ?? '') ? 1 : -1));
       return acc;
     }, {});
   }, [timetable]);
 
   // Compute total weekly lecture hours & faculty workload matrix (AICTE 14-16 hrs compliance)
   const facultyWorkload = useMemo(() => {
-    const map = {};
+    const map: Record<string, { hours: number; classes: number; courses: Set<string> }> = {};
     timetable.forEach((item) => {
       const faculty = item.facultyName || 'Unassigned Faculty';
       if (!map[faculty]) {
@@ -143,7 +175,7 @@ export default function TimetableManager() {
       totalHours: Number(data.hours.toFixed(1)),
       classesCount: data.classes,
       coursesCount: data.courses.size,
-      status: data.hours > 18 ? 'OVERLOAD' : data.hours < 12 ? 'UNDERLOAD' : 'COMPLIANT'
+      status: data.hours > 18 ? 'OVERLOAD' : data.hours < 12 ? 'UNDERLOAD' : 'COMPLIANT',
     }));
   }, [timetable]);
 
@@ -159,10 +191,10 @@ export default function TimetableManager() {
       'Course Code',
       'Course Name',
       'Faculty In-Charge',
-      'Lecture Room / Lab'
+      'Lecture Room / Lab',
     ];
 
-    const dataRows = [];
+    const dataRows: string[][] = [];
     DAYS_OF_WEEK.forEach((day) => {
       const entries = timetableByDay[day] || [];
       entries.forEach((e) => {
@@ -173,7 +205,7 @@ export default function TimetableManager() {
           e.courseCode || '',
           e.courseName || '',
           e.facultyName || 'Unassigned',
-          e.roomNumber || ''
+          e.roomNumber || '',
         ]);
       });
     });
@@ -186,11 +218,11 @@ export default function TimetableManager() {
       ['Batch / Academic Cohort', `Batch ${selectedBatchId}`, '', '', '', '', ''],
       ['AICTE Faculty Workload Standard', '14 - 16 Hours / Week Ceiling Compliant', '', '', '', '', ''],
       ['Generated On', new Date().toLocaleDateString('en-IN', { year: 'numeric', month: 'long', day: 'numeric' }), '', '', '', '', ''],
-      ['', '', '', '', '', '', '']
+      ['', '', '', '', '', '', ''],
     ];
 
     const allRows = [...metaRows, headers, ...dataRows];
-    const csvContent = 'data:text/csv;charset=utf-8,' + allRows.map((r) => r.map((c) => `"${(c || '').replace(/"/g, '""')}"`).join(',')).join('\n');
+    const csvContent = 'data:text/csv;charset=utf-8,' + allRows.map((r) => r.map(sanitizeCsvCell).join(',')).join('\n');
     const encodedUri = encodeURI(csvContent);
     const link = document.createElement('a');
     link.setAttribute('href', encodedUri);
