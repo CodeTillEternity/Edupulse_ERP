@@ -178,10 +178,15 @@ const STATIC_MODULES = [
 export function GlobalSearch() {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState('');
-  const [students, setStudents] = useState<StudentSearchResult[]>([]);
-  const [invoices, setInvoices] = useState<InvoiceSearchResult[]>([]);
-  const [isSearching, setIsSearching] = useState(false);
+  const [rawStudents, setStudents] = useState<StudentSearchResult[]>([]);
+  const [rawInvoices, setInvoices] = useState<InvoiceSearchResult[]>([]);
+  const [rawSearching, setIsSearching] = useState(false);
   const navigate = useNavigate();
+
+  const hasMinQuery = open && query.trim().length >= 2;
+  const students = hasMinQuery ? rawStudents : [];
+  const invoices = hasMinQuery ? rawInvoices : [];
+  const isSearching = hasMinQuery && rawSearching;
 
   // Listen for Cmd+K / Ctrl+K keyboard shortcut
   useEffect(() => {
@@ -202,9 +207,6 @@ export function GlobalSearch() {
   // Dynamic server queries for students and invoices
   useEffect(() => {
     if (!open || query.trim().length < 2) {
-      setStudents([]);
-      setInvoices([]);
-      setIsSearching(false);
       return;
     }
 
