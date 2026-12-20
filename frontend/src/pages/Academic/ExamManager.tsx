@@ -1,24 +1,21 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect, type FormEvent } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
+import type { AxiosError } from 'axios';
 import { toast } from 'sonner';
 import { exportToCsv } from '../../lib/formatters';
 import {
-  FileText,
   Calendar,
   Award,
   Users,
   CheckCircle2,
-  Clock,
   Send,
   Plus,
   BookOpen,
   GraduationCap,
-  Sparkles,
   MessageSquare,
   Loader2,
   Download,
   Printer,
-  Layers
 } from 'lucide-react';
 import {
   createExam,
@@ -32,11 +29,76 @@ import { communicationService } from '../../api/communicationService';
 import { CommunicationOutboxDrawer } from '../../components/communication/CommunicationOutboxDrawer';
 import { useInstitutionStore } from '../../store/useInstitutionStore';
 
+export interface UgcGrade {
+  letter: string;
+  point: number;
+  description: string;
+  badge: string;
+}
+
+interface ExamItem {
+  id: number | string;
+  name: string;
+  title?: string;
+  examDate: string;
+  totalMarks: number | string;
+  courseCode?: string;
+  courseName?: string;
+  semester?: string;
+  roomName?: string;
+  venue?: string;
+}
+
+interface CourseOfferingOption {
+  id: number | string;
+  courseCode?: string;
+  courseName?: string;
+  courseTitle?: string;
+  semester?: string;
+}
+
+interface ExamStudent {
+  id: number | string;
+  firstName: string;
+  lastName: string;
+  enrollmentNumber?: string;
+  rollNumber?: string;
+}
+
+interface ExamResultItem {
+  studentId: number | string;
+  marksObtained?: number | string;
+  remarks?: string;
+  gradeLabel: string;
+  gradePoint: number | string;
+}
+
+interface MarksEntry {
+  marksObtained?: string;
+  remarks?: string;
+}
+
+interface CreateExamPayload {
+  name: string;
+  examDate: string;
+  totalMarks: number;
+  courseOfferingId: number;
+}
+
+interface GradePayloadItem {
+  studentId: number | string;
+  marksObtained: number;
+  remarks: string;
+}
+
 /**
  * Calculates standard UGC Choice Based Credit System (CBCS) 10-point scale grades
  */
-export const calculateUgcGrade = (marks, totalMarks = 100) => {
-  if (marks === '' || marks === null || marks === undefined || isNaN(marks)) {
+export const calculateUgcGrade = (
+  marks: string | number | null | undefined,
+  totalMarks: number | string = 100
+): UgcGrade | null => {
+  if (marks === '' || marks === null || marks === undefined || isNaN(Number(marks))) {
     return null;
   }
   const max = Number(totalMarks) > 0 ? Number(totalMarks) : 100;
@@ -56,7 +118,7 @@ export const calculateUgcGrade = (marks, totalMarks = 100) => {
 export default function ExamManager() {
   const queryClient = useQueryClient();
   const { institution } = useInstitutionStore();
-  const [activeTab, setActiveTab] = useState('exams'); // 'exams' | 'grades'
+  const [activeTab, setActiveTab] = useState<'exams' | 'grades'>('exams');
 
   // Exam Creation Form State
   const [examForm, setExamForm] = useState({
@@ -68,16 +130,16 @@ export default function ExamManager() {
 
   // Grade Entry State
   const [selectedExamId, setSelectedExamId] = useState('');
-  const [marksState, setMarksState] = useState({}); // { [studentId]: { marksObtained: '', remarks: '' } }
+  const [marksState, setMarksState] = useState<Record<string | number, MarksEntry>>({});
   const [isOutboxOpen, setIsOutboxOpen] = useState(false);
-  const [dispatchingExamId, setDispatchingExamId] = useState(null);
+  const [dispatchingExamId, setDispatchingExamId] = useState<number | string | null>(null);
 
-  const handleBulkDispatchHallTickets = async (exam) => {
+  const handleBulkDispatchHallTickets = async (exam: ExamItem) => {
     try {
       setDispatchingExamId(exam.id);
       const res = await communicationService.dispatchHallTickets({
-        examId: exam.id,
-        examTitle: exam.name || exam.title,
+        examId: Number(exam.id),
+        examTitle: exam.name || exam.title || 'Examination',
         examDate: exam.examDate,
         hallLocation: exam.roomName || exam.venue || 'Assigned Exam Hall',
         channel: 'WHATSAPP',
@@ -99,35 +161,35 @@ export default function ExamManager() {
   };
 
   // Queries
-  const { data: exams = [], isLoading: isExamsLoading } = useQuery({
+  const { data: exams = [], isLoading: isExamsLoading } = useQuery<ExamItem[]>({
     queryKey: ['academicExams'],
-    queryFn: getExams,
+    queryFn: async () => (await getExams()) as ExamItem[],
   });
 
-  const { data: courseOfferings = [] } = useQuery({
+  const { data: courseOfferings = [] } = useQuery<CourseOfferingOption[]>({
     queryKey: ['courseOfferings'],
-    queryFn: getCourseOfferings,
+    queryFn: async () => (await getCourseOfferings()) as CourseOfferingOption[],
   });
 
-  const { data: enrolledStudents = [], isLoading: isStudentsLoading } = useQuery({
+  const { data: enrolledStudents = [], isLoading: isStudentsLoading } = useQuery<ExamStudent[]>({
     queryKey: ['examStudents', selectedExamId],
-    queryFn: () => getStudentsForExam(selectedExamId),
+    queryFn: async () => (await getStudentsForExam(selectedExamId)) as ExamStudent[],
     enabled: Boolean(selectedExamId),
   });
 
-  const { data: existingResults = [] } = useQuery({
+  const { data: existingResults = [] } = useQuery<ExamResultItem[]>({
     queryKey: ['examResults', selectedExamId],
-    queryFn: () => getExamResults(selectedExamId),
+    queryFn: async () => (await getExamResults(selectedExamId)) as ExamResultItem[],
     enabled: Boolean(selectedExamId),
   });
 
   // Pre-fill existing marks when exam or existingResults change
   useEffect(() => {
     if (existingResults && existingResults.length > 0) {
-      const initialMarks = {};
+      const initialMarks: Record<string | number, MarksEntry> = {};
       existingResults.forEach((res) => {
         initialMarks[res.studentId] = {
-          marksObtained: String(res.marksObtained || ''),
+          marksObtained: String(res.marksObtained ?? ''),
           remarks: res.remarks || '',
         };
       });
@@ -136,8 +198,8 @@ export default function ExamManager() {
   }, [existingResults]);
 
   // Create Exam Mutation
-  const createExamMutation = useMutation({
-    mutationFn: (data) => createExam(data),
+  const createExamMutation = useMutation<ExamItem, AxiosError<{ message?: string }>, CreateExamPayload>({
+    mutationFn: async (data) => (await createExam(data)) as ExamItem,
     onSuccess: (newExam) => {
       queryClient.invalidateQueries({ queryKey: ['academicExams'] });
       toast.success(`Exam "${newExam.name}" scheduled successfully!`);
@@ -155,8 +217,12 @@ export default function ExamManager() {
   });
 
   // Submit Grades Mutation
-  const submitGradesMutation = useMutation({
-    mutationFn: ({ examId, payload }) => recordStudentResults(examId, payload),
+  const submitGradesMutation = useMutation<
+    ExamResultItem[],
+    AxiosError<{ message?: string }>,
+    { examId: number; payload: GradePayloadItem[] }
+  >({
+    mutationFn: async ({ examId, payload }) => (await recordStudentResults(examId, payload)) as ExamResultItem[],
     onSuccess: (savedResults) => {
       queryClient.invalidateQueries({ queryKey: ['examResults', selectedExamId] });
       queryClient.invalidateQueries({ queryKey: ['studentTranscript'] });
@@ -166,12 +232,12 @@ export default function ExamManager() {
         action: {
           label: 'View Transcript',
           onClick: () => {
-            const firstStudent = enrolledStudents.find(s => s.id === savedResults[0]?.studentId);
+            const firstStudent = enrolledStudents.find((s) => s.id === savedResults[0]?.studentId);
             if (firstStudent?.enrollmentNumber) {
               window.location.href = `/dashboard/academic/transcripts?enrollment=${firstStudent.enrollmentNumber}`;
             }
-          }
-        }
+          },
+        },
       });
     },
     onError: (error) => {
@@ -180,7 +246,7 @@ export default function ExamManager() {
     },
   });
 
-  const handleCreateExam = (e) => {
+  const handleCreateExam = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!examForm.name.trim()) {
       toast.error('Please provide an exam name');
@@ -203,7 +269,7 @@ export default function ExamManager() {
     });
   };
 
-  const handleMarkChange = (studentId, field, value) => {
+  const handleMarkChange = (studentId: number | string, field: keyof MarksEntry, value: string) => {
     setMarksState((prev) => ({
       ...prev,
       [studentId]: {
@@ -213,6 +279,8 @@ export default function ExamManager() {
     }));
   };
 
+  const activeExam = exams.find((e) => String(e.id) === String(selectedExamId));
+
   const handleSubmitGrades = () => {
     if (!selectedExamId) {
       toast.error('Please select an exam first');
@@ -220,7 +288,7 @@ export default function ExamManager() {
     }
 
     const maxMarks = activeExam ? Number(activeExam.totalMarks) : 100;
-    const payload = [];
+    const payload: GradePayloadItem[] = [];
     for (const student of enrolledStudents) {
       const entry = marksState[student.id];
       if (entry && entry.marksObtained !== '' && entry.marksObtained !== undefined) {
@@ -249,18 +317,16 @@ export default function ExamManager() {
     submitGradesMutation.mutate({ examId: Number(selectedExamId), payload });
   };
 
-  const activeExam = exams.find((e) => String(e.id) === String(selectedExamId));
-
   const exportExamScheduleCsv = () => {
     const headers = ['Exam ID', 'Exam Name', 'Course Code', 'Course Title', 'Semester', 'Exam Date', 'Total Marks'];
-    const rows = exams.map(e => [
+    const rows = exams.map((e) => [
       `EX-${e.id}`,
       e.name,
       e.courseCode || '',
       e.courseName || '',
       e.semester || '',
       e.examDate,
-      `${e.totalMarks} pts`
+      `${e.totalMarks} pts`,
     ]);
     const metaRows = [
       ['STATUTORY UNIVERSITY EXAMINATION TIMETABLE DOSSIER', '', '', '', '', '', ''],
@@ -268,7 +334,7 @@ export default function ExamManager() {
       ['Institution Code', institution.code || 'CUS-01', '', '', '', '', ''],
       ['Office', 'Office of the Controller of Examinations', '', '', '', '', ''],
       ['Generated On', new Date().toLocaleDateString('en-IN', { year: 'numeric', month: 'long', day: 'numeric' }), '', '', '', '', ''],
-      ['', '', '', '', '', '', '']
+      ['', '', '', '', '', '', ''],
     ];
     exportToCsv(
       `Exam_Schedule_${institution.code || 'INST'}_${new Date().toISOString().slice(0, 10)}.csv`,
@@ -285,11 +351,11 @@ export default function ExamManager() {
     }
     const maxMarks = Number(activeExam.totalMarks) || 100;
     const headers = ['Roll / PRN', 'Student Name', 'Marks Obtained', 'Max Marks', 'Percentage', 'UGC Grade', 'Grade Point', 'Evaluation Remarks'];
-    const rows = enrolledStudents.map(student => {
+    const rows = enrolledStudents.map((student) => {
       const entry = marksState[student.id];
-      const marks = entry ? entry.marksObtained : '';
+      const marks = entry?.marksObtained ?? '';
       const ugc = calculateUgcGrade(marks, maxMarks);
-      const pct = marks !== '' && !isNaN(marks) ? `${((Number(marks) / maxMarks) * 100).toFixed(1)}%` : '—';
+      const pct = marks !== '' && !isNaN(Number(marks)) ? `${((Number(marks) / maxMarks) * 100).toFixed(1)}%` : '—';
       return [
         student.rollNumber || student.enrollmentNumber || `ID-${student.id}`,
         `${student.firstName} ${student.lastName}`,
@@ -298,7 +364,7 @@ export default function ExamManager() {
         pct,
         ugc ? ugc.letter : '—',
         ugc ? String(ugc.point) : '—',
-        entry?.remarks || ''
+        entry?.remarks || '',
       ];
     });
     const metaRows = [
@@ -308,7 +374,7 @@ export default function ExamManager() {
       ['Exam Date', activeExam.examDate, '', '', '', '', '', ''],
       ['Grading Standard', '10-Point Choice Based Credit System (CBCS)', '', '', '', '', '', ''],
       ['Timestamp', new Date().toISOString(), '', '', '', '', '', ''],
-      ['', '', '', '', '', '', '', '']
+      ['', '', '', '', '', '', '', ''],
     ];
     exportToCsv(
       `Grade_Ledger_${activeExam.courseCode || 'EXAM'}_${new Date().toISOString().slice(0, 10)}.csv`,
@@ -363,7 +429,6 @@ export default function ExamManager() {
             <span>Outbox</span>
           </button>
 
-          {/* Tab Controls */}
           <div className="flex bg-slate-100 p-1 rounded-none border border-slate-200 shrink-0">
             <button
               onClick={() => setActiveTab('exams')}
@@ -435,7 +500,6 @@ export default function ExamManager() {
       {/* TAB 1: EXAM SCHEDULING & LIST */}
       {activeTab === 'exams' && (
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-          {/* Scheduling Form */}
           <div className="lg:col-span-1 bg-white p-6 rounded-none border border-slate-200 shadow-sm">
             <h2 className="text-lg font-semibold text-slate-900 mb-1 flex items-center gap-2">
               <Plus className="w-5 h-5 text-slate-800" />
@@ -523,7 +587,6 @@ export default function ExamManager() {
             </form>
           </div>
 
-          {/* Scheduled Exams List */}
           <div className="lg:col-span-2 bg-white rounded-none border border-slate-200 shadow-sm overflow-hidden flex flex-col">
             <div className="p-5 border-b border-slate-200 flex items-center justify-between">
               <div>
@@ -618,7 +681,6 @@ export default function ExamManager() {
       {/* TAB 2: GRADE ENTRY */}
       {activeTab === 'grades' && (
         <div className="bg-white rounded-none border border-slate-200 shadow-sm overflow-hidden">
-          {/* Top Control Bar */}
           <div className="p-5 border-b border-slate-200 bg-slate-50/50 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
             <div className="flex-1 max-w-md">
               <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">
@@ -666,7 +728,6 @@ export default function ExamManager() {
             </button>
           </div>
 
-          {/* Students Grading Table */}
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm">
               <thead className="bg-slate-50 text-slate-600 text-xs uppercase tracking-wider border-b border-slate-200">
@@ -698,7 +759,7 @@ export default function ExamManager() {
                     <td colSpan={5} className="py-16 text-center text-slate-400">
                       <Users className="w-10 h-10 text-slate-300 mx-auto mb-2" />
                       <p className="font-medium text-slate-600">No enrolled students found</p>
-                      <p className="text-xs text-slate-400">No active students enrolled in this offering's batch.</p>
+                      <p className="text-xs text-slate-400">No active students enrolled in this offering&apos;s batch.</p>
                     </td>
                   </tr>
                 ) : (
@@ -708,9 +769,17 @@ export default function ExamManager() {
                     const existingRes = existingResults.find((r) => r.studentId === student.id);
                     const maxMarks = activeExam ? Number(activeExam.totalMarks) : 100;
                     const isExceeding = studentMarks !== '' && Number(studentMarks) > maxMarks;
-                    const liveGrade = studentMarks !== '' && !isNaN(studentMarks)
-                      ? calculateUgcGrade(studentMarks, maxMarks)
-                      : (existingRes ? { letter: existingRes.gradeLabel, point: existingRes.gradePoint, description: 'Recorded Grade', badge: 'bg-emerald-50 text-emerald-800 border-emerald-200' } : null);
+                    const liveGrade =
+                      studentMarks !== '' && !isNaN(Number(studentMarks))
+                        ? calculateUgcGrade(studentMarks, maxMarks)
+                        : existingRes
+                          ? {
+                              letter: existingRes.gradeLabel,
+                              point: existingRes.gradePoint,
+                              description: 'Recorded Grade',
+                              badge: 'bg-emerald-50 text-emerald-800 border-emerald-200',
+                            }
+                          : null;
 
                     return (
                       <tr key={student.id} className="hover:bg-slate-50/75 transition-colors">
