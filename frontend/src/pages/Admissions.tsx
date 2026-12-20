@@ -35,17 +35,20 @@ import {
 } from "../components/ui/dialog";
 import { toast } from 'sonner';
 
+const VALID_ADMISSIONS_TABS = ['inquiries', 'applications', 'verification', 'decisions', 'onboarding'];
+
 export default function Admissions() {
   const [searchParams] = useSearchParams();
   const queryTab = searchParams.get('tab');
-  const validTabs = ['inquiries', 'applications', 'verification', 'decisions', 'onboarding'];
-  const [activeTab, setActiveTab] = useState(queryTab && validTabs.includes(queryTab) ? queryTab : 'inquiries');
+  const [activeTab, setActiveTab] = useState(
+    queryTab && VALID_ADMISSIONS_TABS.includes(queryTab) ? queryTab : 'inquiries'
+  );
   const [search, setSearch] = useState('');
   const [isNewInquiryOpen, setIsNewInquiryOpen] = useState(false);
 
   useEffect(() => {
-    if (queryTab && validTabs.includes(queryTab) && queryTab !== activeTab) {
-      setActiveTab(queryTab);
+    if (queryTab && VALID_ADMISSIONS_TABS.includes(queryTab)) {
+      setActiveTab((prev) => (prev === queryTab ? prev : queryTab));
     }
   }, [queryTab]);
 
