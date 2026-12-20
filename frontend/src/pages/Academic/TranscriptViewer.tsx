@@ -1,6 +1,7 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect, type FormEvent } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { useNavigate, useSearchParams } from 'react-router-dom';
+import type { AxiosError } from 'axios';
 import { toast } from 'sonner';
 import {
   Search,
@@ -13,14 +14,36 @@ import {
   Copy,
   Lock,
   X,
-  FileCheck,
   QrCode,
-  Sparkles,
-  Globe
+  Globe,
 } from 'lucide-react';
 import { getStudentTranscript } from '../../api/examService';
 import { openExternalUrl, resolveBaseUrl } from '../../api/axiosClient';
 import { useInstitutionStore } from '../../store/useInstitutionStore';
+
+interface TranscriptResultRow {
+  id?: number | string;
+  courseCode: string;
+  courseName: string;
+  totalMarks?: number | string;
+  marksObtained?: number | string;
+  gradeLabel: string;
+  gradePoint: number | string;
+}
+
+interface TranscriptData {
+  studentId?: number | string;
+  studentName: string;
+  enrollmentNumber: string;
+  departmentName?: string;
+  email?: string;
+  batchName?: string;
+  totalExams?: number;
+  cumulativeGpa?: number | string;
+  verificationToken?: string;
+  digitalSignature?: string;
+  results?: TranscriptResultRow[];
+}
 
 export default function TranscriptViewer() {
   const navigate = useNavigate();
@@ -43,14 +66,14 @@ export default function TranscriptViewer() {
     isLoading,
     isError,
     error,
-  } = useQuery({
+  } = useQuery<TranscriptData, AxiosError<{ message?: string }>>({
     queryKey: ['studentTranscript', activeEnrollmentNumber],
     queryFn: () => getStudentTranscript(activeEnrollmentNumber),
     enabled: Boolean(activeEnrollmentNumber),
     retry: false,
   });
 
-  const handleSearch = (e) => {
+  const handleSearch = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!searchInput.trim()) {
       toast.error('Please enter a student enrollment number');
@@ -63,7 +86,7 @@ export default function TranscriptViewer() {
     window.print();
   };
 
-  const copyToClipboard = (text, label) => {
+  const copyToClipboard = (text: string, label: string) => {
     navigator.clipboard?.writeText(text);
     toast.success(`${label} copied to clipboard!`);
   };
@@ -72,7 +95,7 @@ export default function TranscriptViewer() {
 
   // Calculate course credits and totals based on UGC standard
   const enrichedResults = results.map((r, index) => {
-    const credits = r.courseCode?.endsWith('P') ? 2 : (r.courseCode?.startsWith('HS') ? 2 : 4);
+    const credits = r.courseCode?.endsWith('P') ? 2 : r.courseCode?.startsWith('HS') ? 2 : 4;
     const gp = Number(r.gradePoint || 0);
     const creditPoints = (credits * gp).toFixed(2);
     return {
@@ -85,7 +108,8 @@ export default function TranscriptViewer() {
 
   const totalCredits = enrichedResults.reduce((acc, r) => acc + r.credits, 0);
   const totalCreditPoints = enrichedResults.reduce((acc, r) => acc + Number(r.creditPoints), 0);
-  const calculatedCgpa = totalCredits > 0 ? (totalCreditPoints / totalCredits).toFixed(2) : (Number(transcript?.cumulativeGpa || 0)).toFixed(2);
+  const calculatedCgpa =
+    totalCredits > 0 ? (totalCreditPoints / totalCredits).toFixed(2) : Number(transcript?.cumulativeGpa || 0).toFixed(2);
   const totalMarksSum = results.reduce((acc, r) => acc + Number(r.totalMarks || 100), 0);
   const marksObtainedSum = results.reduce((acc, r) => acc + Number(r.marksObtained || 0), 0);
   const percentage = totalMarksSum > 0 ? ((marksObtainedSum / totalMarksSum) * 100).toFixed(1) : '0.0';
@@ -202,14 +226,13 @@ export default function TranscriptViewer() {
             <div className="text-center transform -rotate-45">
               <span className="text-6xl sm:text-7xl font-black uppercase tracking-widest block font-sans">{instName}</span>
               <span className="text-3xl sm:text-4xl font-bold tracking-widest block font-sans mt-2">OFFICIAL ACADEMIC RECORD</span>
-              <span className="text-xl sm:text-2xl font-mono tracking-widest block font-sans mt-2">SEALED & NON-REPUDIABLE</span>
+              <span className="text-xl sm:text-2xl font-mono tracking-widest block font-sans mt-2">SEALED &amp; NON-REPUDIABLE</span>
             </div>
           </div>
 
           {/* 1. Formal University Header */}
           <div className="border-b-2 border-slate-900 pb-5 text-center relative z-10 space-y-1">
             <div className="flex items-center justify-center gap-3 mb-2">
-              {/* Dynamic University Crest / Logo */}
               {instLogo ? (
                 <div className="w-16 h-16 rounded-none border border-slate-300 bg-white p-1.5 flex items-center justify-center shadow-sm">
                   <img src={instLogo} alt={instName} className="w-full h-full object-contain" />
@@ -220,7 +243,7 @@ export default function TranscriptViewer() {
                 </div>
               )}
             </div>
-            
+
             <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-950 uppercase font-sans">
               {instName}
             </h1>
@@ -428,7 +451,6 @@ export default function TranscriptViewer() {
               <p className="text-[10px] text-slate-500">{instName}</p>
             </div>
 
-            {/* University Embossed Gold / Holographic Seal */}
             <div className="flex flex-col items-center justify-center">
               <div className="w-20 h-20 rounded-full border-2 border-amber-600/70 bg-gradient-to-tr from-amber-100 via-amber-50 to-amber-200 flex flex-col items-center justify-center p-1.5 text-center shadow-md">
                 <ShieldCheck className="w-6 h-6 text-amber-800 mb-0.5" />
@@ -462,7 +484,7 @@ export default function TranscriptViewer() {
       )}
 
       {/* ========================================================================= */}
-      {/* INSTANT LIVE VERIFICATION AUDIT MODAL (SOLVES CLICK ACTION 100%)          */}
+      {/* INSTANT LIVE VERIFICATION AUDIT MODAL                                     */}
       {/* ========================================================================= */}
       {isVerifyModalOpen && transcript && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 backdrop-blur-sm p-4 animate-in fade-in duration-200">
