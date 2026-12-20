@@ -1,5 +1,6 @@
-import React, { useState } from 'react';
+import { useState, type FormEvent } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
+import type { AxiosError } from 'axios';
 import { toast } from 'sonner';
 import {
   Users,
@@ -10,18 +11,74 @@ import {
   Briefcase,
   Layers,
   Calendar,
-  Sparkles,
   Download,
   Printer,
 } from 'lucide-react';
 import academicService from '../../api/academicService';
+import { sanitizeCsvCell } from '../../lib/formatters';
+
+interface FacultyItem {
+  id: number | string;
+  employeeId?: string;
+  firstName: string;
+  lastName: string;
+  email?: string;
+  designation?: string;
+  departmentId?: number | string;
+  departmentName?: string;
+  department?: { name?: string };
+}
+
+interface CourseItem {
+  id: number | string;
+  code: string;
+  name: string;
+  credits: number;
+  departmentId?: number | string;
+  departmentName?: string;
+  department?: { name?: string };
+}
+
+interface OfferingItem {
+  id: number | string;
+  courseCode?: string;
+  courseName?: string;
+  facultyName?: string;
+  facultyEmployeeId?: string;
+  batchId?: number | string;
+  batchAcademicYear?: string;
+  semester?: string;
+}
+
+interface FacultyFormState {
+  employeeId: string;
+  firstName: string;
+  lastName: string;
+  email: string;
+  designation: string;
+  departmentId: string;
+}
+
+interface CourseFormState {
+  code: string;
+  name: string;
+  credits: string;
+  departmentId: string;
+}
+
+interface OfferingFormState {
+  courseId: string;
+  facultyId: string;
+  batchId: string;
+  semester: string;
+}
 
 export default function CourseManager() {
   const queryClient = useQueryClient();
-  const [activeTab, setActiveTab] = useState('faculty'); // 'faculty' | 'courses'
+  const [activeTab, setActiveTab] = useState<'faculty' | 'courses'>('faculty');
 
   // Faculty form state
-  const [facultyForm, setFacultyForm] = useState({
+  const [facultyForm, setFacultyForm] = useState<FacultyFormState>({
     employeeId: '',
     firstName: '',
     lastName: '',
@@ -31,7 +88,7 @@ export default function CourseManager() {
   });
 
   // Course form state
-  const [courseForm, setCourseForm] = useState({
+  const [courseForm, setCourseForm] = useState<CourseFormState>({
     code: '',
     name: '',
     credits: '3',
@@ -39,7 +96,7 @@ export default function CourseManager() {
   });
 
   // Offering form state
-  const [offeringForm, setOfferingForm] = useState({
+  const [offeringForm, setOfferingForm] = useState<OfferingFormState>({
     courseId: '',
     facultyId: '',
     batchId: '1',
@@ -47,28 +104,28 @@ export default function CourseManager() {
   });
 
   // Queries
-  const { data: facultyList = [], isLoading: isLoadingFaculty } = useQuery({
+  const { data: facultyList = [], isLoading: isLoadingFaculty } = useQuery<FacultyItem[]>({
     queryKey: ['academic', 'faculty'],
-    queryFn: academicService.getFaculty,
+    queryFn: async () => (await academicService.getFaculty()) as FacultyItem[],
   });
 
-  const { data: courseList = [], isLoading: isLoadingCourses } = useQuery({
+  const { data: courseList = [], isLoading: isLoadingCourses } = useQuery<CourseItem[]>({
     queryKey: ['academic', 'courses'],
-    queryFn: academicService.getCourses,
+    queryFn: async () => (await academicService.getCourses()) as CourseItem[],
   });
 
-  const { data: offeringList = [], isLoading: isLoadingOfferings } = useQuery({
+  const { data: offeringList = [], isLoading: isLoadingOfferings } = useQuery<OfferingItem[]>({
     queryKey: ['academic', 'offerings'],
-    queryFn: academicService.getCourseOfferings,
+    queryFn: async () => (await academicService.getCourseOfferings()) as OfferingItem[],
   });
 
   // Mutations
-  const createFacultyMutation = useMutation({
-    mutationFn: (data) =>
-      academicService.createFaculty({
+  const createFacultyMutation = useMutation<FacultyItem, AxiosError<{ message?: string } | string>, FacultyFormState>({
+    mutationFn: async (data) =>
+      (await academicService.createFaculty({
         ...data,
         departmentId: Number(data.departmentId),
-      }),
+      })) as FacultyItem,
     onSuccess: (newFaculty) => {
       queryClient.invalidateQueries({ queryKey: ['academic', 'faculty'] });
       queryClient.invalidateQueries({ queryKey: ['naacMetrics'] });
@@ -85,21 +142,22 @@ export default function CourseManager() {
       });
     },
     onError: (err) => {
+      const data = err.response?.data;
       const msg =
-        err.response?.data?.message ||
-        (typeof err.response?.data === 'string' ? err.response.data : null) ||
+        (typeof data === 'object' && data?.message) ||
+        (typeof data === 'string' ? data : null) ||
         'Failed to register faculty member.';
       toast.error(msg);
     },
   });
 
-  const createCourseMutation = useMutation({
-    mutationFn: (data) =>
-      academicService.createCourse({
+  const createCourseMutation = useMutation<CourseItem, AxiosError<{ message?: string } | string>, CourseFormState>({
+    mutationFn: async (data) =>
+      (await academicService.createCourse({
         ...data,
         credits: Number(data.credits),
         departmentId: Number(data.departmentId),
-      }),
+      })) as CourseItem,
     onSuccess: (newCourse) => {
       queryClient.invalidateQueries({ queryKey: ['academic', 'courses'] });
       queryClient.invalidateQueries({ queryKey: ['courseOfferings'] });
@@ -113,16 +171,17 @@ export default function CourseManager() {
       });
     },
     onError: (err) => {
+      const data = err.response?.data;
       const msg =
-        err.response?.data?.message ||
-        (typeof err.response?.data === 'string' ? err.response.data : null) ||
+        (typeof data === 'object' && data?.message) ||
+        (typeof data === 'string' ? data : null) ||
         'Failed to create course.';
       toast.error(msg);
     },
   });
 
-  const assignOfferingMutation = useMutation({
-    mutationFn: (data) =>
+  const assignOfferingMutation = useMutation<unknown, AxiosError<{ message?: string } | string>, OfferingFormState>({
+    mutationFn: async (data) =>
       academicService.assignCourseOffering({
         courseId: Number(data.courseId),
         facultyId: Number(data.facultyId),
@@ -141,15 +200,16 @@ export default function CourseManager() {
       });
     },
     onError: (err) => {
+      const data = err.response?.data;
       const msg =
-        err.response?.data?.message ||
-        (typeof err.response?.data === 'string' ? err.response.data : null) ||
+        (typeof data === 'object' && data?.message) ||
+        (typeof data === 'string' ? data : null) ||
         'Failed to assign course offering.';
       toast.error(msg);
     },
   });
 
-  const handleFacultySubmit = (e) => {
+  const handleFacultySubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (
       !facultyForm.employeeId.trim() ||
@@ -163,7 +223,7 @@ export default function CourseManager() {
     createFacultyMutation.mutate(facultyForm);
   };
 
-  const handleCourseSubmit = (e) => {
+  const handleCourseSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!courseForm.code.trim() || !courseForm.name.trim() || !courseForm.credits) {
       toast.error('Course code, name, and credits are required.');
@@ -172,7 +232,7 @@ export default function CourseManager() {
     createCourseMutation.mutate(courseForm);
   };
 
-  const handleOfferingSubmit = (e) => {
+  const handleOfferingSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!offeringForm.courseId || !offeringForm.facultyId || !offeringForm.batchId || !offeringForm.semester.trim()) {
       toast.error('Please select a course, faculty instructor, batch, and semester.');
@@ -189,15 +249,15 @@ export default function CourseManager() {
       }
       const headers = ['Employee ID', 'Full Name', 'Designation', 'Department', 'Email'];
       const rows = facultyList.map((f) => [
-        `"${f.employeeId || ''}"`,
-        `"${f.firstName} ${f.lastName}"`,
-        `"${f.designation || 'Faculty'}"`,
-        `"${f.departmentName || f.department?.name || 'General'}"`,
-        `"${f.email || ''}"`,
+        f.employeeId || '',
+        `${f.firstName} ${f.lastName}`,
+        f.designation || 'Faculty',
+        f.departmentName || f.department?.name || 'General',
+        f.email || '',
       ]);
       const csv =
         'data:text/csv;charset=utf-8,' +
-        [headers.join(','), ...rows.map((r) => r.join(','))].join('\n');
+        [headers, ...rows].map((r) => r.map(sanitizeCsvCell).join(',')).join('\n');
       const link = document.createElement('a');
       link.href = encodeURI(csv);
       link.download = `Faculty_Roster_${new Date().toISOString().slice(0, 10)}.csv`;
@@ -212,14 +272,14 @@ export default function CourseManager() {
       }
       const headers = ['Course Code', 'Course Name', 'Credits', 'Department'];
       const rows = courseList.map((c) => [
-        `"${c.code}"`,
-        `"${c.name}"`,
-        `"${c.credits}"`,
-        `"${c.departmentName || c.department?.name || 'General'}"`,
+        c.code,
+        c.name,
+        c.credits,
+        c.departmentName || c.department?.name || 'General',
       ]);
       const csv =
         'data:text/csv;charset=utf-8,' +
-        [headers.join(','), ...rows.map((r) => r.join(','))].join('\n');
+        [headers, ...rows].map((r) => r.map(sanitizeCsvCell).join(',')).join('\n');
       const link = document.createElement('a');
       link.href = encodeURI(csv);
       link.download = `Course_Catalog_${new Date().toISOString().slice(0, 10)}.csv`;
@@ -241,7 +301,7 @@ export default function CourseManager() {
               <span>Academic Core Management</span>
             </div>
             <h1 className="text-3xl font-extrabold text-slate-900 tracking-tight mt-1">
-              Faculty & Curriculum Manager
+              Faculty &amp; Curriculum Manager
             </h1>
             <p className="text-sm text-slate-500 mt-1">
               Onboard institutional instructors, publish courses, and manage semester teaching assignments.
@@ -292,7 +352,7 @@ export default function CourseManager() {
                 }`}
               >
                 <BookOpen className="h-4 w-4" />
-                <span>Courses & Curriculum</span>
+                <span>Courses &amp; Curriculum</span>
               </button>
             </div>
           </div>
@@ -643,14 +703,14 @@ export default function CourseManager() {
               <div className="flex items-center justify-between mb-6">
                 <div className="flex items-center space-x-2 text-slate-900">
                   <Calendar className="h-5 w-5 text-slate-800" />
-                  <h2 className="text-lg font-bold">Curriculum Offerings & Instructor Assignments</h2>
+                  <h2 className="text-lg font-bold">Curriculum Offerings &amp; Instructor Assignments</h2>
                 </div>
                 <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-100">
                   {offeringList.length} Active Offerings
                 </span>
               </div>
 
-              {isLoadingOfferings ? (
+              {isLoadingOfferings || isLoadingCourses ? (
                 <div className="py-12 text-center text-slate-400 text-sm">Loading course offerings...</div>
               ) : offeringList.length === 0 ? (
                 <div className="py-12 text-center bg-slate-50 rounded-none border border-dashed border-slate-200">
