@@ -1,12 +1,12 @@
-import React, { useState, useMemo } from 'react';
+import { useState, useMemo } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
+import type { AxiosError } from 'axios';
 import { toast } from 'sonner';
 import {
   Calendar,
   Clock,
   UserCheck,
   UserX,
-  AlertCircle,
   Filter,
   Save,
   Users,
@@ -19,7 +19,7 @@ import {
   Download,
   Printer,
   ShieldAlert,
-  GraduationCap
+  GraduationCap,
 } from 'lucide-react';
 import {
   getTimetableByBatch,
@@ -31,10 +31,54 @@ import { communicationService } from '../../api/communicationService';
 import { CommunicationOutboxDrawer } from '../../components/communication/CommunicationOutboxDrawer';
 import { TableSkeleton, Skeleton } from '../../components/ui/SkeletonLoader';
 import { useInstitutionStore } from '../../store/useInstitutionStore';
+import { sanitizeCsvCell } from '../../lib/formatters';
 
-const EMPTY_ARRAY = [];
+type AttendanceStatus = 'PRESENT' | 'ABSENT' | 'LATE' | 'EXCUSED';
 
-const STATUS_CONFIG = {
+interface TimetableSlotItem {
+  id: number | string;
+  dayOfWeek?: string;
+  startTime?: string;
+  endTime?: string;
+  courseCode?: string;
+  courseName?: string;
+  facultyName?: string;
+  roomNumber?: string;
+  courseOffering?: {
+    courseCode?: string;
+    course?: { name?: string };
+  };
+}
+
+interface BatchStudentItem {
+  id: number | string;
+  enrollmentNumber?: string;
+  firstName: string;
+  lastName: string;
+  email?: string;
+  cumulativeAttendancePercentage?: number | string;
+}
+
+interface AttendanceRecordItem {
+  studentId: number | string;
+  status?: AttendanceStatus;
+}
+
+interface AttendanceMarkPayloadItem {
+  studentId: number | string;
+  timetableEntryId: number;
+  date: string;
+  status: AttendanceStatus;
+}
+
+const EMPTY_TIMETABLE: TimetableSlotItem[] = [];
+const EMPTY_STUDENTS: BatchStudentItem[] = [];
+const EMPTY_ATTENDANCE: AttendanceRecordItem[] = [];
+
+const STATUS_CONFIG: Record<
+  AttendanceStatus,
+  { label: string; badge: string; activeBtn: string; inactiveBtn: string }
+> = {
   PRESENT: {
     label: 'Present',
     badge: 'bg-emerald-50 text-emerald-700 border-emerald-200',
@@ -67,25 +111,22 @@ export default function AttendanceTracker() {
 
   // Selection Filters
   const [selectedBatchId, setSelectedBatchId] = useState(1);
-  const [selectedDate, setSelectedDate] = useState(() => {
-    return new Date().toISOString().split('T')[0];
-  });
+  const [selectedDate, setSelectedDate] = useState(() => new Date().toISOString().split('T')[0]);
   const [selectedTimetableId, setSelectedTimetableId] = useState('');
   const [searchQuery, setSearchQuery] = useState('');
-  const [complianceFilter, setComplianceFilter] = useState('ALL'); // 'ALL' | 'CRITICAL' | 'COMPLIANT'
+  const [complianceFilter, setComplianceFilter] = useState<'ALL' | 'CRITICAL' | 'COMPLIANT'>('ALL');
 
-  // Attendance user overrides: { [studentId]: 'PRESENT' | 'ABSENT' | 'LATE' | 'EXCUSED' }
-  const [attendanceOverrides, setAttendanceOverrides] = useState({});
+  const [attendanceOverrides, setAttendanceOverrides] = useState<Record<string | number, AttendanceStatus>>({});
   const [autoNotifyAbsent, setAutoNotifyAbsent] = useState(true);
   const [isOutboxOpen, setIsOutboxOpen] = useState(false);
 
   // 1. Fetch Timetable Entries for selected Batch
-  const timetableQuery = useQuery({
+  const timetableQuery = useQuery<TimetableSlotItem[]>({
     queryKey: ['timetable', selectedBatchId],
-    queryFn: () => getTimetableByBatch(selectedBatchId),
+    queryFn: async () => (await getTimetableByBatch(selectedBatchId)) as TimetableSlotItem[],
     enabled: Boolean(selectedBatchId),
   });
-  const timetable = timetableQuery.data || EMPTY_ARRAY;
+  const timetable = timetableQuery.data || EMPTY_TIMETABLE;
 
   // Active timetable slot (user selection or first available slot)
   const activeTimetableId = useMemo(() => {
@@ -96,23 +137,24 @@ export default function AttendanceTracker() {
   }, [selectedTimetableId, timetable]);
 
   // 2. Fetch Students enrolled in the Batch
-  const studentsQuery = useQuery({
+  const studentsQuery = useQuery<BatchStudentItem[]>({
     queryKey: ['students', selectedBatchId],
-    queryFn: () => getStudentsForBatch(selectedBatchId),
+    queryFn: async () => (await getStudentsForBatch(selectedBatchId)) as BatchStudentItem[],
     enabled: Boolean(selectedBatchId),
   });
-  const students = studentsQuery.data || EMPTY_ARRAY;
+  const students = studentsQuery.data || EMPTY_STUDENTS;
 
   // 3. Fetch Existing Attendance for current Timetable + Date
-  const attendanceQuery = useQuery({
+  const attendanceQuery = useQuery<AttendanceRecordItem[]>({
     queryKey: ['attendance', activeTimetableId, selectedDate],
-    queryFn: () => getAttendanceByTimetableAndDate(activeTimetableId, selectedDate),
+    queryFn: async () =>
+      (await getAttendanceByTimetableAndDate(activeTimetableId, selectedDate)) as AttendanceRecordItem[],
     enabled: Boolean(activeTimetableId) && Boolean(selectedDate),
   });
-  const existingAttendance = attendanceQuery.data || EMPTY_ARRAY;
+  const existingAttendance = attendanceQuery.data || EMPTY_ATTENDANCE;
 
   // Derive status for a student (Override -> Existing -> Default PRESENT)
-  const getStudentStatus = (studentId) => {
+  const getStudentStatus = (studentId: number | string): AttendanceStatus => {
     if (attendanceOverrides[studentId]) {
       return attendanceOverrides[studentId];
     }
@@ -123,14 +165,22 @@ export default function AttendanceTracker() {
     return 'PRESENT';
   };
 
+  // Currently active timetable slot info
+  const activeSlot = useMemo(() => {
+    return timetable.find((t) => t.id === Number(activeTimetableId));
+  }, [timetable, activeTimetableId]);
+
   // Mutation to persist attendance records
-  const saveMutation = useMutation({
-    mutationFn: (payload) => markAttendance(payload),
+  const saveMutation = useMutation<
+    unknown[],
+    AxiosError<{ message?: string; error?: string }>,
+    AttendanceMarkPayloadItem[]
+  >({
+    mutationFn: async (payload) => (await markAttendance(payload)) as unknown[],
     onSuccess: (data) => {
       queryClient.invalidateQueries({
         queryKey: ['attendance', activeTimetableId, selectedDate],
       });
-      // Invalidate NAAC Criterion 2.2 and NIRF learning analytics
       queryClient.invalidateQueries({ queryKey: ['naacMetrics'] });
       queryClient.invalidateQueries({ queryKey: ['nirfSummary'] });
       setAttendanceOverrides({});
@@ -138,11 +188,10 @@ export default function AttendanceTracker() {
         `Attendance successfully saved for ${data?.length || students.length} students!`
       );
 
-      // Trigger Parent WhatsApp Absence Alerts if option is checked
       if (autoNotifyAbsent) {
         const absentStudentIds = students
           .filter((s) => getStudentStatus(s.id) === 'ABSENT')
-          .map((s) => s.id);
+          .map((s) => Number(s.id));
 
         if (absentStudentIds.length > 0) {
           communicationService
@@ -150,7 +199,10 @@ export default function AttendanceTracker() {
               timetableEntryId: Number(activeTimetableId),
               date: selectedDate,
               absentStudentIds,
-              courseName: activeSlot?.courseOffering?.course?.name || activeSlot?.courseOffering?.courseCode || 'Scheduled Lecture',
+              courseName:
+                activeSlot?.courseOffering?.course?.name ||
+                activeSlot?.courseOffering?.courseCode ||
+                'Scheduled Lecture',
               roomNumber: activeSlot?.roomNumber || 'Room 304',
               timeSlot: activeSlot ? `${activeSlot.startTime} - ${activeSlot.endTime}` : undefined,
               autoDispatch: true,
@@ -182,17 +234,15 @@ export default function AttendanceTracker() {
     },
   });
 
-  // Action: Toggle individual student status
-  const handleStatusChange = (studentId, status) => {
+  const handleStatusChange = (studentId: number | string, status: AttendanceStatus) => {
     setAttendanceOverrides((prev) => ({
       ...prev,
       [studentId]: status,
     }));
   };
 
-  // Action: Mark all students as PRESENT
   const handleMarkAllPresent = () => {
-    const updated = {};
+    const updated: Record<string | number, AttendanceStatus> = {};
     students.forEach((s) => {
       updated[s.id] = 'PRESENT';
     });
@@ -200,17 +250,6 @@ export default function AttendanceTracker() {
     toast.info('Marked all students as Present');
   };
 
-  // Action: Mark all students as ABSENT
-  const handleMarkAllAbsent = () => {
-    const updated = {};
-    students.forEach((s) => {
-      updated[s.id] = 'ABSENT';
-    });
-    setAttendanceOverrides(updated);
-    toast.info('Marked all students as Absent');
-  };
-
-  // Action: Save attendance
   const handleSaveAttendance = () => {
     if (!activeTimetableId) {
       toast.error('Please select an active class timetable slot');
@@ -221,7 +260,7 @@ export default function AttendanceTracker() {
       return;
     }
 
-    const payload = students.map((s) => ({
+    const payload: AttendanceMarkPayloadItem[] = students.map((s) => ({
       studentId: s.id,
       timetableEntryId: Number(activeTimetableId),
       date: selectedDate,
@@ -231,17 +270,14 @@ export default function AttendanceTracker() {
     saveMutation.mutate(payload);
   };
 
-  // UGC statutory cumulative attendance calculation
-  const getStudentCumulativeAttendance = (student) => {
+  const getStudentCumulativeAttendance = (student: BatchStudentItem): number => {
     if (student.cumulativeAttendancePercentage !== undefined) {
       return Number(student.cumulativeAttendancePercentage);
     }
-    // Standard institutional mock distribution (62% - 97%)
     const simulated = 62 + ((Number(student.id || 1) * 19) % 36);
     return simulated;
   };
 
-  // Filtered student list for search and compliance
   const filteredStudents = useMemo(() => {
     let list = students;
     if (searchQuery.trim()) {
@@ -262,7 +298,6 @@ export default function AttendanceTracker() {
     return list;
   }, [students, searchQuery, complianceFilter]);
 
-  // Export official attendance sheet to CSV
   const exportAttendanceCsv = () => {
     if (filteredStudents.length === 0) {
       toast.error('No student records to export.');
@@ -311,7 +346,7 @@ export default function AttendanceTracker() {
     const csvContent =
       'data:text/csv;charset=utf-8,' +
       [headers, ...rows]
-        .map((e) => e.map((cell) => `"${(cell ?? '').toString().replace(/"/g, '""')}"`).join(','))
+        .map((e) => e.map(sanitizeCsvCell).join(','))
         .join('\n');
 
     const encodedUri = encodeURI(csvContent);
@@ -331,7 +366,6 @@ export default function AttendanceTracker() {
     window.print();
   };
 
-  // Statistics calculation
   const stats = useMemo(() => {
     const total = students.length;
     let present = 0;
@@ -350,11 +384,6 @@ export default function AttendanceTracker() {
     const presentPercentage = total > 0 ? Math.round((present / total) * 100) : 0;
     return { total, present, absent, late, excused, presentPercentage };
   }, [students, attendanceOverrides, existingAttendance]);
-
-  // Currently active timetable slot info
-  const activeSlot = useMemo(() => {
-    return timetable.find((t) => t.id === Number(activeTimetableId));
-  }, [timetable, activeTimetableId]);
 
   return (
     <div className="min-h-screen bg-slate-50 py-8 px-4 sm:px-6 lg:px-8">
@@ -441,7 +470,6 @@ export default function AttendanceTracker() {
 
         {/* Filter Controls Bar */}
         <div className="bg-white border border-slate-200 rounded-none p-4 shadow-sm grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 items-end">
-          {/* Batch Selector */}
           <div>
             <label htmlFor="batchSelectInput" className="block text-xs font-semibold text-slate-700 mb-1 flex items-center gap-1.5">
               <Filter className="w-3.5 h-3.5 text-slate-400" /> Academic Batch
@@ -463,7 +491,6 @@ export default function AttendanceTracker() {
             </select>
           </div>
 
-          {/* Date Picker */}
           <div>
             <label htmlFor="datePickerInput" className="block text-xs font-semibold text-slate-700 mb-1 flex items-center gap-1.5">
               <Calendar className="w-3.5 h-3.5 text-slate-400" /> Attendance Date
@@ -480,7 +507,6 @@ export default function AttendanceTracker() {
             />
           </div>
 
-          {/* Timetable Session Picker */}
           <div>
             <label htmlFor="timetableSelectInput" className="block text-xs font-semibold text-slate-700 mb-1 flex items-center gap-1.5">
               <Clock className="w-3.5 h-3.5 text-slate-400" /> Scheduled Class Session
@@ -600,7 +626,6 @@ export default function AttendanceTracker() {
 
         {/* Student Roster Table */}
         <div className="bg-white border border-slate-200 rounded-none shadow-sm overflow-hidden">
-          {/* Table Toolbar */}
           <div className="p-4 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
             <div className="flex items-center gap-2">
               <h2 className="text-sm font-bold text-slate-900">Enrolled Student Roster</h2>
@@ -614,7 +639,7 @@ export default function AttendanceTracker() {
                 <span className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider hidden sm:inline">Eligibility:</span>
                 <select
                   value={complianceFilter}
-                  onChange={(e) => setComplianceFilter(e.target.value)}
+                  onChange={(e) => setComplianceFilter(e.target.value as 'ALL' | 'CRITICAL' | 'COMPLIANT')}
                   className="text-xs font-semibold border border-slate-300 rounded-none px-2.5 py-1.5 bg-slate-50 text-slate-700 focus:bg-white focus:ring-1 focus:ring-slate-900"
                 >
                   <option value="ALL">All Students ({students.length})</option>
@@ -636,7 +661,6 @@ export default function AttendanceTracker() {
             </div>
           </div>
 
-          {/* Table Body */}
           {studentsQuery.isLoading || attendanceQuery.isLoading ? (
             <div className="p-4">
               <TableSkeleton rows={5} cols={5} />
@@ -703,7 +727,7 @@ export default function AttendanceTracker() {
                         </td>
                         <td className="px-4 py-3 text-right">
                           <div className="inline-flex rounded-none border border-slate-200 bg-slate-100/60 p-0.5 gap-0.5">
-                            {Object.keys(STATUS_CONFIG).map((statusKey) => {
+                            {(Object.keys(STATUS_CONFIG) as AttendanceStatus[]).map((statusKey) => {
                               const isActive = currentStatus === statusKey;
                               const statusItem = STATUS_CONFIG[statusKey];
                               return (
