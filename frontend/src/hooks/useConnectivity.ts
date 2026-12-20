@@ -81,7 +81,8 @@ export function useConnectivity(checkIntervalMs = 30000): ConnectivityState {
       window.removeEventListener('online', handleOnline);
       window.removeEventListener('offline', handleOffline);
       clearInterval(interval);
-      if (retryTimeoutRef.current) clearTimeout(retryTimeoutRef.current);
+      const pendingRetry = retryTimeoutRef.current;
+      if (pendingRetry) clearTimeout(pendingRetry);
     };
   }, [checkHealth, checkIntervalMs]);
 
