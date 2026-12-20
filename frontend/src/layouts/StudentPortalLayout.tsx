@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { Outlet, NavLink, Link, useNavigate } from 'react-router-dom';
 import { useAuthStore } from '../store/useAuthStore';
 import { useInstitutionStore } from '../store/useInstitutionStore';
@@ -18,9 +18,22 @@ import {
   Menu,
   X,
   ZoomIn,
-  ZoomOut
+  ZoomOut,
+  type LucideIcon,
 } from 'lucide-react';
 import { cn } from '../lib/utils';
+
+interface NavItem {
+  name: string;
+  path: string;
+  exact?: boolean;
+  icon: LucideIcon;
+}
+
+interface NavGroup {
+  title: string;
+  items: NavItem[];
+}
 
 export default function StudentPortalLayout() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -36,7 +49,7 @@ export default function StudentPortalLayout() {
     navigate('/login');
   };
 
-  const navGroups = [
+  const navGroups: NavGroup[] = [
     {
       title: 'Academics & Exams',
       items: [
@@ -55,7 +68,7 @@ export default function StudentPortalLayout() {
     },
   ];
 
-  const renderNavLinks = (onNavigate) => (
+  const renderNavLinks = (onNavigate?: () => void) => (
     <div className="space-y-6">
       {navGroups.map((group) => (
         <div key={group.title} className="mb-6">
