@@ -49,7 +49,7 @@ export default function RegistrationSuccess() {
     } catch {
       return '14 days from registration';
     }
-  }, [trialEndDateRaw]);
+  }, [trialEndDateRaw, defaultTrialDate]);
 
   const copyTenantId = () => {
     navigator.clipboard.writeText(tenantId);
