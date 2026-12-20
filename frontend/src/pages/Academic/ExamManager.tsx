@@ -121,12 +121,12 @@ export default function ExamManager() {
   const [activeTab, setActiveTab] = useState<'exams' | 'grades'>('exams');
 
   // Exam Creation Form State
-  const [examForm, setExamForm] = useState({
+  const [examForm, setExamForm] = useState(() => ({
     name: '',
     examDate: new Date().toISOString().split('T')[0],
     totalMarks: '100',
     courseOfferingId: '',
-  });
+  }));
 
   // Grade Entry State
   const [selectedExamId, setSelectedExamId] = useState('');

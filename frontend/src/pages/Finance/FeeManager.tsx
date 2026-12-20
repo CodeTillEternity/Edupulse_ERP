@@ -87,12 +87,12 @@ export default function FeeManager() {
     items: [{ feeHeadId: '', amount: '' }],
   });
 
-  const [generateForm, setGenerateForm] = useState({
+  const [generateForm, setGenerateForm] = useState(() => ({
     batchId: 1,
     feeStructureId: '',
     dueDate: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString().split('T')[0],
     discount: '0',
-  });
+  }));
 
   const { data: feeHeads = [] } = useQuery<FeeHead[]>({
     queryKey: ['feeHeads'],

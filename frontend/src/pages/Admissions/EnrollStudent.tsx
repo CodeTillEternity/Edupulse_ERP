@@ -67,7 +67,7 @@ export default function EnrollStudent() {
   const [programs, setPrograms] = useState<ProgramOption[]>([]);
   const [batches, setBatches] = useState<BatchOption[]>([]);
 
-  const [formData, setFormData] = useState<EnrollFormData>({
+  const [formData, setFormData] = useState<EnrollFormData>(() => ({
     enrollmentNumber: '',
     firstName: '',
     lastName: '',
@@ -80,7 +80,7 @@ export default function EnrollStudent() {
     programId: '',
     batchId: '',
     enrollmentDate: new Date().toISOString().split('T')[0],
-  });
+  }));
 
   const [docsVerified, setDocsVerified] = useState({
     tenthMarksheet: true,
