@@ -1,8 +1,8 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import studentService from '../services/studentService.js';
-import axiosClient from '../api/axiosClient.js';
+import studentService from '../services/studentService';
+import axiosClient from '../api/axiosClient';
 
-vi.mock('../api/axiosClient.js', () => ({
+vi.mock('../api/axiosClient', () => ({
   default: {
     post: vi.fn(),
     get: vi.fn(),

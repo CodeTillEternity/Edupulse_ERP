@@ -3,10 +3,10 @@ import axiosClient from '../api/axiosClient';
 /**
  * Enrolls a new student profile into the institutional registry.
  *
- * @param {Object} studentData Student profile and academic enrollment parameters
- * @returns {Promise<Object>} Persisted student record
+ * @param studentData Student profile and academic enrollment parameters
+ * @returns Persisted student record
  */
-export const enrollStudent = async (studentData) => {
+export const enrollStudent = async (studentData: object) => {
   const response = await axiosClient.post('/api/v1/students', studentData);
   return response.data;
 };
@@ -14,10 +14,10 @@ export const enrollStudent = async (studentData) => {
 /**
  * Retrieves student profile by record identifier.
  *
- * @param {number|string} id Student primary record ID
- * @returns {Promise<Object>} Student profile record
+ * @param id Student primary record ID
+ * @returns Student profile record
  */
-export const getStudentById = async (id) => {
+export const getStudentById = async (id: number | string) => {
   const response = await axiosClient.get(`/api/v1/students/${id}`);
   return response.data;
 };
@@ -25,10 +25,10 @@ export const getStudentById = async (id) => {
 /**
  * Retrieves student profile by tenant-unique enrollment number.
  *
- * @param {string} enrollmentNumber Institutional enrollment number
- * @returns {Promise<Object>} Student profile record
+ * @param enrollmentNumber Institutional enrollment number
+ * @returns Student profile record
  */
-export const getStudentByEnrollment = async (enrollmentNumber) => {
+export const getStudentByEnrollment = async (enrollmentNumber: string) => {
   const response = await axiosClient.get(`/api/v1/students/enrollment/${enrollmentNumber}`);
   return response.data;
 };

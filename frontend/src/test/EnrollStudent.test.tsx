@@ -2,8 +2,8 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import EnrollStudent from '../pages/Admissions/EnrollStudent.jsx';
-import * as studentService from '../services/studentService.js';
+import EnrollStudent from '../pages/Admissions/EnrollStudent';
+import * as studentService from '../services/studentService';
 import { apiClient } from '../config/api';
 import { toast } from 'sonner';
 
@@ -18,7 +18,7 @@ const renderWithProviders = (ui: React.ReactElement) => {
   );
 };
 
-vi.mock('../services/studentService.js', () => ({
+vi.mock('../services/studentService', () => ({
   enrollStudent: vi.fn(),
 }));
 
