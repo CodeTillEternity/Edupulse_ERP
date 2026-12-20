@@ -70,8 +70,13 @@ export default function InstitutionProfile() {
 
   // Auto-extract color on initial mount if logo exists but primary is still default or un-extracted
   useEffect(() => {
-    if (formData.logoUrl && (!formData.brandPrimary || formData.brandPrimary === DEFAULT_INSTITUTION_PROFILE.brandPrimary)) {
-      extractDominantColors(formData.logoUrl).then((theme) => {
+    if (!formData.logoUrl || (formData.brandPrimary && formData.brandPrimary !== DEFAULT_INSTITUTION_PROFILE.brandPrimary)) {
+      return;
+    }
+    let active = true;
+    extractDominantColors(formData.logoUrl)
+      .then((theme) => {
+        if (!active) return;
         setFormData((prev) => ({
           ...prev,
           brandPrimary: theme.primary,
@@ -81,9 +86,12 @@ export default function InstitutionProfile() {
           bgDark: theme.bgDark,
           bgDarkest: theme.bgDarkest,
         }));
-      }).catch(() => {});
-    }
-  }, []);
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, [formData.logoUrl, formData.brandPrimary]);
 
   const handleInputChange = (field: string, value: string) => {
     setFormData((prev) => ({ ...prev, [field]: value }));
