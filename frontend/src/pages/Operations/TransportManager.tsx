@@ -1,5 +1,6 @@
-import React, { useState, useMemo } from 'react';
+import { useState, useMemo, type FormEvent } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
+import type { AxiosError } from 'axios';
 import { toast } from 'sonner';
 import {
   Bus,
@@ -8,17 +9,15 @@ import {
   Plus,
   Search,
   CheckCircle2,
-  AlertTriangle,
   Compass,
   UserCheck,
   X,
-  Shield,
   Gauge,
   Navigation,
   Printer,
   Download,
   Award,
-  ExternalLink
+  ExternalLink,
 } from 'lucide-react';
 import {
   getVehicles,
@@ -29,23 +28,69 @@ import {
   getAllAssignments,
 } from '../../api/enterpriseOpsService';
 import { useInstitutionStore } from '../../store/useInstitutionStore';
+import { sanitizeCsvCell } from '../../lib/formatters';
 
-const EMPTY_ARRAY = [];
+interface TransportVehicle {
+  id: number | string;
+  registrationNumber: string;
+  capacity: number;
+  driverName: string;
+}
+
+interface TransportRoute {
+  id: number | string;
+  routeName: string;
+  stops?: string;
+  vehicleId?: number | string;
+  vehicleRegistrationNumber?: string;
+  vehicleCapacity?: number;
+  driverName?: string;
+  monthlyFee?: number | string;
+  assignedCount?: number;
+}
+
+interface TransportAssignment {
+  id: number | string;
+  studentId: number | string;
+  routeId?: number | string;
+  routeName: string;
+  pickupStop: string;
+}
+
+interface CreateVehiclePayload {
+  registrationNumber: string;
+  capacity: number;
+  driverName: string;
+}
+
+interface CreateRoutePayload {
+  routeName: string;
+  stops: string;
+  vehicleId: number;
+  monthlyFee: number;
+}
+
+interface AssignStudentPayload {
+  routeId: number;
+  studentId: number;
+  pickupStop: string;
+}
+
+const EMPTY_VEHICLES: TransportVehicle[] = [];
+const EMPTY_ROUTES: TransportRoute[] = [];
+const EMPTY_ASSIGNMENTS: TransportAssignment[] = [];
 
 export default function TransportManager() {
   const queryClient = useQueryClient();
   const { institution } = useInstitutionStore();
 
-  // Active Tab: 'routes' | 'vehicles' | 'assignments'
-  const [activeTab, setActiveTab] = useState('routes');
-
-  // Modal controls
+  const [activeTab, setActiveTab] = useState<'routes' | 'vehicles' | 'assignments'>('routes');
   const [isVehicleModalOpen, setIsVehicleModalOpen] = useState(false);
   const [isRouteModalOpen, setIsRouteModalOpen] = useState(false);
   const [isAssignModalOpen, setIsAssignModalOpen] = useState(false);
-  const [previewRoute, setPreviewRoute] = useState(null);
+  const [previewRoute, setPreviewRoute] = useState<TransportRoute | null>(null);
 
-  const buildGoogleMapsDirectionsUrl = (stopsText) => {
+  const buildGoogleMapsDirectionsUrl = (stopsText?: string) => {
     const stops = (stopsText || '')
       .split(/[,->]+/)
       .map((s) => s.trim())
@@ -62,7 +107,7 @@ export default function TransportManager() {
     return `https://www.google.com/maps/search/?api=1&query=${query}`;
   };
 
-  const buildGoogleMapsEmbedUrl = (stopsText) => {
+  const buildGoogleMapsEmbedUrl = (stopsText?: string) => {
     const stops = (stopsText || '')
       .split(/[,->]+/)
       .map((s) => s.trim())
@@ -71,7 +116,6 @@ export default function TransportManager() {
     return `https://maps.google.com/maps?q=${query}&output=embed`;
   };
 
-  // Form states
   const [vehicleForm, setVehicleForm] = useState({
     registrationNumber: '',
     capacity: 40,
@@ -91,43 +135,38 @@ export default function TransportManager() {
     pickupStop: '',
   });
 
-  // Search filter
   const [searchFilter, setSearchFilter] = useState('');
 
-  // ==========================================
-  // DATA QUERIES
-  // ==========================================
-
   const {
-    data: vehicles = EMPTY_ARRAY,
+    data: vehicles = EMPTY_VEHICLES,
     isLoading: isLoadingVehicles,
-  } = useQuery({
+  } = useQuery<TransportVehicle[]>({
     queryKey: ['transportVehicles'],
-    queryFn: getVehicles,
+    queryFn: async () => (await getVehicles()) as TransportVehicle[],
   });
 
   const {
-    data: routes = EMPTY_ARRAY,
+    data: routes = EMPTY_ROUTES,
     isLoading: isLoadingRoutes,
-  } = useQuery({
+  } = useQuery<TransportRoute[]>({
     queryKey: ['transportRoutes'],
-    queryFn: getRoutes,
+    queryFn: async () => (await getRoutes()) as TransportRoute[],
   });
 
   const {
-    data: assignments = EMPTY_ARRAY,
+    data: assignments = EMPTY_ASSIGNMENTS,
     isLoading: isLoadingAssignments,
-  } = useQuery({
+  } = useQuery<TransportAssignment[]>({
     queryKey: ['transportAssignments'],
-    queryFn: getAllAssignments,
+    queryFn: async () => (await getAllAssignments()) as TransportAssignment[],
   });
 
-  // ==========================================
-  // MUTATIONS
-  // ==========================================
-
-  const createVehicleMutation = useMutation({
-    mutationFn: createVehicle,
+  const createVehicleMutation = useMutation<
+    TransportVehicle,
+    AxiosError<{ message?: string }>,
+    CreateVehiclePayload
+  >({
+    mutationFn: async (payload) => (await createVehicle(payload)) as TransportVehicle,
     onSuccess: (data) => {
       queryClient.invalidateQueries({ queryKey: ['transportVehicles'] });
       queryClient.invalidateQueries({ queryKey: ['naacMetrics'] });
@@ -141,8 +180,12 @@ export default function TransportManager() {
     },
   });
 
-  const createRouteMutation = useMutation({
-    mutationFn: createRoute,
+  const createRouteMutation = useMutation<
+    TransportRoute,
+    AxiosError<{ message?: string }>,
+    CreateRoutePayload
+  >({
+    mutationFn: async (payload) => (await createRoute(payload)) as TransportRoute,
     onSuccess: (data) => {
       queryClient.invalidateQueries({ queryKey: ['transportRoutes'] });
       queryClient.invalidateQueries({ queryKey: ['naacMetrics'] });
@@ -156,8 +199,12 @@ export default function TransportManager() {
     },
   });
 
-  const assignStudentMutation = useMutation({
-    mutationFn: assignStudent,
+  const assignStudentMutation = useMutation<
+    TransportAssignment,
+    AxiosError<{ message?: string }>,
+    AssignStudentPayload
+  >({
+    mutationFn: async (payload) => (await assignStudent(payload)) as TransportAssignment,
     onSuccess: (data) => {
       queryClient.invalidateQueries({ queryKey: ['transportAssignments'] });
       queryClient.invalidateQueries({ queryKey: ['transportRoutes'] });
@@ -171,10 +218,6 @@ export default function TransportManager() {
       toast.error(msg);
     },
   });
-
-  // ==========================================
-  // METRICS & FILTERS
-  // ==========================================
 
   const totalCapacity = useMemo(
     () => vehicles.reduce((sum, v) => sum + (Number(v.capacity) || 0), 0),
@@ -199,8 +242,8 @@ export default function TransportManager() {
   }, [routes, searchFilter]);
 
   const exportTransportCsv = () => {
-    let headers = [];
-    let rows = [];
+    let headers: string[] = [];
+    let rows: string[][] = [];
     let fileSuffix = 'Manifest';
 
     if (activeTab === 'routes') {
@@ -214,7 +257,7 @@ export default function TransportManager() {
         r.stops || '',
         `INR ${Number(r.monthlyFee || 0).toLocaleString('en-IN')}`,
         `${r.assignedCount || 0} / ${r.vehicleCapacity || 0} Seats`,
-        (r.assignedCount || 0) >= (r.vehicleCapacity || 0) ? 'CAPACITY_REACHED' : 'SEATS_AVAILABLE'
+        (r.assignedCount || 0) >= (r.vehicleCapacity || 0) ? 'CAPACITY_REACHED' : 'SEATS_AVAILABLE',
       ]);
     } else if (activeTab === 'vehicles') {
       fileSuffix = 'Fleet';
@@ -224,7 +267,7 @@ export default function TransportManager() {
         v.registrationNumber,
         `${v.capacity} Passengers`,
         v.driverName,
-        'ROAD_COMPLIANT'
+        'ROAD_COMPLIANT',
       ]);
     } else {
       fileSuffix = 'Passengers';
@@ -234,7 +277,7 @@ export default function TransportManager() {
         `STU-${a.studentId}`,
         a.routeName,
         a.pickupStop,
-        'Active Pass'
+        'Active Pass',
       ]);
     }
 
@@ -246,11 +289,11 @@ export default function TransportManager() {
       ['Fleet Capacity', `${totalCapacity} Total Seats`, '', '', '', '', '', ''],
       ['Commuter Ridership', `${totalAssignedPassengers} Enrolled Riders`, '', '', '', '', '', ''],
       ['Generated On', new Date().toLocaleDateString('en-IN', { year: 'numeric', month: 'long', day: 'numeric' }), '', '', '', '', '', ''],
-      ['', '', '', '', '', '', '', '']
+      ['', '', '', '', '', '', '', ''],
     ];
 
     const all = [...metaRows, headers, ...rows];
-    const csvContent = 'data:text/csv;charset=utf-8,' + all.map((r) => r.map((c) => `"${(c || '').replace(/"/g, '""')}"`).join(',')).join('\n');
+    const csvContent = 'data:text/csv;charset=utf-8,' + all.map((r) => r.map(sanitizeCsvCell).join(',')).join('\n');
     const encoded = encodeURI(csvContent);
     const link = document.createElement('a');
     link.setAttribute('href', encoded);
@@ -261,12 +304,12 @@ export default function TransportManager() {
     toast.success(`Downloaded transport ${fileSuffix.toLowerCase()} report (CSV).`);
   };
 
-  const handleOpenAssignModalForRoute = (routeId) => {
+  const handleOpenAssignModalForRoute = (routeId: number | string) => {
     setAssignForm((prev) => ({ ...prev, routeId: String(routeId) }));
     setIsAssignModalOpen(true);
   };
 
-  const handleVehicleSubmit = (e) => {
+  const handleVehicleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!vehicleForm.registrationNumber.trim() || !vehicleForm.driverName.trim()) {
       toast.error('Please fill in all vehicle details');
@@ -279,7 +322,7 @@ export default function TransportManager() {
     });
   };
 
-  const handleRouteSubmit = (e) => {
+  const handleRouteSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!routeForm.routeName.trim() || !routeForm.stops.trim() || !routeForm.vehicleId) {
       toast.error('Please fill in route name, stops, and select a vehicle');
@@ -293,7 +336,7 @@ export default function TransportManager() {
     });
   };
 
-  const handleAssignSubmit = (e) => {
+  const handleAssignSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!assignForm.routeId || !assignForm.studentId) {
       toast.error('Please select a route and enter a student ID');
@@ -347,7 +390,6 @@ export default function TransportManager() {
             <Download className="w-3.5 h-3.5 text-slate-500" /> Export CSV
           </button>
 
-          {/* Tab Navigation */}
           <div className="flex items-center bg-slate-100 p-1 rounded-none border border-slate-200">
             <button
               onClick={() => setActiveTab('routes')}
@@ -471,9 +513,7 @@ export default function TransportManager() {
         </div>
       </div>
 
-      {/* ========================================================================= */}
-      {/* TAB 1: ROUTES VIEW WITH CAPACITY KPI CARDS                                */}
-      {/* ========================================================================= */}
+      {/* TAB 1: ROUTES VIEW */}
       {activeTab === 'routes' && (
         <div>
           {isLoadingRoutes ? (
@@ -585,9 +625,7 @@ export default function TransportManager() {
         </div>
       )}
 
-      {/* ========================================================================= */}
-      {/* TAB 2: FLEET VEHICLES REGISTER                                            */}
-      {/* ========================================================================= */}
+      {/* TAB 2: FLEET VEHICLES REGISTER */}
       {activeTab === 'vehicles' && (
         <div className="bg-white rounded-none border border-slate-200 shadow-sm overflow-hidden">
           <div className="p-4 border-b border-slate-100 flex items-center justify-between">
@@ -625,7 +663,7 @@ export default function TransportManager() {
                 ) : vehicles.length === 0 ? (
                   <tr>
                     <td colSpan={5} className="py-12 text-center text-slate-400">
-                      No vehicles found in fleet. Click "New Vehicle" to register your first transport bus.
+                      No vehicles found in fleet. Click &quot;New Vehicle&quot; to register your first transport bus.
                     </td>
                   </tr>
                 ) : (
@@ -654,9 +692,7 @@ export default function TransportManager() {
         </div>
       )}
 
-      {/* ========================================================================= */}
-      {/* TAB 3: STUDENT COMMUTER PASSENGER ASSIGNMENTS                              */}
-      {/* ========================================================================= */}
+      {/* TAB 3: STUDENT COMMUTER PASSENGER ASSIGNMENTS */}
       {activeTab === 'assignments' && (
         <div className="bg-white rounded-none border border-slate-200 shadow-sm overflow-hidden">
           <div className="p-4 border-b border-slate-100 flex items-center justify-between">
@@ -723,9 +759,7 @@ export default function TransportManager() {
         </div>
       )}
 
-      {/* ========================================================================= */}
-      {/* MODAL 1: REGISTER VEHICLE                                                 */}
-      {/* ========================================================================= */}
+      {/* MODAL 1: REGISTER VEHICLE */}
       {isVehicleModalOpen && (
         <div className="fixed inset-0 z-50 overflow-y-auto bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
           <div className="bg-white rounded-none max-w-md w-full p-6 shadow-2xl border border-slate-100">
@@ -814,9 +848,7 @@ export default function TransportManager() {
         </div>
       )}
 
-      {/* ========================================================================= */}
-      {/* MODAL 2: MAP ROUTE                                                        */}
-      {/* ========================================================================= */}
+      {/* MODAL 2: MAP ROUTE */}
       {isRouteModalOpen && (
         <div className="fixed inset-0 z-50 overflow-y-auto bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
           <div className="bg-white rounded-none max-w-md w-full p-6 shadow-2xl border border-slate-100">
@@ -925,9 +957,7 @@ export default function TransportManager() {
         </div>
       )}
 
-      {/* ========================================================================= */}
-      {/* MODAL 3: ASSIGN STUDENT PASS                                              */}
-      {/* ========================================================================= */}
+      {/* MODAL 3: ASSIGN STUDENT PASS */}
       {isAssignModalOpen && (
         <div className="fixed inset-0 z-50 overflow-y-auto bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
           <div className="bg-white rounded-none max-w-md w-full p-6 shadow-2xl border border-slate-100">
@@ -1022,9 +1052,7 @@ export default function TransportManager() {
         </div>
       )}
 
-      {/* ========================================================================= */}
-      {/* MODAL 4: GOOGLE MAPS ROUTE PREVIEW                                        */}
-      {/* ========================================================================= */}
+      {/* MODAL 4: GOOGLE MAPS ROUTE PREVIEW */}
       {previewRoute && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 backdrop-blur-sm p-4">
           <div className="bg-white rounded-none border border-slate-200 shadow-2xl w-full max-w-2xl overflow-hidden">
