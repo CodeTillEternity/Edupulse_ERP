@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import {
   Dialog,
   DialogContent,
@@ -29,17 +29,17 @@ export function EditProgramDialog({ program, departments, open, onOpenChange, on
   const [isActive, setIsActive] = useState(true);
 
   const updateProgram = useUpdateProgram();
+  const [prevProgram, setPrevProgram] = useState<Program | null>(null);
 
-  useEffect(() => {
-    if (program) {
-      setCode(program.code || '');
-      setName(program.name || '');
-      setDegree(program.degree || program.type || 'B.Tech');
-      setDeptId(program.departmentId ? String(program.departmentId) : (departments[0]?.id ? String(departments[0].id) : ''));
-      setDuration(String(program.duration || program.durationYears || 4));
-      setIsActive(program.isActive !== undefined ? program.isActive : true);
-    }
-  }, [program, departments]);
+  if (program && program !== prevProgram) {
+    setPrevProgram(program);
+    setCode(program.code || '');
+    setName(program.name || '');
+    setDegree(program.degree || program.type || 'B.Tech');
+    setDeptId(program.departmentId ? String(program.departmentId) : (departments[0]?.id ? String(departments[0].id) : ''));
+    setDuration(String(program.duration || program.durationYears || 4));
+    setIsActive(program.isActive !== undefined ? program.isActive : true);
+  }
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();

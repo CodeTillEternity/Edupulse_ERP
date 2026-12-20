@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import {
   Dialog,
   DialogContent,
@@ -24,13 +24,13 @@ export function EditOfferingDialog({ offering, open, onOpenChange, onSuccess }: 
   const [isPublished, setIsPublished] = useState(false);
 
   const updateOffering = useUpdateCourseOffering();
+  const [prevOffering, setPrevOffering] = useState<CourseOffering | null>(null);
 
-  useEffect(() => {
-    if (offering) {
-      setMaxCapacity(String(offering.maxCapacity || 60));
-      setIsPublished(!!offering.isPublished);
-    }
-  }, [offering]);
+  if (offering && offering !== prevOffering) {
+    setPrevOffering(offering);
+    setMaxCapacity(String(offering.maxCapacity || 60));
+    setIsPublished(!!offering.isPublished);
+  }
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
