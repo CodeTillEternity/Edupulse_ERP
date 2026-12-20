@@ -4,6 +4,8 @@ import { motion, useScroll, useSpring, useReducedMotion } from 'framer-motion';
 import { Menu, X } from 'lucide-react';
 import { MarketingThemeContext } from '../../context/MarketingThemeContext';
 
+const CURRENT_YEAR = new Date().getFullYear();
+
 const NAV_ITEMS = [
   { label: 'Platform', to: '/platform' },
   { label: 'Pricing', to: '/pricing' },
@@ -286,7 +288,7 @@ export default function MarketingLayout({ children }: { children: ReactNode }) {
 
           <div className="border-t border-zinc-800 mt-10 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4">
             <p className="text-sm text-zinc-400">
-              © {new Date().getFullYear()} EduPulse · edupulseerp.in
+              © {CURRENT_YEAR} EduPulse · edupulseerp.in
             </p>
             <p className="text-sm text-zinc-400">
               Built for Indian educational institutions.
