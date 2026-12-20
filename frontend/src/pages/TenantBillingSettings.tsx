@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect } from 'react';
 import { axiosClient } from '../api/axiosClient';
 import { useAuthStore } from '../store/useAuthStore';
 import { toast } from 'sonner';
@@ -54,14 +54,13 @@ export const TenantBillingSettings: React.FC = () => {
   const [upgradingTier, setUpgradingTier] = useState<string | null>(null);
   const [testingEndpoint, setTestingEndpoint] = useState(false);
 
-  const fetchSubscriptionDetails = useCallback(async () => {
+  const fetchSubscriptionDetails = async () => {
     try {
       setLoading(true);
       const res = await axiosClient.get('/api/v1/saas/billing/subscription');
       if (res.data?.success && res.data.data) {
         setSubscription(res.data.data);
       } else {
-        // Fallback baseline for local display
         setSubscription({
           tenantId: user?.tenantId || 'tenant-current',
           institutionName: user?.username ? `${user.username}'s Institution` : 'Institutional Workspace',
@@ -73,7 +72,6 @@ export const TenantBillingSettings: React.FC = () => {
         });
       }
     } catch {
-      // Set sensible defaults if offline or sandbox mock
       setSubscription({
         tenantId: user?.tenantId || 'tenant-current',
         institutionName: 'Institutional Workspace',
@@ -86,11 +84,47 @@ export const TenantBillingSettings: React.FC = () => {
     } finally {
       setLoading(false);
     }
-  }, [user?.tenantId, user?.username]);
+  };
 
   useEffect(() => {
-    fetchSubscriptionDetails();
-  }, [fetchSubscriptionDetails]);
+    let active = true;
+    axiosClient
+      .get('/api/v1/saas/billing/subscription')
+      .then((res) => {
+        if (!active) return;
+        if (res.data?.success && res.data.data) {
+          setSubscription(res.data.data);
+        } else {
+          setSubscription({
+            tenantId: user?.tenantId || 'tenant-current',
+            institutionName: user?.username ? `${user.username}'s Institution` : 'Institutional Workspace',
+            subscriptionTier: 'TRIAL',
+            accountStatus: 'TRIAL',
+            trialDaysRemaining: 12,
+            trialEndDate: new Date(Date.now() + 12 * 86400000).toISOString(),
+            upcomingInvoiceDate: new Date(Date.now() + 12 * 86400000).toISOString(),
+          });
+        }
+      })
+      .catch(() => {
+        if (!active) return;
+        setSubscription({
+          tenantId: user?.tenantId || 'tenant-current',
+          institutionName: 'Institutional Workspace',
+          subscriptionTier: 'TRIAL',
+          accountStatus: 'TRIAL',
+          trialDaysRemaining: 14,
+          trialEndDate: new Date(Date.now() + 14 * 86400000).toISOString(),
+          upcomingInvoiceDate: new Date(Date.now() + 14 * 86400000).toISOString(),
+        });
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [user?.tenantId, user?.username]);
 
   const handleUpgrade = async (targetTier: 'PRO' | 'ENTERPRISE') => {
     try {
