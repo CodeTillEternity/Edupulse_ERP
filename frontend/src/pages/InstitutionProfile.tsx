@@ -120,7 +120,7 @@ export default function InstitutionProfile() {
           bgDarkest: theme.bgDarkest,
         }));
         toast.success(`Logo loaded! Detected authentic palette (${theme.primary} & ${theme.secondary}). Click Save to apply.`);
-      } catch (err) {
+      } catch {
         setFormData((prev) => ({ ...prev, logoUrl: result }));
         toast.success('Custom logo loaded! Click Save to apply.');
       } finally {
@@ -230,7 +230,7 @@ export default function InstitutionProfile() {
       }
 
       toast.success('Institution profile, logo, and brand theme gradient updated!');
-    } catch (err: any) {
+    } catch {
       toast.error('Failed to update institution profile.');
     } finally {
       setSaving(false);

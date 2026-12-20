@@ -235,7 +235,7 @@ export default function StudentProfile() {
       setPhotoTimestamp(Date.now());
       queryClient.invalidateQueries({ queryKey: ['student', id] });
       queryClient.invalidateQueries({ queryKey: ['student-documents', id] });
-    } catch (err: any) {
+    } catch {
       toast.error('Failed to remove photo');
     }
   };
@@ -291,7 +291,7 @@ export default function StudentProfile() {
       await apiClient.delete(`/api/v1/documents/${docId}`);
       toast.success('Document deleted successfully');
       queryClient.invalidateQueries({ queryKey: ['student-documents', id] });
-    } catch (err: any) {
+    } catch {
       toast.error('Failed to delete document');
     }
   };
@@ -306,7 +306,7 @@ export default function StudentProfile() {
       const blobUrl = window.URL.createObjectURL(blob);
       window.open(blobUrl, '_blank');
       setTimeout(() => window.URL.revokeObjectURL(blobUrl), 60000);
-    } catch (err: any) {
+    } catch {
       toast.error('Failed to open document preview');
     }
   };
@@ -326,7 +326,7 @@ export default function StudentProfile() {
       a.click();
       document.body.removeChild(a);
       window.URL.revokeObjectURL(blobUrl);
-    } catch (err: any) {
+    } catch {
       toast.error('Failed to download document');
     }
   };
