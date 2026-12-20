@@ -1,8 +1,7 @@
-import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { CheckCircle2, ShieldCheck, ArrowRight } from 'lucide-react';
 
-export default function CheckoutSuccess() {
+export default function CheckoutSuccess(): JSX.Element {
   const navigate = useNavigate();
 
   return (
