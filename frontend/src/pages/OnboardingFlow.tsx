@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { useNavigate, useSearchParams, Link } from 'react-router-dom';
 import {
   Building2,
@@ -58,21 +58,24 @@ export default function OnboardingFlow() {
     tier: initialTier,
   });
 
-  // Automatically derive clean subdomain slug from institution name
-  useEffect(() => {
-    if (formData.institutionName && !formData.subdomain) {
-      const derived = formData.institutionName
-        .toLowerCase()
-        .replace(/[^a-z0-9]/g, '-')
-        .replace(/-+/g, '-')
-        .replace(/^-|-$/g, '')
-        .slice(0, 24);
-      setFormData((prev) => ({ ...prev, subdomain: derived }));
-    }
-  }, [formData.institutionName, formData.subdomain]);
+  const [subdomainTouched, setSubdomainTouched] = useState(false);
 
   const handleChange = (field: keyof OnboardingFormState, value: string) => {
-    setFormData((prev) => ({ ...prev, [field]: value }));
+    if (field === 'subdomain') {
+      setSubdomainTouched(Boolean(value));
+    }
+    setFormData((prev) => {
+      const next = { ...prev, [field]: value };
+      if (field === 'institutionName' && !subdomainTouched) {
+        next.subdomain = value
+          .toLowerCase()
+          .replace(/[^a-z0-9]/g, '-')
+          .replace(/-+/g, '-')
+          .replace(/^-|-$/g, '')
+          .slice(0, 24);
+      }
+      return next;
+    });
     if (errorMsg) setErrorMsg(null);
   };
 
