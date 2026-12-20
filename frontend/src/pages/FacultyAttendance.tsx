@@ -1,4 +1,4 @@
-import { useState, useMemo, useEffect } from 'react';
+import { useState, useMemo } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { apiClient } from '../config/api';
 import { useInstitutionStore } from '../store/useInstitutionStore';
@@ -137,35 +137,36 @@ export default function FacultyAttendance() {
 
   const isAttendanceRecorded = existingAttendance?.records && existingAttendance.records.length > 0;
 
-  // Initialize local state when roster loads and no existing attendance
-  useEffect(() => {
-    if (!roster) return;
-    
+  // Initialize local state when roster or existing attendance changes
+  const [prevAttendanceSync, setPrevAttendanceSync] = useState<{
+    roster: typeof roster;
+    existing: typeof existingAttendance;
+  }>({ roster: undefined, existing: undefined });
+
+  if (roster && (roster !== prevAttendanceSync.roster || existingAttendance !== prevAttendanceSync.existing)) {
+    setPrevAttendanceSync({ roster, existing: existingAttendance });
     const newState: Record<number, AttendanceState> = {};
     if (isAttendanceRecorded && existingAttendance) {
-      // Load existing records
-      existingAttendance.records.forEach(record => {
+      existingAttendance.records.forEach((record) => {
         newState[record.studentId] = {
           studentId: record.studentId,
           status: record.status,
-          remarks: record.remarks || ''
+          remarks: record.remarks || '',
         };
       });
-      setIsDirty(false);
     } else {
-      // Initialize with PRESENT
-      roster.forEach(student => {
+      roster.forEach((student) => {
         newState[student.studentId] = {
           studentId: student.studentId,
           status: 'PRESENT',
-          remarks: ''
+          remarks: '',
         };
       });
-      setIsDirty(false); // Clean initially
     }
+    setIsDirty(false);
     setLocalAttendance(newState);
     setSubmitError(null);
-  }, [roster, existingAttendance, isAttendanceRecorded]);
+  }
 
   // Bulk Submit Mutation
   const bulkSubmitMutation = useMutation({
