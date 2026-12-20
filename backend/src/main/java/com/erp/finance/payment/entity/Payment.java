@@ -14,7 +14,7 @@ import com.erp.finance.student_fee.entity.StudentFee;
 @Table(name = "finance_payment")
 public class Payment extends BaseTenantEntity {
     @Id @GeneratedValue(strategy = GenerationType.IDENTITY) private Long id;
-    @Version @Column(nullable = false) private Long version = 0L;
+    @Version private Long version;
     @Column(unique = true, nullable = false) private String referenceNumber;
     @Column(name="student_id", nullable = false) private Long studentId;
     @ManyToOne(fetch = FetchType.LAZY) @JoinColumn(name = "student_fee_id", nullable = false) private StudentFee studentFee;

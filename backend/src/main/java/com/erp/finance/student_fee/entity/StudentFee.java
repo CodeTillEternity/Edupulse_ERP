@@ -11,7 +11,7 @@ import com.erp.finance.enums.StudentFeeStatus;
 @Table(name = "student_fee", uniqueConstraints = {@UniqueConstraint(columnNames = {"student_id", "academic_year_id", "fee_structure_id"})})
 public class StudentFee extends BaseTenantEntity {
     @Id @GeneratedValue(strategy = GenerationType.IDENTITY) private Long id;
-    @Version @Column(nullable = false) private Long version = 0L;
+    @Version private Long version;
     @Column(name="student_id", nullable = false) private Long studentId;
     @Column(name="academic_year_id", nullable = false) private Long academicYearId;
     @Column(name="fee_structure_id", nullable = false) private Long feeStructureId;
