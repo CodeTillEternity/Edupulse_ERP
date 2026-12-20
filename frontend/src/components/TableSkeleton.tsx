@@ -11,7 +11,7 @@ export function TableSkeleton({
   rows = 5,
   columns = 4,
   className = '',
-}: TableSkeletonProps): JSX.Element {
+}: TableSkeletonProps) {
   return (
     <div
       role="status"

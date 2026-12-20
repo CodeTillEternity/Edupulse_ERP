@@ -26,7 +26,7 @@ export function DataState({
   onRetry,
   action,
   className = '',
-}: DataStateProps): JSX.Element {
+}: DataStateProps) {
   const heading = title ?? DEFAULT_TITLES[variant];
 
   return (
