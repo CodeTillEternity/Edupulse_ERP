@@ -1,4 +1,4 @@
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useCallback } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import type { AxiosError } from 'axios';
 import { toast } from 'sonner';
@@ -154,16 +154,19 @@ export default function AttendanceTracker() {
   const existingAttendance = attendanceQuery.data || EMPTY_ATTENDANCE;
 
   // Derive status for a student (Override -> Existing -> Default PRESENT)
-  const getStudentStatus = (studentId: number | string): AttendanceStatus => {
-    if (attendanceOverrides[studentId]) {
-      return attendanceOverrides[studentId];
-    }
-    const found = existingAttendance.find((rec) => rec.studentId === studentId);
-    if (found && found.status) {
-      return found.status;
-    }
-    return 'PRESENT';
-  };
+  const getStudentStatus = useCallback(
+    (studentId: number | string): AttendanceStatus => {
+      if (attendanceOverrides[studentId]) {
+        return attendanceOverrides[studentId];
+      }
+      const found = existingAttendance.find((rec) => rec.studentId === studentId);
+      if (found && found.status) {
+        return found.status;
+      }
+      return 'PRESENT';
+    },
+    [attendanceOverrides, existingAttendance]
+  );
 
   // Currently active timetable slot info
   const activeSlot = useMemo(() => {
@@ -383,7 +386,7 @@ export default function AttendanceTracker() {
 
     const presentPercentage = total > 0 ? Math.round((present / total) * 100) : 0;
     return { total, present, absent, late, excused, presentPercentage };
-  }, [students, attendanceOverrides, existingAttendance]);
+  }, [students, getStudentStatus]);
 
   return (
     <div className="min-h-screen bg-slate-50 py-8 px-4 sm:px-6 lg:px-8">

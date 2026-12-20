@@ -221,7 +221,7 @@ export default function FacultyAttendance() {
     setIsDirty(true);
   };
 
-  const activeRoster = roster?.filter(s => s.isActive) || [];
+  const activeRoster = useMemo(() => roster?.filter((s) => s.isActive) || [], [roster]);
 
   const sessionStats = useMemo(() => {
     const total = activeRoster.length;
