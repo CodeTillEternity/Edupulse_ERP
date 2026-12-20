@@ -159,36 +159,63 @@ export function StudentFeesTab({ studentId }: StudentFeesTabProps) {
   const totalPaid = feeList.reduce((acc, f) => acc + parseAmount(f.paidAmount), 0);
   const totalDue = feeList.reduce((acc, f) => acc + parseAmount(f.outstandingAmount), 0);
 
+const buildFeeCsvExport = (
+  institutionName: string,
+  studentId: number | string,
+  feeList: StudentFee[],
+  totalNet: number,
+  totalPaid: number,
+  totalDue: number,
+  formatCurrency: (val: number) => string,
+  parseAmount: (val: string | number | null | undefined) => number
+) => {
+  const nowIso = new Date().toISOString();
+  const headerLines = [
+    `"${institutionName.replace(/"/g, '""')} — Student Fee Statement"`,
+    `"Student ID","${studentId}"`,
+    `"Exported At","${nowIso}"`,
+    `"Total Net","${formatCurrency(totalNet)}","Paid","${formatCurrency(totalPaid)}","Outstanding","${formatCurrency(totalDue)}"`,
+    '',
+    'Fee ID,Fee Structure ID,Academic Year ID,Status,Gross (INR),Scholarship (INR),Concession (INR),Net Payable (INR),Paid (INR),Outstanding (INR)'
+  ];
+  const rows = feeList.map((f: StudentFee) => [
+    f.id,
+    f.feeStructureId,
+    f.academicYearId,
+    f.status,
+    parseAmount(f.grossAmount).toFixed(2),
+    parseAmount(f.scholarshipAmount).toFixed(2),
+    parseAmount(f.concessionAmount).toFixed(2),
+    parseAmount(f.netPayable).toFixed(2),
+    parseAmount(f.paidAmount).toFixed(2),
+    parseAmount(f.outstandingAmount).toFixed(2),
+  ].join(','));
+  return {
+    csvContent: [...headerLines, ...rows].join('\n'),
+    filename: `student-${studentId}-fee-statement-${nowIso.slice(0, 10)}.csv`,
+  };
+};
+
   const handleExportFeeCsv = () => {
     if (feeList.length === 0) {
       toast.error('No fee records to export');
       return;
     }
-    const headerLines = [
-      `"${(institution.name || 'Institutional ERP').replace(/"/g, '""')} — Student Fee Statement"`,
-      `"Student ID","${studentId}"`,
-      `"Exported At","${new Date().toISOString()}"`,
-      `"Total Net","${formatCurrency(totalNet)}","Paid","${formatCurrency(totalPaid)}","Outstanding","${formatCurrency(totalDue)}"`,
-      '',
-      'Fee ID,Fee Structure ID,Academic Year ID,Status,Gross (INR),Scholarship (INR),Concession (INR),Net Payable (INR),Paid (INR),Outstanding (INR)'
-    ];
-    const rows = feeList.map((f: StudentFee) => [
-      f.id,
-      f.feeStructureId,
-      f.academicYearId,
-      f.status,
-      parseAmount(f.grossAmount).toFixed(2),
-      parseAmount(f.scholarshipAmount).toFixed(2),
-      parseAmount(f.concessionAmount).toFixed(2),
-      parseAmount(f.netPayable).toFixed(2),
-      parseAmount(f.paidAmount).toFixed(2),
-      parseAmount(f.outstandingAmount).toFixed(2),
-    ].join(','));
-    const blob = new Blob([[...headerLines, ...rows].join('\n')], { type: 'text/csv;charset=utf-8;' });
+    const { csvContent, filename } = buildFeeCsvExport(
+      institution.name || 'Institutional ERP',
+      studentId,
+      feeList,
+      totalNet,
+      totalPaid,
+      totalDue,
+      formatCurrency,
+      parseAmount
+    );
+    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `student-${studentId}-fee-statement-${new Date().toISOString().slice(0, 10)}.csv`;
+    a.download = filename;
     a.click();
     URL.revokeObjectURL(url);
     toast.success(`Exported ${feeList.length} fee record(s)`);
