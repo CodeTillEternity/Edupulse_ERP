@@ -228,13 +228,21 @@ export const AcademicMaterialView: React.FC = () => {
     toast.success(`Exported study handout as Markdown (${currentPage.courseCode}).`);
   };
 
-  // Filter blocks based on search query
-  const filteredBlocks = currentPage?.blocks.filter(b => {
+  // Filter blocks based on search query and precompute sequential list numbers
+  const filteredBlocks = (currentPage?.blocks.filter(b => {
     if (!searchQuery.trim()) return true;
     return b.plainText.toLowerCase().includes(searchQuery.toLowerCase());
-  }) || [];
-
-  let numberedCounter = 0;
+  }) || []).reduce<Array<{ block: NonNullable<typeof currentPage>['blocks'][number]; listNumber: number }>>(
+    (acc, block) => {
+      const prev = acc[acc.length - 1];
+      const nextNum = block.type === 'numbered_list_item'
+        ? (prev && prev.block.type === 'numbered_list_item' ? prev.listNumber + 1 : 1)
+        : 0;
+      acc.push({ block, listNumber: nextNum });
+      return acc;
+    },
+    []
+  );
 
   return (
     <PageFrame
@@ -401,10 +409,7 @@ export const AcademicMaterialView: React.FC = () => {
 
               {/* Rendered Block Items */}
               <div className="space-y-3 pt-2">
-                {filteredBlocks.map((block) => {
-                  if (block.type !== 'numbered_list_item') {
-                    numberedCounter = 0;
-                  }
+                {filteredBlocks.map(({ block, listNumber }) => {
                   switch (block.type) {
                     case 'heading_1':
                       return (
@@ -443,10 +448,9 @@ export const AcademicMaterialView: React.FC = () => {
                       );
 
                     case 'numbered_list_item':
-                      numberedCounter += 1;
                       return (
                         <div key={block.id} className="flex items-start space-x-2 text-xs text-slate-700 ml-2">
-                          <span className="font-mono text-slate-400 text-xs">{numberedCounter}.</span>
+                          <span className="font-mono text-slate-400 text-xs">{listNumber}.</span>
                           <span>{block.plainText}</span>
                         </div>
                       );
