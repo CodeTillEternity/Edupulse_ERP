@@ -90,7 +90,7 @@ export function CreateInvoiceDialog({ initialStudentId, trigger, onSuccess }: Cr
     enabled: open,
   });
 
-  const students: any[] = studentsResponse || [];
+  const students: any[] = useMemo(() => studentsResponse || [], [studentsResponse]);
 
   const form = useForm<FormValues>({
     resolver: zodResolver(assignFeeSchema),

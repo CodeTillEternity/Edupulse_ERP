@@ -379,7 +379,7 @@ export default function SaaSTenantDashboard() {
         },
       },
     ],
-    [statusMutation, migrationMutation]
+    [statusMutation]
   );
 
   const table = useReactTable({

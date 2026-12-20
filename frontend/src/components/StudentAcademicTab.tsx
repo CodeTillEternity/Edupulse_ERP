@@ -163,7 +163,10 @@ export function StudentAcademicTab({ studentId }: { studentId: number }) {
     registerMutation.mutate();
   };
 
-  const registrations: CourseRegistration[] = registrationsResponse || [];
+  const registrations: CourseRegistration[] = useMemo(
+    () => registrationsResponse || [],
+    [registrationsResponse]
+  );
   const offerings: CourseOffering[] = offeringsResponse || [];
   const sections: Section[] = sectionsResponse || [];
 
