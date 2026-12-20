@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { axiosClient } from '../api/axiosClient';
 import { useAuthStore } from '../store/useAuthStore';
 import { toast } from 'sonner';
@@ -54,7 +54,7 @@ export const TenantBillingSettings: React.FC = () => {
   const [upgradingTier, setUpgradingTier] = useState<string | null>(null);
   const [testingEndpoint, setTestingEndpoint] = useState(false);
 
-  const fetchSubscriptionDetails = async () => {
+  const fetchSubscriptionDetails = useCallback(async () => {
     try {
       setLoading(true);
       const res = await axiosClient.get('/api/v1/saas/billing/subscription');
@@ -86,11 +86,11 @@ export const TenantBillingSettings: React.FC = () => {
     } finally {
       setLoading(false);
     }
-  };
+  }, [user?.tenantId, user?.username]);
 
   useEffect(() => {
     fetchSubscriptionDetails();
-  }, []);
+  }, [fetchSubscriptionDetails]);
 
   const handleUpgrade = async (targetTier: 'PRO' | 'ENTERPRISE') => {
     try {

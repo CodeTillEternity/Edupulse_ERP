@@ -54,10 +54,14 @@ export default function TranscriptViewer() {
   const [activeEnrollmentNumber, setActiveEnrollmentNumber] = useState(queryEnrollment);
   const [isVerifyModalOpen, setIsVerifyModalOpen] = useState(false);
 
+  const [issueDateLabel] = useState(() =>
+    new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })
+  );
+
   useEffect(() => {
-    if (queryEnrollment && queryEnrollment !== activeEnrollmentNumber) {
-      setSearchInput(queryEnrollment);
-      setActiveEnrollmentNumber(queryEnrollment);
+    if (queryEnrollment) {
+      setSearchInput((prev) => (prev === queryEnrollment ? prev : queryEnrollment));
+      setActiveEnrollmentNumber((prev) => (prev === queryEnrollment ? prev : queryEnrollment));
     }
   }, [queryEnrollment]);
 
@@ -272,7 +276,7 @@ export default function TranscriptViewer() {
             </div>
 
             <div className="text-center space-y-0.5">
-              <p><span className="font-semibold text-slate-600">Date of Issue:</span> <strong>{new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</strong></p>
+              <p><span className="font-semibold text-slate-600">Date of Issue:</span> <strong>{issueDateLabel}</strong></p>
               <p className="text-emerald-700 font-bold flex items-center justify-center gap-1 text-[11px]">
                 <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" /> Verified ERP Ledger
               </p>
