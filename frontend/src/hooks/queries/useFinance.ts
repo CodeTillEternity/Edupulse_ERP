@@ -1,5 +1,6 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { apiClient } from '../../config/api';
+import { formatCurrencyINR } from '../../lib/formatters';
 
 export interface FeeStructureComponent {
   id: number;
@@ -96,8 +97,7 @@ export function parseAmount(val: number | string | null | undefined): number {
  * Formats monetary amounts consistently with Indian Rupee formatting.
  */
 export function formatCurrency(val: number | string | null | undefined): string {
-  const num = parseAmount(val);
-  return `₹${num.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+  return formatCurrencyINR(parseAmount(val));
 }
 
 /**
