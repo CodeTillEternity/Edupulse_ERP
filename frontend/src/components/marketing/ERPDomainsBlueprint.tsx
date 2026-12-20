@@ -20,7 +20,7 @@ export interface DomainItem {
   keyModules: string[];
 }
 
-export const ERP_DOMAINS: DomainItem[] = [
+const ERP_DOMAINS: DomainItem[] = [
   // Pillar 1: Academics & Curricular Core
   {
     id: 1,
