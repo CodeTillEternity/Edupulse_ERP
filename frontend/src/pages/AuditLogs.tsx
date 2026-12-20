@@ -37,8 +37,21 @@ export const AuditLogs: React.FC = () => {
   }, []);
 
   useEffect(() => {
-    fetchLogs();
-  }, [fetchLogs]);
+    let active = true;
+    getAuditLogs(100)
+      .then((data) => {
+        if (active) setLogs(data);
+      })
+      .catch(() => {
+        if (active) toast.error('Failed to load system audit records.');
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const filteredLogs = useMemo(() => {
     return logs.filter((l) => {
