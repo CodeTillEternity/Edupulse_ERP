@@ -187,25 +187,22 @@ export const fetchTenantBranding = async (subdomain: string): Promise<TenantBran
  * Custom React hook for dynamic tenant theming and subdomain resolution.
  */
 export function useTenantTheme() {
-  const [subdomain, setSubdomain] = useState<string | null>(null);
-  const [branding, setBranding] = useState<TenantBranding | null>(cachedBranding);
-  const [loading, setLoading] = useState<boolean>(true);
+  const [subdomain] = useState<string | null>(() => getSubdomain());
+  const [branding, setBranding] = useState<TenantBranding | null>(() =>
+    subdomain ? cachedBranding : null
+  );
+  const [loading, setLoading] = useState<boolean>(() => Boolean(subdomain));
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     let isMounted = true;
-    const detectedSubdomain = getSubdomain();
-    setSubdomain(detectedSubdomain);
 
-    if (!detectedSubdomain) {
+    if (!subdomain) {
       applyTenantTheme(null);
-      setBranding(null);
-      setLoading(false);
       return;
     }
 
-    setLoading(true);
-    fetchTenantBranding(detectedSubdomain)
+    fetchTenantBranding(subdomain)
       .then((data) => {
         if (!isMounted) return;
         setBranding(data);
@@ -223,7 +220,7 @@ export function useTenantTheme() {
     return () => {
       isMounted = false;
     };
-  }, []);
+  }, [subdomain]);
 
   return { subdomain, branding, loading, error };
 }
