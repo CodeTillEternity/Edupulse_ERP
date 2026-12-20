@@ -41,6 +41,10 @@ def validate_env(
     if jwt_secret and len(jwt_secret.strip()) < 32:
         warnings.append("JWT_SECRET should be at least 32 characters (256-bit+)")
 
+    cors_origins = env.get("CORS_ALLOWED_ORIGINS", "")
+    if "*" in cors_origins:
+        warnings.append("CORS_ALLOWED_ORIGINS should not contain wildcard '*' in production")
+
     missing_integrations = [key for key in INTEGRATION_VARS if not env.get(key, "").strip()]
     if strict_integrations:
         missing.extend(missing_integrations)

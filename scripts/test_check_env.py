@@ -33,6 +33,18 @@ class TestCheckEnv(unittest.TestCase):
         self.assertTrue(any("sslmode=require" in w for w in warnings))
         self.assertTrue(any("32 characters" in w for w in warnings))
 
+    def test_wildcard_cors_warning(self) -> None:
+        env = {
+            "SPRING_DATASOURCE_URL": "jdbc:postgresql://db.example.com:5432/edupulse?sslmode=require",
+            "DB_USER": "edupulse",
+            "DB_PASS": "secret",
+            "JWT_SECRET": "a" * 40,
+            "CORS_ALLOWED_ORIGINS": "*",
+        }
+        missing, warnings = ce.validate_env(env)
+        self.assertEqual(missing, [])
+        self.assertTrue(any("wildcard '*'" in w for w in warnings))
+
 
 if __name__ == "__main__":
     unittest.main()
