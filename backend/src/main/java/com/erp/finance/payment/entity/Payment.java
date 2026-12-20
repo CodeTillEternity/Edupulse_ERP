@@ -14,6 +14,7 @@ import com.erp.finance.student_fee.entity.StudentFee;
 @Table(name = "finance_payment")
 public class Payment extends BaseTenantEntity {
     @Id @GeneratedValue(strategy = GenerationType.IDENTITY) private Long id;
+    @Version @Column(nullable = false) private Long version = 0L;
     @Column(unique = true, nullable = false) private String referenceNumber;
     @Column(name="student_id", nullable = false) private Long studentId;
     @ManyToOne(fetch = FetchType.LAZY) @JoinColumn(name = "student_fee_id", nullable = false) private StudentFee studentFee;
@@ -32,6 +33,7 @@ public class Payment extends BaseTenantEntity {
     @Column(name="created_at", updatable=false) private Instant createdAt = Instant.now();
     // getters setters
     public Long getId() { return id; } public void setId(Long id) { this.id = id; }
+    public Long getVersion() { return version; } public void setVersion(Long version) { this.version = version; }
     public String getReferenceNumber() { return referenceNumber; } public void setReferenceNumber(String referenceNumber) { this.referenceNumber = referenceNumber; }
     public Long getStudentId() { return studentId; } public void setStudentId(Long studentId) { this.studentId = studentId; }
     public StudentFee getStudentFee() { return studentFee; } public void setStudentFee(StudentFee studentFee) { this.studentFee = studentFee; }

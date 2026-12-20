@@ -11,6 +11,7 @@ import com.erp.finance.enums.StudentFeeStatus;
 @Table(name = "student_fee", uniqueConstraints = {@UniqueConstraint(columnNames = {"student_id", "academic_year_id", "fee_structure_id"})})
 public class StudentFee extends BaseTenantEntity {
     @Id @GeneratedValue(strategy = GenerationType.IDENTITY) private Long id;
+    @Version @Column(nullable = false) private Long version = 0L;
     @Column(name="student_id", nullable = false) private Long studentId;
     @Column(name="academic_year_id", nullable = false) private Long academicYearId;
     @Column(name="fee_structure_id", nullable = false) private Long feeStructureId;
@@ -29,6 +30,7 @@ public class StudentFee extends BaseTenantEntity {
     @Column(name="updated_at") private Instant updatedAt = Instant.now();
     // getters setters
     public Long getId() { return id; } public void setId(Long id) { this.id = id; }
+    public Long getVersion() { return version; } public void setVersion(Long version) { this.version = version; }
     public Long getStudentId() { return studentId; } public void setStudentId(Long studentId) { this.studentId = studentId; }
     public Long getAcademicYearId() { return academicYearId; } public void setAcademicYearId(Long academicYearId) { this.academicYearId = academicYearId; }
     public Long getFeeStructureId() { return feeStructureId; } public void setFeeStructureId(Long feeStructureId) { this.feeStructureId = feeStructureId; }
