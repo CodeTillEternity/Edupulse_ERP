@@ -13,3 +13,12 @@ Zero-dependency Python 3 operational utilities for local verification and pre-fl
 ```bash
 python -m unittest discover -s scripts
 ```
+
+## Production Pre-Flight
+
+```bash
+python scripts/check_env.py --strict
+python scripts/db_migration_audit.py
+docker compose -f docker-compose.prod.yml up -d --build
+python scripts/edupulse_health_check.py --retries 3 --json
+```
