@@ -1,5 +1,6 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
+import type { AxiosError } from 'axios';
 import { toast } from 'sonner';
 import {
   IndianRupee,
@@ -26,41 +27,53 @@ import {
   markPayrollAsPaid,
 } from '../../api/hrService';
 import { useInstitutionStore } from '../../store/useInstitutionStore';
+import { sanitizeCsvCell } from '../../lib/formatters';
+
+interface PayrollRecord {
+  id: number | string;
+  facultyId?: number | string;
+  facultyName?: string;
+  employeeId?: string;
+  departmentName?: string;
+  baseSalary?: number | string;
+  deductions?: number | string;
+  netSalary?: number | string;
+  status: string;
+  paymentDate?: string;
+}
 
 const MONTH_NAMES = [
   'January', 'February', 'March', 'April', 'May', 'June',
-  'July', 'August', 'September', 'October', 'November', 'December'
+  'July', 'August', 'September', 'October', 'November', 'December',
 ];
 
 export default function PayrollDashboard() {
   const queryClient = useQueryClient();
   const { institution } = useInstitutionStore();
 
-  const currentDate = new Date();
   const [selectedMonth, setSelectedMonth] = useState(11); // Default November
   const [selectedYear, setSelectedYear] = useState(2026); // Academic year 2026
   const [searchTerm, setSearchTerm] = useState('');
-  const [statusFilter, setStatusFilter] = useState('ALL'); // 'ALL' | 'GENERATED' | 'PAID'
-  const [activePayslip, setActivePayslip] = useState(null);
+  const [statusFilter, setStatusFilter] = useState<'ALL' | 'GENERATED' | 'PAID'>('ALL');
+  const [activePayslip, setActivePayslip] = useState<PayrollRecord | null>(null);
 
   // Fetch Monthly Payroll
   const {
     data: payrollRecords = [],
     isLoading: isPayrollLoading,
-    refetch,
-  } = useQuery({
+  } = useQuery<PayrollRecord[]>({
     queryKey: ['monthlyPayroll', selectedMonth, selectedYear],
-    queryFn: () => getMonthlyPayroll(Number(selectedMonth), Number(selectedYear)),
+    queryFn: async () => (await getMonthlyPayroll(Number(selectedMonth), Number(selectedYear))) as PayrollRecord[],
   });
 
   // Generate Payroll Batch Mutation
-  const generateMutation = useMutation({
-    mutationFn: () =>
-      generateMonthlyPayroll({
+  const generateMutation = useMutation<PayrollRecord[], AxiosError<{ message?: string }>>({
+    mutationFn: async () =>
+      (await generateMonthlyPayroll({
         month: Number(selectedMonth),
         year: Number(selectedYear),
         defaultBaseSalary: 50000.0,
-      }),
+      })) as PayrollRecord[],
     onSuccess: (data) => {
       queryClient.invalidateQueries({
         queryKey: ['monthlyPayroll', selectedMonth, selectedYear],
@@ -77,8 +90,8 @@ export default function PayrollDashboard() {
   });
 
   // Mark As Paid Mutation
-  const payMutation = useMutation({
-    mutationFn: (payrollId) => markPayrollAsPaid(payrollId),
+  const payMutation = useMutation<PayrollRecord, AxiosError<{ message?: string }>, number | string>({
+    mutationFn: async (payrollId) => (await markPayrollAsPaid(payrollId)) as PayrollRecord,
     onSuccess: (updatedRecord) => {
       queryClient.invalidateQueries({
         queryKey: ['monthlyPayroll', selectedMonth, selectedYear],
@@ -98,7 +111,7 @@ export default function PayrollDashboard() {
     generateMutation.mutate();
   };
 
-  const handleMarkAsPaid = (payrollId) => {
+  const handleMarkAsPaid = (payrollId: number | string) => {
     payMutation.mutate(payrollId);
   };
 
@@ -145,7 +158,7 @@ export default function PayrollDashboard() {
     const csvContent =
       'data:text/csv;charset=utf-8,' +
       [headers, ...rows]
-        .map((e) => e.map((cell) => `"${(cell ?? '').toString().replace(/"/g, '""')}"`).join(','))
+        .map((e) => e.map(sanitizeCsvCell).join(','))
         .join('\n');
 
     const encodedUri = encodeURI(csvContent);
@@ -180,12 +193,12 @@ export default function PayrollDashboard() {
   const totalNet = filteredRecords.reduce((sum, r) => sum + Number(r.netSalary || 0), 0);
   const paidCount = filteredRecords.filter((r) => r.status === 'PAID').length;
 
-  const formatCurrency = (val) => {
+  const formatCurrency = (val: number | string | undefined) => {
     return new Intl.NumberFormat('en-IN', {
       style: 'currency',
       currency: 'INR',
       maximumFractionDigits: 2,
-    }).format(val || 0);
+    }).format(Number(val) || 0);
   };
 
   return (
@@ -337,7 +350,7 @@ export default function PayrollDashboard() {
             <select
               aria-label="Filter Status"
               value={statusFilter}
-              onChange={(e) => setStatusFilter(e.target.value)}
+              onChange={(e) => setStatusFilter(e.target.value as 'ALL' | 'GENERATED' | 'PAID')}
               className="text-xs font-medium text-slate-700 bg-white border border-slate-300 rounded-none px-2.5 py-1.5 focus:outline-none focus:ring-2 focus:ring-emerald-500"
             >
               <option value="ALL">All Statuses</option>
@@ -374,7 +387,7 @@ export default function PayrollDashboard() {
                     <CreditCard className="w-10 h-10 text-slate-300 mx-auto mb-2" />
                     <p className="font-semibold text-slate-700">No payroll records found for this period</p>
                     <p className="text-xs text-slate-500 mt-1 max-w-sm mx-auto">
-                      Click the "Generate Payroll Batch" button above to calculate salaries and leave deductions for{' '}
+                      Click the &quot;Generate Payroll Batch&quot; button above to calculate salaries and leave deductions for{' '}
                       {MONTH_NAMES[selectedMonth - 1]} {selectedYear}.
                     </p>
                   </td>
