@@ -135,7 +135,7 @@ describe('axiosClient interceptors', () => {
       // Mock replay call through axiosClient
       const retryResponse = { data: { success: true }, status: 200 };
       // @ts-expect-error mock callable axios instance
-      const clientSpy = vi.spyOn(axiosClient, 'request').mockResolvedValueOnce(retryResponse);
+      vi.spyOn(axiosClient, 'request').mockResolvedValueOnce(retryResponse);
 
       const originalConfig = {
         url: '/api/v1/finance/invoices',
@@ -218,7 +218,7 @@ describe('axiosClient interceptors', () => {
 
       // Mock replay calls
       // @ts-expect-error mock callable axios instance
-      const clientSpy = vi.spyOn(axiosClient, 'request').mockImplementation((cfg: any) =>
+      vi.spyOn(axiosClient, 'request').mockImplementation((cfg: any) =>
         Promise.resolve({ data: `success-${cfg.url}`, status: 200 })
       );
 

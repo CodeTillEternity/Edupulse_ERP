@@ -4,12 +4,9 @@ import {
   createFeeHead,
   getFeeHeads,
   createFeeStructure,
-  getFeeStructures,
-  getFeeStructuresByBatch,
   generateInvoicesForBatch,
   recordPayment,
   getStudentLedger,
-  getInvoicesByStudent,
 } from '../api/financeService';
 
 vi.mock('../api/axiosClient', () => ({

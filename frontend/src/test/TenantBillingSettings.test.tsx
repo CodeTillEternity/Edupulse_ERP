@@ -3,7 +3,6 @@ import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import { BrowserRouter } from 'react-router-dom';
 import TenantBillingSettings from '../pages/TenantBillingSettings';
 import { axiosClient } from '../api/axiosClient';
-import { toast } from 'sonner';
 
 vi.mock('../api/axiosClient', () => ({
   axiosClient: {
