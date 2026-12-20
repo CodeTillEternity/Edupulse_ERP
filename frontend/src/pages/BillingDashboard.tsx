@@ -27,7 +27,7 @@ export interface PlanPricing {
   features: string[];
 }
 
-export const PRICING_PLANS: PlanPricing[] = [
+const PRICING_PLANS: PlanPricing[] = [
   {
     id: 'starter',
     name: 'Starter',
