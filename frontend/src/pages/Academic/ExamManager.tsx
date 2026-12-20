@@ -1,4 +1,4 @@
-import { useState, useEffect, type FormEvent } from 'react';
+import { useState, type FormEvent } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import type { AxiosError } from 'axios';
 import { toast } from 'sonner';
@@ -115,6 +115,8 @@ export const calculateUgcGrade = (
   return { letter: 'F', point: 0.0, description: 'Fail / Re-appear', badge: 'bg-rose-50 text-rose-800 border-rose-200' };
 };
 
+const EMPTY_EXAM_RESULTS: ExamResultItem[] = [];
+
 export default function ExamManager() {
   const queryClient = useQueryClient();
   const { institution } = useInstitutionStore();
@@ -177,14 +179,16 @@ export default function ExamManager() {
     enabled: Boolean(selectedExamId),
   });
 
-  const { data: existingResults = [] } = useQuery<ExamResultItem[]>({
+  const { data: existingResults = EMPTY_EXAM_RESULTS } = useQuery<ExamResultItem[]>({
     queryKey: ['examResults', selectedExamId],
     queryFn: async () => (await getExamResults(selectedExamId)) as ExamResultItem[],
     enabled: Boolean(selectedExamId),
   });
 
   // Pre-fill existing marks when exam or existingResults change
-  useEffect(() => {
+  const [prevExistingResults, setPrevExistingResults] = useState<ExamResultItem[]>(existingResults);
+  if (existingResults !== prevExistingResults) {
+    setPrevExistingResults(existingResults);
     if (existingResults && existingResults.length > 0) {
       const initialMarks: Record<string | number, MarksEntry> = {};
       existingResults.forEach((res) => {
@@ -195,7 +199,7 @@ export default function ExamManager() {
       });
       setMarksState((prev) => ({ ...initialMarks, ...prev }));
     }
-  }, [existingResults]);
+  }
 
   // Create Exam Mutation
   const createExamMutation = useMutation<ExamItem, AxiosError<{ message?: string }>, CreateExamPayload>({
