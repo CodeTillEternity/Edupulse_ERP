@@ -3,7 +3,7 @@ import axiosClient from './axiosClient';
 /**
  * Schedules a new examination tied to a CourseOffering.
  */
-export const createExam = async (examData: Record<string, unknown>) => {
+export const createExam = async (examData: object) => {
   const response = await axiosClient.post('/api/v1/academic/exams', examData);
   return response.data;
 };
@@ -35,7 +35,7 @@ export const getExamsByOffering = async (offeringId: number | string) => {
 /**
  * Defines or updates a grading scale bracket (grade, minMarks, maxMarks, gradePoint).
  */
-export const defineGradeScale = async (scaleData: Record<string, unknown>) => {
+export const defineGradeScale = async (scaleData: object) => {
   const response = await axiosClient.post('/api/v1/academic/grade-scales', scaleData);
   return response.data;
 };
@@ -53,7 +53,7 @@ export const getGradeScales = async () => {
  */
 export const recordStudentResults = async (
   examId: number | string,
-  results: Array<Record<string, unknown>>
+  results: Array<object>
 ) => {
   const response = await axiosClient.post(`/api/v1/academic/exams/${examId}/results`, results);
   return response.data;

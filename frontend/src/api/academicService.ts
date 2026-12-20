@@ -5,7 +5,7 @@ import axiosClient from './axiosClient';
  * Faculty, Course catalogs, and CourseOffering instructor assignments.
  */
 
-export const createFaculty = async (facultyData: Record<string, unknown>) => {
+export const createFaculty = async (facultyData: object) => {
   const response = await axiosClient.post('/api/v1/academic/faculty', facultyData);
   return response.data;
 };
@@ -15,7 +15,7 @@ export const getFaculty = async () => {
   return response.data;
 };
 
-export const createCourse = async (courseData: Record<string, unknown>) => {
+export const createCourse = async (courseData: object) => {
   const response = await axiosClient.post('/api/v1/academic/courses', courseData);
   return response.data;
 };
@@ -25,7 +25,7 @@ export const getCourses = async () => {
   return response.data;
 };
 
-export const assignCourseOffering = async (offeringData: Record<string, unknown>) => {
+export const assignCourseOffering = async (offeringData: object) => {
   const response = await axiosClient.post('/api/v1/academic/offerings', offeringData);
   return response.data;
 };

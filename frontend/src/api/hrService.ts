@@ -3,7 +3,7 @@ import axiosClient from './axiosClient';
 /**
  * Submits a new leave request for a faculty member.
  */
-export const applyForLeave = async (leaveData: Record<string, unknown>) => {
+export const applyForLeave = async (leaveData: object) => {
   const response = await axiosClient.post('/api/v1/hr/leaves', leaveData);
   return response.data;
 };

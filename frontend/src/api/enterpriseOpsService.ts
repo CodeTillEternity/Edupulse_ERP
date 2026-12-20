@@ -6,7 +6,7 @@ import axiosClient from './axiosClient';
  * ==========================================
  */
 
-export const addBook = async (bookData: Record<string, unknown>) => {
+export const addBook = async (bookData: object) => {
   const response = await axiosClient.post('/api/v1/enterprise-ops/library/books', bookData);
   return response.data;
 };
@@ -21,7 +21,7 @@ export const getBookById = async (bookId: number | string) => {
   return response.data;
 };
 
-export const issueBook = async (issueData: Record<string, unknown>) => {
+export const issueBook = async (issueData: object) => {
   const response = await axiosClient.post('/api/v1/enterprise-ops/library/issues', issueData);
   return response.data;
 };
@@ -42,7 +42,7 @@ export const getActiveIssues = async () => {
  * ==========================================
  */
 
-export const createVehicle = async (vehicleData: Record<string, unknown>) => {
+export const createVehicle = async (vehicleData: object) => {
   const response = await axiosClient.post('/api/v1/enterprise-ops/transport/vehicles', vehicleData);
   return response.data;
 };
@@ -52,7 +52,7 @@ export const getVehicles = async () => {
   return response.data;
 };
 
-export const createRoute = async (routeData: Record<string, unknown>) => {
+export const createRoute = async (routeData: object) => {
   const response = await axiosClient.post('/api/v1/enterprise-ops/transport/routes', routeData);
   return response.data;
 };
@@ -62,7 +62,7 @@ export const getRoutes = async () => {
   return response.data;
 };
 
-export const assignStudent = async (assignmentData: Record<string, unknown>) => {
+export const assignStudent = async (assignmentData: object) => {
   const response = await axiosClient.post('/api/v1/enterprise-ops/transport/assignments', assignmentData);
   return response.data;
 };

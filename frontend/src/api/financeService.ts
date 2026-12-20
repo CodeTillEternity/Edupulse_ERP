@@ -3,7 +3,7 @@ import axiosClient from './axiosClient';
 /**
  * Creates a new fee ledger head category.
  */
-export const createFeeHead = async (headData: Record<string, unknown>) => {
+export const createFeeHead = async (headData: object) => {
   const response = await axiosClient.post('/api/v1/finance/heads', headData);
   return response.data;
 };
@@ -19,7 +19,7 @@ export const getFeeHeads = async () => {
 /**
  * Creates a new fee structure blueprint with line items for a batch.
  */
-export const createFeeStructure = async (structureData: Record<string, unknown>) => {
+export const createFeeStructure = async (structureData: object) => {
   const response = await axiosClient.post('/api/v1/finance/structures', structureData);
   return response.data;
 };
@@ -43,7 +43,7 @@ export const getFeeStructuresByBatch = async (batchId: number | string) => {
 /**
  * Generates student invoices for all active students in a batch based on a fee structure.
  */
-export const generateInvoicesForBatch = async (batchInvoiceData: Record<string, unknown>) => {
+export const generateInvoicesForBatch = async (batchInvoiceData: object) => {
   const response = await axiosClient.post('/api/v1/finance/invoices/batch', batchInvoiceData);
   return response.data;
 };
@@ -51,7 +51,7 @@ export const generateInvoicesForBatch = async (batchInvoiceData: Record<string, 
 /**
  * Records a payment against an outstanding student fee invoice.
  */
-export const recordPayment = async (paymentData: Record<string, unknown>) => {
+export const recordPayment = async (paymentData: object) => {
   const response = await axiosClient.post('/api/v1/finance/payments', paymentData);
   return response.data;
 };
@@ -75,7 +75,7 @@ export const getInvoicesByStudent = async (studentId: number | string) => {
 /**
  * Retrieves paginated fee invoices with optional search, status filtering, and sorting.
  */
-export const getInvoices = async (params: Record<string, unknown> = {}) => {
+export const getInvoices = async (params: object = {}) => {
   const response = await axiosClient.get('/api/v1/finance/invoices', { params });
   return response.data;
 };
