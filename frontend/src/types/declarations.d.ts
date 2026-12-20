@@ -1,6 +1,2 @@
-import type { ComponentType } from 'react';
-
-declare module '*.jsx' {
-  const component: ComponentType<any>;
-  export default component;
-}
+// Global ambient module declarations (empty after full TypeScript migration)
+export {};
