@@ -57,11 +57,13 @@ export function useConnectivity(checkIntervalMs = 30000): ConnectivityState {
   }, []);
 
   useEffect(() => {
-    checkHealth();
+    const initialTimer = setTimeout(() => {
+      void checkHealth();
+    }, 0);
 
     const handleOnline = () => {
       setIsOnline(true);
-      checkHealth();
+      void checkHealth();
     };
 
     const handleOffline = () => {
@@ -78,6 +80,7 @@ export function useConnectivity(checkIntervalMs = 30000): ConnectivityState {
     }, checkIntervalMs);
 
     return () => {
+      clearTimeout(initialTimer);
       window.removeEventListener('online', handleOnline);
       window.removeEventListener('offline', handleOffline);
       clearInterval(interval);
