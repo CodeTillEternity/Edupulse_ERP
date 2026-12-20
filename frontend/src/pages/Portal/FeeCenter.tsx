@@ -80,7 +80,7 @@ export default function FeeCenter() {
       setPayingInvoiceId(invoice.id);
       toast.info(`Preparing secure checkout for Invoice #${invoice.invoiceNumber}...`);
 
-      const checkoutData: FeeCheckoutOrder = await createFeeCheckoutOrder(invoice.id);
+      const checkoutData = (await createFeeCheckoutOrder(invoice.id)) as FeeCheckoutOrder;
 
       const options = {
         key: checkoutData.keyId,
@@ -111,14 +111,17 @@ export default function FeeCenter() {
         },
       };
 
-      const win = window as unknown as { Razorpay?: new (opts: Record<string, unknown>) => { open: () => void } };
-      if (win.Razorpay) {
-        const rzp = new win.Razorpay(options);
+      const getRazorpayCtor = () =>
+        (window as unknown as { Razorpay?: new (opts: Record<string, unknown>) => { open: () => void } }).Razorpay;
+      const RazorpayCtor = getRazorpayCtor();
+      if (RazorpayCtor) {
+        const rzp = new RazorpayCtor(options);
         rzp.open();
       } else {
         const scriptLoaded = await loadRazorpayScript();
-        if (scriptLoaded && win.Razorpay) {
-          const rzp = new win.Razorpay(options);
+        const LoadedRazorpay = getRazorpayCtor();
+        if (scriptLoaded && LoadedRazorpay) {
+          const rzp = new LoadedRazorpay(options);
           rzp.open();
         } else {
           toast.success(`Payment settled for order: ${checkoutData.orderId}`);

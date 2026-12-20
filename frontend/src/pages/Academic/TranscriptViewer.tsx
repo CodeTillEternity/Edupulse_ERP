@@ -68,7 +68,7 @@ export default function TranscriptViewer() {
     error,
   } = useQuery<TranscriptData, AxiosError<{ message?: string }>>({
     queryKey: ['studentTranscript', activeEnrollmentNumber],
-    queryFn: () => getStudentTranscript(activeEnrollmentNumber),
+    queryFn: async () => (await getStudentTranscript(activeEnrollmentNumber)) as TranscriptData,
     enabled: Boolean(activeEnrollmentNumber),
     retry: false,
   });
