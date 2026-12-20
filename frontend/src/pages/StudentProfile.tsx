@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useAuthStore } from '../store/useAuthStore';
@@ -137,12 +137,10 @@ export default function StudentProfile() {
 
   const queryClient = useQueryClient();
   const [photoTimestamp, setPhotoTimestamp] = useState<number>(() => Date.now());
-  const [photoError, setPhotoError] = useState(false);
+  const [photoErrorKey, setPhotoErrorKey] = useState<string | null>(null);
+  const currentPhotoKey = `${student?.id ?? ''}-${photoTimestamp}`;
+  const photoError = photoErrorKey === currentPhotoKey;
   const [isUploadingPhoto, setIsUploadingPhoto] = useState(false);
-
-  useEffect(() => {
-    setPhotoError(false);
-  }, [student?.id, photoTimestamp]);
 
   // Document upload state
   const [isUploadDocOpen, setIsUploadDocOpen] = useState(false);
@@ -216,7 +214,7 @@ export default function StudentProfile() {
       });
       toast.success('Profile photo updated successfully!');
       setPhotoTimestamp(Date.now());
-      setPhotoError(false);
+      setPhotoErrorKey(null);
       queryClient.invalidateQueries({ queryKey: ['student', id] });
       queryClient.invalidateQueries({ queryKey: ['student-documents', id] });
     } catch (err: any) {
@@ -231,8 +229,9 @@ export default function StudentProfile() {
     try {
       await apiClient.delete(`/api/v1/students/${id}/photo`);
       toast.success('Profile photograph removed');
-      setPhotoError(true);
-      setPhotoTimestamp(Date.now());
+      const nextTs = Date.now();
+      setPhotoTimestamp(nextTs);
+      setPhotoErrorKey(`${student?.id ?? ''}-${nextTs}`);
       queryClient.invalidateQueries({ queryKey: ['student', id] });
       queryClient.invalidateQueries({ queryKey: ['student-documents', id] });
     } catch {
@@ -272,7 +271,7 @@ export default function StudentProfile() {
       toast.success('Document uploaded successfully!');
       if (uploadDocType === 'PHOTOGRAPH') {
         setPhotoTimestamp(Date.now());
-        setPhotoError(false);
+        setPhotoErrorKey(null);
         queryClient.invalidateQueries({ queryKey: ['student', id] });
       }
       setIsUploadDocOpen(false);
@@ -847,8 +846,8 @@ export default function StudentProfile() {
               sizeClassName="w-32 h-32 rounded-none"
               textClassName="text-2xl"
               className="border-2 border-slate-200 bg-slate-100 shadow-xs relative group"
-              onLoad={() => setPhotoError(false)}
-              onError={() => setPhotoError(true)}
+              onLoad={() => setPhotoErrorKey(null)}
+              onError={() => setPhotoErrorKey(currentPhotoKey)}
             >
               {canManage && (
                 <label className="absolute inset-0 bg-black/50 text-white flex flex-col items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer">
