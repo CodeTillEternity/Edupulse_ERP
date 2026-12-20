@@ -1,9 +1,26 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { toast } from 'sonner';
+import type { AxiosError } from 'axios';
 import axiosClient from '../../api/axiosClient';
 
-const PLANS = [
+interface BillingPlan {
+  id: string;
+  name: string;
+  price: string;
+  period: string;
+  priceId: string;
+  description: string;
+  features: string[];
+  popular: boolean;
+  cta: string;
+}
+
+interface RazorpayHandlerResponse {
+  razorpay_payment_id?: string;
+}
+
+const PLANS: BillingPlan[] = [
   {
     id: 'starter',
     name: 'Starter Institution',
@@ -58,12 +75,16 @@ const PLANS = [
 
 export default function BillingDashboard() {
   const navigate = useNavigate();
-  const [isProcessing, setIsProcessing] = useState(null);
+  const [isProcessing, setIsProcessing] = useState<string | null>(null);
 
   const handleUpgrade = async (priceId = 'plan_pro_institutional_499') => {
     setIsProcessing(priceId);
     try {
-      const response = await axiosClient.post('/api/v1/billing/razorpay-subscription', {
+      const response = await axiosClient.post<{
+        subscriptionId?: string;
+        subscription_id?: string;
+        keyId?: string;
+      }>('/api/v1/billing/razorpay-subscription', {
         planId: priceId,
         priceId,
       });
@@ -76,18 +97,19 @@ export default function BillingDashboard() {
         return;
       }
 
-      if (typeof window !== 'undefined' && window.Razorpay) {
-        const rzp = new window.Razorpay({
+      const RazorpayCtor = (window as unknown as { Razorpay?: new (opts: Record<string, unknown>) => { open: () => void } }).Razorpay;
+      if (typeof window !== 'undefined' && RazorpayCtor) {
+        const rzp = new RazorpayCtor({
           key: keyId,
           subscription_id: subscriptionId,
           name: 'EduPulse SaaS',
           description: 'Institutional SaaS Recurring Subscription',
-          handler: function (paymentResponse) {
+          handler: (paymentResponse: RazorpayHandlerResponse) => {
             toast.success('Subscription activated successfully!');
             navigate('/payment-success?session_id=' + (paymentResponse?.razorpay_payment_id || subscriptionId));
           },
           modal: {
-            ondismiss: function () {
+            ondismiss: () => {
               setIsProcessing(null);
             },
           },
@@ -101,9 +123,11 @@ export default function BillingDashboard() {
       }
     } catch (err) {
       console.error('Checkout error:', err);
+      const axiosErr = err as AxiosError<{ message?: string } | string>;
+      const data = axiosErr.response?.data;
       const message =
-        err.response?.data?.message ||
-        (typeof err.response?.data === 'string' ? err.response.data : null) ||
+        (typeof data === 'object' && data?.message) ||
+        (typeof data === 'string' ? data : null) ||
         'Failed to initialize Razorpay checkout. Please try again.';
       toast.error(message);
     } finally {
