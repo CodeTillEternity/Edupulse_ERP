@@ -1,20 +1,15 @@
-import React, { useState } from 'react';
+import { useState, type FormEvent } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
+import type { AxiosError } from 'axios';
 import { toast } from 'sonner';
 import { exportToCsv } from '../../lib/formatters';
 import {
   IndianRupee,
   Plus,
-  FileText,
   Layers,
   Send,
   Trash2,
-  Calendar,
-  Building2,
   Tag,
-  CheckCircle2,
-  AlertCircle,
-  TrendingUp,
   Download,
   Printer,
   Landmark,
@@ -29,31 +24,69 @@ import {
 import FeeInvoiceList from '../../components/FeeInvoiceList';
 import { useInstitutionStore } from '../../store/useInstitutionStore';
 
+interface FeeHead {
+  id: number | string;
+  name: string;
+  description?: string;
+  active?: boolean;
+}
+
+interface FeeStructureItem {
+  id?: number | string;
+  feeHeadId: number | string;
+  feeHeadName?: string;
+  amount: number | string;
+}
+
+interface FeeStructure {
+  id: number | string;
+  name: string;
+  batchId?: number;
+  batchName?: string;
+  totalAmount?: number | string;
+  items?: FeeStructureItem[];
+}
+
+interface FeeHeadPayload {
+  name: string;
+  description: string;
+  active: boolean;
+}
+
+interface FeeStructurePayload {
+  name: string;
+  batchId: number;
+  items: Array<{ feeHeadId: number; amount: number }>;
+}
+
+interface GenerateInvoicesPayload {
+  batchId: number;
+  feeStructureId: number;
+  dueDate: string;
+  discount: number;
+}
+
 export default function FeeManager() {
   const queryClient = useQueryClient();
   const { institution } = useInstitutionStore();
-  const [activeTab, setActiveTab] = useState('structures'); // 'structures' | 'heads' | 'invoices'
+  const [activeTab, setActiveTab] = useState<'structures' | 'heads' | 'invoices'>('structures');
 
-  // Modal Visibility States
   const [showHeadModal, setShowHeadModal] = useState(false);
   const [showStructureModal, setShowStructureModal] = useState(false);
   const [showGenerateModal, setShowGenerateModal] = useState(false);
 
-  // Fee Head Form State
-  const [headForm, setHeadForm] = useState({
+  const [headForm, setHeadForm] = useState<FeeHeadPayload>({
     name: '',
     description: '',
     active: true,
   });
 
-  // Fee Structure Form State
   const [structureForm, setStructureForm] = useState({
     name: '',
     batchId: 1,
     items: [{ feeHeadId: '', amount: '' }],
   });
 
-  // Generate Invoices Form State
   const [generateForm, setGenerateForm] = useState({
     batchId: 1,
     feeStructureId: '',
@@ -61,20 +94,18 @@ export default function FeeManager() {
     discount: '0',
   });
 
-  // Queries
-  const { data: feeHeads = [], isLoading: isHeadsLoading } = useQuery({
+  const { data: feeHeads = [] } = useQuery<FeeHead[]>({
     queryKey: ['feeHeads'],
-    queryFn: getFeeHeads,
+    queryFn: async () => (await getFeeHeads()) as FeeHead[],
   });
 
-  const { data: feeStructures = [], isLoading: isStructuresLoading } = useQuery({
+  const { data: feeStructures = [], isLoading: isStructuresLoading } = useQuery<FeeStructure[]>({
     queryKey: ['feeStructures'],
-    queryFn: getFeeStructures,
+    queryFn: async () => (await getFeeStructures()) as FeeStructure[],
   });
 
-  // Mutations
-  const createHeadMutation = useMutation({
-    mutationFn: (data) => createFeeHead(data),
+  const createHeadMutation = useMutation<unknown, AxiosError<{ message?: string }>, FeeHeadPayload>({
+    mutationFn: async (data) => createFeeHead(data),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['feeHeads'] });
       toast.success('Fee Head created successfully!');
@@ -87,8 +118,8 @@ export default function FeeManager() {
     },
   });
 
-  const createStructureMutation = useMutation({
-    mutationFn: (data) => createFeeStructure(data),
+  const createStructureMutation = useMutation<unknown, AxiosError<{ message?: string }>, FeeStructurePayload>({
+    mutationFn: async (data) => createFeeStructure(data),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['feeStructures'] });
       queryClient.invalidateQueries({ queryKey: ['naacMetrics'] });
@@ -106,8 +137,8 @@ export default function FeeManager() {
     },
   });
 
-  const generateInvoicesMutation = useMutation({
-    mutationFn: (data) => generateInvoicesForBatch(data),
+  const generateInvoicesMutation = useMutation<unknown[], AxiosError<{ message?: string }>, GenerateInvoicesPayload>({
+    mutationFn: async (data) => (await generateInvoicesForBatch(data)) as unknown[],
     onSuccess: (data) => {
       queryClient.invalidateQueries({ queryKey: ['feeStructures'] });
       queryClient.invalidateQueries({ queryKey: ['studentLedgers'] });
@@ -121,7 +152,6 @@ export default function FeeManager() {
     },
   });
 
-  // Structure dynamic line items helpers
   const handleAddItem = () => {
     setStructureForm((prev) => ({
       ...prev,
@@ -129,7 +159,7 @@ export default function FeeManager() {
     }));
   };
 
-  const handleRemoveItem = (index) => {
+  const handleRemoveItem = (index: number) => {
     if (structureForm.items.length <= 1) return;
     setStructureForm((prev) => ({
       ...prev,
@@ -137,7 +167,7 @@ export default function FeeManager() {
     }));
   };
 
-  const handleItemChange = (index, field, value) => {
+  const handleItemChange = (index: number, field: 'feeHeadId' | 'amount', value: string) => {
     setStructureForm((prev) => {
       const updated = [...prev.items];
       updated[index] = { ...updated[index], [field]: value };
@@ -150,8 +180,7 @@ export default function FeeManager() {
     return sum + (isNaN(val) ? 0 : val);
   }, 0);
 
-  // Form Submissions
-  const handleHeadSubmit = (e) => {
+  const handleHeadSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!headForm.name.trim()) {
       toast.error('Fee head name is required');
@@ -160,7 +189,7 @@ export default function FeeManager() {
     createHeadMutation.mutate(headForm);
   };
 
-  const handleStructureSubmit = (e) => {
+  const handleStructureSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!structureForm.name.trim()) {
       toast.error('Fee structure name is required');
@@ -184,7 +213,7 @@ export default function FeeManager() {
     });
   };
 
-  const handleGenerateSubmit = (e) => {
+  const handleGenerateSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!generateForm.feeStructureId) {
       toast.error('Please select an active Fee Structure blueprint');
@@ -215,10 +244,10 @@ export default function FeeManager() {
       'Institution Name',
       'Campus Node',
       'Statutory Compliance',
-      'Generated Date'
+      'Generated Date',
     ];
 
-    const rows = [];
+    const rows: Array<Array<string | number>> = [];
     feeStructures.forEach((st) => {
       if (st.items && st.items.length > 0) {
         st.items.forEach((item) => {
@@ -232,7 +261,7 @@ export default function FeeManager() {
             institution.name || 'Central University System',
             institution.campus || 'Main Campus',
             'UGC CBCS Standard',
-            new Date().toISOString().split('T')[0]
+            new Date().toISOString().split('T')[0],
           ]);
         });
       } else {
@@ -246,7 +275,7 @@ export default function FeeManager() {
           institution.name || 'Central University System',
           institution.campus || 'Main Campus',
           'UGC CBCS Standard',
-          new Date().toISOString().split('T')[0]
+          new Date().toISOString().split('T')[0],
         ]);
       }
     });
@@ -263,9 +292,10 @@ export default function FeeManager() {
     window.print();
   };
 
-  const avgCohortFee = feeStructures.length > 0
-    ? Math.round(feeStructures.reduce((sum, s) => sum + Number(s.totalAmount || 0), 0) / feeStructures.length)
-    : 0;
+  const avgCohortFee =
+    feeStructures.length > 0
+      ? Math.round(feeStructures.reduce((sum, s) => sum + Number(s.totalAmount || 0), 0) / feeStructures.length)
+      : 0;
 
   return (
     <div className="min-h-screen bg-slate-50 py-8 px-4 sm:px-6 lg:px-8">
@@ -450,14 +480,15 @@ export default function FeeManager() {
                       </p>
 
                       <div className="border-t border-slate-100 pt-3 space-y-2">
-                        {structure.items && structure.items.map((item) => (
-                          <div key={item.id} className="flex justify-between text-xs text-slate-600">
-                            <span>{item.feeHeadName || `Head #${item.feeHeadId}`}</span>
-                            <span className="font-semibold text-slate-800">
-                              ₹{Number(item.amount || 0).toLocaleString('en-IN', { minimumFractionDigits: 2 })}
-                            </span>
-                          </div>
-                        ))}
+                        {structure.items &&
+                          structure.items.map((item, itemIdx) => (
+                            <div key={item.id ?? itemIdx} className="flex justify-between text-xs text-slate-600">
+                              <span>{item.feeHeadName || `Head #${item.feeHeadId}`}</span>
+                              <span className="font-semibold text-slate-800">
+                                ₹{Number(item.amount || 0).toLocaleString('en-IN', { minimumFractionDigits: 2 })}
+                              </span>
+                            </div>
+                          ))}
                       </div>
                     </div>
 
@@ -468,7 +499,7 @@ export default function FeeManager() {
                           setGenerateForm((prev) => ({
                             ...prev,
                             batchId: structure.batchId || 1,
-                            feeStructureId: structure.id,
+                            feeStructureId: String(structure.id),
                           }));
                           setShowGenerateModal(true);
                         }}
@@ -676,7 +707,6 @@ export default function FeeManager() {
                   </div>
                 </div>
 
-                {/* Line Items List */}
                 <div className="border border-slate-200 rounded-none p-3 bg-slate-50/50 space-y-3">
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-bold text-slate-800">Fee Breakdown Line Items</span>
@@ -735,7 +765,6 @@ export default function FeeManager() {
                     </div>
                   ))}
 
-                  {/* Calculated Total preview */}
                   <div className="flex justify-between items-center pt-2 border-t border-slate-200 text-xs font-bold text-slate-800">
                     <span>Total Computed Fee:</span>
                     <span className="text-sm font-extrabold text-slate-800 font-mono">
