@@ -1,5 +1,6 @@
-import React, { useState, useMemo } from 'react';
+import { useState, useMemo, type FormEvent } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
+import type { AxiosError } from 'axios';
 import { toast } from 'sonner';
 import {
   BookOpen,
@@ -17,7 +18,7 @@ import {
   Library,
   Download,
   Printer,
-  Award
+  Award,
 } from 'lucide-react';
 import {
   getBooks,
@@ -27,60 +28,77 @@ import {
   returnBook,
 } from '../../api/enterpriseOpsService';
 import { useInstitutionStore } from '../../store/useInstitutionStore';
+import { sanitizeCsvCell } from '../../lib/formatters';
 
-const EMPTY_ARRAY = [];
+interface LibraryBook {
+  id: number | string;
+  title: string;
+  author: string;
+  isbn: string;
+  totalCopies: number;
+  availableCopies: number;
+}
+
+interface LibraryIssue {
+  id: number | string;
+  bookId: number | string;
+  studentId: number | string;
+  issueDate: string;
+  dueDate: string;
+}
+
+interface AddBookPayload {
+  title: string;
+  author: string;
+  isbn: string;
+  totalCopies: number;
+}
+
+interface IssueBookPayload {
+  bookId: number;
+  studentId: number;
+}
+
+const EMPTY_BOOKS: LibraryBook[] = [];
+const EMPTY_ISSUES: LibraryIssue[] = [];
 
 export default function LibraryManager() {
   const queryClient = useQueryClient();
   const { institution } = useInstitutionStore();
 
-  // Active Tab: 'inventory' | 'circulation'
-  const [activeTab, setActiveTab] = useState('inventory');
-
-  // Search filter for inventory
+  const [activeTab, setActiveTab] = useState<'inventory' | 'circulation'>('inventory');
   const [searchQuery, setSearchQuery] = useState('');
-
-  // Add Book Modal state
   const [isAddBookModalOpen, setIsAddBookModalOpen] = useState(false);
-  const [newBookForm, setNewBookForm] = useState({
+  const [newBookForm, setNewBookForm] = useState<AddBookPayload>({
     title: '',
     author: '',
     isbn: '',
     totalCopies: 5,
   });
 
-  // Issue Book Form state
   const [issueForm, setIssueForm] = useState({
     bookId: '',
     studentId: '',
   });
 
-  // ==========================================
-  // DATA QUERIES
-  // ==========================================
-
   const {
-    data: books = EMPTY_ARRAY,
+    data: books = EMPTY_BOOKS,
     isLoading: isLoadingBooks,
-  } = useQuery({
+  } = useQuery<LibraryBook[]>({
     queryKey: ['libraryBooks'],
-    queryFn: getBooks,
+    queryFn: async () => (await getBooks()) as LibraryBook[],
   });
 
   const {
-    data: activeIssues = EMPTY_ARRAY,
+    data: activeIssues = EMPTY_ISSUES,
     isLoading: isLoadingIssues,
-  } = useQuery({
+  } = useQuery<LibraryIssue[]>({
     queryKey: ['libraryIssues'],
-    queryFn: getActiveIssues,
+    queryFn: async () => (await getActiveIssues()) as LibraryIssue[],
   });
 
-  // ==========================================
-  // MUTATIONS
-  // ==========================================
-
-  const addBookMutation = useMutation({
-    mutationFn: addBook,
+  const addBookMutation = useMutation<LibraryBook, AxiosError<{ message?: string }>, AddBookPayload>({
+    mutationFn: async (payload) => (await addBook(payload)) as LibraryBook,
     onSuccess: (data) => {
       queryClient.invalidateQueries({ queryKey: ['libraryBooks'] });
       queryClient.invalidateQueries({ queryKey: ['naacMetrics'] });
@@ -95,8 +113,8 @@ export default function LibraryManager() {
     },
   });
 
-  const issueBookMutation = useMutation({
-    mutationFn: issueBook,
+  const issueBookMutation = useMutation<LibraryIssue, AxiosError<{ message?: string }>, IssueBookPayload>({
+    mutationFn: async (payload) => (await issueBook(payload)) as LibraryIssue,
     onSuccess: (data) => {
       queryClient.invalidateQueries({ queryKey: ['libraryIssues'] });
       queryClient.invalidateQueries({ queryKey: ['libraryBooks'] });
@@ -111,8 +129,8 @@ export default function LibraryManager() {
     },
   });
 
-  const returnBookMutation = useMutation({
-    mutationFn: returnBook,
+  const returnBookMutation = useMutation<unknown, AxiosError<{ message?: string }>, number | string>({
+    mutationFn: async (issueId) => returnBook(issueId),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['libraryIssues'] });
       queryClient.invalidateQueries({ queryKey: ['libraryBooks'] });
@@ -125,10 +143,6 @@ export default function LibraryManager() {
       toast.error(msg);
     },
   });
-
-  // ==========================================
-  // DERIVED STATE & METRICS
-  // ==========================================
 
   const filteredBooks = useMemo(() => {
     if (!searchQuery.trim()) return books;
@@ -161,7 +175,7 @@ export default function LibraryManager() {
       b.isbn,
       String(b.totalCopies),
       String(b.availableCopies),
-      String((Number(b.totalCopies) || 0) - (Number(b.availableCopies) || 0))
+      String((Number(b.totalCopies) || 0) - (Number(b.availableCopies) || 0)),
     ]);
 
     const metaRows = [
@@ -172,11 +186,11 @@ export default function LibraryManager() {
       ['Total Cataloged Titles', `${totalTitlesCount}`, '', '', '', '', ''],
       ['Total Volume Holdings', `${totalVolumeCopies}`, '', '', '', '', ''],
       ['Audit Timestamp', new Date().toISOString(), '', '', '', '', ''],
-      ['', '', '', '', '', '', '']
+      ['', '', '', '', '', '', ''],
     ];
 
     const all = [...metaRows, headers, ...rows];
-    const csvContent = 'data:text/csv;charset=utf-8,' + all.map((r) => r.map((c) => `"${(c || '').replace(/"/g, '""')}"`).join(',')).join('\n');
+    const csvContent = 'data:text/csv;charset=utf-8,' + all.map((r) => r.map(sanitizeCsvCell).join(',')).join('\n');
     const encoded = encodeURI(csvContent);
     const link = document.createElement('a');
     link.setAttribute('href', encoded);
@@ -195,7 +209,7 @@ export default function LibraryManager() {
       `STU-${i.studentId}`,
       i.issueDate,
       i.dueDate,
-      'ACTIVE_LOAN'
+      'ACTIVE_LOAN',
     ]);
 
     const metaRows = [
@@ -203,11 +217,11 @@ export default function LibraryManager() {
       ['Institution', institution.name || 'Central University System', '', '', '', ''],
       ['Active Circulation Transactions', `${activeCirculationCount}`, '', '', '', ''],
       ['Generated On', new Date().toLocaleDateString('en-IN', { year: 'numeric', month: 'long', day: 'numeric' }), '', '', '', ''],
-      ['', '', '', '', '', '']
+      ['', '', '', '', '', ''],
     ];
 
     const all = [...metaRows, headers, ...rows];
-    const csvContent = 'data:text/csv;charset=utf-8,' + all.map((r) => r.map((c) => `"${(c || '').replace(/"/g, '""')}"`).join(',')).join('\n');
+    const csvContent = 'data:text/csv;charset=utf-8,' + all.map((r) => r.map(sanitizeCsvCell).join(',')).join('\n');
     const encoded = encodeURI(csvContent);
     const link = document.createElement('a');
     link.setAttribute('href', encoded);
@@ -218,12 +232,12 @@ export default function LibraryManager() {
     toast.success('Downloaded active circulation register (CSV).');
   };
 
-  const handleQuickIssue = (bookId) => {
+  const handleQuickIssue = (bookId: number | string) => {
     setIssueForm((prev) => ({ ...prev, bookId: String(bookId) }));
     setActiveTab('circulation');
   };
 
-  const handleAddBookSubmit = (e) => {
+  const handleAddBookSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!newBookForm.title.trim() || !newBookForm.author.trim() || !newBookForm.isbn.trim()) {
       toast.error('Please fill in all required fields');
@@ -237,7 +251,7 @@ export default function LibraryManager() {
     });
   };
 
-  const handleIssueSubmit = (e) => {
+  const handleIssueSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!issueForm.bookId || !issueForm.studentId) {
       toast.error('Please select a book and specify the student ID');
@@ -361,12 +375,9 @@ export default function LibraryManager() {
         </div>
       </div>
 
-      {/* ========================================================================= */}
-      {/* TAB 1: INVENTORY TAB                                                      */}
-      {/* ========================================================================= */}
+      {/* TAB 1: INVENTORY TAB */}
       {activeTab === 'inventory' && (
         <div className="space-y-4">
-          {/* Action Toolbar */}
           <div className="flex flex-col sm:flex-row items-center justify-between gap-4 bg-white p-4 rounded-none border border-slate-200 shadow-sm">
             <div className="relative w-full sm:w-96">
               <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
@@ -388,7 +399,6 @@ export default function LibraryManager() {
             </button>
           </div>
 
-          {/* Catalog Inventory Table */}
           <div className="bg-white rounded-none border border-slate-200 shadow-sm overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse">
@@ -414,7 +424,7 @@ export default function LibraryManager() {
                     <tr>
                       <td colSpan={6} className="py-12 text-center text-slate-400">
                         <BookOpen className="w-8 h-8 mx-auto text-slate-300 mb-2" />
-                        No books found in catalog. Click "Add Book Asset" to register your first volume.
+                        No books found in catalog. Click &quot;Add Book Asset&quot; to register your first volume.
                       </td>
                     </tr>
                   ) : (
@@ -479,12 +489,9 @@ export default function LibraryManager() {
         </div>
       )}
 
-      {/* ========================================================================= */}
-      {/* TAB 2: CIRCULATION TAB                                                    */}
-      {/* ========================================================================= */}
+      {/* TAB 2: CIRCULATION TAB */}
       {activeTab === 'circulation' && (
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          {/* Issue Book Form */}
           <div className="lg:col-span-1 bg-white p-6 rounded-none border border-slate-200 shadow-sm space-y-4">
             <h2 className="text-lg font-bold text-slate-900 border-b border-slate-100 pb-3 flex items-center gap-2">
               <BookmarkCheck className="w-5 h-5 text-slate-800" />
@@ -504,7 +511,7 @@ export default function LibraryManager() {
                   <option value="">-- Choose Book --</option>
                   {books.map((b) => (
                     <option key={b.id} value={b.id} disabled={(b.availableCopies || 0) <= 0}>
-                      {b.title} ({(b.availableCopies || 0)} avail.)
+                      {b.title} ({b.availableCopies || 0} avail.)
                     </option>
                   ))}
                 </select>
@@ -538,7 +545,6 @@ export default function LibraryManager() {
             </form>
           </div>
 
-          {/* Active Loans Table */}
           <div className="lg:col-span-2 bg-white rounded-none border border-slate-200 shadow-sm overflow-hidden">
             <div className="p-4 border-b border-slate-100 flex items-center justify-between">
               <h2 className="text-lg font-bold text-slate-900 flex items-center gap-2">
