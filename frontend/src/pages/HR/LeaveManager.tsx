@@ -1,5 +1,6 @@
-import React, { useState } from 'react';
+import { useState, type FormEvent } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
+import type { AxiosError } from 'axios';
 import { toast } from 'sonner';
 import {
   Calendar,
@@ -11,7 +12,6 @@ import {
   CalendarRange,
   FileText,
   AlertCircle,
-  Filter,
   Download,
   Printer,
   BookmarkCheck,
@@ -25,11 +25,46 @@ import {
 } from '../../api/hrService';
 import { getFaculty } from '../../api/academicService';
 import { useInstitutionStore } from '../../store/useInstitutionStore';
+import { sanitizeCsvCell } from '../../lib/formatters';
+
+interface LeaveRecord {
+  id: number | string;
+  facultyId?: number | string;
+  facultyName?: string;
+  employeeId?: string;
+  departmentName?: string;
+  startDate: string;
+  endDate: string;
+  daysCount?: number;
+  status: string;
+  reason?: string;
+}
+
+interface FacultyMember {
+  id: number | string;
+  firstName?: string;
+  lastName?: string;
+  employeeId?: string;
+}
+
+interface ApplyLeavePayload {
+  facultyId: number;
+  leaveType: string;
+  startDate: string;
+  endDate: string;
+  reason: string;
+}
+
+interface ReviewLeaveVariables {
+  leaveId: number | string;
+  status: 'APPROVED' | 'REJECTED';
+  reviewNotes: string;
+}
 
 export default function LeaveManager() {
   const queryClient = useQueryClient();
   const { institution } = useInstitutionStore();
-  const [activeTab, setActiveTab] = useState('my-leaves'); // 'my-leaves' | 'pending'
+  const [activeTab, setActiveTab] = useState<'my-leaves' | 'pending'>('my-leaves');
 
   // Application form state
   const [leaveForm, setLeaveForm] = useState({
@@ -41,24 +76,24 @@ export default function LeaveManager() {
   });
 
   // Queries
-  const { data: pendingLeaves = [], isLoading: isPendingLoading } = useQuery({
+  const { data: pendingLeaves = [], isLoading: isPendingLoading } = useQuery<LeaveRecord[]>({
     queryKey: ['pendingLeaves'],
-    queryFn: getPendingLeaves,
+    queryFn: async () => (await getPendingLeaves()) as LeaveRecord[],
   });
 
-  const { data: allLeaves = [], isLoading: isAllLoading } = useQuery({
+  const { data: allLeaves = [], isLoading: isAllLoading } = useQuery<LeaveRecord[]>({
     queryKey: ['allLeaves'],
-    queryFn: getAllLeaves,
+    queryFn: async () => (await getAllLeaves()) as LeaveRecord[],
   });
 
-  const { data: facultyList = [] } = useQuery({
+  const { data: facultyList = [] } = useQuery<FacultyMember[]>({
     queryKey: ['facultyList'],
-    queryFn: getFaculty,
+    queryFn: async () => (await getFaculty()) as FacultyMember[],
   });
 
   // Apply Leave Mutation
-  const applyMutation = useMutation({
-    mutationFn: (data) => applyForLeave(data),
+  const applyMutation = useMutation<unknown, AxiosError<{ message?: string }>, ApplyLeavePayload>({
+    mutationFn: async (data) => applyForLeave(data),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['allLeaves'] });
       queryClient.invalidateQueries({ queryKey: ['pendingLeaves'] });
@@ -79,8 +114,8 @@ export default function LeaveManager() {
   });
 
   // Review Leave Mutation
-  const reviewMutation = useMutation({
-    mutationFn: ({ leaveId, status, reviewNotes }) =>
+  const reviewMutation = useMutation<unknown, AxiosError<{ message?: string }>, ReviewLeaveVariables>({
+    mutationFn: async ({ leaveId, status, reviewNotes }) =>
       reviewLeave(leaveId, { status, reviewNotes, reviewedBy: 'HR Manager' }),
     onSuccess: (_, variables) => {
       queryClient.invalidateQueries({ queryKey: ['pendingLeaves'] });
@@ -95,7 +130,7 @@ export default function LeaveManager() {
     },
   });
 
-  const handleSubmitLeave = (e) => {
+  const handleSubmitLeave = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!leaveForm.facultyId) {
       toast.error('Please select a faculty member');
@@ -123,7 +158,7 @@ export default function LeaveManager() {
     });
   };
 
-  const handleReview = (leaveId, status) => {
+  const handleReview = (leaveId: number | string, status: 'APPROVED' | 'REJECTED') => {
     reviewMutation.mutate({
       leaveId,
       status,
@@ -173,7 +208,7 @@ export default function LeaveManager() {
     const csvContent =
       'data:text/csv;charset=utf-8,' +
       [headers, ...rows]
-        .map((e) => e.map((cell) => `"${(cell ?? '').toString().replace(/"/g, '""')}"`).join(','))
+        .map((e) => e.map(sanitizeCsvCell).join(','))
         .join('\n');
 
     const encodedUri = encodeURI(csvContent);
@@ -190,7 +225,7 @@ export default function LeaveManager() {
     window.print();
   };
 
-  const renderLeaveTypeBadge = (reasonStr) => {
+  const renderLeaveTypeBadge = (reasonStr?: string) => {
     const isDuty = reasonStr?.includes('DUTY_LEAVE');
     const isEarned = reasonStr?.includes('EARNED_LEAVE');
     const isMedical = reasonStr?.includes('MEDICAL_LEAVE');
@@ -232,7 +267,7 @@ export default function LeaveManager() {
   };
 
   // Status Badge Component
-  const renderStatusBadge = (status) => {
+  const renderStatusBadge = (status: string) => {
     switch (status) {
       case 'APPROVED':
         return (
