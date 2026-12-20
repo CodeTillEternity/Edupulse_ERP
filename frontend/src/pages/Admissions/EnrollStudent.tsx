@@ -1,34 +1,73 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect, type ChangeEvent, type FormEvent } from 'react';
 import { toast } from 'sonner';
 import { useNavigate } from 'react-router-dom';
 import { useQueryClient } from '@tanstack/react-query';
+import type { AxiosError } from 'axios';
 import { apiClient } from '../../config/api';
 import { enrollStudent } from '../../services/studentService';
 import {
   UserPlus,
   CheckCircle,
   ArrowRight,
-  Building2,
-  Calendar,
-  Phone,
-  Mail,
-  User,
   ShieldCheck,
   Printer,
   FileCheck,
-  Award,
 } from 'lucide-react';
+import { User } from 'lucide-react';
 import { useInstitutionStore } from '../../store/useInstitutionStore';
+
+interface DepartmentOption {
+  id: number | string;
+  name: string;
+  code?: string;
+}
+
+interface ProgramOption {
+  id: number | string;
+  name: string;
+  code?: string;
+}
+
+interface BatchOption {
+  id: number | string;
+  name: string;
+}
+
+interface EnrollFormData {
+  enrollmentNumber: string;
+  firstName: string;
+  lastName: string;
+  email: string;
+  phone: string;
+  gender: string;
+  dateOfBirth: string;
+  category: string;
+  departmentId: string;
+  programId: string;
+  batchId: string;
+  enrollmentDate: string;
+}
+
+interface EnrolledSummary {
+  firstName: string;
+  lastName: string;
+  enrollmentNumber: string;
+  email: string;
+  category: string;
+  department: string;
+  batch: string;
+  institutionName: string;
+}
 
 export default function EnrollStudent() {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
   const { institution } = useInstitutionStore();
-  const [departments, setDepartments] = useState([]);
-  const [programs, setPrograms] = useState([]);
-  const [batches, setBatches] = useState([]);
+  const [departments, setDepartments] = useState<DepartmentOption[]>([]);
+  const [programs, setPrograms] = useState<ProgramOption[]>([]);
+  const [batches, setBatches] = useState<BatchOption[]>([]);
 
-  const [formData, setFormData] = useState({
+  const [formData, setFormData] = useState<EnrollFormData>({
     enrollmentNumber: '',
     firstName: '',
     lastName: '',
@@ -51,7 +90,7 @@ export default function EnrollStudent() {
   });
 
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [lastEnrolled, setLastEnrolled] = useState(null);
+  const [lastEnrolled, setLastEnrolled] = useState<EnrolledSummary | null>(null);
 
   // Dynamically load departments from backend
   useEffect(() => {
@@ -60,7 +99,7 @@ export default function EnrollStudent() {
         const deptRes = await apiClient.get('/api/v1/departments');
         const deptData = deptRes.data?.data || deptRes.data;
         if (Array.isArray(deptData) && deptData.length > 0) {
-          const mappedDepts = deptData.map((d) => ({
+          const mappedDepts: DepartmentOption[] = deptData.map((d: { id: number | string; name: string; code?: string }) => ({
             id: d.id,
             name: d.name,
             code: d.code,
@@ -79,7 +118,7 @@ export default function EnrollStudent() {
         const progRes = await apiClient.get('/api/v1/programs');
         const progData = progRes.data?.data || progRes.data;
         if (Array.isArray(progData) && progData.length > 0) {
-          const mappedProgs = progData.map((p) => ({
+          const mappedProgs: ProgramOption[] = progData.map((p: { id: number | string; name: string; code?: string }) => ({
             id: p.id,
             name: p.name,
             code: p.code,
@@ -98,7 +137,7 @@ export default function EnrollStudent() {
         const batchRes = await apiClient.get('/api/v1/batches');
         const batchData = batchRes.data?.data || batchRes.data;
         if (Array.isArray(batchData) && batchData.length > 0) {
-          const mappedBatches = batchData.map((b) => ({
+          const mappedBatches: BatchOption[] = batchData.map((b: { id: number | string; name?: string; academicYear?: string }) => ({
             id: b.id,
             name: b.name || b.academicYear || `Batch ${b.id}`,
           }));
@@ -115,7 +154,7 @@ export default function EnrollStudent() {
     fetchMetadata();
   }, []);
 
-  const handleChange = (e) => {
+  const handleChange = (e: ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
     const { name, value } = e.target;
     setFormData((prev) => ({
       ...prev,
@@ -132,7 +171,7 @@ export default function EnrollStudent() {
     }));
   };
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
     if (!formData.firstName.trim() || !formData.lastName.trim() || !formData.email.trim()) {
@@ -165,8 +204,8 @@ export default function EnrollStudent() {
         status: 'ACTIVE',
       };
 
-      const result = await enrollStudent(payload);
-      const studentData = result?.data || result;
+      const result = (await enrollStudent(payload as unknown as Parameters<typeof enrollStudent>[0])) as { data?: Record<string, unknown> };
+      const studentData = result?.data || (result as Record<string, unknown>) || {};
       queryClient.invalidateQueries({ queryKey: ['students'] });
       queryClient.invalidateQueries({ queryKey: ['naacMetrics'] });
       queryClient.invalidateQueries({ queryKey: ['nirfSummary'] });
@@ -200,15 +239,17 @@ export default function EnrollStudent() {
       });
     } catch (err) {
       console.error('Enrollment error:', err);
+      const axiosErr = err as AxiosError<{ message?: string } | string>;
+      const data = axiosErr.response?.data;
       const errorMsg =
-        err.response?.data?.message ||
-        (typeof err.response?.data === 'string' ? err.response.data : null) ||
-        err.message ||
+        (typeof data === 'object' && data?.message) ||
+        (typeof data === 'string' ? data : null) ||
+        axiosErr.message ||
         'Failed to enroll student. Please check input details.';
 
-      if (err.response?.status === 400 || err.response?.status === 409) {
+      if (axiosErr.response?.status === 400 || axiosErr.response?.status === 409) {
         toast.error(`Enrollment Conflict: ${errorMsg}`);
-      } else if (err.response?.status === 403) {
+      } else if (axiosErr.response?.status === 403) {
         toast.error('Access Denied: You do not have permissions to enroll students.');
       } else {
         toast.error(`Error: ${errorMsg}`);
@@ -551,7 +592,7 @@ export default function EnrollStudent() {
                   <input
                     type="checkbox"
                     checked={docsVerified.tenthMarksheet}
-                    onChange={(e) => setDocsVerified(prev => ({ ...prev, tenthMarksheet: e.target.checked }))}
+                    onChange={(e) => setDocsVerified((prev) => ({ ...prev, tenthMarksheet: e.target.checked }))}
                     className="rounded text-slate-800 focus:ring-slate-900 w-3.5 h-3.5"
                   />
                   <span>Class X Secondary Board Certificate / DOB Proof</span>
@@ -560,7 +601,7 @@ export default function EnrollStudent() {
                   <input
                     type="checkbox"
                     checked={docsVerified.twelfthMarksheet}
-                    onChange={(e) => setDocsVerified(prev => ({ ...prev, twelfthMarksheet: e.target.checked }))}
+                    onChange={(e) => setDocsVerified((prev) => ({ ...prev, twelfthMarksheet: e.target.checked }))}
                     className="rounded text-slate-800 focus:ring-slate-900 w-3.5 h-3.5"
                   />
                   <span>Class XII Senior Secondary Mark Sheet</span>
@@ -569,7 +610,7 @@ export default function EnrollStudent() {
                   <input
                     type="checkbox"
                     checked={docsVerified.transferCertificate}
-                    onChange={(e) => setDocsVerified(prev => ({ ...prev, transferCertificate: e.target.checked }))}
+                    onChange={(e) => setDocsVerified((prev) => ({ ...prev, transferCertificate: e.target.checked }))}
                     className="rounded text-slate-800 focus:ring-slate-900 w-3.5 h-3.5"
                   />
                   <span>Transfer Certificate (TC) &amp; Migration Certificate</span>
@@ -578,7 +619,7 @@ export default function EnrollStudent() {
                   <input
                     type="checkbox"
                     checked={docsVerified.categoryCertificate}
-                    onChange={(e) => setDocsVerified(prev => ({ ...prev, categoryCertificate: e.target.checked }))}
+                    onChange={(e) => setDocsVerified((prev) => ({ ...prev, categoryCertificate: e.target.checked }))}
                     className="rounded text-slate-800 focus:ring-slate-900 w-3.5 h-3.5"
                   />
                   <span>Statutory Caste / Income Certificate (SC/ST/OBC/EWS)</span>
@@ -599,6 +640,7 @@ export default function EnrollStudent() {
                     phone: '+919876543210',
                     gender: 'MALE',
                     dateOfBirth: '2005-06-15',
+                    category: 'GENERAL',
                     departmentId: departments[0] ? String(departments[0].id) : '',
                     programId: programs[0] ? String(programs[0].id) : '',
                     batchId: batches[0] ? String(batches[0].id) : '',
