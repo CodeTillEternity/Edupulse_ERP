@@ -1,5 +1,6 @@
-import React, { useState } from 'react';
+import { useState, type FormEvent } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
+import type { AxiosError } from 'axios';
 import { toast } from 'sonner';
 import { exportToCsv } from '../../lib/formatters';
 import {
@@ -14,16 +15,68 @@ import {
   Printer,
   Download,
   Filter,
-  Award,
-  ShieldCheck,
-  Building2
+  Building2,
 } from 'lucide-react';
 import { getStudentLedger, recordPayment } from '../../api/financeService';
 import { communicationService } from '../../api/communicationService';
 import { CommunicationOutboxDrawer } from '../../components/communication/CommunicationOutboxDrawer';
 import { useInstitutionStore } from '../../store/useInstitutionStore';
 
-const STATUS_BADGES = {
+interface LedgerStudent {
+  firstName?: string;
+  lastName?: string;
+  enrollmentNumber?: string;
+  department?: string;
+  batch?: string;
+  phone?: string;
+  guardianPhone?: string;
+}
+
+interface LedgerSummary {
+  totalBilled?: number | string;
+  totalPaid?: number | string;
+  totalOutstanding?: number | string;
+}
+
+interface LedgerInvoice {
+  id: number | string;
+  invoiceNumber: string;
+  feeStructureName?: string;
+  grossAmount?: number | string;
+  discount?: number | string;
+  netAmount?: number | string;
+  amountPaid?: number | string;
+  outstandingBalance?: number | string;
+  dueDate?: string;
+  status: string;
+}
+
+interface LedgerPayment {
+  id: number | string;
+  referenceNumber?: string;
+  invoiceNumber?: string;
+  paymentDate?: string;
+  paymentMethod?: string;
+  amount: number | string;
+  notes?: string;
+}
+
+interface StudentLedgerData {
+  student?: LedgerStudent;
+  summary?: LedgerSummary;
+  invoices?: LedgerInvoice[];
+  payments?: LedgerPayment[];
+}
+
+interface RecordPaymentPayload {
+  invoiceId: number | string;
+  amount: number;
+  paymentMethod: string;
+  referenceNumber?: string;
+  notes?: string;
+}
+
+const STATUS_BADGES: Record<string, string> = {
   PAID: 'bg-emerald-50 text-emerald-700 border-emerald-200',
   PARTIAL: 'bg-amber-50 text-amber-700 border-amber-200',
   PARTIALLY_PAID: 'bg-amber-50 text-amber-700 border-amber-200',
@@ -36,18 +89,14 @@ export default function StudentLedger() {
   const queryClient = useQueryClient();
   const { institution } = useInstitutionStore();
 
-  // Search state
   const [searchInput, setSearchInput] = useState('');
   const [activeEnrollment, setActiveEnrollment] = useState('');
-
-  // Active view tab: 'invoices' | 'payments'
-  const [activeTab, setActiveTab] = useState('invoices');
+  const [activeTab, setActiveTab] = useState<'invoices' | 'payments'>('invoices');
   const [defaulterFilterOnly, setDefaulterFilterOnly] = useState(false);
 
-  // Collect Payment Modal state
   const [showPaymentModal, setShowPaymentModal] = useState(false);
-  const [selectedInvoice, setSelectedInvoice] = useState(null);
-  const [selectedReceiptForPrint, setSelectedReceiptForPrint] = useState(null);
+  const [selectedInvoice, setSelectedInvoice] = useState<LedgerInvoice | null>(null);
+  const [selectedReceiptForPrint, setSelectedReceiptForPrint] = useState<LedgerPayment | null>(null);
   const [autoSendReceiptWhatsApp, setAutoSendReceiptWhatsApp] = useState(true);
   const [isOutboxOpen, setIsOutboxOpen] = useState(false);
   const [paymentForm, setPaymentForm] = useState({
@@ -57,7 +106,18 @@ export default function StudentLedger() {
     notes: '',
   });
 
-  const handleDispatchFeeNotice = async (inv) => {
+  const {
+    data: ledger,
+    isLoading: isLedgerLoading,
+    error: ledgerError,
+  } = useQuery<StudentLedgerData, AxiosError>({
+    queryKey: ['studentLedger', activeEnrollment],
+    queryFn: async () => (await getStudentLedger(activeEnrollment)) as StudentLedgerData,
+    enabled: Boolean(activeEnrollment),
+    retry: false,
+  });
+
+  const handleDispatchFeeNotice = async (inv: LedgerInvoice) => {
     const phone = ledger?.student?.phone || ledger?.student?.guardianPhone || '';
     if (!phone) {
       toast.error('No registered student or guardian phone number on file for this invoice.');
@@ -70,7 +130,7 @@ export default function StudentLedger() {
         studentName: ledger?.student?.firstName ? `${ledger.student.firstName} ${ledger.student.lastName}` : 'Student',
         title: inv.feeStructureName || 'Tuition & Fee Assessment',
         amount: Number(inv.outstandingBalance || inv.netAmount),
-        dueDate: inv.dueDate,
+        dueDate: inv.dueDate || '',
         recipientPhone: phone,
         channel: 'WHATSAPP',
       });
@@ -87,7 +147,7 @@ export default function StudentLedger() {
     }
   };
 
-  const handleDispatchFeeReceipt = async (invoiceNumber) => {
+  const handleDispatchFeeReceipt = async (invoiceNumber: string) => {
     try {
       const res = await communicationService.dispatchFeeReceipt(invoiceNumber);
       toast.success(`WhatsApp Payment Receipt dispatched for ${invoiceNumber}!`, {
@@ -103,21 +163,12 @@ export default function StudentLedger() {
     }
   };
 
-  // Query: Student Ledger details
-  const {
-    data: ledger,
-    isLoading: isLedgerLoading,
-    error: ledgerError,
-  } = useQuery({
-    queryKey: ['studentLedger', activeEnrollment],
-    queryFn: () => getStudentLedger(activeEnrollment),
-    enabled: Boolean(activeEnrollment),
-    retry: false,
-  });
-
-  // Mutation: Record payment
-  const paymentMutation = useMutation({
-    mutationFn: (data) => recordPayment(data),
+  const paymentMutation = useMutation<
+    LedgerPayment,
+    AxiosError<{ message?: string }>,
+    RecordPaymentPayload
+  >({
+    mutationFn: async (data) => (await recordPayment(data)) as LedgerPayment,
     onSuccess: (data) => {
       queryClient.invalidateQueries({ queryKey: ['studentLedger', activeEnrollment] });
       queryClient.invalidateQueries({ queryKey: ['naacMetrics'] });
@@ -157,8 +208,7 @@ export default function StudentLedger() {
     },
   });
 
-  // Search submit
-  const handleSearch = (e) => {
+  const handleSearch = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!searchInput.trim()) {
       toast.error('Please enter a student enrollment number');
@@ -167,8 +217,7 @@ export default function StudentLedger() {
     setActiveEnrollment(searchInput.trim());
   };
 
-  // Open Payment Modal for an invoice
-  const handleOpenPaymentModal = (invoice) => {
+  const handleOpenPaymentModal = (invoice: LedgerInvoice) => {
     setSelectedInvoice(invoice);
     setPaymentForm({
       amount: invoice.outstandingBalance ? String(invoice.outstandingBalance) : '',
@@ -179,8 +228,7 @@ export default function StudentLedger() {
     setShowPaymentModal(true);
   };
 
-  // Submit payment
-  const handlePaymentSubmit = (e) => {
+  const handlePaymentSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const amt = parseFloat(paymentForm.amount);
     if (isNaN(amt) || amt <= 0) {
@@ -191,6 +239,7 @@ export default function StudentLedger() {
       toast.error(`Payment amount cannot exceed outstanding balance of ₹${selectedInvoice.outstandingBalance}`);
       return;
     }
+    if (!selectedInvoice) return;
 
     paymentMutation.mutate({
       invoiceId: selectedInvoice.id,
@@ -218,7 +267,7 @@ export default function StudentLedger() {
       `INR ${Number(inv.amountPaid).toLocaleString('en-IN')}`,
       `INR ${Number(inv.outstandingBalance).toLocaleString('en-IN')}`,
       inv.dueDate,
-      inv.status
+      inv.status,
     ]);
 
     const metaRows = [
@@ -234,7 +283,7 @@ export default function StudentLedger() {
       ['Outstanding Balance', `INR ${Number(ledger.summary?.totalOutstanding || 0).toLocaleString('en-IN')}`, '', '', '', '', '', '', ''],
       ['Clearance Status', Number(ledger.summary?.totalOutstanding || 0) === 0 ? 'FEE CLEARANCE CERTIFIED' : 'PENDING SETTLEMENT', '', '', '', '', '', '', ''],
       ['Generated On', new Date().toLocaleDateString('en-IN', { year: 'numeric', month: 'long', day: 'numeric' }), '', '', '', '', '', '', ''],
-      ['', '', '', '', '', '', '', '', '']
+      ['', '', '', '', '', '', '', '', ''],
     ];
 
     exportToCsv(
@@ -267,7 +316,6 @@ export default function StudentLedger() {
           </div>
 
           <div className="flex items-center gap-2 flex-wrap xl:flex-nowrap shrink-0">
-            {/* Search Form */}
             <form onSubmit={handleSearch} className="flex items-center gap-2 w-full sm:w-auto">
               <div className="relative flex-1 sm:w-48">
                 <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
@@ -316,7 +364,6 @@ export default function StudentLedger() {
           </div>
         </div>
 
-        {/* Prompt When No Enrollment Selected */}
         {!activeEnrollment && !isLedgerLoading && (
           <div className="bg-white border border-slate-200 rounded-none p-10 text-center shadow-sm">
             <Receipt className="w-9 h-9 text-slate-300 mx-auto mb-3" />
@@ -327,7 +374,6 @@ export default function StudentLedger() {
           </div>
         )}
 
-        {/* Loading State */}
         {isLedgerLoading && (
           <div className="bg-white border border-slate-200 rounded-none p-12 text-center shadow-sm">
             <div className="animate-spin w-8 h-8 border-4 border-slate-300 border-t-transparent rounded-full mx-auto mb-3" />
@@ -336,7 +382,6 @@ export default function StudentLedger() {
           </div>
         )}
 
-        {/* Error / Not Found State */}
         {ledgerError && !isLedgerLoading && (
           <div className="bg-white border border-rose-200 rounded-none p-8 text-center shadow-sm">
             <AlertCircle className="w-10 h-10 text-rose-500 mx-auto mb-3" />
@@ -347,12 +392,9 @@ export default function StudentLedger() {
           </div>
         )}
 
-        {/* Ledger Content */}
         {ledger && !isLedgerLoading && (
           <>
-            {/* Student Info & Financial Summary Cards */}
             <div className="grid grid-cols-1 lg:grid-cols-4 gap-4">
-              {/* Student Profile Card */}
               <div className="bg-white border border-slate-200 rounded-none p-5 shadow-sm space-y-3">
                 <div className="flex items-center gap-3">
                   <div className="w-12 h-12 rounded-none bg-slate-100 text-slate-800 font-bold flex items-center justify-center text-lg border border-slate-300">
@@ -386,7 +428,6 @@ export default function StudentLedger() {
                 </div>
               </div>
 
-              {/* Total Assessed */}
               <div className="bg-white border border-slate-200 rounded-none p-5 shadow-sm space-y-2">
                 <div className="flex items-center justify-between text-slate-500 text-xs font-medium">
                   <span>Total Billed Fees</span>
@@ -398,7 +439,6 @@ export default function StudentLedger() {
                 <p className="text-[11px] text-slate-400">Gross tuition &amp; institutional heads</p>
               </div>
 
-              {/* Total Paid */}
               <div className="bg-white border border-slate-200 rounded-none p-5 shadow-sm space-y-2">
                 <div className="flex items-center justify-between text-slate-500 text-xs font-medium">
                   <span>Total Fees Cleared</span>
@@ -410,7 +450,6 @@ export default function StudentLedger() {
                 <p className="text-[11px] text-emerald-700 font-medium">Verified payments recorded</p>
               </div>
 
-              {/* Total Outstanding */}
               <div className="bg-white border border-slate-200 rounded-none p-5 shadow-sm space-y-2">
                 <div className="flex items-center justify-between text-slate-500 text-xs font-medium">
                   <span>Outstanding Deficit</span>
@@ -425,9 +464,7 @@ export default function StudentLedger() {
               </div>
             </div>
 
-            {/* Invoices & Payment Receipts Table */}
             <div className="bg-white border border-slate-200 rounded-none shadow-sm overflow-hidden">
-              {/* Tab Navigation & Defaulter Filter */}
               <div className="border-b border-slate-200 px-6 py-3 bg-slate-50/50 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div className="flex items-center gap-2">
                   <button
@@ -470,7 +507,6 @@ export default function StudentLedger() {
                 )}
               </div>
 
-              {/* Tab 1: Invoices Table */}
               {activeTab === 'invoices' && (
                 <div className="overflow-x-auto">
                   <table className="w-full text-left text-xs">
@@ -555,7 +591,6 @@ export default function StudentLedger() {
                 </div>
               )}
 
-              {/* Tab 2: Payments Table */}
               {activeTab === 'payments' && (
                 <div className="overflow-x-auto">
                   <table className="w-full text-left text-xs">
@@ -638,7 +673,6 @@ export default function StudentLedger() {
                 </button>
               </div>
 
-              {/* Outstanding Balance Banner */}
               <div className="bg-slate-100/70 border border-slate-300 rounded-none p-3 mb-5 flex justify-between items-center text-xs">
                 <div>
                   <span className="text-slate-800 font-semibold block">Outstanding Balance:</span>
@@ -718,7 +752,6 @@ export default function StudentLedger() {
                   />
                 </div>
 
-                {/* Auto WhatsApp Receipt Checkbox */}
                 <div className="pt-1">
                   <label className="flex items-center gap-2 cursor-pointer text-xs font-medium text-slate-700">
                     <input
@@ -829,7 +862,6 @@ export default function StudentLedger() {
           </div>
         )}
 
-        {/* WhatsApp & SMS Communication Outbox Drawer */}
         <CommunicationOutboxDrawer
           isOpen={isOutboxOpen}
           onClose={() => setIsOutboxOpen(false)}
