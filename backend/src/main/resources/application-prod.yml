@@ -1,11 +1,14 @@
 server:
   port: 8081
+  shutdown: graceful
   servlet:
     context-path: /
 
 spring:
   application:
     name: institutional-erp-backend
+  lifecycle:
+    timeout-per-shutdown-phase: 30s
 
   # Relational Database Configuration: Injected exclusively via Environment Variables
   datasource:
@@ -19,6 +22,7 @@ spring:
       minimum-idle: 5
       idle-timeout: 300000
       max-lifetime: 1800000
+      leak-detection-threshold: 60000
       pool-name: EduPulseProdHikariCP
 
   # Hibernate JPA: Enforce schema validation and disable SQL logging in production
