@@ -19,19 +19,22 @@ export function formatCurrencyINR(amount: number | string | null | undefined): s
   return `₹${safe.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 }
 
+const FORMULA_PREFIX_RE = /^[=+\-@\t\r]/;
+
+export function sanitizeCsvCell(cell: string | number | boolean | null | undefined): string {
+  const raw = cell === null || cell === undefined ? '' : String(cell);
+  const safe = FORMULA_PREFIX_RE.test(raw) ? `'${raw}` : raw;
+  return `"${safe.replace(/"/g, '""')}"`;
+}
+
 export function exportToCsv(
   filename: string,
   headers: string[],
   rows: Array<Array<string | number | boolean | null | undefined>>
 ): void {
-  const escapeCell = (cell: string | number | boolean | null | undefined): string => {
-    const str = cell === null || cell === undefined ? '' : String(cell);
-    return `"${str.replace(/"/g, '""')}"`;
-  };
-
   const lines = [
-    headers.map(escapeCell).join(','),
-    ...rows.map((row) => row.map(escapeCell).join(',')),
+    headers.map(sanitizeCsvCell).join(','),
+    ...rows.map((row) => row.map(sanitizeCsvCell).join(',')),
   ];
 
   const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
