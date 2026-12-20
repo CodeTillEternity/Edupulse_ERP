@@ -1,6 +1,6 @@
-import React from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { Link } from 'react-router-dom';
+import type { AxiosError } from 'axios';
 import { getPortalDashboard } from '../../api/portalService';
 import { useInstitutionStore } from '../../store/useInstitutionStore';
 import { PageFrame } from '../../components/ui/PageFrame';
@@ -11,13 +11,42 @@ import {
   CreditCard,
   ArrowUpRight,
   UserCheck,
-  FileCheck2
+  FileCheck2,
 } from 'lucide-react';
+
+interface PortalInvoice {
+  id: number | string;
+  invoiceNumber: string;
+  outstandingBalance?: number | string;
+  netAmount?: number | string;
+  status: string;
+}
+
+interface PortalClassItem {
+  id?: number | string;
+  courseCode: string;
+  courseName: string;
+  startTime: string;
+  endTime: string;
+  roomNumber: string;
+  facultyName: string;
+}
+
+interface PortalDashboardData {
+  studentName?: string;
+  enrollmentNumber?: string;
+  batchName?: string;
+  departmentName?: string;
+  cumulativeGpa?: number | string;
+  todayClasses?: PortalClassItem[];
+  unpaidInvoices?: PortalInvoice[];
+  totalUnpaidAmount?: number | string;
+}
 
 export default function StudentDashboard() {
   const { institution } = useInstitutionStore();
 
-  const { data: dashboard, isLoading, isError, error } = useQuery({
+  const { data: dashboard, isLoading, isError, error } = useQuery<PortalDashboardData, AxiosError<{ message?: string }>>({
     queryKey: ['portal-dashboard'],
     queryFn: getPortalDashboard,
     staleTime: 60000,
