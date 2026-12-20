@@ -6,6 +6,7 @@ import { toast } from 'sonner';
 import { Loader2, PlusCircle, ReceiptText, Search, UserCheck, AlertCircle } from 'lucide-react';
 import { useQuery } from '@tanstack/react-query';
 import { apiClient } from '../config/api';
+import { formatAcademicYearLabel } from '../lib/academicUtils';
 import {
   Dialog,
   DialogContent,
@@ -40,22 +41,6 @@ const assignFeeSchema = z.object({
 });
 
 type FormValues = z.infer<typeof assignFeeSchema>;
-
-export function formatAcademicYearLabel(ay: any): string {
-  if (!ay) return 'N/A';
-  const name = (ay.name || '').trim();
-  if (/^AY[- ]?\d{10,}$/i.test(name)) {
-    if (ay.startDate && ay.endDate) {
-      const s = new Date(ay.startDate).getFullYear();
-      const e = new Date(ay.endDate).getFullYear();
-      if (!isNaN(s) && !isNaN(e) && s >= 2000 && s <= 2100) {
-        return `AY ${s}-${e} (Record #${ay.id})`;
-      }
-    }
-    return `Unverified Legacy Record #${ay.id}`;
-  }
-  return name || `Academic Year #${ay.id}`;
-}
 
 interface CreateInvoiceDialogProps {
   initialStudentId?: number;

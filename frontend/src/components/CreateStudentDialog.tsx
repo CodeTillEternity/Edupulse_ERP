@@ -32,7 +32,7 @@ import {
 import { Input } from './ui/input';
 import { Button } from './ui/button';
 import { INDIAN_STATES_CITIES, INDIAN_STATES } from '../constants/locations';
-import { formatAcademicYearLabel } from './CreateInvoiceDialog';
+import { formatAcademicYearLabel } from '../lib/academicUtils';
 
 const studentSchema = z.object({
   firstName: z.string().min(1, "First name is required").max(100),
