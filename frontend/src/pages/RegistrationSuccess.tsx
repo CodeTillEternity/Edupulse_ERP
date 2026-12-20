@@ -36,9 +36,10 @@ export default function RegistrationSuccess() {
 
   // Default to 14 days from today if not provided
   const trialEndDateRaw = state.trialEndDate || query.get('trialEndDate');
+  const [defaultTrialDate] = useState<Date>(() => new Date(Date.now() + 14 * 24 * 60 * 60 * 1000));
   const formattedTrialDate = useMemo(() => {
     try {
-      const date = trialEndDateRaw ? new Date(trialEndDateRaw) : new Date(Date.now() + 14 * 24 * 60 * 60 * 1000);
+      const date = trialEndDateRaw ? new Date(trialEndDateRaw) : defaultTrialDate;
       return date.toLocaleDateString('en-US', {
         weekday: 'long',
         year: 'numeric',

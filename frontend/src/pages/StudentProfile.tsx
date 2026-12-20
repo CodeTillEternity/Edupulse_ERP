@@ -136,7 +136,7 @@ export default function StudentProfile() {
   const documents: any[] = documentsResponse || [];
 
   const queryClient = useQueryClient();
-  const [photoTimestamp, setPhotoTimestamp] = useState<number>(Date.now());
+  const [photoTimestamp, setPhotoTimestamp] = useState<number>(() => Date.now());
   const [photoError, setPhotoError] = useState(false);
   const [isUploadingPhoto, setIsUploadingPhoto] = useState(false);
 
