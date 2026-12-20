@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { getStudentPhotoUrl } from '../config/api';
 
 export interface StudentAvatarProps {
@@ -32,8 +32,8 @@ export const StudentAvatar: React.FC<StudentAvatarProps> = ({
   onError,
   children,
 }) => {
-  const [hasError, setHasError] = useState(false);
-  const [isLoaded, setIsLoaded] = useState(false);
+  const [erroredUrl, setErroredUrl] = useState<string | null>(null);
+  const [loadedUrl, setLoadedUrl] = useState<string | null>(null);
 
   // Compute initials
   const computeInitials = () => {
@@ -57,17 +57,13 @@ export const StudentAvatar: React.FC<StudentAvatarProps> = ({
 
   const initials = computeInitials();
 
-  // Reset loading & error states when studentId, photoUrl, or photoTimestamp changes
-  useEffect(() => {
-    setHasError(false);
-    setIsLoaded(false);
-  }, [studentId, propPhotoUrl, photoTimestamp]);
-
   const photoUrl = propPhotoUrl !== undefined
     ? (propPhotoUrl
         ? (propPhotoUrl.startsWith('http') ? propPhotoUrl : getStudentPhotoUrl(studentId, photoTimestamp))
         : null)
     : (studentId ? getStudentPhotoUrl(studentId, photoTimestamp) : null);
+  const hasError = Boolean(photoUrl && erroredUrl === photoUrl);
+  const isLoaded = Boolean(photoUrl && loadedUrl === photoUrl);
   const showImage = Boolean(photoUrl && !hasError);
 
   return (
@@ -82,13 +78,13 @@ export const StudentAvatar: React.FC<StudentAvatarProps> = ({
             isLoaded ? 'opacity-100 block' : 'opacity-0 absolute'
           }`}
           onLoad={() => {
-            setIsLoaded(true);
-            setHasError(false);
+            setLoadedUrl(photoUrl);
+            if (erroredUrl === photoUrl) setErroredUrl(null);
             onLoad?.();
           }}
           onError={() => {
-            setHasError(true);
-            setIsLoaded(false);
+            setErroredUrl(photoUrl);
+            if (loadedUrl === photoUrl) setLoadedUrl(null);
             onError?.();
           }}
         />
