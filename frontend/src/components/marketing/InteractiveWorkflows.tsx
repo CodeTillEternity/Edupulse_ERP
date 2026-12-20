@@ -14,10 +14,20 @@ import {
 
 export type WorkflowType = 'lifecycle' | 'finance' | 'meet' | 'resources' | 'transport';
 
+const canAutoPlayWorkflow = (): boolean => {
+  if ((globalThis as any).process?.env?.NODE_ENV === 'test' || (import.meta as any).env?.MODE === 'test') {
+    return false;
+  }
+  if (typeof window !== 'undefined' && typeof window.matchMedia === 'function') {
+    return !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  }
+  return true;
+};
+
 export const InteractiveWorkflows: React.FC = () => {
   const [activeWorkflow, setActiveWorkflow] = useState<WorkflowType>('lifecycle');
   const [activeStep, setActiveStep] = useState<number>(0);
-  const [isPlaying, setIsPlaying] = useState<boolean>(true);
+  const [isPlaying, setIsPlaying] = useState<boolean>(canAutoPlayWorkflow);
   const [isHovered, setIsHovered] = useState<boolean>(false);
   const [progress, setProgress] = useState<number>(0);
 
@@ -611,21 +621,6 @@ export const InteractiveWorkflows: React.FC = () => {
   const STEP_INTERVAL_MS = 50;
 
   useEffect(() => {
-    // Disable in test environment to avoid JSDOM timer starvation
-    if ((globalThis as any).process?.env?.NODE_ENV === 'test' || (import.meta as any).env?.MODE === 'test') {
-      setIsPlaying(false);
-      return;
-    }
-
-    const prefersReducedMotion = 
-      typeof window !== 'undefined' && typeof window.matchMedia === 'function'
-        ? window.matchMedia('(prefers-reduced-motion: reduce)').matches
-        : false;
-    if (prefersReducedMotion) {
-      setIsPlaying(false);
-      return;
-    }
-
     if (!isPlaying || isHovered) return;
 
     const timer = setInterval(() => {

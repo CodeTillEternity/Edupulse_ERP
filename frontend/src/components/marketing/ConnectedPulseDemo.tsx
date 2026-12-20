@@ -427,8 +427,9 @@ export default function ConnectedPulseDemo() {
   const prefersReducedMotion = useReducedMotion();
 
   const [scenarioIdx, setScenarioIdx] = useState(0);
-  const [step, setStep] = useState(0);
+  const [rawStep, setStep] = useState(0);
   const [paused, setPaused] = useState(false);
+  const step = prefersReducedMotion ? 5 : rawStep;
 
   const networkRef = useRef<HTMLDivElement>(null);
   const originPortRef = useRef<HTMLDivElement>(null);
@@ -492,11 +493,7 @@ export default function ConnectedPulseDemo() {
   }, [measureNetwork, scenarioIdx]);
 
   useEffect(() => {
-    if (prefersReducedMotion) {
-      setStep(5);
-      return;
-    }
-    if (!isInView || paused) return;
+    if (prefersReducedMotion || !isInView || paused) return;
 
     const timer = setInterval(() => {
       setStep((prev) => {
