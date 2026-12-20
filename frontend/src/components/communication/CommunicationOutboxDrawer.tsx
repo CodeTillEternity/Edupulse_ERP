@@ -61,9 +61,26 @@ export const CommunicationOutboxDrawer: React.FC<CommunicationOutboxDrawerProps>
   };
 
   useEffect(() => {
-    if (isOpen) {
-      fetchLogs();
-    }
+    if (!isOpen) return;
+    let active = true;
+    Promise.all([
+      communicationService.getOutboxLogs(100),
+      communicationService.getGatewayStatus(),
+    ])
+      .then(([logsRes, statusRes]) => {
+        if (!active) return;
+        setLogs(logsRes);
+        setGatewayStatus(statusRes);
+        setLoading(false);
+      })
+      .catch((err) => {
+        if (!active) return;
+        console.error('Failed to load communication outbox:', err);
+        setLoading(false);
+      });
+    return () => {
+      active = false;
+    };
   }, [isOpen]);
 
   if (!isOpen) return null;
