@@ -105,19 +105,22 @@ export default function Login() {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, []);
 
-  useEffect(() => {
+  const [prevSearchKey, setPrevSearchKey] = useState(() => searchParams.toString());
+  const currentSearchKey = searchParams.toString();
+  if (currentSearchKey !== prevSearchKey) {
+    setPrevSearchKey(currentSearchKey);
     const role = searchParams.get('role');
-    const user = searchParams.get('username');
+    const nextUser = searchParams.get('username');
     if (role) {
       const upper = role.toUpperCase();
       if (upper === 'ADMIN' || upper === 'FACULTY' || upper === 'STUDENT' || upper === 'PARENT' || upper === 'FINANCE') {
         setActiveTab(upper);
       }
     }
-    if (user) {
-      setUsername(user);
+    if (nextUser) {
+      setUsername(nextUser);
     }
-  }, [searchParams]);
+  }
 
   const handleErpSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
