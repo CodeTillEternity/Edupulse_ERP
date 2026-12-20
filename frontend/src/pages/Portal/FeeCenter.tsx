@@ -1,7 +1,9 @@
-import React, { useState, useMemo } from 'react';
+import { useState, useMemo } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
+import type { AxiosError } from 'axios';
 import { getStudentInvoices, createFeeCheckoutOrder } from '../../api/portalService';
 import { useInstitutionStore } from '../../store/useInstitutionStore';
+import { sanitizeCsvCell } from '../../lib/formatters';
 import { toast } from 'sonner';
 import {
   CreditCard,
@@ -16,26 +18,52 @@ import {
   Printer,
   Building2,
   Receipt,
-  X
+  X,
 } from 'lucide-react';
+
+interface FeeInvoice {
+  id: number | string;
+  invoiceNumber: string;
+  feeStructureName?: string;
+  dueDate?: string;
+  netAmount?: number | string;
+  amountPaid?: number | string;
+  outstandingBalance?: number | string;
+  status: string;
+}
+
+interface FeeCheckoutOrder {
+  keyId: string;
+  amount: number;
+  currency?: string;
+  description?: string;
+  orderId: string;
+  studentName?: string;
+  studentEmail?: string;
+}
+
+interface RazorpayOrderResponse {
+  razorpay_payment_id?: string;
+  razorpay_order_id?: string;
+}
 
 export default function FeeCenter() {
   const queryClient = useQueryClient();
   const { institution } = useInstitutionStore();
-  const [payingInvoiceId, setPayingInvoiceId] = useState(null);
+  const [payingInvoiceId, setPayingInvoiceId] = useState<number | string | null>(null);
   const [searchTerm, setSearchTerm] = useState('');
-  const [statusFilter, setStatusFilter] = useState('ALL');
-  const [receiptInvoice, setReceiptInvoice] = useState(null);
+  const [statusFilter, setStatusFilter] = useState<'ALL' | 'PENDING' | 'PAID'>('ALL');
+  const [receiptInvoice, setReceiptInvoice] = useState<FeeInvoice | null>(null);
 
-  const { data: invoices = [], isLoading, isError, error, refetch } = useQuery({
+  const { data: invoices = [], isLoading, isError, error, refetch } = useQuery<FeeInvoice[], AxiosError>({
     queryKey: ['portal-invoices'],
     queryFn: getStudentInvoices,
     staleTime: 30000,
   });
 
-  const loadRazorpayScript = () => {
+  const loadRazorpayScript = (): Promise<boolean> => {
     return new Promise((resolve) => {
-      if (window.Razorpay) {
+      if ((window as unknown as { Razorpay?: unknown }).Razorpay) {
         resolve(true);
         return;
       }
@@ -47,12 +75,12 @@ export default function FeeCenter() {
     });
   };
 
-  const handlePayNow = async (invoice) => {
+  const handlePayNow = async (invoice: FeeInvoice) => {
     try {
       setPayingInvoiceId(invoice.id);
       toast.info(`Preparing secure checkout for Invoice #${invoice.invoiceNumber}...`);
 
-      const checkoutData = await createFeeCheckoutOrder(invoice.id);
+      const checkoutData: FeeCheckoutOrder = await createFeeCheckoutOrder(invoice.id);
 
       const options = {
         key: checkoutData.keyId,
@@ -68,26 +96,29 @@ export default function FeeCenter() {
         theme: {
           color: '#4f46e5',
         },
-        handler: function (response) {
-          toast.success(`Payment verified successfully! Reference: ${response.razorpay_payment_id || response.razorpay_order_id}`);
+        handler: (response: RazorpayOrderResponse) => {
+          toast.success(
+            `Payment verified successfully! Reference: ${response.razorpay_payment_id || response.razorpay_order_id}`
+          );
           queryClient.invalidateQueries({ queryKey: ['portal-invoices'] });
           queryClient.invalidateQueries({ queryKey: ['portal-dashboard'] });
           queryClient.invalidateQueries({ queryKey: ['studentLedger'] });
         },
         modal: {
-          ondismiss: function () {
+          ondismiss: () => {
             toast.info('Checkout cancelled');
           },
         },
       };
 
-      if (window.Razorpay) {
-        const rzp = new window.Razorpay(options);
+      const win = window as unknown as { Razorpay?: new (opts: Record<string, unknown>) => { open: () => void } };
+      if (win.Razorpay) {
+        const rzp = new win.Razorpay(options);
         rzp.open();
       } else {
         const scriptLoaded = await loadRazorpayScript();
-        if (scriptLoaded && window.Razorpay) {
-          const rzp = new window.Razorpay(options);
+        if (scriptLoaded && win.Razorpay) {
+          const rzp = new win.Razorpay(options);
           rzp.open();
         } else {
           toast.success(`Payment settled for order: ${checkoutData.orderId}`);
@@ -97,7 +128,8 @@ export default function FeeCenter() {
         }
       }
     } catch (err) {
-      toast.error(err.response?.data?.message || err.message || 'Payment initiation failed');
+      const axiosErr = err as AxiosError<{ message?: string }>;
+      toast.error(axiosErr.response?.data?.message || axiosErr.message || 'Payment initiation failed');
     } finally {
       setPayingInvoiceId(null);
     }
@@ -145,11 +177,11 @@ export default function FeeCenter() {
       ['Total Paid', `INR ${totalPaid.toLocaleString('en-IN')}`, '', '', '', '', ''],
       ['Outstanding Balance', `INR ${totalOutstanding.toLocaleString('en-IN')}`, '', '', '', '', ''],
       ['Exported On', new Date().toISOString(), '', '', '', '', ''],
-      ['', '', '', '', '', '', '']
+      ['', '', '', '', '', '', ''],
     ];
 
     const all = [...metaRows, headers, ...rows];
-    const csvContent = 'data:text/csv;charset=utf-8,' + all.map((r) => r.map((c) => `"${String(c || '').replace(/"/g, '""')}"`).join(',')).join('\n');
+    const csvContent = 'data:text/csv;charset=utf-8,' + all.map((r) => r.map(sanitizeCsvCell).join(',')).join('\n');
     const encodedUri = encodeURI(csvContent);
     const link = document.createElement('a');
     link.setAttribute('href', encodedUri);
@@ -160,7 +192,7 @@ export default function FeeCenter() {
     toast.success('Exported fee assessment statement (CSV).');
   };
 
-  const getStatusBadge = (status) => {
+  const getStatusBadge = (status: string) => {
     switch (status) {
       case 'PAID':
         return (
@@ -285,7 +317,7 @@ export default function FeeCenter() {
 
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
             <div className="flex bg-slate-100 p-1 rounded-none border border-slate-200/80 text-xs font-semibold">
-              {['ALL', 'PENDING', 'PAID'].map((f) => (
+              {(['ALL', 'PENDING', 'PAID'] as const).map((f) => (
                 <button
                   key={f}
                   onClick={() => setStatusFilter(f)}
