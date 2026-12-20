@@ -17,6 +17,8 @@ import { Input } from '../components/ui/input';
 import { Label } from '../components/ui/label';
 import { toast } from 'sonner';
 
+const CURRENT_YEAR = new Date().getFullYear();
+
 export default function Login() {
   const [searchParams] = useSearchParams();
   const { branding, subdomain } = useTenantTheme();
@@ -252,7 +254,7 @@ export default function Login() {
           className="relative z-10 pt-4 flex items-center justify-between text-xs text-white/50"
           style={{ borderTop: `1px solid rgba(${theme.primaryRgb}, 0.25)` }}
         >
-          <span>&copy; {new Date().getFullYear()} EduPulse ERP Technologies.</span>
+          <span>&copy; {CURRENT_YEAR} EduPulse ERP Technologies.</span>
           <span>{isTauriDesktop() ? 'Desktop v1.0.0 • Windows x64' : 'Cloud SaaS • Multi-Tenant Platform'}</span>
         </div>
       </div>
@@ -413,7 +415,7 @@ export default function Login() {
 
         {/* Footer */}
         <div className="flex items-center justify-between text-xs text-slate-400 pt-4 border-t border-slate-100">
-          <span>&copy; {new Date().getFullYear()} EduPulse ERP Technologies.</span>
+          <span>&copy; {CURRENT_YEAR} EduPulse ERP Technologies.</span>
           <button
             type="button"
             onClick={() => setIsServerModalOpen(true)}
