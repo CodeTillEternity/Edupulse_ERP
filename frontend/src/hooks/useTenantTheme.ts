@@ -29,7 +29,7 @@ export const getSubdomain = (): string | null => {
     if (paramSubdomain && paramSubdomain.trim()) {
       return paramSubdomain.trim().toLowerCase();
     }
-  } catch (e) {
+  } catch {
     // Ignore search param errors in headless/node environments
   }
 
@@ -178,7 +178,7 @@ export const fetchTenantBranding = async (subdomain: string): Promise<TenantBran
     cachedSubdomain = subdomain;
     cachedBranding = data;
     return data;
-  } catch (err) {
+  } catch {
     return null;
   }
 };

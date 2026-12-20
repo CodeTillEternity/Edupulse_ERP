@@ -236,7 +236,7 @@ export default function ApplicantDashboard() {
       if (res.data?.studentTemporaryPassword || res.data?.guardianTemporaryPassword) {
         try {
           sessionStorage.setItem(`revealed_creds_${appId}`, JSON.stringify(res.data));
-        } catch (_) {}
+        } catch {}
       }
       queryClient.invalidateQueries({ queryKey: ['applicant-dashboard'] });
       if (res.data.alreadyConsumed) {

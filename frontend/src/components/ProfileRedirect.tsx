@@ -15,7 +15,7 @@ export function ProfileRedirect() {
       try {
         const res = await apiClient.get('/api/v1/students/me');
         return res.data?.data || res.data;
-      } catch (e) {
+      } catch {
         return null;
       }
     },
@@ -28,7 +28,7 @@ export function ProfileRedirect() {
       try {
         const res = await apiClient.get('/api/v1/guardians/me/wards');
         return res.data?.data || res.data || [];
-      } catch (e) {
+      } catch {
         return [];
       }
     },
