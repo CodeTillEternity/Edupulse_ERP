@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useMemo } from 'react';
+import React, { useEffect, useState, useMemo, useCallback } from 'react';
 import {
   ShieldAlert,
   Search,
@@ -24,21 +24,21 @@ export const AuditLogs: React.FC = () => {
   const [filterAction, setFilterAction] = useState<string>('ALL');
   const [filterRole, setFilterRole] = useState<string>('ALL');
 
-  useEffect(() => {
-    fetchLogs();
-  }, []);
-
-  const fetchLogs = async () => {
+  const fetchLogs = useCallback(async () => {
     setLoading(true);
     try {
       const data = await getAuditLogs(100);
       setLogs(data);
-    } catch (err: any) {
+    } catch {
       toast.error('Failed to load system audit records.');
     } finally {
       setLoading(false);
     }
-  };
+  }, []);
+
+  useEffect(() => {
+    fetchLogs();
+  }, [fetchLogs]);
 
   const filteredLogs = useMemo(() => {
     return logs.filter((l) => {

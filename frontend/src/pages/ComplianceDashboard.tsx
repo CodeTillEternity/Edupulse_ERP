@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useCallback } from 'react';
 import {
   Award,
   GraduationCap,
@@ -24,22 +24,22 @@ export const ComplianceDashboard: React.FC = () => {
   const [nirf, setNirf] = useState<NirfSummary | null>(null);
   const [loading, setLoading] = useState(true);
 
-  useEffect(() => {
-    fetchComplianceData();
-  }, []);
-
-  const fetchComplianceData = async () => {
+  const fetchComplianceData = useCallback(async () => {
     setLoading(true);
     try {
       const [naacRes, nirfRes] = await Promise.all([getNaacMetrics(), getNirfSummary()]);
       setNaac(naacRes);
       setNirf(nirfRes);
-    } catch (err: any) {
+    } catch {
       toast.error('Failed to load institutional compliance metrics.');
     } finally {
       setLoading(false);
     }
-  };
+  }, []);
+
+  useEffect(() => {
+    fetchComplianceData();
+  }, [fetchComplianceData]);
 
   const exportNaacReport = () => {
     if (!naac || !nirf) return;
