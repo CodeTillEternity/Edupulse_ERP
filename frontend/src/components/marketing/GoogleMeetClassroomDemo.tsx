@@ -26,75 +26,72 @@ interface MeetStepConfig {
   description: string;
 }
 
+const MEET_STEPS: MeetStepConfig[] = [
+  {
+    id: 'calendar-create',
+    label: '1. Calendar Event Creation',
+    badge: 'Google Calendar Workflow',
+    description: 'Faculty creates lecture slot, adds student group, and generates Google Meet video link.'
+  },
+  {
+    id: 'timetable-sync',
+    label: '2. Timetable Synchronization',
+    badge: 'Master Schedule Integration',
+    description: 'EduPulse timetable updates with zero room collision and binds encrypted meeting link.'
+  },
+  {
+    id: 'student-join',
+    label: '3. Student Portal Access',
+    badge: 'B2C Student Dashboard',
+    description: 'Enrolled students see upcoming lecture and launch session with enrollment-restricted access.'
+  },
+  {
+    id: 'active-meeting',
+    label: '4. Active Google Meet Call',
+    badge: 'Live Virtual Classroom',
+    description: 'Interactive lecture with screen share, participant audio waves, and in-call messaging.'
+  },
+  {
+    id: 'class-log',
+    label: '5. Class Record & Attendance',
+    badge: 'Curriculum Audit Log',
+    description: 'Meeting completion and 46/48 student attendance compliance recorded in SIS ledger.'
+  }
+];
+
+const canAutoPlayDemo = (): boolean => {
+  if ((globalThis as any).process?.env?.NODE_ENV === 'test' || (import.meta as any).env?.MODE === 'test') {
+    return false;
+  }
+  if (typeof window !== 'undefined' && typeof window.matchMedia === 'function') {
+    return !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  }
+  return true;
+};
+
 export const GoogleMeetClassroomDemo: React.FC = () => {
   const [activeStep, setActiveStep] = useState<MeetStepId>('calendar-create');
-  const [isPlaying, setIsPlaying] = useState<boolean>(true);
+  const [isPlaying, setIsPlaying] = useState<boolean>(canAutoPlayDemo);
   const [isHovered, setIsHovered] = useState<boolean>(false);
   const [progress, setProgress] = useState<number>(0);
   const [isMuted, setIsMuted] = useState<boolean>(false);
   const [isCameraOff, setIsCameraOff] = useState<boolean>(false);
   const [isHandRaised, setIsHandRaised] = useState<boolean>(false);
 
-  const steps: MeetStepConfig[] = [
-    {
-      id: 'calendar-create',
-      label: '1. Calendar Event Creation',
-      badge: 'Google Calendar Workflow',
-      description: 'Faculty creates lecture slot, adds student group, and generates Google Meet video link.'
-    },
-    {
-      id: 'timetable-sync',
-      label: '2. Timetable Synchronization',
-      badge: 'Master Schedule Integration',
-      description: 'EduPulse timetable updates with zero room collision and binds encrypted meeting link.'
-    },
-    {
-      id: 'student-join',
-      label: '3. Student Portal Access',
-      badge: 'B2C Student Dashboard',
-      description: 'Enrolled students see upcoming lecture and launch session with enrollment-restricted access.'
-    },
-    {
-      id: 'active-meeting',
-      label: '4. Active Google Meet Call',
-      badge: 'Live Virtual Classroom',
-      description: 'Interactive lecture with screen share, participant audio waves, and in-call messaging.'
-    },
-    {
-      id: 'class-log',
-      label: '5. Class Record & Attendance',
-      badge: 'Curriculum Audit Log',
-      description: 'Meeting completion and 46/48 student attendance compliance recorded in SIS ledger.'
-    }
-  ];
+  const steps = MEET_STEPS;
 
   const STEP_DURATION_MS = 5000;
   const STEP_INTERVAL_MS = 50;
 
   useEffect(() => {
-    // Disable timer in test environment to avoid JSDOM timer starvation
-    if ((globalThis as any).process?.env?.NODE_ENV === 'test' || (import.meta as any).env?.MODE === 'test') {
-      setIsPlaying(false);
-      return;
-    }
-
-    const prefersReducedMotion = 
-      typeof window !== 'undefined' && typeof window.matchMedia === 'function'
-        ? window.matchMedia('(prefers-reduced-motion: reduce)').matches
-        : false;
-    if (prefersReducedMotion) {
-      setIsPlaying(false);
-      return;
-    }
-
     if (!isPlaying || isHovered) return;
 
     const timer = setInterval(() => {
       setProgress((prev) => {
         if (prev >= 100) {
           setActiveStep((curr) => {
-            const idx = steps.findIndex(s => s.id === curr);
-            return steps[(idx + 1) % steps.length].id;
+            const idx = MEET_STEPS.findIndex(s => s.id === curr);
+            return MEET_STEPS[(idx + 1) % MEET_STEPS.length].id;
           });
           return 0;
         }
@@ -103,7 +100,7 @@ export const GoogleMeetClassroomDemo: React.FC = () => {
     }, STEP_INTERVAL_MS);
 
     return () => clearInterval(timer);
-  }, [isPlaying, isHovered, steps.length]);
+  }, [isPlaying, isHovered]);
 
   const handleSelectStep = (stepId: MeetStepId) => {
     setActiveStep(stepId);

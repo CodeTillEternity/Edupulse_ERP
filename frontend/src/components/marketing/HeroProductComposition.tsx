@@ -21,70 +21,66 @@ interface ScreenConfig {
   urlPath: string;
 }
 
+const HERO_SCREENS: ScreenConfig[] = [
+  {
+    id: 'dashboard',
+    label: 'Campus Overview',
+    sublabel: 'Management Console',
+    icon: Building2,
+    urlPath: '/dashboard'
+  },
+  {
+    id: 'sis',
+    label: 'Student Dossier',
+    sublabel: 'Aarav Sharma (ENR-001)',
+    icon: Users,
+    urlPath: '/students/ENR-2026-001'
+  },
+  {
+    id: 'timetable',
+    label: 'Academic Schedule',
+    sublabel: 'Lectures & Google Meet',
+    icon: Calendar,
+    urlPath: '/operations/timetable'
+  },
+  {
+    id: 'finance',
+    label: 'Student Fee Ledger',
+    sublabel: 'Invoice & Razorpay',
+    icon: CreditCard,
+    urlPath: '/finance/ledger/ENR-2026-001'
+  },
+  {
+    id: 'exams',
+    label: 'Exam Transcript',
+    sublabel: 'GPA & Letter Grades',
+    icon: GraduationCap,
+    urlPath: '/exams/transcripts/ENR-2026-001'
+  }
+];
+
+const canAutoPlayDemo = (): boolean => {
+  if ((globalThis as any).process?.env?.NODE_ENV === 'test' || (import.meta as any).env?.MODE === 'test') {
+    return false;
+  }
+  if (typeof window !== 'undefined' && typeof window.matchMedia === 'function') {
+    return !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  }
+  return true;
+};
+
 export const HeroProductComposition: React.FC = () => {
   const [activeScreen, setActiveScreen] = useState<HeroScreenId>('dashboard');
-  const [isPlaying, setIsPlaying] = useState<boolean>(true);
+  const [isPlaying, setIsPlaying] = useState<boolean>(canAutoPlayDemo);
   const [isHovered, setIsHovered] = useState<boolean>(false);
   const [progress, setProgress] = useState<number>(0);
 
-  const screens: ScreenConfig[] = [
-    {
-      id: 'dashboard',
-      label: 'Campus Overview',
-      sublabel: 'Management Console',
-      icon: Building2,
-      urlPath: '/dashboard'
-    },
-    {
-      id: 'sis',
-      label: 'Student Dossier',
-      sublabel: 'Aarav Sharma (ENR-001)',
-      icon: Users,
-      urlPath: '/students/ENR-2026-001'
-    },
-    {
-      id: 'timetable',
-      label: 'Academic Schedule',
-      sublabel: 'Lectures & Google Meet',
-      icon: Calendar,
-      urlPath: '/operations/timetable'
-    },
-    {
-      id: 'finance',
-      label: 'Student Fee Ledger',
-      sublabel: 'Invoice & Razorpay',
-      icon: CreditCard,
-      urlPath: '/finance/ledger/ENR-2026-001'
-    },
-    {
-      id: 'exams',
-      label: 'Exam Transcript',
-      sublabel: 'GPA & Letter Grades',
-      icon: GraduationCap,
-      urlPath: '/exams/transcripts/ENR-2026-001'
-    }
-  ];
+  const screens = HERO_SCREENS;
 
   const DURATION_MS = 5000;
   const INTERVAL_MS = 50;
 
   useEffect(() => {
-    // Disable auto-play timer in test environment to avoid timer starvation in JSDOM
-    if ((globalThis as any).process?.env?.NODE_ENV === 'test' || (import.meta as any).env?.MODE === 'test') {
-      setIsPlaying(false);
-      return;
-    }
-
-    // Check user preference for reduced motion
-    const prefersReducedMotion = 
-      typeof window !== 'undefined' && typeof window.matchMedia === 'function'
-        ? window.matchMedia('(prefers-reduced-motion: reduce)').matches
-        : false;
-    if (prefersReducedMotion) {
-      setIsPlaying(false);
-      return;
-    }
-
     if (!isPlaying || isHovered) return;
 
     const timer = setInterval(() => {
@@ -92,9 +88,9 @@ export const HeroProductComposition: React.FC = () => {
         if (prev >= 100) {
           // Transition to next screen
           setActiveScreen((curr) => {
-            const currIdx = screens.findIndex((s) => s.id === curr);
-            const nextIdx = (currIdx + 1) % screens.length;
-            return screens[nextIdx].id;
+            const currIdx = HERO_SCREENS.findIndex((s) => s.id === curr);
+            const nextIdx = (currIdx + 1) % HERO_SCREENS.length;
+            return HERO_SCREENS[nextIdx].id;
           });
           return 0;
         }
@@ -103,7 +99,7 @@ export const HeroProductComposition: React.FC = () => {
     }, INTERVAL_MS);
 
     return () => clearInterval(timer);
-  }, [isPlaying, isHovered, screens.length]);
+  }, [isPlaying, isHovered]);
 
   const handleSelectScreen = (screenId: HeroScreenId) => {
     setActiveScreen(screenId);
