@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { 
   Server, 
   Cloud, 
@@ -80,15 +80,18 @@ export const ServerSettingsModal: React.FC<ServerSettingsModalProps> = ({
     message: string;
   } | null>(null);
 
-  // Initialize form state when opened
-  useEffect(() => {
+  const [prevIsOpen, setPrevIsOpen] = useState<boolean>(false);
+
+  // Initialize form state when opened (without useEffect cascading render)
+  if (isOpen !== prevIsOpen) {
+    setPrevIsOpen(isOpen);
     if (isOpen) {
       setServerUrl(resolveBaseUrl());
       setTenantId(resolveTenantId());
       setTestResult(null);
       setIsTesting(false);
     }
-  }, [isOpen]);
+  }
 
   if (!isOpen) return null;
 
