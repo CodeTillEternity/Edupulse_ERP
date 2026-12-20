@@ -53,7 +53,10 @@ export function useOfflineQueue() {
   useEffect(() => {
     if (isOnline && isBackendReachable && queue.length > 0 && !isSyncing) {
       console.log('[useOfflineQueue] Cloud connectivity detected. Triggering auto-sync...');
-      syncNow();
+      const timer = setTimeout(() => {
+        void syncNow();
+      }, 0);
+      return () => clearTimeout(timer);
     }
   }, [isOnline, isBackendReachable, queue.length, isSyncing, syncNow]);
 
