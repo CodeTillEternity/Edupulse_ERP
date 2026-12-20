@@ -24,74 +24,71 @@ interface PaymentStepConfig {
   description: string;
 }
 
+const PAYMENT_STEPS: PaymentStepConfig[] = [
+  {
+    id: 'structure',
+    label: '1. Fee Schedule',
+    badge: 'Bursar Formulation',
+    description: 'Bursar configures tuition schedules, lab charges, and amenities in FeeManager.jsx.'
+  },
+  {
+    id: 'invoice',
+    label: '2. Voucher Issuance',
+    badge: 'Student Portal',
+    description: 'Obligation calculates automatically and populates student voucher INV-2026-FALL-0842.'
+  },
+  {
+    id: 'checkout',
+    label: '3. Razorpay Checkout',
+    badge: 'Gateway Modal',
+    description: 'Student launches bank-grade checkout modal with UPI, cards, and netbanking rails.'
+  },
+  {
+    id: 'webhook',
+    label: '4. Webhook Handshake',
+    badge: 'HMAC-SHA256 Auth',
+    description: 'Server cryptographically verifies payment.captured signature against Razorpay secret.'
+  },
+  {
+    id: 'settlement',
+    label: '5. Ledger Settlement',
+    badge: 'Direct Bank Credit',
+    description: 'Status updates to PAID, bursar ledger reconciles, and digital tax receipt generates.'
+  }
+];
+
+const canAutoPlayDemo = (): boolean => {
+  if ((globalThis as any).process?.env?.NODE_ENV === 'test' || (import.meta as any).env?.MODE === 'test') {
+    return false;
+  }
+  if (typeof window !== 'undefined' && typeof window.matchMedia === 'function') {
+    return !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  }
+  return true;
+};
+
 export const RazorpayFeePaymentDemo: React.FC = () => {
   const [activeStep, setActiveStep] = useState<PaymentStepId>('checkout');
-  const [isPlaying, setIsPlaying] = useState<boolean>(true);
+  const [isPlaying, setIsPlaying] = useState<boolean>(canAutoPlayDemo);
   const [isHovered, setIsHovered] = useState<boolean>(false);
   const [progress, setProgress] = useState<number>(0);
   const [paymentMethod, setPaymentMethod] = useState<'upi' | 'card' | 'netbanking'>('upi');
   const [isPaymentSimulated, setIsPaymentSimulated] = useState<boolean>(false);
 
-  const steps: PaymentStepConfig[] = [
-    {
-      id: 'structure',
-      label: '1. Fee Schedule',
-      badge: 'Bursar Formulation',
-      description: 'Bursar configures tuition schedules, lab charges, and amenities in FeeManager.jsx.'
-    },
-    {
-      id: 'invoice',
-      label: '2. Voucher Issuance',
-      badge: 'Student Portal',
-      description: 'Obligation calculates automatically and populates student voucher INV-2026-FALL-0842.'
-    },
-    {
-      id: 'checkout',
-      label: '3. Razorpay Checkout',
-      badge: 'Gateway Modal',
-      description: 'Student launches bank-grade checkout modal with UPI, cards, and netbanking rails.'
-    },
-    {
-      id: 'webhook',
-      label: '4. Webhook Handshake',
-      badge: 'HMAC-SHA256 Auth',
-      description: 'Server cryptographically verifies payment.captured signature against Razorpay secret.'
-    },
-    {
-      id: 'settlement',
-      label: '5. Ledger Settlement',
-      badge: 'Direct Bank Credit',
-      description: 'Status updates to PAID, bursar ledger reconciles, and digital tax receipt generates.'
-    }
-  ];
+  const steps = PAYMENT_STEPS;
 
   const STEP_DURATION_MS = 5000;
   const STEP_INTERVAL_MS = 50;
 
   useEffect(() => {
-    // Disable timer in test environment to avoid JSDOM timer starvation
-    if ((globalThis as any).process?.env?.NODE_ENV === 'test' || (import.meta as any).env?.MODE === 'test') {
-      setIsPlaying(false);
-      return;
-    }
-
-    const prefersReducedMotion = 
-      typeof window !== 'undefined' && typeof window.matchMedia === 'function'
-        ? window.matchMedia('(prefers-reduced-motion: reduce)').matches
-        : false;
-    if (prefersReducedMotion) {
-      setIsPlaying(false);
-      return;
-    }
-
     if (!isPlaying || isHovered) return;
 
     const timer = setInterval(() => {
       setProgress((prev) => {
         if (prev >= 100) {
           setActiveStep((curr) => {
-            const idx = steps.findIndex(s => s.id === curr);
-            return steps[(idx + 1) % steps.length].id;
+            const idx = PAYMENT_STEPS.findIndex(s => s.id === curr);
+            return PAYMENT_STEPS[(idx + 1) % PAYMENT_STEPS.length].id;
           });
           return 0;
         }
@@ -100,7 +97,7 @@ export const RazorpayFeePaymentDemo: React.FC = () => {
     }, STEP_INTERVAL_MS);
 
     return () => clearInterval(timer);
-  }, [isPlaying, isHovered, steps.length]);
+  }, [isPlaying, isHovered]);
 
   const handleSelectStep = (stepId: PaymentStepId) => {
     setActiveStep(stepId);

@@ -60,45 +60,57 @@ interface PassengerRecord {
   isBoardedInitial: boolean;
 }
 
+const TRANSPORT_STEPS: TransportStepConfig[] = [
+  {
+    id: 'dispatch',
+    label: '1. Fleet Dispatch',
+    badge: 'Vehicle Registry',
+    description: 'Institutional fleet vehicles inspected, driver authenticated, and route roster activated.'
+  },
+  {
+    id: 'corridor',
+    label: '2. Route Geometry',
+    badge: 'Corridor & Geofence',
+    description: 'Scheduled transit stops, optimal lane paths, and speed-restricted school zones mapped.'
+  },
+  {
+    id: 'manifest',
+    label: '3. Seat Manifest',
+    badge: 'Passenger Roster',
+    description: 'Students mapped to designated stops and fixed seats with RFID boarding credentials.'
+  },
+  {
+    id: 'telemetry',
+    label: '4. En-Route GPS Telemetry',
+    badge: 'Live Operations',
+    description: 'Real-time vehicle movement, speed monitoring (42 km/h), and dynamic arrival ETAs.'
+  },
+  {
+    id: 'boarding',
+    label: '5. RFID Boarding Sync',
+    badge: 'Safety Reconciliation',
+    description: 'Stop 3 reached: RFID scans reconcile passenger manifest and trigger guardian alerts.'
+  }
+];
+
+const canAutoPlayDemo = (): boolean => {
+  if ((globalThis as any).process?.env?.NODE_ENV === 'test' || (import.meta as any).env?.MODE === 'test') {
+    return false;
+  }
+  if (typeof window !== 'undefined' && typeof window.matchMedia === 'function') {
+    return !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  }
+  return true;
+};
+
 export const CampusTransportFleetDemo: React.FC = () => {
   const [activeStep, setActiveStep] = useState<TransportStepId>('telemetry');
-  const [isPlaying, setIsPlaying] = useState<boolean>(true);
+  const [isPlaying, setIsPlaying] = useState<boolean>(canAutoPlayDemo);
   const [isHovered, setIsHovered] = useState<boolean>(false);
   const [progress, setProgress] = useState<number>(0);
   const [selectedVehicleId, setSelectedVehicleId] = useState<string>('vh-04');
 
-  const steps: TransportStepConfig[] = [
-    {
-      id: 'dispatch',
-      label: '1. Fleet Dispatch',
-      badge: 'Vehicle Registry',
-      description: 'Institutional fleet vehicles inspected, driver authenticated, and route roster activated.'
-    },
-    {
-      id: 'corridor',
-      label: '2. Route Geometry',
-      badge: 'Corridor & Geofence',
-      description: 'Scheduled transit stops, optimal lane paths, and speed-restricted school zones mapped.'
-    },
-    {
-      id: 'manifest',
-      label: '3. Seat Manifest',
-      badge: 'Passenger Roster',
-      description: 'Students mapped to designated stops and fixed seats with RFID boarding credentials.'
-    },
-    {
-      id: 'telemetry',
-      label: '4. En-Route GPS Telemetry',
-      badge: 'Live Operations',
-      description: 'Real-time vehicle movement, speed monitoring (42 km/h), and dynamic arrival ETAs.'
-    },
-    {
-      id: 'boarding',
-      label: '5. RFID Boarding Sync',
-      badge: 'Safety Reconciliation',
-      description: 'Stop 3 reached: RFID scans reconcile passenger manifest and trigger guardian alerts.'
-    }
-  ];
+  const steps = TRANSPORT_STEPS;
 
   const vehicles: FleetVehicle[] = [
     {
@@ -220,29 +232,14 @@ export const CampusTransportFleetDemo: React.FC = () => {
   const STEP_INTERVAL_MS = 50;
 
   useEffect(() => {
-    // Disable timer in test environment to avoid JSDOM timer starvation
-    if ((globalThis as any).process?.env?.NODE_ENV === 'test' || (import.meta as any).env?.MODE === 'test') {
-      setIsPlaying(false);
-      return;
-    }
-
-    const prefersReducedMotion = 
-      typeof window !== 'undefined' && typeof window.matchMedia === 'function'
-        ? window.matchMedia('(prefers-reduced-motion: reduce)').matches
-        : false;
-    if (prefersReducedMotion) {
-      setIsPlaying(false);
-      return;
-    }
-
     if (!isPlaying || isHovered) return;
 
     const timer = setInterval(() => {
       setProgress((prev) => {
         if (prev >= 100) {
           setActiveStep((curr) => {
-            const idx = steps.findIndex(s => s.id === curr);
-            return steps[(idx + 1) % steps.length].id;
+            const idx = TRANSPORT_STEPS.findIndex(s => s.id === curr);
+            return TRANSPORT_STEPS[(idx + 1) % TRANSPORT_STEPS.length].id;
           });
           return 0;
         }
@@ -251,7 +248,7 @@ export const CampusTransportFleetDemo: React.FC = () => {
     }, STEP_INTERVAL_MS);
 
     return () => clearInterval(timer);
-  }, [isPlaying, isHovered, steps.length]);
+  }, [isPlaying, isHovered]);
 
   const handleSelectStep = (stepId: TransportStepId) => {
     setActiveStep(stepId);
