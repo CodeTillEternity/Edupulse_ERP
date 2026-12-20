@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { apiClient } from '../config/api';
 import { toast } from 'sonner';
@@ -119,54 +119,49 @@ export function OnboardStudentDialog({
     enabled: open && !!application?.applicantId,
   });
 
-  // Prepopulate form when application/applicant changes
-  useEffect(() => {
-    if (application && open) {
-      const targetApplicant = applicant;
-      setFirstName(targetApplicant?.firstName || '');
-      setLastName(targetApplicant?.lastName || '');
-      setPhone(targetApplicant?.phone || '');
-      setDob(targetApplicant?.dateOfBirth ? String(targetApplicant.dateOfBirth) : '');
-      setGender(targetApplicant?.gender || 'MALE');
-      setAddress(targetApplicant?.address || '');
+  // Prepopulate form when application/applicant changes without useEffect
+  const prepopulateKey =
+    application && open
+      ? `${application.id}-${applicant?.id ?? 'none'}-${programs.length}-${departments.length}`
+      : null;
+  const [prevPrepopulateKey, setPrevPrepopulateKey] = useState<string | null>(null);
 
-      // Prepopulate guardian details
-      const gNameParts = (targetApplicant?.guardianName || '').trim().split(/\s+/);
-      setGuardianFirstName(targetApplicant?.guardianFirstName || (gNameParts[0] || ''));
-      setGuardianLastName(targetApplicant?.guardianLastName || (gNameParts.length > 1 ? gNameParts.slice(1).join(' ') : targetApplicant?.lastName || ''));
-      setGuardianRelation(targetApplicant?.guardianRelation || 'PARENT');
-      setGuardianPhone(targetApplicant?.guardianPhone || targetApplicant?.phone || '');
-      setGuardianEmail(targetApplicant?.guardianEmail || (targetApplicant?.email ? `guardian.${targetApplicant.email}` : ''));
+  if (prepopulateKey && prepopulateKey !== prevPrepopulateKey && application) {
+    setPrevPrepopulateKey(prepopulateKey);
+    const targetApplicant = applicant;
+    setFirstName(targetApplicant?.firstName || '');
+    setLastName(targetApplicant?.lastName || '');
+    setPhone(targetApplicant?.phone || '');
+    setDob(targetApplicant?.dateOfBirth ? String(targetApplicant.dateOfBirth) : '');
+    setGender(targetApplicant?.gender || 'MALE');
+    setAddress(targetApplicant?.address || '');
 
-      const progId = String(application.programId || '');
-      setSelectedProgramId(progId);
-      const ayId = String(application.academicYearId || '');
-      setSelectedAcademicYearId(ayId);
+    // Prepopulate guardian details
+    const gNameParts = (targetApplicant?.guardianName || '').trim().split(/\s+/);
+    setGuardianFirstName(targetApplicant?.guardianFirstName || (gNameParts[0] || ''));
+    setGuardianLastName(targetApplicant?.guardianLastName || (gNameParts.length > 1 ? gNameParts.slice(1).join(' ') : targetApplicant?.lastName || ''));
+    setGuardianRelation(targetApplicant?.guardianRelation || 'PARENT');
+    setGuardianPhone(targetApplicant?.guardianPhone || targetApplicant?.phone || '');
+    setGuardianEmail(targetApplicant?.guardianEmail || (targetApplicant?.email ? `guardian.${targetApplicant.email}` : ''));
 
-      // Pre-select program's department if available
-      const prog = programs.find((p: any) => String(p.id) === progId);
-      if (prog?.departmentId) {
-        setSelectedDeptId(String(prog.departmentId));
-      } else if (departments.length > 0) {
-        setSelectedDeptId(String(departments[0].id));
-      }
+    const progId = String(application.programId || '');
+    setSelectedProgramId(progId);
+    const ayId = String(application.academicYearId || '');
+    setSelectedAcademicYearId(ayId);
+
+    // Pre-select program's department if available
+    const prog = programs.find((p: any) => String(p.id) === progId);
+    if (prog?.departmentId) {
+      setSelectedDeptId(String(prog.departmentId));
+    } else if (departments.length > 0) {
+      setSelectedDeptId(String(departments[0].id));
     }
-  }, [application, applicant, open, programs, departments]);
+  }
 
-  // Set default batch when batches load
-  useEffect(() => {
-    if (batches.length > 0 && !selectedBatchId) {
-      setSelectedBatchId(String(batches[0].id));
-    }
-  }, [batches, selectedBatchId]);
-
-  // Set default semester when semesters load
-  useEffect(() => {
-    if (semesters.length > 0 && !selectedSemesterId) {
-      const sem1 = semesters.find((s: any) => s.semesterNumber === 1);
-      setSelectedSemesterId(String(sem1 ? sem1.id : semesters[0].id));
-    }
-  }, [semesters, selectedSemesterId]);
+  const effectiveBatchId = selectedBatchId || (batches[0]?.id ? String(batches[0].id) : '');
+  const sem1 = semesters.find((s: any) => s.semesterNumber === 1);
+  const effectiveSemesterId =
+    selectedSemesterId || (sem1 ? String(sem1.id) : semesters[0]?.id ? String(semesters[0].id) : '');
 
   // Reset state on modal close
   const handleClose = () => {
@@ -192,8 +187,8 @@ export function OnboardStudentDialog({
         departmentId: selectedDeptId ? Number(selectedDeptId) : undefined,
         programId: selectedProgramId ? Number(selectedProgramId) : undefined,
         academicYearId: selectedAcademicYearId ? Number(selectedAcademicYearId) : undefined,
-        batchId: selectedBatchId ? Number(selectedBatchId) : undefined,
-        semesterId: selectedSemesterId ? Number(selectedSemesterId) : undefined,
+        batchId: effectiveBatchId ? Number(effectiveBatchId) : undefined,
+        semesterId: effectiveSemesterId ? Number(effectiveSemesterId) : undefined,
         guardianFirstName: guardianFirstName.trim() || undefined,
         guardianLastName: guardianLastName.trim() || undefined,
         guardianRelation: guardianRelation.trim() || undefined,
@@ -225,7 +220,7 @@ export function OnboardStudentDialog({
       toast.error('First and last name are required.');
       return;
     }
-    if (!selectedDeptId || !selectedProgramId || !selectedBatchId) {
+    if (!selectedDeptId || !selectedProgramId || !effectiveBatchId) {
       toast.error('Department, Program, and Batch assignments are required.');
       return;
     }
@@ -446,7 +441,7 @@ export function OnboardStudentDialog({
               <div className="flex justify-between">
                 <span className="text-slate-500">Batch:</span>
                 <span className="font-semibold text-slate-800">
-                  {batches.find((b: any) => String(b.id) === selectedBatchId)?.name || 'Default'}
+                  {batches.find((b: any) => String(b.id) === effectiveBatchId)?.name || 'Default'}
                 </span>
               </div>
             </div>
@@ -642,7 +637,7 @@ export function OnboardStudentDialog({
                 <div className="space-y-1">
                   <Label className="text-xs font-medium text-slate-600">Batch *</Label>
                   <select
-                    value={selectedBatchId}
+                    value={effectiveBatchId}
                     onChange={(e) => setSelectedBatchId(e.target.value)}
                     className="w-full h-9 px-3 bg-white border border-slate-200 rounded-none text-xs font-medium"
                     required
@@ -659,7 +654,7 @@ export function OnboardStudentDialog({
                 <div className="space-y-1">
                   <Label className="text-xs font-medium text-slate-600">Starting Semester</Label>
                   <select
-                    value={selectedSemesterId}
+                    value={effectiveSemesterId}
                     onChange={(e) => setSelectedSemesterId(e.target.value)}
                     className="w-full h-9 px-3 bg-white border border-slate-200 rounded-none text-xs font-medium"
                   >
