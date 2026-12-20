@@ -1,8 +1,7 @@
-import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { XCircle, ArrowLeft, RotateCcw } from 'lucide-react';
 
-export default function CheckoutCancel() {
+export default function CheckoutCancel(): JSX.Element {
   const navigate = useNavigate();
 
   return (
