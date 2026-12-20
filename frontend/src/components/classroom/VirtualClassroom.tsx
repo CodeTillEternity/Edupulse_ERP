@@ -1,3 +1,8 @@
+const computeReminderDelayMs = (startTime?: string): number => {
+  const startMs = startTime ? new Date(startTime).getTime() : Date.now();
+  return Math.max(0, startMs - Date.now() - 5 * 60000);
+};
+
 import { useEffect, useMemo, useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { PageFrame } from '../ui/PageFrame';
@@ -135,6 +140,8 @@ export function VirtualClassroom() {
     },
   });
 
+  const [todayKey] = useState(() => new Date().toISOString().slice(0, 10));
+
   const scheduleReminder = async (session: ClassroomItem) => {
     const title = `${session.courseCode}: ${session.courseName || session.title}`;
     if (typeof window !== 'undefined' && 'Notification' in window) {
@@ -142,8 +149,7 @@ export function VirtualClassroom() {
         await Notification.requestPermission();
       }
       if (Notification.permission === 'granted') {
-        const startMs = session.startTime ? new Date(session.startTime).getTime() : Date.now();
-        const delayMs = Math.max(0, startMs - Date.now() - 5 * 60000);
+        const delayMs = computeReminderDelayMs(session.startTime);
         setTimeout(() => {
           new Notification(`Upcoming Meeting: ${title}`, {
             body: `Join via ${session.provider === 'GOOGLE_MEET' ? 'Google Meet' : 'Jitsi Meet'}`,
@@ -163,12 +169,12 @@ export function VirtualClassroom() {
   const sessionsByDay = useMemo(() => {
     const map: Record<string, ClassroomItem[]> = {};
     sessions.forEach((s) => {
-      const key = s.startTime ? new Date(s.startTime).toISOString().slice(0, 10) : new Date().toISOString().slice(0, 10);
+      const key = s.startTime ? new Date(s.startTime).toISOString().slice(0, 10) : todayKey;
       if (!map[key]) map[key] = [];
       map[key].push(s);
     });
     return map;
-  }, [sessions]);
+  }, [sessions, todayKey]);
 
   const calendarCells = useMemo(() => {
     const year = calendarDate.getFullYear();
@@ -279,7 +285,7 @@ export function VirtualClassroom() {
                 }
                 const dayMeetings = sessionsByDay[cell.key] || [];
                 const isSelected = selectedDayKey === cell.key;
-                const isToday = cell.key === new Date().toISOString().slice(0, 10);
+                const isToday = cell.key === todayKey;
                 return (
                   <div
                     key={cell.key}
