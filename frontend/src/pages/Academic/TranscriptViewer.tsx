@@ -1,4 +1,4 @@
-import { useState, useEffect, type FormEvent } from 'react';
+import { useState, type FormEvent } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import type { AxiosError } from 'axios';
@@ -58,12 +58,14 @@ export default function TranscriptViewer() {
     new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })
   );
 
-  useEffect(() => {
+  const [prevQueryEnrollment, setPrevQueryEnrollment] = useState(queryEnrollment);
+  if (queryEnrollment !== prevQueryEnrollment) {
+    setPrevQueryEnrollment(queryEnrollment);
     if (queryEnrollment) {
-      setSearchInput((prev) => (prev === queryEnrollment ? prev : queryEnrollment));
-      setActiveEnrollmentNumber((prev) => (prev === queryEnrollment ? prev : queryEnrollment));
+      setSearchInput(queryEnrollment);
+      setActiveEnrollmentNumber(queryEnrollment);
     }
-  }, [queryEnrollment]);
+  }
 
   const {
     data: transcript,
