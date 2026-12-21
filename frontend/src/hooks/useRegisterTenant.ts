@@ -22,8 +22,9 @@ export const useRegisterTenant = () => {
 
   return useMutation<TenantRegistrationResponse, Error, TenantRegistrationPayload>({
     mutationFn: async (payload: TenantRegistrationPayload) => {
-      const response = await apiClient.post<TenantRegistrationResponse>('/api/v1/saas/register', payload);
-      return response.data;
+      const response = await apiClient.post('/api/v1/saas/register', payload);
+      const body = response.data as { data?: TenantRegistrationResponse } & TenantRegistrationResponse;
+      return (body?.data ?? body) as TenantRegistrationResponse;
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['tenants'] });

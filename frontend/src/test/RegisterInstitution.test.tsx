@@ -69,4 +69,18 @@ describe('RegisterInstitution Component', () => {
       );
     });
   });
+
+  it('updates live workspace slug preview and toggles password visibility', () => {
+    render(<RegisterInstitution />, { wrapper: createWrapper() });
+
+    fireEvent.change(screen.getByLabelText(/Institution Name/i), {
+      target: { value: 'Oxford Tech Institute' },
+    });
+    expect(screen.getByText('oxford-tech-institute')).toBeInTheDocument();
+
+    const pwdInput = screen.getByLabelText(/Initial Admin Password/i) as HTMLInputElement;
+    expect(pwdInput.type).toBe('password');
+    fireEvent.click(screen.getByRole('button', { name: /Show password/i }));
+    expect(pwdInput.type).toBe('text');
+  });
 });
