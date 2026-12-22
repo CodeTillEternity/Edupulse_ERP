@@ -1,153 +1,265 @@
-# EduPulse ERP — Windows Desktop Edition
 <p align="center">
-  <img src="src/assets/hero.png" alt="EduPulse ERP Banner" width="800" style="border-radius: 12px; box-shadow: 0 8px 32px rgba(0,0,0,0.3);" />
+  <img src="frontend/public/logo.jpg" alt="EduPulse ERP Logo" width="84" />
+</p>
+
+<h1 align="center">EduPulse ERP</h1>
+
+<p align="center">
+  <strong>Unified Institutional Operating System &amp; Multi-Tenant SaaS + Windows Desktop Suite</strong><br />
+  <em>From first admission inquiry to verified graduation transcript — one connected academic, financial, and operational backbone.</em>
 </p>
 
 <p align="center">
-  <strong>Next-Generation Enterprise Resource Planning (ERP) Suite for Higher Education Institutions</strong><br>
-  Built with <strong>Tauri v2 (Rust)</strong>, <strong>React 19 + TypeScript</strong>, and <strong>Spring Boot 3.3 (Java 21 LTS)</strong>.
+  <img src="https://img.shields.io/badge/API_Endpoints-427_Handlers_(73_Controllers)-065f46?style=for-the-badge" alt="427 API Endpoints" />
+  <img src="https://img.shields.io/badge/Database-97_Flyway_Tables_|_131_Entities-047857?style=for-the-badge" alt="97 Database Tables" />
+  <img src="https://img.shields.io/badge/Tests-845_Cases_(Java_+_Vitest_+_Python)-0d9488?style=for-the-badge" alt="845 Tests" />
+  <img src="https://img.shields.io/badge/Frontend-React_19_|_100%25_TypeScript-2563eb?style=for-the-badge" alt="React 19 + 100% TypeScript" />
+  <img src="https://img.shields.io/badge/Backend-Spring_Boot_3.3_|_Java_21-15803d?style=for-the-badge" alt="Spring Boot 3.3 + Java 21" />
+  <img src="https://img.shields.io/badge/Desktop-Tauri_v2_(Rust)_|_Windows_x64-b45309?style=for-the-badge" alt="Tauri v2 Windows Desktop" />
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Platform-Windows_10_%2F_11_x64-0078D6?logo=windows&logoColor=white" alt="Platform: Windows" />
-  <img src="https://img.shields.io/badge/Desktop-Tauri_v2-FFC131?logo=tauri&logoColor=black" alt="Desktop: Tauri v2" />
-  <img src="https://img.shields.io/badge/Frontend-React_19_|_TypeScript-61DAFB?logo=react&logoColor=black" alt="Frontend: React 19" />
-  <img src="https://img.shields.io/badge/Backend-Spring_Boot_3.3_|_Java_21-6DB33F?logo=springboot&logoColor=white" alt="Backend: Spring Boot 3.3" />
-  <img src="https://img.shields.io/badge/Database-PostgreSQL_%2F_H2_Multi--Tenant-336791?logo=postgresql&logoColor=white" alt="Database: Multi-Tenant" />
-  <img src="https://img.shields.io/badge/Security-Windows_DPAPI_Hardware_Vault-green?logo=shield&logoColor=white" alt="Security: DPAPI" />
+  <img src="frontend/public/screenshots/erp-dashboard.png" alt="EduPulse ERP Institutional Dashboard" width="920" />
 </p>
 
 ---
 
-## 1. Executive Summary
+## Why EduPulse Exists
 
-**EduPulse ERP Desktop Edition** is a high-performance, native Windows enterprise management system engineered specifically for colleges, universities, and academic institutions. 
+Most educational institutions run on disconnected spreadsheets, legacy fee counters, manual attendance registers, and separate video/messaging tools. When a student enrolls, data is re-typed across admissions, library, transport, finance, and exams.
 
-Combining the lightweight footprint of **Tauri v2 (Rust)** with the power of **Spring Boot 3.3** and **React 19**, EduPulse delivers sub-50ms native responsiveness, hardware-accelerated rendering via Microsoft Edge WebView2, hardware-bound credential security via Windows DPAPI, and an embedded zero-configuration backend sidecar.
+**EduPulse ERP** replaces that fragmentation with **one connected campus graph** — available both as a **multi-tenant Cloud SaaS** (with white-label institutional subdomains) and as a **zero-dependency Windows Desktop application** (`EduPulse-ERP-Desktop-v2.exe`) powered by **Tauri v2**, **React 19**, and **Spring Boot 3.3**.
 
 ---
 
-## 2. Key Capabilities & Module Ecosystem
+## The EduPulse Effect: Connected Campus Lifecycle
 
+Every action in EduPulse ripples automatically across modules — zero duplicate data entry:
+
+```mermaid
+flowchart LR
+    A["1. Public Admissions & Inquiry"] --> B["2. Guided Onboarding & Student Dossier"]
+    B --> C["3. Programs, Batches & Timetable"]
+    C --> D["4. Live Classroom (Google Meet / Calendar / Jitsi)"]
+    C --> E["5. Attendance & WhatsApp Guardian Alerts"]
+    B --> F["6. Fee Structures, Invoices & Razorpay / Stripe"]
+    D --> G["7. Exams, UGC CBCS Grading & QR Transcripts"]
+    F --> H["8. NAAC / NIRF Compliance & Audit Ledger"]
+    G --> H
 ```
-                                      EDUPULSE ERP ENTERPRISE ARCHITECTURE
-                                                        │
-    ┌───────────────────┬───────────────────────┬───────┴───────┬───────────────────────┬───────────────────┐
-    ▼                   ▼                       ▼               ▼                       ▼                   ▼
-1. Academic Core     2. Student & Parent     3. Faculty & HR   4. Finance & Bursar   5. Campus Ops       6. Compliance & QA
- • Programs/Depts    • Digital ID Cards      • Attendance      • Batch Invoicing     • Library Catalog   • NAAC Criteria 1-7
- • Timetables        • Attendance Tracker    • Gradebook       • Student Ledgers     • Fleet Transport   • NIRF 4-Pillar Score
- • Exams & Grades    • Admit Cards           • Leaves          • Fee Heads/Discounts • Document Vault    • Audit Trail Ledger
- • Transcripts/GPA   • Fee Online Payments   • Salary Slips    • Thermal POS Print   • Virtual Class     • Bulk CSV Importer
-```
 
-###  Core Functional Modules
-1. **Academic Management:** Curriculums, degree programs, departments, semester batches, course offerings, daily timetables, university examinations, GPA/CGPA computation, and digital transcript generation.
-2. **Student & Parent Portals:** 360° student profile, dynamic digital ID cards with verifiable QR codes, real-time attendance tracking with detaining threshold warnings, exam hall ticket downloads, and online UPI/Card fee payment center.
-3. **Faculty & Staff Operations:** Daily course attendance taking, student gradebook entry, staff leave request & approval workflows, and payroll ledger with automated salary slip generation.
-4. **Finance & Bursary:** Multi-head fee structures (Tuition, Hostel, Transport, Lab), 1-click batch invoicing, real-time student fee ledgers, payment receipt reconciliation, and dedicated 58mm/80mm thermal POS receipt formatting.
-5. **Campus Operations:** Library circulation management (ISBN cataloging, issue/return tracking, overdue fine calculation) and Transport fleet tracking (vehicles, routes, scheduled stops, and student bus-pass allocations).
-6. **Communication Rails (Track 4):** Automated WhatsApp & SMS communication triggers:
-   - **Absence Alerts:** Instant WhatsApp notification to parents if their ward is marked `ABSENT` in morning attendance.
-   - **Fee Dues & Receipts:** Payment links and verified fee receipts dispatched directly to parents' WhatsApp.
-   - **Exam Hall Tickets:** 1-click bulk dispatch of generated admit cards with click-to-chat (`wa.me`) verification links.
-7. **Bulk Data Migration Hub:** High-throughput RFC 4180 CSV spreadsheet ingestion for migrating thousands of legacy student profiles and historical fee arrears in under 60 seconds, with pre-flight schema validation and error previews.
-8. **Statutory Compliance & Accreditation (NAAC / NIRF):** Real-time automated calculations of Student-to-Faculty Ratios (SFR $\le 15:1$), AICTE Cadre proportions (Professors : Assoc Profs : Asst Profs), category quotas (SC/ST/OBC/EWS), and 1-click export of official NAAC Self Study Report (SSR) tables.
-9. **Tamper-Evident System Audit Trail:** Immutable legal audit ledger tracking all sensitive mutations (grade changes, fee discounts, student enrollment, and payment reconciliations) with actor IP, timestamps, and delta values.
-10. **Server-Side Razorpay Webhooks:** Asynchronous HMAC-SHA256 verified webhook ingestion (`payment.captured`, `order.paid`) guaranteeing 100% bank-to-ledger reconciliation even if parent devices disconnect mid-transaction.
+1. **Inquiry to Enrollment:** Prospective applicants submit documents online, get reviewed by admissions staff, and convert into enrolled students with auto-generated enrollment numbers, guardian links, and portal credentials.
+2. **Academic & Schedule Core:** Departments, degree programs, batches, semesters, course offerings, and conflict-free timetables bind faculty, classrooms, and student rosters together.
+3. **Live Virtual Classroom:** Faculty schedule classes directly into an integrated **in-app calendar** with **Google Meet** link generation, **Google Calendar** sync, **Jitsi** embedded rooms, PiP call overlay, and pre-class browser reminders.
+4. **Attendance & Instant Guardian Rails:** Marking a student `ABSENT` in morning roll-call automatically dispatches WhatsApp/SMS alerts to linked guardians and logs every delivery in the Communication Outbox.
+5. **Fee Ledger & Bank Reconciliation:** Multi-head fee structures (Tuition, Lab, Hostel, Transport) generate batch invoices, accept online **Razorpay** / **Stripe** payments with cryptographic **HMAC-SHA256** webhook verification, and print **58mm/80mm thermal POS receipts**.
+6. **Exams, Transcripts & Accreditation:** Marks entry computes UGC CBCS 10-point SGPA/CGPA grades, generates QR-verifiable digital transcripts & hall tickets, and rolls up live **NAAC / NIRF** compliance metrics.
 
 ---
 
-## 3. Technology Stack
+## Live Product Showcase
 
-| Layer | Technology | Key Capabilities |
+<table>
+  <tr>
+    <td width="50%">
+      <strong>Admissions &amp; Inquiry Pipeline</strong><br />
+      <sub>Track inquiries, document verification, merit decisions, and 1-click student onboarding.</sub><br /><br />
+      <img src="frontend/public/screenshots/erp-admissions.png" alt="Admissions Pipeline" />
+    </td>
+    <td width="50%">
+      <strong>360° Student Dossier &amp; Digital ID</strong><br />
+      <sub>Unified profile linking academics, guardian contacts, documents, fees, and attendance.</sub><br /><br />
+      <img src="frontend/public/screenshots/erp-student-profile.png" alt="Student Dossier" />
+    </td>
+  </tr>
+  <tr>
+    <td width="50%">
+      <strong>Academics, Timetables &amp; Course Offerings</strong><br />
+      <sub>Departments, programs, batches, faculty allocations, and collision-free scheduling.</sub><br /><br />
+      <img src="frontend/public/screenshots/erp-academics.png" alt="Academics Management" />
+    </td>
+    <td width="50%">
+      <strong>Daily Attendance &amp; Roster Analytics</strong><br />
+      <sub>Slot-wise roll call, CSV register export, and automatic guardian absence triggers.</sub><br /><br />
+      <img src="frontend/public/screenshots/erp-attendance.png" alt="Attendance Tracker" />
+    </td>
+  </tr>
+  <tr>
+    <td width="50%">
+      <strong>Bursar Finance &amp; Fee Ledger</strong><br />
+      <sub>Fee heads, batch invoicing, Razorpay checkout, offline payment queue, and thermal receipts.</sub><br /><br />
+      <img src="frontend/public/screenshots/erp-finance.png" alt="Finance and Fee Ledger" />
+    </td>
+    <td width="50%">
+      <strong>Examinations &amp; CBCS Gradebook</strong><br />
+      <sub>Exam scheduling, marks entry, automated UGC 10-point grading, and verifiable transcripts.</sub><br /><br />
+      <img src="frontend/public/screenshots/erp-exams.png" alt="Exam Manager" />
+    </td>
+  </tr>
+</table>
+
+---
+
+## Portals & Role-Based Experience
+
+EduPulse enforces strict role-based access control (RBAC) across every route and API controller:
+
+| Role / Portal | Primary Workspace | What They Do |
 | :--- | :--- | :--- |
-| **Desktop Shell** | **Tauri v2 (Rust)** | Native Windows client (`EduPulse-ERP-Desktop-v2.exe`), sub-40MB memory footprint, Windows DPAPI hardware-bound token vaulting, silent process sidecar management. |
-| **Web Runtime** | **Microsoft Edge WebView2** | Hardware-accelerated Chromium rendering engine pre-installed on Windows 10/11. |
-| **Frontend UI** | **React 19.2 + TypeScript** | Vite 8.3 build toolchain, Tailwind CSS, Lucide Icons, Radix UI primitives, Sonner notifications, TanStack Query v5 state management, and Zustand. |
-| **Backend Service** | **Spring Boot 3.3.4 (Java 21 LTS)** | Modular RESTful micro-architecture, Spring Security with stateless JWT + RBAC, Spring Data JPA, Hibernate 6 multi-tenancy. |
-| **Persistence** | **PostgreSQL 15+ / In-Memory H2** | Automated schema migrations via Flyway v9, multi-tenant partition isolation, indexed search queries. |
-| **Integration** | **Razorpay & WhatsApp Business API** | RBI-compliant checkout gateway, cryptographic HMAC-SHA256 webhook reconciliation, direct `wa.me` deep-links. |
+| **SaaS Super Admin** | `/saas-admin` | Provision isolated tenant partitions, monitor shared vs. dedicated DB pools, suspend/restore tenants. |
+| **Institution Admin** | `/dashboard` | Manage admissions, student directory, departments, compliance (NAAC/NIRF), audit logs, and white-label branding. |
+| **Finance / Bursar** | `/dashboard/finance` | Configure fee structures, generate batch invoices, collect payments, reconcile Razorpay webhooks, and print POS receipts. |
+| **Faculty** | `/dashboard/faculty` | Mark slot attendance, enter exam marks, launch Google Meet / Jitsi classrooms, sync Notion handouts, and apply for leave. |
+| **Student** | `/portal` | View schedule, join live classes, download hall tickets & QR transcripts, check attendance %, and pay fees online. |
+| **Parent / Guardian** | `/portal` | Monitor ward attendance, receive WhatsApp alerts, view fee statements, and pay dues directly. |
 
 ---
 
-## 4. Quickstart: Running the Application
+## The Journey So Far
+
+EduPulse has evolved through deliberate, test-backed engineering milestones:
+
+1. **Foundation — Unified Institutional Core:** Built the modular Spring Boot 3.3 backend (`73` controllers, `427` endpoints) and Flyway-managed relational schema (`97` tables, `131` JPA entities) covering Admissions, SIS, Academics, Attendance, Finance, HR/Payroll, Library, Transport, and Exams.
+2. **Multi-Tenant SaaS & White-Label Branding:** Added tenant isolation (`TenantContext` / `TenantFilter`), self-service institution registration (`/register-institution`, `/onboard`), dynamic subdomain theme extraction (`useTenantTheme`), and dedicated DB migration controls.
+3. **Connected Integrations:** Built live virtual classrooms with an integrated calendar, Google Calendar/Meet workflows & Jitsi PiP overlay, Razorpay + Stripe checkout with HMAC-SHA256 webhook verification, Notion study material reader, WhatsApp/SMS triggers, and an offline mutation sync queue (`offlineQueue.ts`) for unstable campus networks.
+4. **Windows Desktop Edition (`Tauri v2`):** Wrapped the React frontend and Spring Boot JAR (`backend/institutional-erp-backend.jar`) into a native Windows x64 shell (`EduPulse-ERP-Desktop-v2.exe`) with bundled JRE 21, DPAPI-backed credential security, and zero-config sidecar startup.
+5. **100-Commit Engineering Hardening Push:**
+   - **100% TypeScript Migration:** Converted every `.js`/`.jsx` file in `frontend/src/` to strict `.ts`/`.tsx` (`allowJs: false`), eliminating `100+` lint warnings down to `14` warnings (`0` errors) in `oxlint`.
+   - **Concurrency & Security Hardening:** Added JPA `@Version` optimistic locking (`V30` Flyway migration) on `StudentFee` and `Payment`, CSV formula-injection neutralization (`sanitizeCsvCell`), Spring Security + Nginx response headers (`X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`, HSTS), and Hikari connection leak detection.
+   - **Production DevOps & Pre-Flight Tooling:** Added multi-stage Dockerfiles, `docker-compose.prod.yml` with service healthchecks, GitHub Actions CI, and zero-dependency Python operational scripts (`check_env.py`, `db_migration_audit.py`, `edupulse_health_check.py`).
+   - **845 Automated Tests:** `671` Java JUnit tests (`147` files), `165` Vitest tests (`42` runnable suites / `43` files), and `9` Python `unittest` cases (`3` files).
+
+---
+
+## Architecture & Tech Stack
+
+```
+┌───────────────────────────────────────────────────────────────────────────┐
+│                         CLIENTS & DISTRIBUTION                            │
+│  Web Browser (SPA / SaaS Subdomains)  │  Windows Desktop (Tauri v2 / Rust) │
+└───────────────────┬───────────────────┴───────────────────┬───────────────┘
+                    │ HTTPS / REST + JWT + X-Tenant-ID      │
+┌───────────────────▼───────────────────────────────────────▼───────────────┐
+│                 FRONTEND (React 19.2 · 100% TypeScript · Vite 8)          │
+│  TanStack Query v5 · Zustand · Tailwind CSS · Radix UI · Recharts · Zod   │
+│  Offline Mutation Queue · CSV Formula Protection · Dynamic Tenant Theming │
+└───────────────────────────────────┬───────────────────────────────────────┘
+                                    │
+┌───────────────────────────────────▼───────────────────────────────────────┐
+│               BACKEND (Spring Boot 3.3.4 · Java 21 LTS · 73 Controllers)  │
+│  Spring Security (JWT + RBAC) · Hibernate 6 Multi-Tenancy · JPA @Version  │
+│  Flyway SQL Migrations (97 Tables) · Razorpay/Stripe · WhatsApp · S3      │
+└───────────────────────────────────┬───────────────────────────────────────┘
+                                    │
+                    ┌───────────────┴───────────────┐
+                    ▼                               ▼
+          PostgreSQL 15+ (Prod)            H2 / Local File (Dev)
+            + Redis 7 Cache                + Bundled JRE 21 (Desktop)
+```
+
+| Layer | Stack | Highlights |
+| :--- | :--- | :--- |
+| **Frontend** | React 19.2, TypeScript 6, Vite 8.3 | `100%` TypeScript (`allowJs: false`), TanStack Query v5, Zustand, Radix UI, Tailwind CSS, Recharts |
+| **Desktop** | Tauri v2 (Rust), WebView2 | Native Windows x64 shell (`EduPulse-ERP-Desktop-v2.exe`), sidecar JAR lifecycle, bundled JRE 21 |
+| **Backend** | Spring Boot 3.3.4, Java 21 LTS | `427` endpoint handlers across `73` controllers, JWT + RBAC, `@Version` optimistic locking |
+| **Database** | PostgreSQL 15+ / H2 + Flyway | `97` Flyway-migrated tables, `131` JPA `@Entity` models, composite tenant indexes |
+| **Integrations** | Razorpay, Stripe, Google Meet, Jitsi, Notion, WhatsApp, AWS S3 | HMAC-SHA256 webhooks, in-app calendar + live classroom PiP, offline sync queue |
+| **DevOps & QA** | Docker Compose, Nginx, GitHub Actions, Python 3 | Multi-stage builds, `oxlint`, Vitest (`165`), JUnit (`671`), Python `unittest` (`9`) |
+
+---
+
+## Quickstart
 
 ### Prerequisites
-- **Operating System:** Windows 10 or Windows 11 (64-bit)
-- **Java Runtime:** Java 21 JDK / JRE (configured in system `PATH`)
-- **Node.js (for development):** Node.js 20+ and npm
+- **Java 21** (JDK for development; bundled JRE 21 included in desktop release)
+- **Node.js 20+** and **npm**
+- **Rust / Cargo** *(only if rebuilding the Tauri `.exe`)*
 
-### Option A: Launching the Pre-Built Desktop Application (Recommended)
-1. Double-click **`EduPulse-ERP-Desktop-v2.exe`** in the repository root directory.
-2. The native shell will automatically locate `backend/institutional-erp-backend.jar`, auto-spawn the Spring Boot microservice on `http://localhost:8081`, initialize the database, and display the interactive desktop window.
-3. When you close the desktop window, the background backend process terminates automatically.
+### Option 1: Launch the Windows Desktop App
+Double-click **`EduPulse-ERP-Desktop-v2.exe`** in the repository root. It automatically boots the bundled `backend/institutional-erp-backend.jar` sidecar on `http://localhost:8081` and opens the native desktop window.
 
-### Option B: Running in Developer Mode
+To rebuild the desktop executable & portable archive from the latest source:
 ```powershell
-# 1. Start the Spring Boot backend
-cd "Institutioanl_ERP_v1.0-main\Institutioanl_ERP_v1.0\backend"
-.\mvnw.cmd spring-boot:run -Dspring-boot.run.profiles=dev
+.\backend\mvnw.cmd -f backend/pom.xml package -DskipTests -B
+npm --prefix frontend run build
+powershell -ExecutionPolicy Bypass -File installer/bundle-desktop-installer.ps1
+```
 
-# 2. In a separate terminal, launch the desktop client
-cargo tauri dev
+### Option 2: Run Local Web Development Servers
+```powershell
+# Terminal 1 — Backend API (http://localhost:8081)
+Set-Location backend
+.\mvnw.cmd spring-boot:run
+
+# Terminal 2 — Frontend Vite Dev Server (http://localhost:5173)
+npm --prefix frontend run dev
+```
+
+### Option 3: Production Stack (Docker Compose)
+```bash
+python scripts/check_env.py --strict
+python scripts/db_migration_audit.py
+docker compose -f docker-compose.prod.yml up -d --build
+python scripts/edupulse_health_check.py --retries 3 --json
 ```
 
 ---
 
-## 5. Demo Credentials for Testing
+## Demo Credentials
 
-The application features a 1-click **"Use Demo Login"** button on the sign-in screen, or you can enter any of the pre-configured role credentials below:
+The sign-in page includes a 1-click **"Use Demo Login"** helper, or you can use these pre-seeded role accounts:
 
-| Portal Role | Username | Password | Core Workflows to Test |
+| Portal Role | Username | Password | Key Workflows |
 | :--- | :--- | :--- | :--- |
-| **Super Admin** | `superadmin` | `Admin@123` | Institutional setup, campus nodes, data migration, access control, audit trails. |
-| **Admin** | `admin` | `Admin@123` | Student directory, admissions, departments, NAAC/NIRF compliance, WhatsApp outbox. |
-| **Finance Manager** | `finance` | `Finance@123` | Fee structures, batch invoicing, student fee ledgers, payment receipts, POS printing. |
-| **Faculty** | `faculty` | `Faculty@123` | Daily attendance marking, exam gradebook entry, staff leave requests, timetables. |
-| **Student** | `student` | `Student@123` | Digital student ID card, fee dues payment, exam hall ticket, GPA & transcripts. |
-| **Parent** | `parent` | `Parent@123` | Ward attendance monitoring, fee payment portal, WhatsApp alert history. |
+| **Super Admin** | `superadmin` | `Admin@123` | Multi-tenant control plane, data migration, audit trails |
+| **Admin** | `admin` | `Admin@123` | Admissions, student directory, departments, NAAC/NIRF compliance |
+| **Finance Manager** | `finance` | `Finance@123` | Fee structures, batch invoicing, student ledgers, POS receipts |
+| **Faculty** | `faculty` | `Faculty@123` | Attendance roll call, gradebook entry, live classrooms, leaves |
+| **Student** | `student` | `Student@123` | Schedule, live classes, hall tickets, transcripts, online fee payment |
+| **Parent** | `parent` | `Parent@123` | Ward attendance, WhatsApp alert logs, fee statements & payment |
 
 ---
 
-## 6. Project Directory Structure
+## Verification & Test Suites
 
+```bash
+# Frontend TypeScript check + production build
+npm --prefix frontend run build
+
+# Frontend linter (oxlint)
+npm --prefix frontend run lint
+
+# Frontend unit & component tests (Vitest: 165 tests)
+npm --prefix frontend test -- --run
+
+# Backend unit & integration tests (JUnit: 671 tests)
+cd backend && ./mvnw test
+
+# Python operational script tests (unittest: 9 tests)
+python -m unittest discover -s scripts -v
 ```
+
+---
+
+## Project Structure
+
+```text
 Edupulse_ERP_desktop_v1.0-main/
-├── EduPulse-ERP-Desktop-v2.exe       # Authoritative Windows release executable
-├── backend/
-│   └── institutional-erp-backend.jar # Standalone Spring Boot sidecar JAR
-├── src-tauri/                        # Native Rust Tauri v2 desktop shell
-│   ├── Cargo.toml                    # Rust dependencies (tauri, keyring, serde)
-│   ├── tauri.conf.json               # Desktop window, CSP, and bundle configurations
-│   └── src/
-│       ├── main.rs                   # Shell entrypoint, sidecar lifecycle, window events
-│       └── auth.rs                   # Windows DPAPI / Credential Manager vaulting
-├── src/                              # Modern React 19 + TypeScript frontend application
-│   ├── api/                          # Strongly typed Axios API service clients
-│   │   ├── migrationService.ts       # Bulk data migration API
-│   │   ├── complianceService.ts      # NAAC & NIRF compliance metrics API
-│   │   ├── auditService.ts           # System audit trail API
-│   │   └── communicationService.ts   # WhatsApp & SMS communication API
-│   ├── components/                   # Reusable UI components & dialogs
-│   │   ├── Layout.tsx                # Master enterprise layout & sidebar navigation
-│   │   └── communication/            # WhatsApp & SMS Outbox Drawer
-│   └── pages/                        # Role-based functional pages & dashboards
-│       ├── DataMigration.tsx         # Bulk CSV spreadsheet onboarding engine
-│       ├── ComplianceDashboard.tsx   # NAAC / NIRF statutory quality hub
-│       ├── AuditLogs.tsx             # Tamper-evident system audit trail
-│       └── Dashboard.tsx             # Executive analytics & metric cards
-├── docs/                             # Authoritative technical documentation
-│   ├── architecture/                 # System architecture specifications (Tracks 1–6)
-│   ├── operations/                   # Deployment, packaging & troubleshooting guides
-│   ├── API_REFERENCE.md              # Complete RESTful API endpoint index
-│   └── CHANGELOG.md                  # Comprehensive release history ledger
-└── deploy/aws/                       # Production AWS ECS Fargate & Aurora RDS topologies
+├── backend/                     # Spring Boot 3.3 (Java 21) REST API & Flyway migrations
+│   ├── src/main/java/           # 73 controllers, services, security, multi-tenancy, 131 entities
+│   ├── src/main/resources/db/   # Flyway SQL migrations (97 tables)
+│   ├── src/test/java/           # 147 test files (671 JUnit test methods)
+│   ├── Dockerfile               # Multi-stage backend container
+│   └── .env.example             # Production environment template
+├── frontend/                    # React 19.2 + 100% TypeScript SPA
+│   ├── src/                     # Pages, components, hooks, stores, API clients
+│   ├── src/test/                # Vitest test suites (165 tests)
+│   ├── public/screenshots/      # Product showcase screenshots
+│   ├── Dockerfile               # Multi-stage Nginx frontend container
+│   └── nginx.conf               # SPA routing, API proxy & security headers
+├── src-tauri/                   # Tauri v2 (Rust) Windows desktop shell & sidecar manager
+├── installer/                   # Windows release packaging scripts & NSIS installer config
+├── scripts/                     # Python 3 pre-flight, Flyway audit & health-check utilities
+├── docker-compose.prod.yml      # Production PostgreSQL, Redis, Backend & Frontend stack
+└── EduPulse-ERP-Desktop-v2.exe  # Pre-built Windows x64 desktop executable
 ```
-
----
-
-## 7. License & Intellectual Property
-
-Copyright © 2026 EduPulse ERP Technologies. All rights reserved.  
-Unauthorized duplication, distribution, or decompilation of binary components is strictly prohibited.
