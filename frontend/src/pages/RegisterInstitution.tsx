@@ -12,7 +12,6 @@ import {
   ArrowRight,
   ShieldCheck,
   CheckCircle2,
-  Sparkles,
   Globe,
   Loader2,
   AlertCircle,
@@ -117,13 +116,13 @@ export default function RegisterInstitution({ onSubmit, isLoading }: RegisterIns
         {/* Brand Header */}
         <div className="relative z-10 flex items-center justify-between">
           <Link to="/" className="inline-flex items-center gap-3 group">
-            <div className="w-10 h-10 bg-emerald-500/15 border border-emerald-400/30 flex items-center justify-center text-emerald-300">
-              <Building2 className="w-5 h-5" />
+            <div className="w-10 h-10 bg-white/10 border border-emerald-400/30 p-1 flex items-center justify-center overflow-hidden">
+              <img src="/logo.svg" alt="EduPulse Logo" className="w-full h-full object-contain" />
             </div>
             <div>
-              <div className="text-base font-bold tracking-tight text-white">EduPulse ERP</div>
+              <div className="text-base font-bold tracking-tight text-white">EduPulse</div>
               <div className="text-[11px] uppercase tracking-widest text-emerald-300/80 font-medium">
-                Multi-Tenant Institutional Suite
+                Campus Operating System
               </div>
             </div>
           </Link>
@@ -136,54 +135,54 @@ export default function RegisterInstitution({ onSubmit, isLoading }: RegisterIns
         {/* Center Value Proposition & Workspace Preview */}
         <div className="relative z-10 my-10 lg:my-0 space-y-6 max-w-lg">
           <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-emerald-300 bg-emerald-950/60 border border-emerald-500/25 px-3 py-1">
-            <Sparkles className="w-3.5 h-3.5" /> Automated Tenant Provisioning
+            EduPulse Institutional Cloud
           </div>
 
           <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-white leading-tight">
-            Launch your institution&apos;s unified ERP workspace in seconds.
+            One campus platform for admissions, academics, and finance.
           </h1>
           <p className="text-sm sm:text-base text-emerald-100/75 leading-relaxed">
-            Provision an isolated multi-tenant environment with Admissions, Academics, Attendance,
-            Fee Ledger, Exams, and Student Portal pre-configured.
+            Set up your institution&apos;s private EduPulse portal with student records,
+            attendance, fee ledgers, exams, and role-based access ready from day one.
           </p>
 
           {/* Live Tenant Workspace Preview */}
           <div className="bg-black/25 border border-emerald-400/20 p-4 space-y-2 backdrop-blur-sm">
             <div className="text-[11px] uppercase tracking-wider text-emerald-300/80 font-semibold flex items-center gap-1.5">
-              <Globe className="w-3.5 h-3.5" /> Live Workspace Preview
+              <Globe className="w-3.5 h-3.5" /> Your EduPulse Portal URL
             </div>
             <div className="font-mono text-sm text-white truncate">
               https://<span className="text-emerald-300 font-semibold">{workspaceSlug}</span>.edupulseerp.in
             </div>
             <p className="text-xs text-emerald-100/60">
-              Isolated tenant schema, automated SUPER_ADMIN credentials, and instant login access.
+              Private campus data isolation, root administrator credentials, and immediate portal access.
             </p>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1 text-xs text-emerald-100/85">
             <div className="flex items-center gap-2">
               <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />
-              <span>Automatic tenant partitioning</span>
+              <span>Private campus data isolation</span>
             </div>
             <div className="flex items-center gap-2">
               <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />
-              <span>Institution Admin privileges</span>
+              <span>Root administrator workspace</span>
             </div>
             <div className="flex items-center gap-2">
               <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />
-              <span>Academic &amp; Student modules</span>
+              <span>Admissions, exams &amp; fee ledgers</span>
             </div>
             <div className="flex items-center gap-2">
               <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />
-              <span>Starter storage &amp; plan quota</span>
+              <span>14-day full-feature trial</span>
             </div>
           </div>
         </div>
 
         {/* Footer */}
         <div className="relative z-10 pt-4 border-t border-emerald-500/20 flex items-center justify-between text-xs text-emerald-100/60">
-          <span>No credit card required during trial</span>
-          <span>256-bit JWT &amp; TLS Isolation</span>
+          <span>EduPulse ERP • Built for Schools &amp; Universities</span>
+          <span>TLS &amp; Row-Level Security</span>
         </div>
       </div>
 
