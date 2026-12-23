@@ -1,6 +1,6 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import {
   Building2,
   Mail,
@@ -46,9 +46,13 @@ function toWorkspaceSlug(name: string): string {
 
 export default function RegisterInstitution({ onSubmit, isLoading }: RegisterInstitutionProps) {
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
   const registerMutation = useRegisterTenant();
   const [showPassword, setShowPassword] = useState(false);
   const [serverError, setServerError] = useState<string | null>(null);
+
+  const oauthEmail = searchParams.get('oauthEmail') || '';
+  const oauthName = searchParams.get('oauthName') || '';
 
   const {
     register,
@@ -58,11 +62,17 @@ export default function RegisterInstitution({ onSubmit, isLoading }: RegisterIns
   } = useForm<RegisterInstitutionFormData>({
     defaultValues: {
       institutionName: '',
-      adminEmail: '',
-      adminName: '',
+      adminEmail: oauthEmail,
+      adminName: oauthName,
       adminPassword: '',
     },
   });
+
+  useEffect(() => {
+    if (oauthEmail) {
+      toast.info('Google account verified! Enter your institution name to complete setup.');
+    }
+  }, [oauthEmail]);
 
   const institutionNameValue = watch('institutionName') || '';
   const workspaceSlug = toWorkspaceSlug(institutionNameValue) || 'your-institution';

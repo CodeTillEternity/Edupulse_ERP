@@ -83,8 +83,20 @@ public class OAuth2AuthenticationSuccessHandler implements AuthenticationSuccess
         }
 
         Optional<AppUser> userOpt = userRepository.findByEmailIgnoreCase(email.trim());
-        if (userOpt.isEmpty() || !userOpt.get().isEnabled()) {
-            log.warn("OAuth2 login rejected for unregistered or disabled email: {}", email);
+        if (userOpt.isEmpty()) {
+            String fullName = oauthUser.getAttribute("name");
+            String registerUrl = UriComponentsBuilder.fromUriString(baseUrl + "/register")
+                    .queryParam("oauthEmail", email.trim())
+                    .queryParam("oauthName", fullName != null ? fullName.trim() : "")
+                    .build()
+                    .encode()
+                    .toUriString();
+            log.info("OAuth2 user '{}' has no institutional account yet; redirecting to registration", email);
+            response.sendRedirect(registerUrl);
+            return;
+        }
+        if (!userOpt.get().isEnabled()) {
+            log.warn("OAuth2 login rejected for disabled email: {}", email);
             response.sendRedirect(baseUrl + "/login?oauthError=account_not_found");
             return;
         }
