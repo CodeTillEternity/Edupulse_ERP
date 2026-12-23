@@ -23,7 +23,10 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.PlatformTransactionManager;
+import org.springframework.transaction.TransactionDefinition;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.transaction.support.TransactionTemplate;
 
 import java.time.LocalDateTime;
 import java.util.Optional;
@@ -46,6 +49,9 @@ public class TenantProvisioningService {
     private final SubscriptionPlanRepository subscriptionPlanRepository;
     private final TenantSubscriptionRepository tenantSubscriptionRepository;
     private final SaaSBillingService saaSBillingService;
+
+    @Autowired(required = false)
+    private PlatformTransactionManager transactionManager;
 
     public TenantProvisioningService(TenantRegistryRepository tenantRegistryRepository,
                                      UserRepository userRepository,
@@ -187,7 +193,13 @@ public class TenantProvisioningService {
         String previousTenant = TenantContext.getTenantId();
         try {
             TenantContext.setTenantId(tenantId);
-            userRepository.save(superAdmin);
+            if (transactionManager != null) {
+                TransactionTemplate requiresNew = new TransactionTemplate(transactionManager);
+                requiresNew.setPropagationBehavior(TransactionDefinition.PROPAGATION_REQUIRES_NEW);
+                requiresNew.executeWithoutResult(status -> userRepository.save(superAdmin));
+            } else {
+                userRepository.save(superAdmin);
+            }
         } finally {
             if (previousTenant != null) {
                 TenantContext.setTenantId(previousTenant);
