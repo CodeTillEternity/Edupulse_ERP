@@ -37,6 +37,9 @@ public class NotificationEventListener {
     @Value("${app.mail.from:security@edupulseerp.in}")
     private String fromEmail;
 
+    @Value("${spring.mail.password:}")
+    private String smtpPassword;
+
     public NotificationEventListener(
             @Autowired(required = false) JavaMailSender mailSender,
             TenantBrandingRepository tenantBrandingRepository,
@@ -89,8 +92,8 @@ public class NotificationEventListener {
         }
 
         // Dispatch transactional email via JavaMailSender
-        if (mailSender == null) {
-            log.warn("JavaMailSender is not configured; password recovery email skipped for user ID {}", user.getId());
+        if (mailSender == null || "placeholder".equalsIgnoreCase(smtpPassword)) {
+            log.warn("JavaMailSender is not configured with live SMTP credentials; password recovery email skipped for user ID {}", user.getId());
             return;
         }
 

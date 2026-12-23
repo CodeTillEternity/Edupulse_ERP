@@ -1,8 +1,10 @@
 package com.erp.multitenancy.datasource;
 
+import com.erp.config.DatabaseConfig;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.boot.autoconfigure.jdbc.DataSourceProperties;
 import org.springframework.boot.jdbc.DataSourceBuilder;
 import org.springframework.stereotype.Service;
 
@@ -70,13 +72,20 @@ public class ConfigurationDataSourceProvider implements TenantDataSourceProvider
     @Override
     public DataSource createDataSource(String tenantId) {
         TenantDataSourceProperties props = getDataSourceProperties(tenantId);
-        log.info("Building dedicated DataSource for tenant [{}] with URL: {}", tenantId, props.getUrl());
+        DataSourceProperties dsProps = new DataSourceProperties();
+        dsProps.setUrl(props.getUrl());
+        dsProps.setUsername(props.getUsername());
+        dsProps.setPassword(props.getPassword());
+        dsProps.setDriverClassName(props.getDriverClassName());
+        DatabaseConfig.normalizeJdbcProperties(dsProps);
+
+        log.info("Building dedicated DataSource for tenant [{}] with URL: {}", tenantId, dsProps.getUrl());
 
         return DataSourceBuilder.create()
-                .url(props.getUrl())
-                .username(props.getUsername())
-                .password(props.getPassword())
-                .driverClassName(props.getDriverClassName())
+                .url(dsProps.getUrl())
+                .username(dsProps.getUsername())
+                .password(dsProps.getPassword())
+                .driverClassName(dsProps.determineDriverClassName())
                 .build();
     }
 
