@@ -107,9 +107,9 @@ services:
       mountPath: /var/lib/edupulse/uploads
       sizeGB: 5
 
-  - type: static
+  - type: web
     name: edupulse-frontend
-    region: oregon
+    runtime: static
     rootDir: frontend
     buildCommand: npm ci && npm run build
     staticPublishPath: dist
@@ -123,3 +123,5 @@ services:
           type: web
           name: edupulse-backend
           envVarKey: RENDER_EXTERNAL_URL
+      - key: VITE_RAZORPAY_KEY_ID
+        sync: false
