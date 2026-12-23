@@ -19,6 +19,7 @@ import org.springframework.context.annotation.Primary;
 import org.springframework.data.jpa.repository.config.EnableJpaAuditing;
 
 import javax.sql.DataSource;
+import java.net.URI;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -60,6 +61,7 @@ public class DatabaseConfig {
             TenantDataSourceProvider tenantDataSourceProvider,
             @Autowired(required = false) TenantRoutingKeyResolver routingKeyResolver) {
 
+        normalizeJdbcProperties(properties);
         DataSource sharedDataSource = properties.initializeDataSourceBuilder().build();
         if (sharedDataSource instanceof HikariDataSource hikariDs) {
             hikariDs.setPoolName("EduPulseHikariCP");
@@ -109,6 +111,49 @@ public class DatabaseConfig {
     }
 
     /**
+     * Converts Render/Heroku-style postgres:// or postgresql:// URLs into jdbc:postgresql://
+     * and extracts embedded credentials if not explicitly provided.
+     */
+    public static void normalizeJdbcProperties(DataSourceProperties properties) {
+        String rawUrl = properties.getUrl();
+        if (rawUrl == null || rawUrl.isBlank()) {
+            return;
+        }
+        String trimmed = rawUrl.trim();
+        if (trimmed.startsWith("postgres://") || trimmed.startsWith("postgresql://")) {
+            try {
+                URI uri = URI.create(trimmed);
+                String host = uri.getHost();
+                int port = uri.getPort();
+                String path = uri.getPath();
+                String query = uri.getQuery();
+                StringBuilder jdbc = new StringBuilder("jdbc:postgresql://").append(host);
+                if (port > 0) {
+                    jdbc.append(':').append(port);
+                }
+                jdbc.append(path != null && !path.isBlank() ? path : "/");
+                if (query != null && !query.isBlank()) {
+                    jdbc.append('?').append(query);
+                }
+                properties.setUrl(jdbc.toString());
+
+                String userInfo = uri.getUserInfo();
+                if (userInfo != null && !userInfo.isBlank()) {
+                    String[] parts = userInfo.split(":", 2);
+                    if ((properties.getUsername() == null || properties.getUsername().isBlank()) && parts.length >= 1) {
+                        properties.setUsername(parts[0]);
+                    }
+                    if ((properties.getPassword() == null || properties.getPassword().isBlank()) && parts.length == 2) {
+                        properties.setPassword(parts[1]);
+                    }
+                }
+            } catch (Exception ex) {
+                log.warn("Could not parse PostgreSQL URI [{}]: {}", trimmed, ex.getMessage());
+            }
+        }
+    }
+
+    /**
      * On application startup, queries the TenantRegistry for any tenants with DEDICATED database mode
      * and dynamically registers their isolated DataSources into the routing router.
      */
@@ -121,10 +166,15 @@ public class DatabaseConfig {
             try {
                 List<TenantRegistry> dedicatedTenants = tenantRegistryRepository.findByDatabaseMode("DEDICATED");
                 for (TenantRegistry tenant : dedicatedTenants) {
-                    if (!routingDataSource.hasDataSource(tenant.getTenantId())) {
-                        DataSource ds = dataSourceProvider.createDataSource(tenant.getTenantId());
-                        routingDataSource.addDataSource(tenant.getTenantId(), ds);
-                        log.info("Dynamically registered dedicated database for existing tenant [{}] during startup", tenant.getTenantId());
+                    String tid = tenant.getTenantId();
+                    String rkey = tenant.getDatabaseRoutingKey();
+                    if (!routingDataSource.hasDataSource(tid)) {
+                        DataSource ds = dataSourceProvider.createDataSource(tid);
+                        routingDataSource.addDataSource(tid, ds);
+                        if (rkey != null && !rkey.isBlank() && !rkey.equals(tid) && !"SHARED_DEFAULT".equals(rkey)) {
+                            routingDataSource.addDataSource(rkey, ds);
+                        }
+                        log.info("Dynamically registered dedicated database for existing tenant [{}] (routingKey={}) during startup", tid, rkey);
                     }
                 }
             } catch (Exception ex) {

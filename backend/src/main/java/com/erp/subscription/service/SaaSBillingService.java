@@ -5,7 +5,12 @@ import com.erp.multitenancy.entity.TenantRegistry;
 import com.erp.multitenancy.model.AccountStatus;
 import com.erp.multitenancy.model.TenantStatus;
 import com.erp.multitenancy.repository.TenantRegistryRepository;
+import com.erp.multitenancy.service.TenantDatabaseUpgradeService;
 import com.erp.multitenancy.service.TenantProvisioningService;
+import com.erp.subscription.entity.SubscriptionPlan;
+import com.erp.subscription.entity.TenantSubscription;
+import com.erp.subscription.repository.SubscriptionPlanRepository;
+import com.erp.subscription.repository.TenantSubscriptionRepository;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.razorpay.Customer;
@@ -46,6 +51,16 @@ public class SaaSBillingService {
     @Autowired(required = false)
     private RazorpayClient razorpayClient;
 
+    @Autowired(required = false)
+    private SubscriptionPlanRepository subscriptionPlanRepository;
+
+    @Autowired(required = false)
+    private TenantSubscriptionRepository tenantSubscriptionRepository;
+
+    @Autowired(required = false)
+    @Lazy
+    private TenantDatabaseUpgradeService tenantDatabaseUpgradeService;
+
     @Value("${razorpay.key-id:rzp_test_placeholder}")
     private String razorpayKeyId;
 
@@ -55,13 +70,13 @@ public class SaaSBillingService {
     @Value("${razorpay.webhook-secret:rzp_webhook_secret_placeholder}")
     private String razorpayWebhookSecret;
 
-    @Value("${razorpay.starter-plan-id:plan_starter_placeholder}")
+    @Value("${razorpay.plans.starter:${razorpay.starter-plan-id:plan_starter_placeholder}}")
     private String starterPlanId;
 
-    @Value("${razorpay.pro-plan-id:plan_pro_placeholder}")
+    @Value("${razorpay.plans.pro:${razorpay.pro-plan-id:plan_pro_placeholder}}")
     private String proPlanId;
 
-    @Value("${razorpay.enterprise-plan-id:plan_enterprise_placeholder}")
+    @Value("${razorpay.plans.enterprise:${razorpay.enterprise-plan-id:plan_enterprise_placeholder}}")
     private String enterprisePlanId;
 
     @Autowired
@@ -171,8 +186,8 @@ public class SaaSBillingService {
             String dedupKey = (eventId != null && !eventId.isBlank())
                     ? eventId
                     : Integer.toHexString(rawPayload.hashCode());
-            if (!processedWebhookEvents.add("charged:" + dedupKey)) {
-                log.info("Ignoring duplicate Razorpay subscription.charged webhook event: {}", dedupKey);
+            if (!processedWebhookEvents.add("cancelled:" + dedupKey)) {
+                log.info("Ignoring duplicate Razorpay subscription.cancelled webhook event: {}", dedupKey);
                 return;
             }
             JsonNode subEntity = root.path("payload").path("subscription").path("entity");
@@ -237,8 +252,51 @@ public class SaaSBillingService {
         }
 
         tenantRegistryRepository.save(tenant);
+        syncPaidTenantSubscription(tenant, newPeriodEnd, subscriptionId);
         log.info("Tenant [{}] renewed successfully via Razorpay. Tier: {}, AccountStatus: ACTIVE, currentPeriodEnd: {}",
                 tenant.getTenantId(), tenant.getSubscriptionTier(), newPeriodEnd);
+    }
+
+    private void syncPaidTenantSubscription(TenantRegistry tenant, LocalDateTime periodEnd, String subscriptionId) {
+        if (subscriptionPlanRepository == null || tenantSubscriptionRepository == null) {
+            return;
+        }
+        String tierName = tenant.getSubscriptionTier() != null ? tenant.getSubscriptionTier().trim() : "PRO";
+        SubscriptionPlan plan = subscriptionPlanRepository.findByNameIgnoreCase(tierName)
+                .orElseGet(() -> {
+                    if ("ENTERPRISE".equalsIgnoreCase(tierName)) {
+                        return subscriptionPlanRepository.save(new SubscriptionPlan("Enterprise", 10000, 102400, true));
+                    } else if ("STARTER".equalsIgnoreCase(tierName)) {
+                        return subscriptionPlanRepository.save(new SubscriptionPlan("Starter", 500, 5120, false));
+                    }
+                    return subscriptionPlanRepository.save(new SubscriptionPlan("Pro", 2500, 25600, true));
+                });
+
+        tenantSubscriptionRepository.findFirstByTenantIdAndIsActiveTrueOrderByCreatedAtDesc(tenant.getTenantId())
+                .ifPresent(existing -> {
+                    existing.setIsActive(false);
+                    tenantSubscriptionRepository.save(existing);
+                });
+
+        TenantSubscription paidSub = new TenantSubscription(
+                tenant.getTenantId(),
+                plan,
+                "MONTHLY",
+                periodEnd,
+                true
+        );
+        tenantSubscriptionRepository.save(paidSub);
+
+        if ("ENTERPRISE".equalsIgnoreCase(tierName)
+                && "DEDICATED".equalsIgnoreCase(tenant.getDatabaseMode())
+                && tenantDatabaseUpgradeService != null) {
+            try {
+                tenantDatabaseUpgradeService.upgradeToDedicatedDatabase(tenant.getTenantId());
+            } catch (Exception ex) {
+                log.warn("Could not auto-hotload dedicated DB for enterprise tenant [{}]: {}",
+                        tenant.getTenantId(), ex.getMessage());
+            }
+        }
     }
 
     /**
@@ -260,8 +318,8 @@ public class SaaSBillingService {
             String dedupKey = (eventId != null && !eventId.isBlank())
                     ? eventId
                     : Integer.toHexString(rawPayload.hashCode());
-            if (!processedWebhookEvents.add("charged:" + dedupKey)) {
-                log.info("Ignoring duplicate Razorpay subscription.charged webhook event: {}", dedupKey);
+            if (!processedWebhookEvents.add("cancelled:" + dedupKey)) {
+                log.info("Ignoring duplicate Razorpay subscription.cancelled webhook event: {}", dedupKey);
                 return;
             }
             JsonNode subEntity = root.path("payload").path("subscription").path("entity");

@@ -19,6 +19,9 @@ public class TenantRegistrationRequest {
     private String adminName;
 
     private String adminPassword;
+    private String subdomain;
+    private String tier;
+    private String databaseMode;
 
     public TenantRegistrationRequest() {}
 
@@ -65,5 +68,29 @@ public class TenantRegistrationRequest {
 
     public void setAdminPassword(String adminPassword) {
         this.adminPassword = adminPassword;
+    }
+
+    public String getSubdomain() {
+        return subdomain;
+    }
+
+    public void setSubdomain(String subdomain) {
+        this.subdomain = subdomain;
+    }
+
+    public String getTier() {
+        return tier;
+    }
+
+    public void setTier(String tier) {
+        this.tier = tier;
+    }
+
+    public String getDatabaseMode() {
+        return databaseMode;
+    }
+
+    public void setDatabaseMode(String databaseMode) {
+        this.databaseMode = databaseMode;
     }
 }

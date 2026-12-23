@@ -17,6 +17,6 @@ public class ResetPasswordRequestDTO {
     private String token;
 
     @NotBlank(message = "New password is required")
-    @Size(min = 6, message = "Password must be at least 6 characters in length")
+    @Size(min = 8, message = "Password must be at least 8 characters in length")
     private String newPassword;
 }

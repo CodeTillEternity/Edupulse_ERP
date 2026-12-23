@@ -61,7 +61,7 @@ describe('BillingDashboard Pricing Cards & Razorpay Modal Checkout', () => {
     fireEvent.click(upgradeBtn);
 
     await waitFor(() => {
-      expect(axiosClient.post).toHaveBeenCalledWith('/api/v1/billing/razorpay-subscription', {
+      expect(axiosClient.post).toHaveBeenCalledWith('/api/v1/saas/billing/razorpay-subscription', {
         planId: 'plan_pro_institutional_499',
         priceId: 'plan_pro_institutional_499',
       });

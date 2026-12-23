@@ -27,6 +27,7 @@ interface OnboardingFormState {
   confirmPassword: string;
   subdomain: string;
   tier: string;
+  databaseMode: 'SHARED' | 'DEDICATED';
 }
 
 const STEPS = [
@@ -56,6 +57,7 @@ export default function OnboardingFlow() {
     confirmPassword: '',
     subdomain: '',
     tier: initialTier,
+    databaseMode: 'SHARED',
   });
 
   const [subdomainTouched, setSubdomainTouched] = useState(false);
@@ -136,7 +138,9 @@ export default function OnboardingFlow() {
         email: formData.adminEmail.trim().toLowerCase(),
         fullName: formData.adminName.trim(),
         password: formData.adminPassword,
+        subdomain: formData.subdomain.trim() || undefined,
         tier: formData.tier,
+        databaseMode: formData.databaseMode,
       };
 
       // Try dedicated public onboarding endpoint first, fall back to register
@@ -376,6 +380,42 @@ export default function OnboardingFlow() {
                           <span className="inline-flex items-center px-3.5 bg-zinc-900 border-l border-zinc-800 text-zinc-500 text-xs font-mono">
                             .edupulseerp.in
                           </span>
+                        </div>
+                      </div>
+
+                      <div>
+                        <label className="block text-xs font-medium text-zinc-300 mb-2">
+                          Data Isolation Mode
+                        </label>
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                          <button
+                            type="button"
+                            onClick={() => handleChange('databaseMode', 'SHARED')}
+                            className={`p-3 text-left border transition-colors cursor-pointer ${
+                              formData.databaseMode === 'SHARED'
+                                ? 'border-white bg-zinc-900 text-white'
+                                : 'border-zinc-800 bg-[#09090B] text-zinc-400 hover:border-zinc-700'
+                            }`}
+                          >
+                            <div className="text-xs font-semibold">Shared Pool (RLS)</div>
+                            <div className="text-[11px] text-zinc-500 mt-0.5">
+                              Instant setup with PostgreSQL row-level isolation
+                            </div>
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => handleChange('databaseMode', 'DEDICATED')}
+                            className={`p-3 text-left border transition-colors cursor-pointer ${
+                              formData.databaseMode === 'DEDICATED'
+                                ? 'border-white bg-zinc-900 text-white'
+                                : 'border-zinc-800 bg-[#09090B] text-zinc-400 hover:border-zinc-700'
+                            }`}
+                          >
+                            <div className="text-xs font-semibold">Dedicated Database</div>
+                            <div className="text-[11px] text-zinc-500 mt-0.5">
+                              Isolated database partition for your campus
+                            </div>
+                          </button>
                         </div>
                       </div>
 

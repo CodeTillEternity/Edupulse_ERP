@@ -20,6 +20,9 @@ import org.springframework.stereotype.Service;
 
 import java.io.ByteArrayInputStream;
 import java.io.InputStream;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
@@ -44,6 +47,9 @@ public class S3StorageService implements StorageService {
 
     @Value("${AWS_S3_BUCKET:${AWS_BUCKET_NAME:${aws.s3.bucket-name:edupulse-saas-storage}}}")
     private String bucketName;
+
+    @Value("${app.storage.document-dir:./uploads}")
+    private String localStorageDir = "./uploads";
 
     private AmazonS3 s3Client;
 
@@ -121,13 +127,20 @@ public class S3StorageService implements StorageService {
                 throw new RuntimeException("S3 upload failed for key: " + sanitizedKey, ex);
             }
         } else {
-            // Simulated fallback
+            // Persist to local disk (with in-memory cache fallback if disk is unavailable)
             try {
                 byte[] bytes = inputStream.readAllBytes();
                 localFallbackCache.put(sanitizedKey, bytes);
-                log.info("Simulated S3 upload stored in memory cache: [{}]", sanitizedKey);
+                Path target = resolveLocalPath(sanitizedKey);
+                if (target != null) {
+                    Files.createDirectories(target.getParent());
+                    Files.write(target, bytes);
+                    log.info("Stored upload on local disk: [{}]", target);
+                } else {
+                    log.info("Simulated S3 upload stored in memory cache: [{}]", sanitizedKey);
+                }
             } catch (Exception e) {
-                throw new RuntimeException("Simulated upload failed: " + e.getMessage(), e);
+                throw new RuntimeException("Local upload failed: " + e.getMessage(), e);
             }
         }
 
@@ -152,7 +165,15 @@ public class S3StorageService implements StorageService {
         if (cached != null) {
             return cached;
         }
-        throw new RuntimeException("File not found in simulated S3 storage: " + sanitizedKey);
+        Path target = resolveLocalPath(sanitizedKey);
+        if (target != null && Files.exists(target)) {
+            try {
+                return Files.readAllBytes(target);
+            } catch (Exception ex) {
+                throw new RuntimeException("Failed to read local file: " + sanitizedKey, ex);
+            }
+        }
+        throw new RuntimeException("File not found in storage: " + sanitizedKey);
     }
 
     @Override
@@ -167,6 +188,23 @@ public class S3StorageService implements StorageService {
             }
         }
         localFallbackCache.remove(sanitizedKey);
+        Path target = resolveLocalPath(sanitizedKey);
+        if (target != null) {
+            try {
+                Files.deleteIfExists(target);
+            } catch (Exception ex) {
+                log.warn("Failed to delete local file [{}]: {}", target, ex.getMessage());
+            }
+        }
+    }
+
+    private Path resolveLocalPath(String sanitizedKey) {
+        if (localStorageDir == null || localStorageDir.isBlank()) {
+            return null;
+        }
+        Path base = Paths.get(localStorageDir).toAbsolutePath().normalize();
+        Path resolved = base.resolve(sanitizedKey).normalize();
+        return resolved.startsWith(base) ? resolved : null;
     }
 
     @Override

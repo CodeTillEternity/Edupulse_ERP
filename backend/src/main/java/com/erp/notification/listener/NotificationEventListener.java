@@ -9,6 +9,7 @@ import jakarta.mail.internet.MimeMessage;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.event.EventListener;
 import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.mail.javamail.MimeMessageHelper;
@@ -29,6 +30,12 @@ public class NotificationEventListener {
     private final JavaMailSender mailSender;
     private final TenantBrandingRepository tenantBrandingRepository;
     private final NotificationService notificationService;
+
+    @Value("${app.frontend.base-url:https://edupulse-frontend.onrender.com}")
+    private String frontendBaseUrl;
+
+    @Value("${app.mail.from:security@edupulseerp.in}")
+    private String fromEmail;
 
     public NotificationEventListener(
             @Autowired(required = false) JavaMailSender mailSender,
@@ -62,7 +69,10 @@ public class NotificationEventListener {
         String subdomain = resolveSubdomain(tenantId);
         String institutionName = resolveInstitutionName(tenantId);
 
-        String recoveryLink = String.format("https://%s.edupulseerp.in/reset-password?token=%s", subdomain, token);
+        String baseUrl = (frontendBaseUrl != null && !frontendBaseUrl.isBlank())
+                ? frontendBaseUrl.replaceAll("/+$", "")
+                : String.format("https://%s.edupulseerp.in", subdomain);
+        String recoveryLink = String.format("%s/reset-password?token=%s", baseUrl, token);
         log.info("Processing async password reset dispatch for user ID {} on subdomain '{}'", user.getId(), subdomain);
 
         // Record persistent in-app audit notification
@@ -89,7 +99,10 @@ public class NotificationEventListener {
             MimeMessageHelper helper = new MimeMessageHelper(message, true, "UTF-8");
 
             helper.setTo(recipientEmail);
-            helper.setFrom("security@edupulseerp.in", "EduPulse Security");
+            String senderEmail = (fromEmail != null && !fromEmail.isBlank())
+                    ? fromEmail
+                    : "security@edupulseerp.in";
+            helper.setFrom(senderEmail, "EduPulse Security");
             helper.setSubject(String.format("[%s] Password Reset Request", institutionName));
 
             String htmlBody = buildHtmlEmailTemplate(user.getUsername(), institutionName, recoveryLink);

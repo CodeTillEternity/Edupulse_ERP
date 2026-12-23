@@ -84,7 +84,7 @@ export default function BillingDashboard() {
         subscriptionId?: string;
         subscription_id?: string;
         keyId?: string;
-      }>('/api/v1/billing/razorpay-subscription', {
+      }>('/api/v1/saas/billing/razorpay-subscription', {
         planId: priceId,
         priceId,
       });

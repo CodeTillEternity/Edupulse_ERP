@@ -37,6 +37,17 @@ spring:
   jackson:
     serialization:
       write-dates-as-timestamps: false
+  security:
+    oauth2:
+      client:
+        registration:
+          google:
+            client-id: ${GOOGLE_CLIENT_ID:placeholder-google-client-id}
+            client-secret: ${GOOGLE_CLIENT_SECRET:placeholder-google-client-secret}
+            scope:
+              - openid
+              - profile
+              - email
 
 # Stripe B2B Subscription Billing Configuration
 stripe:
@@ -103,6 +114,11 @@ multitenancy:
 app:
   storage:
     document-dir: ${APP_STORAGE_DOCUMENT_DIR:uploads/documents}
+  frontend:
+    base-url: ${APP_FRONTEND_BASE_URL:http://localhost:5173}
+  cookie:
+    secure: ${APP_COOKIE_SECURE:false}
+    same-site: ${APP_COOKIE_SAME_SITE:Lax}
 
 # SpringDoc OpenAPI / Swagger Configuration
 springdoc:

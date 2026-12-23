@@ -241,6 +241,28 @@ public class TenantProvisioningService {
                 request.getAdminPassword(),
                 request.getAdminName()
         );
+
+        // Apply optional custom subdomain & database isolation preference when newly provisioned
+        if (!alreadyExists) {
+            boolean updated = false;
+            if (request.getSubdomain() != null && !request.getSubdomain().isBlank()) {
+                String customSlug = generateSubdomainSlug(request.getSubdomain());
+                registry.setSubdomain(customSlug);
+                if (registry.getBranding() != null && tenantBrandingRepository != null) {
+                    registry.getBranding().setCustomSubdomain(customSlug);
+                    tenantBrandingRepository.save(registry.getBranding());
+                }
+                updated = true;
+            }
+            if ("DEDICATED".equalsIgnoreCase(request.getDatabaseMode())) {
+                registry.setDatabaseMode("DEDICATED");
+                registry.setDatabaseRoutingKey(registry.getTenantId());
+                updated = true;
+            }
+            if (updated) {
+                registry = tenantRegistryRepository.save(registry);
+            }
+        }
         String message = alreadyExists
                 ? "Tenant already registered"
                 : "Tenant successfully provisioned with active 14-day trial";

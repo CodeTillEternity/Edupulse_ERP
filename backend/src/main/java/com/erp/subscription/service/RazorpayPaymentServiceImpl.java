@@ -35,13 +35,23 @@ public class RazorpayPaymentServiceImpl implements PaymentGatewayService {
                                            String successUrl,
                                            String cancelUrl) {
         log.info("Generating Razorpay subscription session for tenant [{}] on plan [{}]", tenantId, plan.getName());
+        String resolvedSubId = "sub_rzp_" + UUID.randomUUID().toString().replace("-", "").substring(0, 14);
+        String resolvedTier = plan.getName();
         if (saaSBillingService != null) {
             Map<String, Object> sub = saaSBillingService.createSubscriptionForUpgrade(tenantId, plan.getName());
             Object subId = sub.get("subscriptionId");
             if (subId != null && !subId.toString().isBlank()) {
-                return "https://checkout.razorpay.com/v1/checkout.js?subscription_id=" + subId;
+                resolvedSubId = subId.toString();
+            }
+            Object tier = sub.get("tier");
+            if (tier != null && !tier.toString().isBlank()) {
+                resolvedTier = tier.toString();
             }
         }
-        return "https://checkout.razorpay.com/v1/checkout.js?subscription_id=sub_rzp_" + UUID.randomUUID().toString().replace("-", "").substring(0, 14);
+        if (successUrl != null && !successUrl.isBlank()) {
+            return successUrl + (successUrl.contains("?") ? "&" : "?")
+                    + "subscription_id=" + resolvedSubId + "&tier=" + resolvedTier;
+        }
+        return "/billing/success?subscription_id=" + resolvedSubId + "&tier=" + resolvedTier;
     }
 }

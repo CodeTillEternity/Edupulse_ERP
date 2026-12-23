@@ -28,11 +28,11 @@ spring:
       data-source-properties:
         sslmode: ${DB_SSL_MODE:prefer}
 
-  # JPA & Hibernate: Set ddl-auto to update for initial live database schema generation
+  # JPA & Hibernate: Validate schema against Flyway migrations in cloud
   jpa:
     database-platform: org.hibernate.dialect.PostgreSQLDialect
     hibernate:
-      ddl-auto: update
+      ddl-auto: ${DDL_AUTO:validate}
     show-sql: false
     open-in-view: false
     properties:
@@ -53,11 +53,28 @@ spring:
       password: ${REDIS_PASSWORD:}
       timeout: 3000ms
 
-  # Schema Migrations (Flyway baseline ready)
+  # Schema Migrations (Flyway enabled by default in cloud)
   flyway:
-    enabled: ${FLYWAY_ENABLED:false}
+    enabled: ${FLYWAY_ENABLED:true}
     baseline-on-migrate: true
     baseline-version: "0"
+
+  # Outbound SMTP Mail (Password Reset & Notifications)
+  mail:
+    host: ${SMTP_HOST:}
+    port: ${SMTP_PORT:587}
+    username: ${SMTP_USER:}
+    password: ${SMTP_PASS:}
+    properties:
+      mail:
+        smtp:
+          auth: ${SMTP_AUTH:true}
+          starttls:
+            enable: ${SMTP_STARTTLS:true}
+            required: ${SMTP_STARTTLS:true}
+          connectiontimeout: 5000
+          timeout: 5000
+          writetimeout: 5000
 
 # Cloud Logging Configuration
 logging:
@@ -79,16 +96,27 @@ jwt:
   token-prefix: "Bearer "
   header-string: "Authorization"
 
-# Razorpay SaaS Payment Gateway Keys
+# Razorpay SaaS Payment Gateway Keys & Plan IDs
 razorpay:
   key-id: ${RAZORPAY_KEY_ID:rzp_test_placeholder}
   key-secret: ${RAZORPAY_KEY_SECRET:rzp_secret_placeholder}
   webhook-secret: ${RAZORPAY_WEBHOOK_SECRET:rzp_webhook_secret_placeholder}
+  plans:
+    starter: ${RAZORPAY_STARTER_PLAN_ID:plan_starter_placeholder}
+    pro: ${RAZORPAY_PRO_PLAN_ID:plan_pro_placeholder}
+    enterprise: ${RAZORPAY_ENTERPRISE_PLAN_ID:plan_enterprise_placeholder}
 
-# File Upload Storage
+# File Upload Storage, CORS, Cookies & Frontend URL
 app:
   storage:
     document-dir: ${APP_STORAGE_DOCUMENT_DIR:/var/lib/edupulse/uploads}
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:https://edupulseerp.in,https://www.edupulseerp.in,http://localhost:5173}
+  cookie:
+    secure: ${APP_COOKIE_SECURE:true}
+    same-site: ${APP_COOKIE_SAME_SITE:None}
+  frontend:
+    base-url: ${APP_FRONTEND_BASE_URL:https://edupulseerp.in}
 
 # Dedicated Multi-Tenant Database Fallback Routing
 multitenancy:

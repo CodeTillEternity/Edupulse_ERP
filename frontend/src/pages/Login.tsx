@@ -95,6 +95,38 @@ export default function Login() {
   }, [effectiveLogoUrl, effectivePrimary, effectiveSecondary, effectiveName]);
 
   useEffect(() => {
+    const oauthToken = searchParams.get('oauthToken');
+    const oauthError = searchParams.get('oauthError');
+
+    if (oauthError) {
+      const message =
+        oauthError === 'account_not_found'
+          ? 'No active institutional account found for this Google email. Please contact your admin or register a workspace.'
+          : 'Google sign-in could not be completed. Please try again.';
+      toast.error(message);
+      navigate('/login', { replace: true });
+      return;
+    }
+
+    if (oauthToken) {
+      const finalRole = (searchParams.get('role') || 'ADMIN').toUpperCase().replace(/^ROLE_/, '');
+      const finalUsername = searchParams.get('username') || 'admin';
+      const tenantId = searchParams.get('tenantId') || undefined;
+      const tenantStatus = searchParams.get('tenantStatus') || 'ACTIVE';
+
+      login(
+        oauthToken,
+        '',
+        { username: finalUsername, role: finalRole, permissions: [], tenantId, tenantStatus },
+        tenantId,
+        tenantStatus
+      );
+      toast.success('Signed in with Google!');
+      navigate(finalRole === 'STUDENT' ? '/portal' : '/dashboard', { replace: true });
+    }
+  }, [searchParams, login, navigate]);
+
+  useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.ctrlKey && e.shiftKey && (e.key === 'S' || e.key === 's')) {
         e.preventDefault();
@@ -399,6 +431,30 @@ export default function Login() {
                 )}
               </Button>
             </div>
+
+            {!isTauriDesktop() && (
+              <div className="pt-2">
+                <div className="relative flex py-2 items-center">
+                  <div className="flex-grow border-t border-slate-200" />
+                  <span className="flex-shrink mx-3 text-[11px] uppercase tracking-wider text-slate-400">
+                    or
+                  </span>
+                  <div className="flex-grow border-t border-slate-200" />
+                </div>
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  onClick={() => {
+                    const base = resolveBaseUrl().replace(/\/+$/, '');
+                    window.location.href = `${base}/oauth2/authorization/google`;
+                  }}
+                  className="w-full h-9 border-slate-200 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-xs rounded-none cursor-pointer"
+                >
+                  Continue with Google
+                </Button>
+              </div>
+            )}
           </form>
 
           {!isTauriDesktop() && (

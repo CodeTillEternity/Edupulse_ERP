@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { useNavigate, useSearchParams, Link } from 'react-router-dom';
 import { useQueryClient } from '@tanstack/react-query';
 import { useAuthStore } from '../store/useAuthStore';
+import { axiosClient } from '../api/axiosClient';
 import { CheckCircle2, ArrowRight, ShieldCheck, Sparkles, Building2, LayoutDashboard } from 'lucide-react';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from '../components/ui/card';
 import { Button } from '../components/ui/button';
@@ -17,8 +18,20 @@ export default function PaymentSuccess() {
   const paramTenantId = searchParams.get('tenant_id') || tenantId || 'apex-univ-demo';
 
   useEffect(() => {
-    // 1. Immediately transition local auth store to ACTIVE status
-    setTenantStatus('ACTIVE');
+    let active = true;
+    // 1. Verify subscription status from backend before updating local auth store
+    axiosClient
+      .get('/api/v1/saas/billing/subscription')
+      .then((res) => {
+        if (!active) return;
+        const status = res.data?.data?.accountStatus || res.data?.accountStatus;
+        if (status === 'ACTIVE') {
+          setTenantStatus('ACTIVE');
+        }
+      })
+      .catch(() => {
+        // Webhook may still be settling; keep server-authoritative status
+      });
 
     // 2. Invalidate all tenant queries to trigger fresh server hydration
     queryClient.invalidateQueries();
@@ -35,7 +48,10 @@ export default function PaymentSuccess() {
       });
     }, 1000);
 
-    return () => clearInterval(timer);
+    return () => {
+      active = false;
+      clearInterval(timer);
+    };
   }, [navigate, queryClient, setTenantStatus]);
 
   return (

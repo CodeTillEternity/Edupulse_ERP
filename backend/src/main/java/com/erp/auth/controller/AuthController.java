@@ -60,6 +60,12 @@ public class AuthController {
     private final JwtProperties jwtProperties;
     private final SubdomainTenantResolver subdomainTenantResolver;
 
+    @org.springframework.beans.factory.annotation.Value("${app.cookie.secure:true}")
+    private boolean cookieSecure = true;
+
+    @org.springframework.beans.factory.annotation.Value("${app.cookie.same-site:Lax}")
+    private String cookieSameSite = "Lax";
+
     @org.springframework.beans.factory.annotation.Autowired
     public AuthController(
             AuthService authService,
@@ -288,10 +294,10 @@ public class AuthController {
     private ResponseCookie createHttpOnlyRefreshCookie(String token, Duration maxAge) {
         return ResponseCookie.from(REFRESH_TOKEN_COOKIE_NAME, token)
                 .httpOnly(true)
-                .secure(true)
+                .secure(cookieSecure)
                 .path("/")
                 .maxAge(maxAge)
-                .sameSite("Strict")
+                .sameSite(cookieSameSite)
                 .build();
     }
 }

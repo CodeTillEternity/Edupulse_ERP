@@ -60,7 +60,13 @@ public class TenantLifecycleInterceptor implements HandlerInterceptor {
             return true;
         }
 
-        Optional<TenantRegistry> tenantOpt = tenantRegistryRepository.findById(tenantId);
+        Optional<TenantRegistry> tenantOpt;
+        try {
+            TenantContext.setTenantId("default");
+            tenantOpt = tenantRegistryRepository.findById(tenantId);
+        } finally {
+            TenantContext.setTenantId(tenantId);
+        }
         if (tenantOpt.isPresent()) {
             TenantRegistry tenant = tenantOpt.get();
             TenantStatus status = tenant.getStatus();

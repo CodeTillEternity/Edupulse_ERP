@@ -111,6 +111,11 @@ public class PasswordResetServiceImpl implements PasswordResetService {
             throw new InvalidTokenException("Invalid password reset request");
         }
 
+        String trimmedPassword = request.getNewPassword().trim();
+        if (trimmedPassword.length() < 8) {
+            throw new IllegalArgumentException("Password must be at least 8 characters in length");
+        }
+
         String tokenValue = request.getToken().trim();
         PasswordResetToken resetToken = passwordResetTokenRepository.findByToken(tokenValue)
                 .orElseThrow(() -> new InvalidTokenException("Invalid or unrecognized password reset token"));
@@ -121,7 +126,7 @@ public class PasswordResetServiceImpl implements PasswordResetService {
         }
 
         AppUser user = resetToken.getUser();
-        user.setPassword(passwordEncoder.encode(request.getNewPassword().trim()));
+        user.setPassword(passwordEncoder.encode(trimmedPassword));
         userRepository.save(user);
 
         // Invalidate token immediately upon successful password reset

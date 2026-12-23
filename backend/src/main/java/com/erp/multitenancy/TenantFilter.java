@@ -64,11 +64,10 @@ public class TenantFilter extends OncePerRequestFilter {
                 String tenantId = jwtService.extractTenantId(jwt);
                 if (tenantId != null && !tenantId.isBlank()) {
                     tenantId = tenantId.trim();
-                    TenantContext.setTenantId(tenantId);
-                    log.debug("TenantContext bound from JWT claims for tenant_id: [{}] on URI: [{}]", tenantId, request.getRequestURI());
 
-                    // Enforce Tenant Suspension Block
+                    // Enforce Tenant Suspension Block against central shared control-plane registry
                     if (tenantRegistryRepository != null && !isPublicEndpoint(request) && !isPlatformAdminEndpoint(request)) {
+                        TenantContext.setTenantId("default");
                         java.util.Optional<TenantRegistry> tenantOpt = tenantRegistryRepository.findById(tenantId);
                         if (tenantOpt.isPresent()) {
                             TenantRegistry tr = tenantOpt.get();
@@ -81,6 +80,9 @@ public class TenantFilter extends OncePerRequestFilter {
                             }
                         }
                     }
+
+                    TenantContext.setTenantId(tenantId);
+                    log.debug("TenantContext bound from JWT claims for tenant_id: [{}] on URI: [{}]", tenantId, request.getRequestURI());
                 } else {
                     // Valid JWT format but lacks required tenant_id claim
                     if (!isPublicEndpoint(request)) {
