@@ -11,6 +11,12 @@ server:
 spring:
   application:
     name: institutional-erp-backend
+  main:
+    lazy-initialization: true
+  data:
+    jpa:
+      repositories:
+        bootstrap-mode: lazy
 
   # Relational Database: Configured for Render's managed PostgreSQL instance
   datasource:
