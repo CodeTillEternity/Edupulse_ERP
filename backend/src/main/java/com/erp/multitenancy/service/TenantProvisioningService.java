@@ -4,6 +4,7 @@ import com.erp.auth.entity.AppUser;
 import com.erp.auth.model.Role;
 import com.erp.auth.repository.UserRepository;
 import com.erp.common.exception.ResourceNotFoundException;
+import com.erp.multitenancy.TenantContext;
 import com.erp.multitenancy.dto.TenantRegistrationRequest;
 import com.erp.multitenancy.dto.TenantRegistrationResponse;
 import com.erp.multitenancy.entity.TenantBranding;
@@ -183,7 +184,17 @@ public class TenantProvisioningService {
         superAdmin.setTenantId(tenantId);
         superAdmin.setEnabled(true);
 
-        userRepository.save(superAdmin);
+        String previousTenant = TenantContext.getTenantId();
+        try {
+            TenantContext.setTenantId(tenantId);
+            userRepository.save(superAdmin);
+        } finally {
+            if (previousTenant != null) {
+                TenantContext.setTenantId(previousTenant);
+            } else {
+                TenantContext.clear();
+            }
+        }
         log.info("Seeded initial SUPERADMIN user '{}' for tenant [{}] with configured credentials",
                 normalizedEmail, tenantId);
 
