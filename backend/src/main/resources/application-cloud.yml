@@ -132,3 +132,11 @@ springdoc:
     enabled: ${SWAGGER_ENABLED:true}
   swagger-ui:
     enabled: ${SWAGGER_ENABLED:true}
+
+# Actuator Health Checks: prevent placeholder SMTP or transient Redis from failing Render health probes
+management:
+  health:
+    mail:
+      enabled: false
+    redis:
+      enabled: false
