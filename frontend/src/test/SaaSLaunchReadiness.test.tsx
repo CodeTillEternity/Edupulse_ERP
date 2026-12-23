@@ -65,7 +65,7 @@ describe('SaaS Launch Readiness UI', () => {
       </MemoryRouter>
     );
 
-    expect(screen.getByRole('button', { name: /Continue with Google/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Sign in with Google/i })).toBeInTheDocument();
 
     await waitFor(() => {
       expect(useAuthStore.getState().isAuthenticated).toBe(true);
