@@ -7,14 +7,14 @@ databases:
     databaseName: edupulse_db
     user: edupulse_user
     region: oregon
-    plan: starter
+    plan: free
     ipAllowList: []
 
 services:
   - type: redis
     name: edupulse-redis
     region: oregon
-    plan: starter
+    plan: free
     maxmemoryPolicy: allkeys-lru
     ipAllowList: []
 
@@ -22,7 +22,7 @@ services:
     name: edupulse-backend
     env: docker
     region: oregon
-    plan: starter
+    plan: free
     dockerfilePath: ./backend/Dockerfile
     dockerContext: ./backend
     healthCheckPath: /actuator/health
@@ -101,11 +101,7 @@ services:
       - key: GOOGLE_CLIENT_SECRET
         sync: false
       - key: APP_STORAGE_DOCUMENT_DIR
-        value: /var/lib/edupulse/uploads
-    disk:
-      name: edupulse-uploads
-      mountPath: /var/lib/edupulse/uploads
-      sizeGB: 5
+        value: /tmp/edupulse/uploads
 
   - type: web
     name: edupulse-frontend
