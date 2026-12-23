@@ -287,12 +287,23 @@ export default function MarketingLayout({ children }: { children: ReactNode }) {
           </div>
 
           <div className="border-t border-zinc-800 mt-10 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-            <p className="text-sm text-zinc-400">
-              © {CURRENT_YEAR} EduPulse · edupulseerp.in
-            </p>
-            <p className="text-sm text-zinc-400">
-              Built for Indian educational institutions.
-            </p>
+            <div className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-3 text-sm text-zinc-400">
+              <span>© {CURRENT_YEAR} EduPulse · edupulseerp.in</span>
+              <span className="hidden sm:inline text-zinc-700">·</span>
+              <span>Built for Indian educational institutions.</span>
+            </div>
+            <div className="flex items-center gap-3">
+              <span className="text-sm text-zinc-400">
+                Rights held by <span className="text-zinc-200 font-medium">Code Till Eternity</span>
+              </span>
+              <div className="bg-white rounded-md px-2 py-1 flex items-center justify-center shadow-sm">
+                <img
+                  src="/code-till-eternity.png"
+                  alt="Code Till Eternity"
+                  className="h-7 w-auto object-contain"
+                />
+              </div>
+            </div>
           </div>
         </div>
 
