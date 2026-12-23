@@ -13,10 +13,6 @@ spring:
     name: institutional-erp-backend
   main:
     lazy-initialization: true
-  data:
-    jpa:
-      repositories:
-        bootstrap-mode: lazy
 
   # Relational Database: Configured for Render's managed PostgreSQL instance
   datasource:
@@ -50,8 +46,11 @@ spring:
           order_inserts: true
           order_updates: true
 
-  # Distributed Redis Cache & Session Broker
+  # Distributed Redis Cache, Lazy JPA Repositories & Session Broker
   data:
+    jpa:
+      repositories:
+        bootstrap-mode: lazy
     redis:
       url: ${REDIS_URL:}
       host: ${REDIS_HOST:localhost}
