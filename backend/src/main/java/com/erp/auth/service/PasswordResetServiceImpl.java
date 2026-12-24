@@ -63,7 +63,8 @@ public class PasswordResetServiceImpl implements PasswordResetService {
         String institutionalId = request.getInstitutionalId().trim();
 
         // Step 1: Look up user by registered email
-        Optional<AppUser> userOpt = userRepository.findByEmailIgnoreCase(normalizedEmail);
+        Optional<AppUser> userOpt = userRepository.findGlobalByUsernameOrEmailIgnoreCase(normalizedEmail)
+                .or(() -> userRepository.findByEmailIgnoreCase(normalizedEmail));
         if (userOpt.isEmpty()) {
             log.info("Password reset requested for non-existent email: [PROTECTED]");
             return; // Generic success abstraction to prevent user enumeration

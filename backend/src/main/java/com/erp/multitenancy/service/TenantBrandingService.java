@@ -51,7 +51,7 @@ public class TenantBrandingService {
      * Finds branding data by custom subdomain (e.g. "dps", "stanford").
      * Also checks if the subdomain directly matches a tenant_id as fallback.
      */
-    @Cacheable(value = "tenantBranding", key = "#subdomain != null ? #subdomain.trim().toLowerCase() : ''", unless = "#result == null || !#result.isPresent()")
+    @Cacheable(value = "tenantBranding", key = "#subdomain != null ? #subdomain.trim().toLowerCase() : ''", unless = "#result == null")
     @Transactional(readOnly = true)
     public Optional<TenantBrandingDTO> getBrandingBySubdomain(String subdomain) {
         if (subdomain == null || subdomain.isBlank()) {

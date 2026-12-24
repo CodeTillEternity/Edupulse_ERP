@@ -82,7 +82,8 @@ public class OAuth2AuthenticationSuccessHandler implements AuthenticationSuccess
             return;
         }
 
-        Optional<AppUser> userOpt = userRepository.findByEmailIgnoreCase(email.trim());
+        Optional<AppUser> userOpt = userRepository.findGlobalByUsernameOrEmailIgnoreCase(email.trim())
+                .or(() -> userRepository.findByEmailIgnoreCase(email.trim()));
         if (userOpt.isEmpty()) {
             String fullName = oauthUser.getAttribute("name");
             String registerUrl = UriComponentsBuilder.fromUriString(baseUrl + "/register")

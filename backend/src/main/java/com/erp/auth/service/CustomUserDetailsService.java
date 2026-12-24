@@ -19,7 +19,8 @@ public class CustomUserDetailsService implements UserDetailsService {
 
     @Override
     public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
-        AppUser user = userRepository.findByUsernameIgnoreCase(username)
+        AppUser user = userRepository.findGlobalByUsernameOrEmailIgnoreCase(username)
+                .or(() -> userRepository.findByUsernameIgnoreCase(username))
                 .or(() -> userRepository.findByEmailIgnoreCase(username))
                 .orElseThrow(() -> new UsernameNotFoundException("User not found with identifier: " + username));
         
@@ -36,7 +37,8 @@ public class CustomUserDetailsService implements UserDetailsService {
     }
 
     public UserDetails loadUserByUsernameAndTenantId(String username, String tenantId) throws UsernameNotFoundException {
-        AppUser user = userRepository.findByUsernameIgnoreCaseAndTenantId(username, tenantId)
+        AppUser user = userRepository.findGlobalByUsernameOrEmailAndTenantIdIgnoreCase(username, tenantId)
+                .or(() -> userRepository.findByUsernameIgnoreCaseAndTenantId(username, tenantId))
                 .or(() -> userRepository.findByEmailIgnoreCaseAndTenantId(username, tenantId))
                 .orElseThrow(() -> new UsernameNotFoundException(
                         "User not found with identifier '" + username + "' in tenant '" + tenantId + "'"));

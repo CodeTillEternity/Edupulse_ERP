@@ -2,6 +2,8 @@ package com.erp.auth.repository;
 
 import com.erp.auth.entity.AppUser;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
 import java.util.Optional;
@@ -21,4 +23,10 @@ public interface UserRepository extends JpaRepository<AppUser, Long> {
 
     boolean existsByUsernameIgnoreCaseAndTenantId(String username, String tenantId);
     boolean existsByEmailIgnoreCaseAndTenantId(String email, String tenantId);
+
+    @Query(value = "SELECT * FROM users WHERE LOWER(username) = LOWER(:identifier) OR LOWER(email) = LOWER(:identifier) LIMIT 1", nativeQuery = true)
+    Optional<AppUser> findGlobalByUsernameOrEmailIgnoreCase(@Param("identifier") String identifier);
+
+    @Query(value = "SELECT * FROM users WHERE (LOWER(username) = LOWER(:identifier) OR LOWER(email) = LOWER(:identifier)) AND tenant_id = :tenantId LIMIT 1", nativeQuery = true)
+    Optional<AppUser> findGlobalByUsernameOrEmailAndTenantIdIgnoreCase(@Param("identifier") String identifier, @Param("tenantId") String tenantId);
 }
