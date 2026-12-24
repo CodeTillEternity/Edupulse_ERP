@@ -36,6 +36,7 @@ public class StudentDocumentController {
     }
 
     @GetMapping("/api/v1/students/{studentId}/photo")
+    @PreAuthorize("@securityOwnershipService.canAccessStudentData(authentication, #studentId) or hasAnyRole('ADMIN', 'SUPER_ADMIN', 'FACULTY')")
     @Operation(summary = "Get Student Photo", description = "Streams student profile photograph or returns 404")
     public ResponseEntity<Resource> getStudentPhoto(@PathVariable Long studentId) {
         try {

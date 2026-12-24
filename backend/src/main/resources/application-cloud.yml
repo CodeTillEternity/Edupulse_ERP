@@ -131,12 +131,12 @@ multitenancy:
     password: ${DEDICATED_DB_PASSWORD:${DB_PASS:${SPRING_DATASOURCE_PASSWORD:}}}
     driver-class-name: org.postgresql.Driver
 
-# OpenAPI / Swagger Documentation
+# OpenAPI / Swagger Documentation (disabled by default in production)
 springdoc:
   api-docs:
-    enabled: ${SWAGGER_ENABLED:true}
+    enabled: ${SWAGGER_ENABLED:false}
   swagger-ui:
-    enabled: ${SWAGGER_ENABLED:true}
+    enabled: ${SWAGGER_ENABLED:false}
 
 # Actuator Health Checks: prevent placeholder SMTP or transient Redis from failing Render health probes
 management:

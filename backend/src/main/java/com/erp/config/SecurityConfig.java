@@ -61,6 +61,9 @@ public class SecurityConfig {
                 headers.httpStrictTransportSecurity(hsts -> hsts
                     .includeSubDomains(true)
                     .maxAgeInSeconds(31536000));
+                headers.contentSecurityPolicy(csp -> csp
+                    .policyDirectives("default-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'"));
+                headers.cacheControl(org.springframework.security.config.Customizer.withDefaults());
             })
             .exceptionHandling(exception -> exception
                 .authenticationEntryPoint(jwtAuthenticationEntryPoint)
@@ -85,7 +88,6 @@ public class SecurityConfig {
                 .requestMatchers(org.springframework.http.HttpMethod.GET, "/api/v1/admissions/public/programs", "/api/v1/admissions/public/academic-years").permitAll()
                 .requestMatchers(org.springframework.http.HttpMethod.POST, "/api/v1/admissions/public/register").permitAll()
                 .requestMatchers("/api/v1/admissions/public/**").authenticated()
-                .requestMatchers(org.springframework.http.HttpMethod.GET, "/api/v1/students/*/photo").permitAll()
                 .requestMatchers("/api/v1/portal/**").hasAnyRole("STUDENT", "SUPER_ADMIN", "ADMIN")
                 .anyRequest().authenticated()
             )

@@ -39,8 +39,10 @@ public class RateLimitInterceptor implements HandlerInterceptor {
 
     private static final Logger log = LoggerFactory.getLogger(RateLimitInterceptor.class);
 
+    public static final int STRICT_AUTH_RPM_LIMIT = 15;
     public static final int PUBLIC_RPM_LIMIT = 100;
     public static final int AUTHENTICATED_RPM_LIMIT = 300;
+    private static final int MAX_IN_MEMORY_BUCKETS = 10_000;
 
     private final RedisConnectionFactory redisConnectionFactory;
     private LettuceBasedProxyManager<byte[]> proxyManager;
@@ -48,12 +50,19 @@ public class RateLimitInterceptor implements HandlerInterceptor {
     // Resilient in-memory fallback for local development / testing without active Redis instance
     private final Map<String, Bucket> inMemoryBuckets = new ConcurrentHashMap<>();
 
+    private final BucketConfiguration strictAuthBucketConfiguration;
     private final BucketConfiguration publicBucketConfiguration;
     private final BucketConfiguration authenticatedBucketConfiguration;
 
     @Autowired
     public RateLimitInterceptor(@Autowired(required = false) RedisConnectionFactory redisConnectionFactory) {
         this.redisConnectionFactory = redisConnectionFactory;
+
+        Bandwidth strictAuthLimit = Bandwidth.builder()
+                .capacity(STRICT_AUTH_RPM_LIMIT)
+                .refillGreedy(STRICT_AUTH_RPM_LIMIT, Duration.ofMinutes(1))
+                .build();
+        this.strictAuthBucketConfiguration = BucketConfiguration.builder().addLimit(strictAuthLimit).build();
 
         Bandwidth publicLimit = Bandwidth.builder()
                 .capacity(PUBLIC_RPM_LIMIT)
@@ -90,12 +99,14 @@ public class RateLimitInterceptor implements HandlerInterceptor {
     @Override
     public boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler) throws Exception {
         String path = request.getRequestURI();
-        boolean isPublic = isPublicEndpoint(path);
+        boolean isStrictAuth = isStrictAuthEndpoint(path);
+        boolean isPublic = !isStrictAuth && isPublicEndpoint(path);
 
         String rateLimitKey;
-        if (isPublic) {
-            String clientIp = resolveClientIp(request);
-            rateLimitKey = "rate_limit:ip:" + clientIp;
+        if (isStrictAuth) {
+            rateLimitKey = "rate_limit:strict_auth:ip:" + resolveClientIp(request);
+        } else if (isPublic) {
+            rateLimitKey = "rate_limit:ip:" + resolveClientIp(request);
         } else {
             String tenantId = resolveTenantId(request);
             if (tenantId != null && !tenantId.isBlank()) {
@@ -105,7 +116,7 @@ public class RateLimitInterceptor implements HandlerInterceptor {
             }
         }
 
-        Bucket bucket = resolveBucket(rateLimitKey, isPublic);
+        Bucket bucket = resolveBucket(rateLimitKey, isStrictAuth, isPublic);
         ConsumptionProbe probe = bucket.tryConsumeAndReturnRemaining(1);
 
         if (probe.isConsumed()) {
@@ -120,9 +131,13 @@ public class RateLimitInterceptor implements HandlerInterceptor {
     }
 
     public Bucket resolveBucket(String key, boolean isPublic) {
-        Supplier<BucketConfiguration> configSupplier = isPublic
-                ? () -> publicBucketConfiguration
-                : () -> authenticatedBucketConfiguration;
+        return resolveBucket(key, false, isPublic);
+    }
+
+    public Bucket resolveBucket(String key, boolean isStrictAuth, boolean isPublic) {
+        Supplier<BucketConfiguration> configSupplier = isStrictAuth
+                ? () -> strictAuthBucketConfiguration
+                : (isPublic ? () -> publicBucketConfiguration : () -> authenticatedBucketConfiguration);
 
         if (proxyManager != null) {
             try {
@@ -133,7 +148,10 @@ public class RateLimitInterceptor implements HandlerInterceptor {
             }
         }
 
-        int capacity = isPublic ? PUBLIC_RPM_LIMIT : AUTHENTICATED_RPM_LIMIT;
+        if (inMemoryBuckets.size() >= MAX_IN_MEMORY_BUCKETS && !inMemoryBuckets.containsKey(key)) {
+            inMemoryBuckets.clear();
+        }
+        int capacity = isStrictAuth ? STRICT_AUTH_RPM_LIMIT : (isPublic ? PUBLIC_RPM_LIMIT : AUTHENTICATED_RPM_LIMIT);
         return inMemoryBuckets.computeIfAbsent(key, k -> Bucket.builder()
                 .addLimit(Bandwidth.builder()
                         .capacity(capacity)
@@ -142,24 +160,57 @@ public class RateLimitInterceptor implements HandlerInterceptor {
                 .build());
     }
 
+    private boolean isStrictAuthEndpoint(String path) {
+        if (path == null) {
+            return false;
+        }
+        return path.equals("/auth/login")
+                || path.equals("/api/auth/login")
+                || path.equals("/auth/forgot-password")
+                || path.equals("/auth/reset-password")
+                || path.equals("/api/auth/forgot-password")
+                || path.equals("/api/auth/reset-password")
+                || path.startsWith("/api/password/")
+                || path.equals("/api/v1/saas/register")
+                || path.equals("/api/v1/saas/onboard")
+                || path.equals("/api/v1/saas/public/onboard")
+                || path.equals("/api/v1/admissions/public/register");
+    }
+
     private boolean isPublicEndpoint(String path) {
         if (path == null) {
             return false;
         }
-        return path.startsWith("/api/auth/")
+        return path.startsWith("/auth/")
+                || path.startsWith("/api/auth/")
                 || path.startsWith("/api/public/")
+                || path.startsWith("/api/v1/public/")
+                || path.startsWith("/api/v1/saas/public/")
+                || path.startsWith("/oauth2/")
+                || path.startsWith("/login/oauth2/")
                 || path.startsWith("/actuator/")
                 || path.equals("/error");
     }
 
     private String resolveClientIp(HttpServletRequest request) {
-        String xForwardedFor = request.getHeader("X-Forwarded-For");
-        if (xForwardedFor != null && !xForwardedFor.isBlank()) {
-            return xForwardedFor.split(",")[0].trim();
+        String cfConnectingIp = request.getHeader("CF-Connecting-IP");
+        if (cfConnectingIp != null && !cfConnectingIp.isBlank()) {
+            return cfConnectingIp.trim();
         }
         String xRealIp = request.getHeader("X-Real-IP");
         if (xRealIp != null && !xRealIp.isBlank()) {
             return xRealIp.trim();
+        }
+        String xForwardedFor = request.getHeader("X-Forwarded-For");
+        if (xForwardedFor != null && !xForwardedFor.isBlank()) {
+            // Use the right-most proxy-appended IP to prevent client-side X-Forwarded-For header spoofing
+            String[] parts = xForwardedFor.split(",");
+            for (int i = parts.length - 1; i >= 0; i--) {
+                String candidate = parts[i].trim();
+                if (!candidate.isEmpty()) {
+                    return candidate;
+                }
+            }
         }
         String remoteAddr = request.getRemoteAddr();
         return (remoteAddr != null && !remoteAddr.isBlank()) ? remoteAddr : "127.0.0.1";

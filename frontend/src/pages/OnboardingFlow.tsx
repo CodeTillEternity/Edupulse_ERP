@@ -111,8 +111,8 @@ export default function OnboardingFlow() {
       setErrorMsg('Please enter a valid institutional work email.');
       return;
     }
-    if (!formData.adminPassword || formData.adminPassword.length < 6) {
-      setErrorMsg('Password must be at least 6 characters long.');
+    if (!formData.adminPassword || formData.adminPassword.length < 8) {
+      setErrorMsg('Password must be at least 8 characters long.');
       return;
     }
     if (formData.adminPassword !== formData.confirmPassword) {
@@ -404,16 +404,18 @@ export default function OnboardingFlow() {
                           </button>
                           <button
                             type="button"
-                            onClick={() => handleChange('databaseMode', 'DEDICATED')}
-                            className={`p-3 text-left border transition-colors cursor-pointer ${
-                              formData.databaseMode === 'DEDICATED'
-                                ? 'border-white bg-zinc-900 text-white'
-                                : 'border-zinc-800 bg-[#09090B] text-zinc-400 hover:border-zinc-700'
-                            }`}
+                            disabled
+                            title="Dedicated database routing is available on Enterprise plans after trial upgrade"
+                            className="p-3 text-left border border-zinc-800/70 bg-[#09090B]/60 text-zinc-500 cursor-not-allowed opacity-75"
                           >
-                            <div className="text-xs font-semibold">Dedicated Database</div>
+                            <div className="flex items-center justify-between gap-2">
+                              <span className="text-xs font-semibold">Dedicated Database</span>
+                              <span className="text-[10px] uppercase tracking-wider px-1.5 py-0.5 bg-zinc-800 text-zinc-300">
+                                Enterprise
+                              </span>
+                            </div>
                             <div className="text-[11px] text-zinc-500 mt-0.5">
-                              Isolated database partition for your campus
+                              Available via Enterprise upgrade after workspace creation
                             </div>
                           </button>
                         </div>

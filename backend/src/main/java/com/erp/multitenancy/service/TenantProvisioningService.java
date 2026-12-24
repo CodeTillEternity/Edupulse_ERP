@@ -121,6 +121,10 @@ public class TenantProvisioningService {
             throw new IllegalArgumentException("Admin email is required");
         }
 
+        if (password != null && !password.isBlank() && password.length() < 8) {
+            throw new IllegalArgumentException("Admin password must be at least 8 characters long");
+        }
+
         String normalizedName = name.trim();
         String normalizedEmail = email.trim().toLowerCase();
 
@@ -277,10 +281,11 @@ public class TenantProvisioningService {
                 }
                 updated = true;
             }
+            // Self-serve trial signups always start on SHARED (PostgreSQL RLS) isolation;
+            // DEDICATED database routing is provisioned only after Enterprise upgrade or by SuperAdmin migration.
             if ("DEDICATED".equalsIgnoreCase(request.getDatabaseMode())) {
-                registry.setDatabaseMode("DEDICATED");
-                registry.setDatabaseRoutingKey(registry.getTenantId());
-                updated = true;
+                log.info("Ignoring DEDICATED databaseMode during self-serve trial registration for tenant [{}]; defaulting to SHARED",
+                        registry.getTenantId());
             }
             if (updated) {
                 registry = tenantRegistryRepository.save(registry);

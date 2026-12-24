@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { getStudentPhotoUrl } from '../config/api';
+import React, { useEffect, useState } from 'react';
+import { apiClient } from '../config/api';
 
 export interface StudentAvatarProps {
   studentId?: number | string | null;
@@ -34,6 +34,7 @@ export const StudentAvatar: React.FC<StudentAvatarProps> = ({
 }) => {
   const [erroredUrl, setErroredUrl] = useState<string | null>(null);
   const [loadedUrl, setLoadedUrl] = useState<string | null>(null);
+  const [blobUrl, setBlobUrl] = useState<string | null>(null);
 
   // Compute initials
   const computeInitials = () => {
@@ -57,12 +58,46 @@ export const StudentAvatar: React.FC<StudentAvatarProps> = ({
 
   const initials = computeInitials();
 
-  const photoUrl = propPhotoUrl !== undefined
-    ? (propPhotoUrl
-        ? (propPhotoUrl.startsWith('http') ? propPhotoUrl : getStudentPhotoUrl(studentId, photoTimestamp))
-        : null)
-    : (studentId ? getStudentPhotoUrl(studentId, photoTimestamp) : null);
-  const hasError = Boolean(photoUrl && erroredUrl === photoUrl);
+  const isExternalHttpUrl = Boolean(propPhotoUrl && propPhotoUrl.startsWith('http') && !propPhotoUrl.includes('/api/v1/students/'));
+  const apiPhotoPath = !isExternalHttpUrl && (propPhotoUrl || (propPhotoUrl === undefined && studentId))
+    ? (studentId ? `/api/v1/students/${studentId}/photo${photoTimestamp ? `?t=${photoTimestamp}` : ''}` : null)
+    : null;
+
+  useEffect(() => {
+    if (!apiPhotoPath) {
+      setBlobUrl(null);
+      return;
+    }
+
+    let cancelled = false;
+    let createdUrl: string | null = null;
+
+    apiClient
+      .get(apiPhotoPath, { responseType: 'blob' })
+      .then((res) => {
+        if (cancelled || !res.data || res.data.size === 0) return;
+        createdUrl = URL.createObjectURL(res.data);
+        setBlobUrl(createdUrl);
+        setErroredUrl(null);
+      })
+      .catch(() => {
+        if (!cancelled) {
+          setBlobUrl(null);
+          setErroredUrl(apiPhotoPath);
+          onError?.();
+        }
+      });
+
+    return () => {
+      cancelled = true;
+      if (createdUrl) {
+        URL.revokeObjectURL(createdUrl);
+      }
+    };
+  }, [apiPhotoPath]);
+
+  const photoUrl = isExternalHttpUrl ? propPhotoUrl! : blobUrl;
+  const hasError = Boolean((photoUrl && erroredUrl === photoUrl) || (apiPhotoPath && erroredUrl === apiPhotoPath));
   const isLoaded = Boolean(photoUrl && loadedUrl === photoUrl);
   const showImage = Boolean(photoUrl && !hasError);
 

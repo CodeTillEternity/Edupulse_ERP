@@ -1,5 +1,6 @@
 package com.erp.saas;
 
+import com.erp.common.ratelimit.RateLimitInterceptor;
 import com.erp.subscription.entity.SubscriptionPlan;
 import com.erp.subscription.entity.TenantSubscription;
 import com.erp.subscription.repository.SubscriptionPlanRepository;
@@ -224,5 +225,53 @@ class SaaSLaunchReadinessTest {
 
         billingService.handleSubscriptionCancelled(cancelPayload, "");
         verify(tenantProvisioningService).updateTenantStatus("oxford_erp", AccountStatus.SUSPENDED);
+    }
+
+    @Test
+    void rateLimitInterceptorEnforcesStrictAuthLimitAndIgnoresSpoofedLeftXForwardedFor() throws Exception {
+        RateLimitInterceptor interceptor = new RateLimitInterceptor();
+
+        for (int i = 0; i < RateLimitInterceptor.STRICT_AUTH_RPM_LIMIT; i++) {
+            MockHttpServletRequest req = new MockHttpServletRequest("POST", "/auth/login");
+            req.addHeader("X-Forwarded-For", "198.51.100." + (i + 1) + ", 203.0.113.50");
+            MockHttpServletResponse res = new MockHttpServletResponse();
+            assertThat(interceptor.preHandle(req, res, new Object())).isTrue();
+        }
+
+        MockHttpServletRequest blockedReq = new MockHttpServletRequest("POST", "/auth/login");
+        blockedReq.addHeader("X-Forwarded-For", "198.51.100.250, 203.0.113.50");
+        MockHttpServletResponse blockedRes = new MockHttpServletResponse();
+
+        assertThat(interceptor.preHandle(blockedReq, blockedRes, new Object())).isFalse();
+        assertThat(blockedRes.getStatus()).isEqualTo(429);
+    }
+
+    @Test
+    void tenantFilterEnforcesTenantIsolationOnStudentPhotoEndpoint() throws Exception {
+        when(jwtService.extractTenantId("tenant-beta-jwt")).thenReturn("tenant-beta");
+
+        TenantFilter filter = new TenantFilter(jwtService, tenantRegistryRepository);
+        MockHttpServletRequest req = new MockHttpServletRequest("GET", "/api/v1/students/42/photo");
+        req.addHeader("Authorization", "Bearer tenant-beta-jwt");
+        MockHttpServletResponse res = new MockHttpServletResponse();
+
+        AtomicReference<String> observedTenant = new AtomicReference<>();
+        FilterChain chain = (request, response) -> observedTenant.set(TenantContext.getTenantId());
+
+        filter.doFilter(req, res, chain);
+        assertThat(observedTenant.get()).isEqualTo("tenant-beta");
+    }
+
+    @Test
+    void tenantProvisioningRejectsWeakAdminPasswordUnderEightChars() {
+        TenantProvisioningService service = new TenantProvisioningService(
+                tenantRegistryRepository,
+                userRepository,
+                passwordEncoder
+        );
+
+        assertThatThrownBy(() -> service.provisionNewInstitution("Secure Academy", "admin@secure.edu", "123456", "Admin"))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessageContaining("8 characters");
     }
 }

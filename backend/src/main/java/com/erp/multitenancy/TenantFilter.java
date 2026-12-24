@@ -133,7 +133,6 @@ public class TenantFilter extends OncePerRequestFilter {
                path.startsWith("/actuator/") ||
                path.startsWith("/v3/api-docs") ||
                path.startsWith("/swagger-ui") ||
-               path.startsWith("/api/v1/admissions/public/") ||
-               (path.startsWith("/api/v1/students/") && path.endsWith("/photo"));
+               path.startsWith("/api/v1/admissions/public/");
     }
 }
