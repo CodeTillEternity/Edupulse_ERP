@@ -61,26 +61,12 @@ export const TenantBillingSettings: React.FC = () => {
       if (res.data?.success && res.data.data) {
         setSubscription(res.data.data);
       } else {
-        setSubscription({
-          tenantId: user?.tenantId || 'tenant-current',
-          institutionName: user?.username ? `${user.username}'s Institution` : 'Institutional Workspace',
-          subscriptionTier: 'TRIAL',
-          accountStatus: 'TRIAL',
-          trialDaysRemaining: 12,
-          trialEndDate: new Date(Date.now() + 12 * 86400000).toISOString(),
-          upcomingInvoiceDate: new Date(Date.now() + 12 * 86400000).toISOString(),
-        });
+        setSubscription(null);
+        toast.error('Could not load institutional subscription details.');
       }
     } catch {
-      setSubscription({
-        tenantId: user?.tenantId || 'tenant-current',
-        institutionName: 'Institutional Workspace',
-        subscriptionTier: 'TRIAL',
-        accountStatus: 'TRIAL',
-        trialDaysRemaining: 14,
-        trialEndDate: new Date(Date.now() + 14 * 86400000).toISOString(),
-        upcomingInvoiceDate: new Date(Date.now() + 14 * 86400000).toISOString(),
-      });
+      setSubscription(null);
+      toast.error('Failed to connect to billing service.');
     } finally {
       setLoading(false);
     }
@@ -95,28 +81,12 @@ export const TenantBillingSettings: React.FC = () => {
         if (res.data?.success && res.data.data) {
           setSubscription(res.data.data);
         } else {
-          setSubscription({
-            tenantId: user?.tenantId || 'tenant-current',
-            institutionName: user?.username ? `${user.username}'s Institution` : 'Institutional Workspace',
-            subscriptionTier: 'TRIAL',
-            accountStatus: 'TRIAL',
-            trialDaysRemaining: 12,
-            trialEndDate: new Date(Date.now() + 12 * 86400000).toISOString(),
-            upcomingInvoiceDate: new Date(Date.now() + 12 * 86400000).toISOString(),
-          });
+          setSubscription(null);
         }
       })
       .catch(() => {
         if (!active) return;
-        setSubscription({
-          tenantId: user?.tenantId || 'tenant-current',
-          institutionName: 'Institutional Workspace',
-          subscriptionTier: 'TRIAL',
-          accountStatus: 'TRIAL',
-          trialDaysRemaining: 14,
-          trialEndDate: new Date(Date.now() + 14 * 86400000).toISOString(),
-          upcomingInvoiceDate: new Date(Date.now() + 14 * 86400000).toISOString(),
-        });
+        setSubscription(null);
       })
       .finally(() => {
         if (active) setLoading(false);

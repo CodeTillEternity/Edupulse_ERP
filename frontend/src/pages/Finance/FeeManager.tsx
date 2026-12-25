@@ -734,9 +734,6 @@ export default function FeeManager() {
                             {h.name}
                           </option>
                         ))}
-                        {feeHeads.length === 0 && (
-                          <option value="1">Tuition Fee (Default)</option>
-                        )}
                       </select>
 
                       <div className="w-32 relative">

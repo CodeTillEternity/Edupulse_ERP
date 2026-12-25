@@ -222,24 +222,22 @@ export default function InstitutionProfile() {
       // 1. Update local reactive store & desktop persistence
       updateInstitution(formData);
 
-      // 2. Try syncing with backend institutions table if available
+      // 2. Sync with backend institutions table
       try {
         await apiClient.put('/api/v1/institutions/1', {
           name: formData.name,
           code: formData.code,
-        }).catch(async () => {
-          await apiClient.post('/api/v1/institutions', {
-            name: formData.name,
-            code: formData.code,
-          }).catch(() => {});
         });
       } catch {
-        // Backend sync is optional / non-blocking
+        await apiClient.post('/api/v1/institutions', {
+          name: formData.name,
+          code: formData.code,
+        });
       }
 
       toast.success('Institution profile, logo, and brand theme gradient updated!');
     } catch {
-      toast.error('Failed to update institution profile.');
+      toast.error('Saved locally, but failed to sync institution profile to backend.');
     } finally {
       setSaving(false);
     }

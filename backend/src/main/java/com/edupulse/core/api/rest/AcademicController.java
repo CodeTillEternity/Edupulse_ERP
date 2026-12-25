@@ -31,7 +31,7 @@ import java.util.List;
 @RestController("coreAcademicController")
 @RequestMapping("/api/v1/academic")
 @Tag(name = "Core Academic Management", description = "Multi-tenant Faculty, Course, and Offering registry API")
-@PreAuthorize("hasAnyRole('SUPERADMIN', 'ACADEMIC_ADMIN')")
+@PreAuthorize("hasAnyRole('SUPER_ADMIN', 'ADMIN')")
 public class AcademicController {
 
     private final AcademicService academicService;
@@ -45,7 +45,7 @@ public class AcademicController {
      */
     @PostMapping("/faculty")
     @ResponseStatus(HttpStatus.CREATED)
-    @PreAuthorize("hasAnyRole('SUPERADMIN', 'ACADEMIC_ADMIN')")
+    @PreAuthorize("hasAnyRole('SUPER_ADMIN', 'ADMIN')")
     @Operation(summary = "Create Faculty", description = "Onboards a new faculty member under the active tenant")
     public ResponseEntity<FacultyResponseDTO> createFaculty(@Valid @RequestBody FacultyRequestDTO request) {
         FacultyResponseDTO response = academicService.createFaculty(request);
@@ -56,7 +56,7 @@ public class AcademicController {
      * Retrieves all Faculty members for the active tenant.
      */
     @GetMapping("/faculty")
-    @PreAuthorize("hasAnyRole('SUPERADMIN', 'ACADEMIC_ADMIN')")
+    @PreAuthorize("hasAnyRole('SUPER_ADMIN', 'ADMIN')")
     @Operation(summary = "Get All Faculty", description = "Retrieves all faculty members scoped by the active tenant boundary")
     public ResponseEntity<List<FacultyResponseDTO>> getAllFaculty() {
         List<FacultyResponseDTO> facultyList = academicService.getAllFaculty();
@@ -68,7 +68,7 @@ public class AcademicController {
      */
     @PostMapping("/courses")
     @ResponseStatus(HttpStatus.CREATED)
-    @PreAuthorize("hasAnyRole('SUPERADMIN', 'ACADEMIC_ADMIN')")
+    @PreAuthorize("hasAnyRole('SUPER_ADMIN', 'ADMIN')")
     @Operation(summary = "Create Course", description = "Creates a new academic course under the active tenant")
     public ResponseEntity<CourseResponseDTO> createCourse(@Valid @RequestBody CourseRequestDTO request) {
         CourseResponseDTO response = academicService.createCourse(request);
@@ -79,7 +79,7 @@ public class AcademicController {
      * Retrieves all Courses for the active tenant.
      */
     @GetMapping("/courses")
-    @PreAuthorize("hasAnyRole('SUPERADMIN', 'ACADEMIC_ADMIN')")
+    @PreAuthorize("hasAnyRole('SUPER_ADMIN', 'ADMIN')")
     @Operation(summary = "Get All Courses", description = "Retrieves all academic courses scoped by tenant")
     public ResponseEntity<List<CourseResponseDTO>> getAllCourses() {
         List<CourseResponseDTO> courses = academicService.getAllCourses();
@@ -91,7 +91,7 @@ public class AcademicController {
      */
     @PostMapping("/offerings")
     @ResponseStatus(HttpStatus.CREATED)
-    @PreAuthorize("hasAnyRole('SUPERADMIN', 'ACADEMIC_ADMIN')")
+    @PreAuthorize("hasAnyRole('SUPER_ADMIN', 'ADMIN')")
     @Operation(summary = "Assign Faculty to Course Offering", description = "Maps Course, Faculty, and Batch for a given semester")
     public ResponseEntity<CourseOfferingResponseDTO> assignFacultyToCourse(@Valid @RequestBody CourseOfferingRequestDTO request) {
         CourseOfferingResponseDTO response = academicService.assignFacultyToCourse(request);
@@ -102,7 +102,7 @@ public class AcademicController {
      * Retrieves all Course Offerings for the active tenant.
      */
     @GetMapping("/offerings")
-    @PreAuthorize("hasAnyRole('SUPERADMIN', 'ACADEMIC_ADMIN')")
+    @PreAuthorize("hasAnyRole('SUPER_ADMIN', 'ADMIN')")
     @Operation(summary = "Get All Course Offerings", description = "Retrieves all course offerings mapped to faculty and batches")
     public ResponseEntity<List<CourseOfferingResponseDTO>> getAllCourseOfferings() {
         List<CourseOfferingResponseDTO> offerings = academicService.getAllCourseOfferings();

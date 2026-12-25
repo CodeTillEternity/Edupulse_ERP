@@ -273,12 +273,11 @@ export default function AttendanceTracker() {
     saveMutation.mutate(payload);
   };
 
-  const getStudentCumulativeAttendance = (student: BatchStudentItem): number => {
-    if (student.cumulativeAttendancePercentage !== undefined) {
+  const getStudentCumulativeAttendance = (student: BatchStudentItem): number | null => {
+    if (student.cumulativeAttendancePercentage !== undefined && student.cumulativeAttendancePercentage !== null) {
       return Number(student.cumulativeAttendancePercentage);
     }
-    const simulated = 62 + ((Number(student.id || 1) * 19) % 36);
-    return simulated;
+    return null;
   };
 
   const filteredStudents = useMemo(() => {
@@ -294,9 +293,15 @@ export default function AttendanceTracker() {
       );
     }
     if (complianceFilter === 'CRITICAL') {
-      list = list.filter((s) => getStudentCumulativeAttendance(s) < 75);
+      list = list.filter((s) => {
+        const pct = getStudentCumulativeAttendance(s);
+        return pct !== null && pct < 75;
+      });
     } else if (complianceFilter === 'COMPLIANT') {
-      list = list.filter((s) => getStudentCumulativeAttendance(s) >= 75);
+      list = list.filter((s) => {
+        const pct = getStudentCumulativeAttendance(s);
+        return pct !== null && pct >= 75;
+      });
     }
     return list;
   }, [students, searchQuery, complianceFilter]);
@@ -327,7 +332,7 @@ export default function AttendanceTracker() {
     const rows = filteredStudents.map((s, idx) => {
       const status = getStudentStatus(s.id);
       const cumPct = getStudentCumulativeAttendance(s);
-      const eligibility = cumPct >= 75 ? 'ELIGIBLE' : 'DEBARMENT_RISK_CONDONATION_REQ';
+      const eligibility = cumPct === null ? 'PENDING_DATA' : (cumPct >= 75 ? 'ELIGIBLE' : 'DEBARMENT_RISK_CONDONATION_REQ');
       return [
         idx + 1,
         s.enrollmentNumber || `ENR-${s.id}`,
@@ -709,7 +714,11 @@ export default function AttendanceTracker() {
                           {student.email || 'N/A'}
                         </td>
                         <td className="px-4 py-3 text-center">
-                          {cumPct < 75 ? (
+                          {cumPct === null ? (
+                            <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-medium bg-slate-100 text-slate-500">
+                              No History
+                            </span>
+                          ) : cumPct < 75 ? (
                             <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-50 text-rose-700 border border-rose-200/80">
                               <ShieldAlert className="w-3 h-3 text-rose-600" />
                               {cumPct}% Debarment Risk

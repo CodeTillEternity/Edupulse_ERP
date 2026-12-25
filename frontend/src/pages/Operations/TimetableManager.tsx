@@ -457,9 +457,6 @@ export default function TimetableManager() {
                         {off.course?.code || `Offering #${off.id}`} - {off.course?.name} ({off.faculty?.firstName} {off.faculty?.lastName})
                       </option>
                     ))}
-                    {offerings.length === 0 && (
-                      <option value={1}>CS101 - Intro to Programming (Default)</option>
-                    )}
                   </select>
                 </div>
 

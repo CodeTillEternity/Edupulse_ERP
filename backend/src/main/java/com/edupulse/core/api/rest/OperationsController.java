@@ -33,7 +33,7 @@ import java.util.List;
 @RestController("coreOperationsController")
 @RequestMapping("/api/v1/operations")
 @Tag(name = "Operations Management", description = "Class scheduling, timetable, and student attendance tracking API")
-@PreAuthorize("hasAnyRole('SUPERADMIN', 'FACULTY')")
+@PreAuthorize("hasAnyRole('SUPER_ADMIN', 'ADMIN', 'FACULTY')")
 public class OperationsController {
 
     private final OperationsService operationsService;

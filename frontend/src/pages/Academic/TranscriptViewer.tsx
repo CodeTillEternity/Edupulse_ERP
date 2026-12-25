@@ -559,14 +559,16 @@ export default function TranscriptViewer() {
                   <span className="text-[10px] text-slate-500 font-mono">Algorithm: SHA-256</span>
                 </div>
                 <div className="p-2 rounded bg-slate-900 border border-slate-800 font-mono text-[11px] text-indigo-300 break-all select-all flex items-center justify-between gap-2">
-                  <span>{transcript.digitalSignature || '3BF2C1FC89A29DE019B829A01C984712F0E91823A4B5C6D7E8F90123456789AB'}</span>
-                  <button
-                    type="button"
-                    onClick={() => copyToClipboard(transcript.digitalSignature || '3BF2C1FC89A29DE019B829A01C984712F0E91823A4B5C6D7E8F90123456789AB', 'SHA-256 Digest')}
-                    className="p-1 hover:bg-slate-800 rounded transition text-slate-400 hover:text-white"
-                  >
-                    <Copy className="w-3.5 h-3.5" />
-                  </button>
+                  <span>{transcript.digitalSignature || 'Pending Cryptographic Signature'}</span>
+                  {transcript.digitalSignature && (
+                    <button
+                      type="button"
+                      onClick={() => copyToClipboard(transcript.digitalSignature!, 'SHA-256 Digest')}
+                      className="p-1 hover:bg-slate-800 rounded transition text-slate-400 hover:text-white"
+                    >
+                      <Copy className="w-3.5 h-3.5" />
+                    </button>
+                  )}
                 </div>
               </div>
             </div>

@@ -40,6 +40,13 @@ const createWrapper = () => {
 describe('TimetableManager Component', () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    vi.mocked(academicService.getCourseOfferings).mockResolvedValue([
+      {
+        id: 1,
+        course: { id: 1, code: 'CS101', name: 'Algorithms', credits: 4 },
+        faculty: { id: 1, firstName: 'Alan', lastName: 'Turing' },
+      } as any,
+    ]);
     vi.mocked(operationsService.getTimetableByBatch).mockResolvedValue([
       {
         id: 1,
@@ -103,7 +110,8 @@ describe('TimetableManager Component', () => {
     const roomInput = screen.getByPlaceholderText('e.g. Hall 301, Lab 4B');
     fireEvent.change(roomInput, { target: { value: 'LH-202' } });
 
-    // Select course offering
+    // Wait for course offerings query to populate select options
+    await screen.findByText(/CS101 - Algorithms/i);
     const courseSelect = screen.getByLabelText(/Course Offering/i);
     fireEvent.change(courseSelect, { target: { value: '1' } });
 

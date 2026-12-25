@@ -7,11 +7,12 @@ import {
   Check,
   Search,
   Download,
-  Printer,
-  BookOpen
+  Printer
 } from 'lucide-react';
 import { toast } from 'sonner';
 import { useInstitutionStore } from '../../store/useInstitutionStore';
+
+import { apiClient } from '../../config/api';
 
 export interface NotionBlock {
   id: string;
@@ -33,60 +34,6 @@ export interface NotionPageData {
   blocks: NotionBlock[];
 }
 
-const DEPARTMENT_CURRICULUM_HANDOUTS: NotionPageData[] = [
-  {
-    pageId: 'SYLL-CS302-RAFT',
-    title: 'CS-302: Distributed Consensus & Raft Replicated State Machines',
-    courseCode: 'CS-302',
-    courseName: 'Advanced Distributed Systems',
-    facultyName: 'Dr. Aris Thorne',
-    lastSyncedAt: 'Semester Fall 2026',
-    icon: '📘',
-    blocks: [
-      { id: 'b1', type: 'heading_1', plainText: '1. Safety & Liveness in Asynchronous Clusters' },
-      { id: 'b2', type: 'paragraph', plainText: 'Raft decomposes consensus into Leader Election, Log Replication, and Safety guarantees. At most one leader can be elected in a given term using randomized election timeouts (150ms - 300ms).' },
-      { id: 'b3', type: 'callout', icon: '📌', plainText: 'UGC Examination Note: Candidates must derive the Log Matching Property and explain why committing entries from previous terms requires an entry from the current term.' },
-      { id: 'b4', type: 'heading_2', plainText: '2. RequestVote RPC Pseudocode' },
-      { id: 'b5', type: 'code', language: 'typescript', plainText: 'interface RequestVoteArgs {\n  term: number;\n  candidateId: string;\n  lastLogIndex: number;\n  lastLogTerm: number;\n}' },
-      { id: 'b6', type: 'heading_2', plainText: '3. Pre-Class Reading Checklist' },
-      { id: 'b7', type: 'to_do', plainText: 'Review Ongaro & Ousterhout (2014) Section 5.4 Safety Proof', checked: true },
-      { id: 'b8', type: 'to_do', plainText: 'Implement AppendEntries heartbeat RPC in Lab 3 Repository', checked: false },
-    ]
-  },
-  {
-    pageId: 'SYLL-SE404-K8S',
-    title: 'SE-404: High-Availability Kubernetes Control Plane Topologies',
-    courseCode: 'SE-404',
-    courseName: 'Cloud Systems Architecture',
-    facultyName: 'Prof. Elena Rostova',
-    lastSyncedAt: 'Semester Fall 2026',
-    icon: '⚙️',
-    blocks: [
-      { id: 'k1', type: 'heading_1', plainText: 'Stacked etcd vs External etcd Quorum Topologies' },
-      { id: 'k2', type: 'paragraph', plainText: 'Production institutional clusters require an odd number of etcd consensus members (N=3 or N=5) to tolerate (N-1)/2 node failures without split-brain quorum loss.' },
-      { id: 'k3', type: 'numbered_list_item', plainText: 'Configure API Server load balancer health checks on TCP/6443' },
-      { id: 'k4', type: 'numbered_list_item', plainText: 'Enforce NetworkPolicy default-deny ingress between tenant namespaces' },
-      { id: 'k5', type: 'numbered_list_item', plainText: 'Schedule PodDisruptionBudget minAvailable policies for stateful workloads' },
-      { id: 'k6', type: 'to_do', plainText: 'Complete Helm Chart deployment verification worksheet', checked: false },
-    ]
-  },
-  {
-    pageId: 'SYLL-MA201-SVD',
-    title: 'MA-201: Singular Value Decomposition & Spectral Decomposition',
-    courseCode: 'MA-201',
-    courseName: 'Applied Linear Algebra',
-    facultyName: 'Dr. Marcus Vance',
-    lastSyncedAt: 'Semester Fall 2026',
-    icon: '📐',
-    blocks: [
-      { id: 'm1', type: 'heading_1', plainText: 'Eckart-Young-Mirsky Low-Rank Approximation Theorem' },
-      { id: 'm2', type: 'paragraph', plainText: 'For any real or complex matrix A (m x n), the truncated SVD retains top-k singular values to provide the optimal rank-k approximation under both the Frobenius and spectral norms.' },
-      { id: 'm3', type: 'callout', icon: '💡', plainText: 'Prerequisite: Orthogonal projections onto four fundamental subspaces (Column space, Nullspace, Row space, Left nullspace).' },
-      { id: 'm4', type: 'to_do', plainText: 'Solve Assignment Set 4 (Problems 4.1 through 4.8)', checked: false },
-    ]
-  }
-];
-
 export const AcademicMaterialView: React.FC = () => {
   const { institution } = useInstitutionStore();
   const [pageIdInput, setPageIdInput] = useState<string>('');
@@ -103,71 +50,24 @@ export const AcademicMaterialView: React.FC = () => {
       return;
     }
 
-    const preset = DEPARTMENT_CURRICULUM_HANDOUTS.find((h) => h.pageId === targetId);
-    if (preset && !pageIdToSync) {
-      setCurrentPage(preset);
-      toast.success(`Loaded institutional handout: ${preset.courseCode}`);
-      return;
-    }
-
     setIsSyncing(true);
     try {
-      const response = await fetch(`/api/v1/academic/notion/pages/${targetId}/sync`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${localStorage.getItem('token') || ''}`
-        }
+      const response = await apiClient.post<NotionPageData>(`/api/v1/academic/notion/pages/${targetId}/sync`);
+      const data = response.data;
+      setCurrentPage({
+        pageId: data.pageId || targetId,
+        title: data.title || `Page ${targetId}`,
+        courseCode: data.courseCode || 'ACAD',
+        courseName: data.courseName || 'Course Notes',
+        facultyName: data.facultyName || 'Faculty',
+        lastSyncedAt: 'Just now',
+        icon: data.icon || '📄',
+        blocks: data.blocks || []
       });
-
-      if (response.ok) {
-        const data = await response.json();
-        setCurrentPage({
-          pageId: data.pageId || targetId,
-          title: data.title || `Page ${targetId}`,
-          courseCode: data.courseCode || 'ACAD',
-          courseName: data.courseName || 'Course Notes',
-          facultyName: data.facultyName || 'Faculty',
-          lastSyncedAt: 'Just now',
-          icon: data.icon || '📄',
-          blocks: data.blocks || []
-        });
-        toast.success(`Synchronized Notion page: ${data.title || targetId}`);
-      } else {
-        if (preset) {
-          setCurrentPage(preset);
-          toast.success(`Loaded institutional handout: ${preset.courseCode}`);
-        } else {
-          setCurrentPage({
-            pageId: targetId,
-            title: `Document ${targetId}`,
-            courseCode: 'ACAD',
-            courseName: 'Course Notes',
-            facultyName: 'Faculty Instructor',
-            lastSyncedAt: 'Just now',
-            icon: '📄',
-            blocks: []
-          });
-          toast.info('Document initialized (empty blocks)');
-        }
-      }
+      toast.success(`Synchronized Notion page: ${data.title || targetId}`);
     } catch {
-      if (preset) {
-        setCurrentPage(preset);
-        toast.success(`Loaded institutional handout: ${preset.courseCode}`);
-      } else {
-        setCurrentPage({
-          pageId: targetId,
-          title: `Document ${targetId}`,
-          courseCode: 'ACAD',
-          courseName: 'Course Notes',
-          facultyName: 'Faculty Instructor',
-          lastSyncedAt: 'Just now',
-          icon: '📄',
-          blocks: []
-        });
-        toast.info('Document initialized (empty blocks)');
-      }
+      setCurrentPage(null);
+      toast.error('Failed to synchronize Notion page from server.');
     } finally {
       setIsSyncing(false);
     }
@@ -338,43 +238,19 @@ export const AcademicMaterialView: React.FC = () => {
               </div>
             )}
           </div>
-
-          <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-100">
-            <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 flex items-center gap-1 mr-1">
-              <BookOpen className="w-3.5 h-3.5 text-slate-800" /> Course Syllabi Handouts:
-            </span>
-            {DEPARTMENT_CURRICULUM_HANDOUTS.map((handout) => (
-              <button
-                key={handout.pageId}
-                type="button"
-                onClick={() => {
-                  setPageIdInput(handout.pageId);
-                  setCurrentPage(handout);
-                  toast.success(`Opened syllabus handout: ${handout.courseCode}`);
-                }}
-                className={`px-2.5 py-1 rounded-none text-xs font-medium border transition-colors cursor-pointer ${
-                  currentPage?.pageId === handout.pageId
-                    ? 'bg-slate-100 border-slate-300 text-slate-800 font-semibold'
-                    : 'bg-slate-50 hover:bg-slate-100 border-slate-200 text-slate-700'
-                }`}
-              >
-                {handout.courseCode} — {handout.courseName}
-              </button>
-            ))}
-          </div>
         </div>
 
         {/* Document Reader Container */}
         <div
           data-testid="notion-document-container"
-          className="bg-white border border-slate-200 rounded-none p-8 max-w-4xl mx-auto min-h-[500px] shadow-xs"
+          className="bg-white border border-slate-200 rounded-none p-8 w-full min-h-[500px] shadow-xs"
         >
           {!currentPage ? (
             <div className="flex flex-col items-center justify-center h-80 text-center text-slate-400 space-y-2">
               <FileText className="w-10 h-10 text-slate-300" />
-              <h3 className="text-sm font-semibold text-slate-700">Select a Course Handout or Sync Notion Page</h3>
+              <h3 className="text-sm font-semibold text-slate-700">Sync a Notion Course Page</h3>
               <p className="text-xs text-slate-500 max-w-sm">
-                Choose a departmental course syllabus above or enter a Notion Page ID to render structured lecture notes.
+                Enter a Notion Page ID above to synchronize and render structured lecture notes from the backend.
               </p>
             </div>
           ) : currentPage.blocks.length === 0 ? (
