@@ -50,18 +50,18 @@
 
   /* Fluid typography baseline scaling as window size increases */
   html {
-    font-size: clamp(15.5px, 0.4vw + 11.5px, 19px);
+    font-size: clamp(16.5px, 0.45vw + 12px, 20px);
   }
 
   @media (min-width: 1440px) {
     html {
-      font-size: clamp(16.5px, 0.5vw + 10.5px, 20px);
+      font-size: clamp(17.5px, 0.5vw + 11.5px, 21px);
     }
   }
 
   @media (min-width: 1920px) {
     html {
-      font-size: clamp(17.5px, 0.6vw + 9.5px, 21px);
+      font-size: clamp(18.5px, 0.6vw + 10.5px, 22px);
     }
   }
 }
