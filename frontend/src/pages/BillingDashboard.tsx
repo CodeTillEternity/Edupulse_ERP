@@ -129,7 +129,7 @@ export default function BillingDashboard({ onSelectPlan, isLoadingPlan = null }:
   const loadingPlan = isLoadingPlan || activePlanLoading;
 
   return (
-    <div className="p-6 md:p-10 max-w-7xl mx-auto space-y-10">
+    <div className="p-4 sm:p-6 w-full space-y-10">
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-200 pb-6">
         <div>

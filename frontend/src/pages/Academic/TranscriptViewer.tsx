@@ -134,7 +134,7 @@ export default function TranscriptViewer() {
     : `${window.location.origin}/verify`;
 
   return (
-    <div className="space-y-6 max-w-6xl mx-auto px-4 sm:px-6 py-8">
+    <div className="space-y-6 w-full px-4 sm:px-6 py-6">
       {/* Non-printable Action Toolbar */}
       <div className="print:hidden flex flex-col md:flex-row md:items-center md:justify-between gap-4 border-b border-slate-200 pb-5">
         <div>

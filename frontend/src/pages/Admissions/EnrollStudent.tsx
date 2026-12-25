@@ -260,8 +260,8 @@ export default function EnrollStudent() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 py-10 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-4xl mx-auto space-y-6">
+    <div className="w-full space-y-6">
+      <div className="w-full space-y-6">
         {/* Header */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 pb-5">
           <div className="flex items-center space-x-3">
@@ -339,9 +339,9 @@ export default function EnrollStudent() {
           </div>
 
           <form onSubmit={handleSubmit} className="p-6 space-y-6">
-            <div className="grid grid-cols-1 gap-y-5 gap-x-4 sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-y-5 gap-x-5 md:grid-cols-2 xl:grid-cols-3">
               {/* Enrollment Number */}
-              <div className="sm:col-span-2">
+              <div>
                 <div className="flex justify-between items-center mb-1">
                   <label htmlFor="enrollmentNumber" className="block text-xs font-bold text-slate-700">
                     Enrollment / Roll Number

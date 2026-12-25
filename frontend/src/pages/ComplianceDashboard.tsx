@@ -120,7 +120,7 @@ export const ComplianceDashboard: React.FC = () => {
   }
 
   return (
-    <div className="p-8 max-w-7xl mx-auto space-y-8 animate-fade-in text-slate-800">
+    <div className="p-4 sm:p-6 w-full space-y-8 animate-fade-in text-slate-800">
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-200 pb-6">
         <div>
