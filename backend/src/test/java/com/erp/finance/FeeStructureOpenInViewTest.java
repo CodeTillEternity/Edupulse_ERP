@@ -47,8 +47,7 @@ public class FeeStructureOpenInViewTest {
 
     @BeforeEach
     void setUp() {
-        feeStructureRepository.deleteAll();
-        feeHeadRepository.deleteAll();
+        // Test generates unique FeeHead and FeeStructure codes; avoid deleting shared FeeHeads referenced by other tests
     }
 
     @Test

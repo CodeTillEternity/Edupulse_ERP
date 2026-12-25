@@ -195,6 +195,7 @@ public class StudentPhotoPersistenceTest {
 
     @Test
     @DisplayName("4. Legacy filesystem-backed photo with missing disk file returns 404 without crashing")
+    @WithMockUser(username = "admin", roles = {"ADMIN"})
     void testLegacyMissingDiskFileReturns404() throws Exception {
         // Seed legacy StudentDocument record pointing to a missing file
         StudentDocument legacyDoc = new StudentDocument();
@@ -217,6 +218,7 @@ public class StudentPhotoPersistenceTest {
 
     @Test
     @DisplayName("5. Non-existent student photo returns 404")
+    @WithMockUser(username = "admin", roles = {"ADMIN"})
     void testNonExistentPhotoReturns404() throws Exception {
         mockMvc.perform(get("/api/v1/students/999999/photo"))
                 .andExpect(status().isNotFound());

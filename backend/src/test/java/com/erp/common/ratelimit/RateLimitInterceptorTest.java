@@ -45,7 +45,7 @@ class RateLimitInterceptorTest {
     @Test
     @DisplayName("Should reject public endpoint with 429 Too Many Requests when 100 rpm limit is exceeded")
     void testPublicEndpointExceedLimit() throws Exception {
-        request.setRequestURI("/api/auth/login");
+        request.setRequestURI("/api/v1/public/branding/demo");
         request.setRemoteAddr("10.0.0.5");
 
         // Consume 100 tokens

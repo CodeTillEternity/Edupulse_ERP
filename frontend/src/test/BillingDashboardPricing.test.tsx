@@ -1,10 +1,10 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import { BrowserRouter } from 'react-router-dom';
-import BillingDashboard from '../pages/Billing/BillingDashboard.jsx';
-import axiosClient from '../api/axiosClient.js';
+import BillingDashboard from '../pages/Billing/BillingDashboard';
+import axiosClient from '../api/axiosClient';
 
-vi.mock('../api/axiosClient.js', () => ({
+vi.mock('../api/axiosClient', () => ({
   default: {
     post: vi.fn(),
   },
