@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { toast } from 'sonner';
 import type { AxiosError } from 'axios';
@@ -84,9 +84,35 @@ const PLANS: BillingPlan[] = [
   },
 ];
 
+interface SubscriptionDetails {
+  subscriptionTier?: string;
+  accountStatus?: string;
+  currentPeriodEnd?: string | null;
+  razorpaySubscriptionId?: string | null;
+  institutionName?: string;
+}
+
 export default function BillingDashboard() {
   const navigate = useNavigate();
   const [isProcessing, setIsProcessing] = useState<string | null>(null);
+  const [subscription, setSubscription] = useState<SubscriptionDetails | null>(null);
+
+  const loadSubscription = () => {
+    if (typeof axiosClient.get !== 'function') return;
+    axiosClient
+      .get<{ data?: SubscriptionDetails } & SubscriptionDetails>('/api/v1/saas/billing/subscription')
+      .then((res) => {
+        const sub = res.data?.data || res.data;
+        if (sub) setSubscription(sub);
+      })
+      .catch(() => {
+        // Non-blocking: billing cards still render if status lookup fails
+      });
+  };
+
+  useEffect(() => {
+    loadSubscription();
+  }, []);
 
   const handleUpgrade = async (priceId = 'plan_pro_institutional_15') => {
     const selectedPlan = PLANS.find((p) => p.priceId === priceId) || PLANS[1];
@@ -133,11 +159,13 @@ export default function BillingDashboard() {
                   razorpay_order_id: paymentResponse.razorpay_order_id,
                   razorpay_payment_id: paymentResponse.razorpay_payment_id,
                   razorpay_signature: paymentResponse.razorpay_signature,
+                  tier: selectedPlan.id.toUpperCase(),
                 }
               );
 
               if (verifyRes.data?.verified) {
                 toast.success('Payment verified and plan activated!');
+                loadSubscription();
                 navigate(
                   '/payment-success?session_id=' +
                     (paymentResponse.razorpay_payment_id || orderId)
@@ -205,10 +233,44 @@ export default function BillingDashboard() {
           </p>
         </div>
 
+        {/* Active Subscription Banner */}
+        {subscription?.accountStatus === 'ACTIVE' && subscription?.subscriptionTier && (
+          <div className="mb-10 rounded-none border border-emerald-200 bg-emerald-50 px-6 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <div>
+              <div className="flex items-center gap-2">
+                <span className="inline-flex items-center px-2.5 py-0.5 text-xs font-bold uppercase tracking-wider bg-emerald-600 text-white">
+                  Active Plan
+                </span>
+                <span className="text-base font-bold text-slate-900">
+                  {subscription.subscriptionTier} Plan
+                </span>
+              </div>
+              <p className="text-xs text-slate-600 mt-1">
+                {subscription.razorpaySubscriptionId
+                  ? `Latest Payment Ref: ${subscription.razorpaySubscriptionId}`
+                  : 'Subscription active'}
+                {subscription.currentPeriodEnd
+                  ? ` · Valid until ${new Date(subscription.currentPeriodEnd).toLocaleDateString('en-IN')}`
+                  : ''}
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => navigate('/dashboard')}
+              className="px-4 py-2 text-xs font-semibold bg-slate-900 text-white hover:bg-slate-800"
+            >
+              Go to Dashboard
+            </button>
+          </div>
+        )}
+
         {/* Pricing Cards Grid */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch">
           {PLANS.map((plan) => {
             const isTarget = isProcessing === plan.priceId;
+            const isCurrentPlan =
+              subscription?.accountStatus === 'ACTIVE' &&
+              subscription?.subscriptionTier?.toUpperCase() === plan.id.toUpperCase();
             return (
               <div
                 key={plan.id}
@@ -262,14 +324,18 @@ export default function BillingDashboard() {
                   <button
                     type="button"
                     onClick={() => handleUpgrade(plan.priceId)}
-                    disabled={isProcessing !== null}
+                    disabled={isProcessing !== null || isCurrentPlan}
                     className={`w-full py-3 px-4 rounded-none text-sm font-semibold shadow-sm transition duration-150 flex justify-center items-center ${
-                      plan.popular
-                        ? 'bg-slate-900 hover:bg-slate-900 text-white focus:ring-4 focus:ring-indigo-100'
-                        : 'bg-slate-900 hover:bg-slate-800 text-white'
-                    } disabled:opacity-50 disabled:cursor-not-allowed`}
+                      isCurrentPlan
+                        ? 'bg-emerald-600 text-white'
+                        : plan.popular
+                          ? 'bg-slate-900 hover:bg-slate-900 text-white focus:ring-4 focus:ring-indigo-100'
+                          : 'bg-slate-900 hover:bg-slate-800 text-white'
+                    } disabled:opacity-60 disabled:cursor-not-allowed`}
                   >
-                    {isTarget ? (
+                    {isCurrentPlan ? (
+                      'Current Active Plan'
+                    ) : isTarget ? (
                       <>
                         <svg className="animate-spin -ml-1 mr-2 h-4 w-4 text-white" fill="none" viewBox="0 0 24 24">
                           <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>

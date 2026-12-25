@@ -1,6 +1,8 @@
 package com.erp.subscription.controller;
 
 import com.edupulse.core.config.RazorpayProperties;
+import com.erp.multitenancy.TenantContext;
+import com.erp.subscription.service.SaaSBillingService;
 import com.razorpay.Order;
 import com.razorpay.RazorpayClient;
 import com.razorpay.RazorpayException;
@@ -40,10 +42,17 @@ public class RazorpayCheckoutController {
     private static final long MIN_AMOUNT_PAISE = 100L;
 
     private final RazorpayProperties razorpayProperties;
+    private final SaaSBillingService saaSBillingService;
+
+    public RazorpayCheckoutController(RazorpayProperties razorpayProperties) {
+        this(razorpayProperties, null);
+    }
 
     @Autowired
-    public RazorpayCheckoutController(RazorpayProperties razorpayProperties) {
+    public RazorpayCheckoutController(RazorpayProperties razorpayProperties,
+                                      @Autowired(required = false) SaaSBillingService saaSBillingService) {
         this.razorpayProperties = razorpayProperties;
+        this.saaSBillingService = saaSBillingService;
     }
 
     @PostMapping("/create-order")
@@ -159,11 +168,20 @@ public class RazorpayCheckoutController {
             ));
         }
 
+        String requestedTier = asNonBlankString(body.get("tier"));
+        String tenantId = TenantContext.getTenantId();
+        if (saaSBillingService != null && tenantId != null && !tenantId.isBlank() && !"default".equalsIgnoreCase(tenantId)) {
+            saaSBillingService.activateTenantFromVerifiedOrder(tenantId, requestedTier, orderId, paymentId);
+        }
+
         Map<String, Object> response = new LinkedHashMap<>();
         response.put("verified", true);
         response.put("status", "paid");
         response.put("order_id", orderId);
         response.put("payment_id", paymentId);
+        if (requestedTier != null) {
+            response.put("tier", requestedTier.toUpperCase());
+        }
         return ResponseEntity.ok(response);
     }
 

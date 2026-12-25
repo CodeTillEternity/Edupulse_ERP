@@ -257,6 +257,40 @@ public class SaaSBillingService {
                 tenant.getTenantId(), tenant.getSubscriptionTier(), newPeriodEnd);
     }
 
+    /**
+     * Activates or upgrades a tenant workspace immediately after Standard Checkout
+     * HMAC-SHA256 payment verification succeeds.
+     */
+    @Transactional
+    public void activateTenantFromVerifiedOrder(String tenantId, String requestedTier, String orderId, String paymentId) {
+        if (tenantId == null || tenantId.isBlank() || "default".equalsIgnoreCase(tenantId)) {
+            return;
+        }
+        TenantRegistry tenant = tenantRegistryRepository.findById(tenantId).orElse(null);
+        if (tenant == null) {
+            log.warn("Cannot activate verified Razorpay order [{}]: tenant [{}] not found", orderId, tenantId);
+            return;
+        }
+
+        LocalDateTime newPeriodEnd = LocalDateTime.now().plusMonths(1);
+        tenant.setCurrentPeriodEnd(newPeriodEnd);
+        tenant.setAccountStatus(AccountStatus.ACTIVE);
+        tenant.setStatus(TenantStatus.ACTIVE);
+        if (paymentId != null && !paymentId.isBlank()) {
+            tenant.setRazorpaySubscriptionId(paymentId);
+        }
+        if (requestedTier != null && !requestedTier.isBlank()) {
+            tenant.setSubscriptionTier(requestedTier.trim().toUpperCase());
+        } else if ("TRIAL".equalsIgnoreCase(tenant.getSubscriptionTier())) {
+            tenant.setSubscriptionTier("STARTER");
+        }
+
+        tenantRegistryRepository.save(tenant);
+        syncPaidTenantSubscription(tenant, newPeriodEnd, paymentId != null ? paymentId : orderId);
+        log.info("Tenant [{}] activated via verified Razorpay order [{}], payment [{}], tier [{}]",
+                tenantId, orderId, paymentId, tenant.getSubscriptionTier());
+    }
+
     private void syncPaidTenantSubscription(TenantRegistry tenant, LocalDateTime periodEnd, String subscriptionId) {
         if (subscriptionPlanRepository == null || tenantSubscriptionRepository == null) {
             return;

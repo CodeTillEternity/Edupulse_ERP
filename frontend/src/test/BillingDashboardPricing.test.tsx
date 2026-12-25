@@ -105,6 +105,7 @@ describe('BillingDashboard Pricing Cards & Razorpay Modal Checkout', () => {
       razorpay_order_id: 'order_rzp_test_123',
       razorpay_payment_id: 'pay_rzp_test_456',
       razorpay_signature: 'sig_valid_789',
+      tier: 'PRO',
     });
   });
 });
