@@ -131,9 +131,9 @@ describe('LandingPage Public Marketing Website', () => {
     expect(screen.getByText('Most popular')).toBeInTheDocument();
 
     expect(screen.getByText('₹0')).toBeInTheDocument();
-    expect(screen.getByText('₹5,000')).toBeInTheDocument();
-    expect(screen.getByText('₹15,000')).toBeInTheDocument();
-    expect(screen.getByText('₹25,000')).toBeInTheDocument();
+    expect(screen.getByText('₹5')).toBeInTheDocument();
+    expect(screen.getByText('₹15')).toBeInTheDocument();
+    expect(screen.getByText('₹25')).toBeInTheDocument();
     expect(screen.getByText('Everything in Starter, plus:')).toBeInTheDocument();
     expect(screen.getByText('Everything in Professional, plus:')).toBeInTheDocument();
   });

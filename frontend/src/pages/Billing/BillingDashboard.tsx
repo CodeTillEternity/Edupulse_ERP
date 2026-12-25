@@ -8,6 +8,7 @@ interface BillingPlan {
   id: string;
   name: string;
   price: string;
+  amountPaise: number;
   period: string;
   priceId: string;
   description: string;
@@ -18,15 +19,23 @@ interface BillingPlan {
 
 interface RazorpayHandlerResponse {
   razorpay_payment_id?: string;
+  razorpay_order_id?: string;
+  razorpay_signature?: string;
+}
+
+interface RazorpayInstance {
+  open: () => void;
+  on?: (event: string, callback: (resp: { error?: { description?: string } }) => void) => void;
 }
 
 const PLANS: BillingPlan[] = [
   {
     id: 'starter',
     name: 'Starter Institution',
-    price: '$199',
+    price: '₹5',
+    amountPaise: 500,
     period: '/month',
-    priceId: 'plan_starter_institutional_199',
+    priceId: 'plan_starter_institutional_5',
     description: 'Perfect for small academies and specialized training schools.',
     features: [
       'Up to 1,000 enrolled students',
@@ -40,9 +49,10 @@ const PLANS: BillingPlan[] = [
   {
     id: 'pro',
     name: 'Pro Institutional Plan',
-    price: '$499',
+    price: '₹15',
+    amountPaise: 1500,
     period: '/month',
-    priceId: 'plan_pro_institutional_499',
+    priceId: 'plan_pro_institutional_15',
     description: 'Comprehensive ERP architecture for expanding colleges and universities.',
     features: [
       'Up to 5,000 enrolled students',
@@ -57,9 +67,10 @@ const PLANS: BillingPlan[] = [
   {
     id: 'enterprise',
     name: 'Enterprise Dedicated',
-    price: '$999',
+    price: '₹25',
+    amountPaise: 2500,
     period: '/month',
-    priceId: 'plan_enterprise_dedicated_999',
+    priceId: 'plan_enterprise_dedicated_25',
     description: 'Hardware-isolated dedicated PostgreSQL database routing for large campuses.',
     features: [
       'Unlimited student enrollments',
@@ -77,39 +88,76 @@ export default function BillingDashboard() {
   const navigate = useNavigate();
   const [isProcessing, setIsProcessing] = useState<string | null>(null);
 
-  const handleUpgrade = async (priceId = 'plan_pro_institutional_499') => {
-    setIsProcessing(priceId);
+  const handleUpgrade = async (priceId = 'plan_pro_institutional_15') => {
+    const selectedPlan = PLANS.find((p) => p.priceId === priceId) || PLANS[1];
+    setIsProcessing(selectedPlan.priceId);
     try {
       const response = await axiosClient.post<{
-        subscriptionId?: string;
-        subscription_id?: string;
-        keyId?: string;
-      }>('/api/v1/saas/billing/razorpay-subscription', {
-        planId: priceId,
-        priceId,
+        order_id?: string;
+        amount?: number;
+        currency?: string;
+        key_id?: string;
+      }>('/api/create-order', {
+        amount: selectedPlan.amountPaise,
+        currency: 'INR',
+        receipt: `edupulse_${selectedPlan.id}_${Date.now()}`,
       });
 
-      const subscriptionId = response.data?.subscriptionId || response.data?.subscription_id;
-      const keyId = response.data?.keyId || import.meta.env.VITE_RAZORPAY_KEY_ID || 'rzp_test_placeholder';
+      const orderId = response.data?.order_id;
+      const amount = response.data?.amount ?? selectedPlan.amountPaise;
+      const currency = response.data?.currency || 'INR';
+      const keyId = response.data?.key_id || import.meta.env.VITE_RAZORPAY_KEY_ID || '';
 
-      if (!subscriptionId) {
-        toast.error('Razorpay subscription ID was not returned by server.');
+      if (!orderId) {
+        toast.error('Razorpay order ID was not returned by server.');
         return;
       }
 
-      const RazorpayCtor = (window as unknown as { Razorpay?: new (opts: Record<string, unknown>) => { open: () => void } }).Razorpay;
+      const RazorpayCtor = (window as unknown as {
+        Razorpay?: new (opts: Record<string, unknown>) => RazorpayInstance;
+      }).Razorpay;
+
       if (typeof window !== 'undefined' && RazorpayCtor) {
         const rzp = new RazorpayCtor({
           key: keyId,
-          subscription_id: subscriptionId,
+          amount,
+          currency,
+          order_id: orderId,
           name: 'EduPulse SaaS',
-          description: 'Institutional SaaS Recurring Subscription',
-          handler: (paymentResponse: RazorpayHandlerResponse) => {
-            toast.success('Subscription activated successfully!');
-            navigate('/payment-success?session_id=' + (paymentResponse?.razorpay_payment_id || subscriptionId));
+          description: `${selectedPlan.name} (${selectedPlan.price}/month)`,
+          handler: async (paymentResponse: RazorpayHandlerResponse) => {
+            try {
+              const verifyRes = await axiosClient.post<{ verified?: boolean; message?: string }>(
+                '/api/verify-payment',
+                {
+                  razorpay_order_id: paymentResponse.razorpay_order_id,
+                  razorpay_payment_id: paymentResponse.razorpay_payment_id,
+                  razorpay_signature: paymentResponse.razorpay_signature,
+                }
+              );
+
+              if (verifyRes.data?.verified) {
+                toast.success('Payment verified and plan activated!');
+                navigate(
+                  '/payment-success?session_id=' +
+                    (paymentResponse.razorpay_payment_id || orderId)
+                );
+              } else {
+                toast.error(verifyRes.data?.message || 'Payment signature verification failed.');
+              }
+            } catch (verifyErr) {
+              const verifyAxiosErr = verifyErr as AxiosError<{ message?: string }>;
+              toast.error(
+                verifyAxiosErr.response?.data?.message ||
+                  'Payment signature verification failed.'
+              );
+            } finally {
+              setIsProcessing(null);
+            }
           },
           modal: {
             ondismiss: () => {
+              toast.error('Payment cancelled.');
               setIsProcessing(null);
             },
           },
@@ -117,6 +165,12 @@ export default function BillingDashboard() {
             color: '#4f46e5',
           },
         });
+
+        rzp.on?.('payment.failed', (failureResp) => {
+          toast.error(failureResp?.error?.description || 'Payment failed. Please try again.');
+          setIsProcessing(null);
+        });
+
         rzp.open();
       } else {
         toast.error('Razorpay Checkout SDK is not loaded. Please refresh and try again.');

@@ -33,7 +33,7 @@ export const PRICING_TIERS: PricingTier[] = [
   {
     id: 'starter',
     name: 'Starter',
-    priceLabel: '₹5,000',
+    priceLabel: '₹5',
     periodLabel: 'per month · Up to 1,000 students',
     audience: 'Built for schools and single-campus institutions running core daily operations.',
     inheritedLabel: 'Includes core campus suite:',
@@ -51,7 +51,7 @@ export const PRICING_TIERS: PricingTier[] = [
   {
     id: 'professional',
     name: 'Professional',
-    priceLabel: '₹15,000',
+    priceLabel: '₹15',
     periodLabel: 'per month · Up to 5,000 students',
     audience: 'Designed for growing colleges and multi-department institutes automating campus-wide workflows.',
     badge: 'Most popular',
@@ -72,7 +72,7 @@ export const PRICING_TIERS: PricingTier[] = [
   {
     id: 'enterprise',
     name: 'Enterprise',
-    priceLabel: '₹25,000',
+    priceLabel: '₹25',
     periodLabel: 'per month · 15,000+ students (customizable)',
     audience: 'Engineered for universities and multi-campus trusts tailored to institutional scale and governance.',
     badge: 'Full Suite',
