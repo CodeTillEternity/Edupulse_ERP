@@ -1,0 +1,33 @@
+# ==============================================================================
+# EduPulse ERP - Code Owners
+# Any PR touching these critical paths requires explicit review & approval.
+# Replace or append individual @github-usernames / @org/team-slugs as needed.
+# ==============================================================================
+
+# Default repository owner
+* @CodeTillEternity
+
+# Security, Auth, JWT, Rate Limiting & Access Control
+/backend/src/main/java/com/erp/security/ @CodeTillEternity
+/backend/src/main/java/com/erp/auth/ @CodeTillEternity
+/backend/src/main/java/com/erp/config/SecurityConfig.java @CodeTillEternity
+/backend/src/main/java/com/erp/config/CorsConfig.java @CodeTillEternity
+/backend/src/main/java/com/erp/common/ratelimit/ @CodeTillEternity
+
+# Multi-Tenancy Isolation, RLS & Dynamic DataSource Routing
+/backend/src/main/java/com/erp/multitenancy/ @CodeTillEternity
+/backend/src/main/java/com/erp/config/DatabaseConfig.java @CodeTillEternity
+
+# SaaS Billing, Razorpay Webhooks & Subscriptions
+/backend/src/main/java/com/erp/subscription/ @CodeTillEternity
+/backend/src/main/java/com/edupulse/core/api/rest/webhook/ @CodeTillEternity
+
+# Database Schema & RLS Migrations
+/backend/src/main/resources/db/migration/ @CodeTillEternity
+
+# Cloud Config, Deployment & CI/CD Guardrails
+/.github/ @CodeTillEternity
+/render.yaml @CodeTillEternity
+/backend/Dockerfile @CodeTillEternity
+/backend/src/main/resources/application-cloud.yml @CodeTillEternity
+/CLA.md @CodeTillEternity

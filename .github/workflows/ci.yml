@@ -28,8 +28,9 @@ jobs:
           cache: 'npm'
           cache-dependency-path: frontend/package-lock.json
       - run: npm ci
+      - run: npm run lint
       - run: npx tsc -b
-      - run: npx vitest run --configLoader native src/test/useAuthStore.test.ts src/test/axiosClient.test.ts src/test/LoginBranding.test.tsx
+      - run: npm test
       - run: npm run build
 
   backend-ci:
@@ -46,6 +47,7 @@ jobs:
           java-version: '21'
           cache: 'maven'
       - run: mvn test -Dtest="!*IT,!*IntegrationTest,!ExamServiceTest,!TenantProvisioningServiceTest,!RoleWorkspacesAndAuthorizationTest,!StudentCourseRegistrationControllerTest" -B
+      - run: mvn test -Dtest="MultiTenancyIsolationIntegrationTest,SaaSLaunchReadinessTest,TenantProvisioningServiceTest" -B
       - run: mvn package -DskipTests -B
 
   scripts-and-migrations-ci:
