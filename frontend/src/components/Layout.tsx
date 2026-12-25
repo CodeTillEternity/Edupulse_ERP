@@ -100,7 +100,33 @@ export default function Layout() {
   const queryClient = useQueryClient();
   const { isOnline, status, checkNow } = useConnectivity();
   const { zoomPercent, zoomIn, zoomOut, resetZoom } = useDesktopZoom();
-  const { institution } = useInstitutionStore();
+  const { institution, updateInstitution, resetToDefault } = useInstitutionStore();
+  const isPlatformOwner = !user?.tenantId || user.tenantId === 'default';
+
+  // Hydrate institution branding & name for the active tenant session
+  useEffect(() => {
+    if (!user?.tenantId) return;
+    let active = true;
+    apiClient
+      .get('/api/v1/saas/billing/subscription')
+      .then((res) => {
+        if (!active) return;
+        const sub = res.data?.data || res.data;
+        if (sub?.institutionName) {
+          updateInstitution({
+            name: sub.institutionName,
+            code: sub.subdomain ? sub.subdomain.toUpperCase() : user.tenantId?.toUpperCase(),
+            campus: sub.subdomain ? `${sub.subdomain} · Institutional Workspace` : 'Institutional Workspace',
+          });
+        }
+      })
+      .catch(() => {
+        // Ignore if subscription endpoint is unavailable
+      });
+    return () => {
+      active = false;
+    };
+  }, [user?.tenantId, updateInstitution]);
 
   const { data: unreadData } = useQuery({
     queryKey: ['notifications-unread-count'],
@@ -149,6 +175,7 @@ export default function Layout() {
   const handleLogout = async () => {
     const isApplicant = user?.role === 'APPLICANT';
     await logout();
+    resetToDefault();
     if (isApplicant) {
       navigate('/login?tab=applicant');
     } else {
@@ -239,8 +266,12 @@ export default function Layout() {
               {role === 'SUPER_ADMIN' && (
                 <>
                   <NavItem path="/dashboard/billing/settings" icon={Settings} label="Subscription Settings" />
-                  <NavItem path="/dashboard/saas-admin" icon={Building2} label="Tenant Directory" />
-                  <NavItem path="/dashboard/super-admin" icon={Server} label="Platform Super Admin" />
+                  {isPlatformOwner && (
+                    <>
+                      <NavItem path="/dashboard/saas-admin" icon={Building2} label="Tenant Directory" />
+                      <NavItem path="/dashboard/super-admin" icon={Server} label="Platform Super Admin" />
+                    </>
+                  )}
                 </>
               )}
             </NavGroup>
@@ -409,8 +440,12 @@ export default function Layout() {
               {role === 'SUPER_ADMIN' && (
                 <>
                   <NavItem path="/dashboard/billing/settings" icon={Settings} label="Subscription Settings" />
-                  <NavItem path="/dashboard/saas-admin" icon={Building2} label="Tenant Directory" />
-                  <NavItem path="/dashboard/super-admin" icon={Server} label="Platform Super Admin" />
+                  {isPlatformOwner && (
+                    <>
+                      <NavItem path="/dashboard/saas-admin" icon={Building2} label="Tenant Directory" />
+                      <NavItem path="/dashboard/super-admin" icon={Server} label="Platform Super Admin" />
+                    </>
+                  )}
                 </>
               )}
             </NavGroup>

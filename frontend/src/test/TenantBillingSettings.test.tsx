@@ -86,12 +86,10 @@ describe('TenantBillingSettings View & Stripe Upgrade Tests', () => {
 
     (axiosClient.post as any).mockResolvedValueOnce({
       data: {
-        success: true,
-        data: {
-          subscriptionId: 'sub_test_mock_pro_123',
-          keyId: 'rzp_test_1234567890',
-          tier: 'PRO',
-        },
+        order_id: 'order_test_mock_pro_123',
+        amount: 1500,
+        currency: 'INR',
+        key_id: 'rzp_test_1234567890',
       },
     });
 
@@ -110,9 +108,10 @@ describe('TenantBillingSettings View & Stripe Upgrade Tests', () => {
 
     await waitFor(() => {
       expect(axiosClient.post).toHaveBeenCalledWith(
-        '/api/v1/saas/billing/razorpay-subscription',
+        '/api/create-order',
         expect.objectContaining({
-          tier: 'PRO',
+          amount: 1500,
+          currency: 'INR',
         })
       );
     });
@@ -133,12 +132,10 @@ describe('TenantBillingSettings View & Stripe Upgrade Tests', () => {
 
     (axiosClient.post as any).mockResolvedValueOnce({
       data: {
-        success: true,
-        data: {
-          subscriptionId: 'sub_test_mock_ent_999',
-          keyId: 'rzp_test_1234567890',
-          tier: 'ENTERPRISE',
-        },
+        order_id: 'order_test_mock_ent_999',
+        amount: 2500,
+        currency: 'INR',
+        key_id: 'rzp_test_1234567890',
       },
     });
 
@@ -157,9 +154,10 @@ describe('TenantBillingSettings View & Stripe Upgrade Tests', () => {
 
     await waitFor(() => {
       expect(axiosClient.post).toHaveBeenCalledWith(
-        '/api/v1/saas/billing/razorpay-subscription',
+        '/api/create-order',
         expect.objectContaining({
-          tier: 'ENTERPRISE',
+          amount: 2500,
+          currency: 'INR',
         })
       );
     });

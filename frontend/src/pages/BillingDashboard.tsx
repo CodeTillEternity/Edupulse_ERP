@@ -31,8 +31,8 @@ const PRICING_PLANS: PlanPricing[] = [
   {
     id: 'starter',
     name: 'Starter',
-    monthlyPrice: 99,
-    annualPrice: 990,
+    monthlyPrice: 5,
+    annualPrice: 50,
     studentLimit: 500,
     storageMb: 5120,
     hasApiAccess: false,
@@ -47,8 +47,8 @@ const PRICING_PLANS: PlanPricing[] = [
   {
     id: 'growth',
     name: 'Growth',
-    monthlyPrice: 299,
-    annualPrice: 2990,
+    monthlyPrice: 15,
+    annualPrice: 150,
     studentLimit: 2500,
     storageMb: 25600,
     hasApiAccess: true,
@@ -65,8 +65,8 @@ const PRICING_PLANS: PlanPricing[] = [
   {
     id: 'enterprise',
     name: 'Enterprise',
-    monthlyPrice: 999,
-    annualPrice: 9990,
+    monthlyPrice: 25,
+    annualPrice: 250,
     studentLimit: 100000,
     storageMb: 102400,
     hasApiAccess: true,
@@ -305,12 +305,12 @@ export default function BillingDashboard({ onSelectPlan, isLoadingPlan = null }:
                   </CardDescription>
 
                   <div className="pt-4 flex items-baseline gap-1">
-                    <span className="text-4xl font-extrabold text-slate-900">${price}</span>
+                    <span className="text-4xl font-extrabold text-slate-900">₹{price}</span>
                     <span className="text-xs font-medium text-slate-500">/ month</span>
                   </div>
                   {billingCycle === 'ANNUAL' && (
                     <span className="text-[11px] font-medium text-emerald-600 block mt-0.5">
-                      Billed annually (${plan.annualPrice}/yr)
+                      Billed annually (₹{plan.annualPrice}/yr)
                     </span>
                   )}
                 </CardHeader>

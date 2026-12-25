@@ -50,7 +50,7 @@ public class SuperAdminController {
      * @return list of all TenantRegistry entities
      */
     @GetMapping("/tenants")
-    @PreAuthorize("hasRole('SUPER_ADMIN')")
+    @PreAuthorize("@securityOwnershipService.isPlatformSuperAdmin(authentication)")
     @Operation(summary = "Get all registered tenants", description = "Retrieves all SaaS tenant partitions, database modes, and lifecycle states")
     public ResponseEntity<ApiResponse<List<TenantRegistry>>> getAllTenants() {
         List<TenantRegistry> tenants = tenantRegistryRepository.findAll();
@@ -61,7 +61,7 @@ public class SuperAdminController {
      * Provisions a new institution partition from the Central SaaS Control Plane.
      */
     @PostMapping("/tenants/provision")
-    @PreAuthorize("hasRole('SUPER_ADMIN')")
+    @PreAuthorize("@securityOwnershipService.isPlatformSuperAdmin(authentication)")
     @Operation(summary = "Provision a new institution", description = "Creates registry entry, 14-day trial, tenant namespace, and initial SUPERADMIN user")
     public ResponseEntity<ApiResponse<TenantRegistry>> provisionInstitution(
             @Valid @RequestBody ProvisionInstitutionRequestDTO request) {
@@ -79,7 +79,7 @@ public class SuperAdminController {
      * Instantly transitions a tenant's accountStatus (e.g. SUSPENDED or ACTIVE).
      */
     @RequestMapping(value = "/tenants/{tenantId}/status", method = {RequestMethod.PATCH, RequestMethod.PUT})
-    @PreAuthorize("hasRole('SUPER_ADMIN')")
+    @PreAuthorize("@securityOwnershipService.isPlatformSuperAdmin(authentication)")
     @Operation(summary = "Transition tenant account status", description = "Instantly updates tenant accountStatus to ACTIVE, TRIAL, or SUSPENDED")
     public ResponseEntity<ApiResponse<TenantRegistry>> updateTenantStatus(
             @PathVariable("tenantId") String tenantId,
@@ -95,7 +95,7 @@ public class SuperAdminController {
      * @return Updated TenantRegistry record
      */
     @PostMapping("/tenants/{tenantId}/upgrade-database")
-    @PreAuthorize("hasRole('SUPER_ADMIN')")
+    @PreAuthorize("@securityOwnershipService.isPlatformSuperAdmin(authentication)")
     @Operation(summary = "Upgrade tenant database mode to DEDICATED", description = "Transitions tenant to dedicated database and hot-loads DataSource")
     public ResponseEntity<ApiResponse<TenantRegistry>> upgradeTenantDatabase(@PathVariable("tenantId") String tenantId) {
         TenantRegistry updatedTenant = tenantDatabaseUpgradeService.upgradeToDedicatedDatabase(tenantId);
@@ -111,7 +111,7 @@ public class SuperAdminController {
      * @return Migration execution summary
      */
     @PostMapping("/tenants/{tenantId}/migrate")
-    @PreAuthorize("hasRole('SUPER_ADMIN')")
+    @PreAuthorize("@securityOwnershipService.isPlatformSuperAdmin(authentication)")
     @Operation(summary = "Migrate tenant to dedicated database", description = "Safely halts writes, runs Flyway migrations, copies tenant data, and updates routing key to dedicated pool")
     public ResponseEntity<ApiResponse<TenantMigrationResultDTO>> migrateTenantToDedicated(
             @PathVariable("tenantId") String tenantId,

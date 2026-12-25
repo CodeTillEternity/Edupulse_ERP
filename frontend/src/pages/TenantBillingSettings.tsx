@@ -126,55 +126,76 @@ export const TenantBillingSettings: React.FC = () => {
     };
   }, [user?.tenantId, user?.username]);
 
-  const handleUpgrade = async (targetTier: 'PRO' | 'ENTERPRISE') => {
+  const TIER_AMOUNT_PAISE: Record<'STARTER' | 'PRO' | 'ENTERPRISE', number> = {
+    STARTER: 500,
+    PRO: 1500,
+    ENTERPRISE: 2500,
+  };
+
+  const handleUpgrade = async (targetTier: 'STARTER' | 'PRO' | 'ENTERPRISE') => {
     try {
       setUpgradingTier(targetTier);
-      const res = await axiosClient.post('/api/v1/saas/billing/razorpay-subscription', { tier: targetTier });
+      const amount = TIER_AMOUNT_PAISE[targetTier];
+      const res = await axiosClient.post('/api/create-order', {
+        amount,
+        currency: 'INR',
+        receipt: `edupulse_${targetTier.toLowerCase()}_${Date.now()}`,
+      });
       const data = res.data?.data || res.data;
 
-      if (!data || !data.subscriptionId) {
-        throw new Error('Failed to generate subscription credentials');
+      if (!data || !data.order_id) {
+        throw new Error('Failed to generate Razorpay order');
       }
 
       const scriptLoaded = await loadRazorpayScript();
       if (!scriptLoaded || !(window as any).Razorpay) {
-        toast.success(`Razorpay Checkout initialized (Simulated Sandbox). Upgrading to ${targetTier}...`, { duration: 3000 });
-        setTimeout(async () => {
-          await fetchSubscriptionDetails();
-          setUpgradingTier(null);
-        }, 1500);
+        toast.error('Razorpay Checkout SDK failed to load. Please refresh and try again.');
         return;
       }
 
       const options = {
-        key: data.keyId || 'rzp_test_placeholder',
-        subscription_id: data.subscriptionId,
+        key: data.key_id || import.meta.env.VITE_RAZORPAY_KEY_ID || '',
+        amount: data.amount ?? amount,
+        currency: data.currency || 'INR',
+        order_id: data.order_id,
         name: 'EduPulse ERP SaaS',
-        description: `${targetTier} Institutional Plan Upgrade`,
-        image: '/favicon.ico',
+        description: `${targetTier} Institutional Plan`,
         prefill: {
           name: subscription?.institutionName || user?.username || 'Institution Admin',
-          email: user?.email || data.adminEmail || 'admin@edupulse.edu',
-        },
-        notes: {
-          tenantId: subscription?.tenantId || user?.tenantId,
-          tier: targetTier
+          email: user?.email || 'admin@edupulse.edu',
         },
         theme: {
-          color: '#4f46e5'
+          color: '#4f46e5',
         },
         handler: async (response: any) => {
-          toast.success(`Payment successful! Subscription ${response.razorpay_subscription_id || data.subscriptionId} activated.`);
-          await fetchSubscriptionDetails();
+          try {
+            const verifyRes = await axiosClient.post('/api/verify-payment', {
+              razorpay_order_id: response.razorpay_order_id,
+              razorpay_payment_id: response.razorpay_payment_id,
+              razorpay_signature: response.razorpay_signature,
+              tier: targetTier,
+            });
+            if (verifyRes.data?.verified) {
+              toast.success(`Payment verified! ${targetTier} plan activated.`);
+              await fetchSubscriptionDetails();
+            } else {
+              toast.error(verifyRes.data?.message || 'Payment verification failed.');
+            }
+          } catch {
+            toast.error('Payment signature verification failed.');
+          }
         },
         modal: {
           ondismiss: () => {
-            toast('Razorpay subscription checkout dismissed.');
-          }
-        }
+            toast('Razorpay checkout dismissed.');
+          },
+        },
       };
 
       const razorpayInstance = new (window as any).Razorpay(options);
+      razorpayInstance.on?.('payment.failed', (failureResp: any) => {
+        toast.error(failureResp?.error?.description || 'Payment failed. Please try again.');
+      });
       razorpayInstance.open();
     } catch (err: unknown) {
       console.error('Razorpay upgrade session error:', err);
@@ -198,7 +219,8 @@ export const TenantBillingSettings: React.FC = () => {
   };
 
   const currentTier = (subscription?.subscriptionTier || 'TRIAL').toUpperCase();
-  const isTrial = currentTier === 'TRIAL';
+  const isTrial = currentTier === 'TRIAL' && subscription?.accountStatus !== 'ACTIVE';
+  const isStarter = currentTier === 'STARTER';
   const isPro = currentTier === 'PRO';
   const isEnterprise = currentTier === 'ENTERPRISE';
 
@@ -273,24 +295,38 @@ export const TenantBillingSettings: React.FC = () => {
           </p>
         </div>
 
-        {/* Trial Days Remaining Card */}
+        {/* Trial / License Status Card */}
         <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-none p-6 shadow-sm">
           <div className="flex items-center justify-between">
             <span className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-              Trial Window
+              {isTrial ? 'Trial Window' : 'License Status'}
             </span>
-            <Clock className="w-4 h-4 text-amber-500" />
+            {isTrial ? (
+              <Clock className="w-4 h-4 text-amber-500" />
+            ) : (
+              <ShieldCheck className="w-4 h-4 text-emerald-500" />
+            )}
           </div>
           <div className="mt-4 flex items-baseline gap-2">
-            <span className="text-3xl font-extrabold text-slate-900 dark:text-white">
-              {subscription?.trialDaysRemaining ?? 0}
-            </span>
-            <span className="text-sm font-medium text-slate-500">Days Remaining</span>
+            {isTrial ? (
+              <>
+                <span className="text-3xl font-extrabold text-slate-900 dark:text-white">
+                  {subscription?.trialDaysRemaining ?? 0}
+                </span>
+                <span className="text-sm font-medium text-slate-500">Days Remaining</span>
+              </>
+            ) : (
+              <span className="text-3xl font-extrabold text-emerald-600 dark:text-emerald-400">
+                ACTIVE
+              </span>
+            )}
           </div>
           <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">
             {isTrial
               ? `Trial expires on ${formatDate(subscription?.trialEndDate)}`
-              : 'Full commercial license active'}
+              : subscription?.razorpaySubscriptionId
+                ? `Payment Ref: ${subscription.razorpaySubscriptionId}`
+                : 'Full commercial license active'}
           </p>
         </div>
 
@@ -341,31 +377,31 @@ export const TenantBillingSettings: React.FC = () => {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch">
-          {/* TRIAL / STARTER TIER */}
+          {/* STARTER TIER */}
           <div className={`relative flex flex-col justify-between rounded-none border p-7 bg-white dark:bg-slate-900 transition-all ${
-            isTrial ? 'border-amber-400 ring-2 ring-amber-400/30' : 'border-slate-200 dark:border-slate-800'
+            isStarter ? 'border-emerald-500 ring-2 ring-emerald-500/30' : 'border-slate-200 dark:border-slate-800'
           }`}>
-            {isTrial && (
-              <span className="absolute -top-3 left-6 px-3 py-0.5 text-xs font-bold uppercase tracking-wider rounded-full bg-amber-500 text-white">
+            {isStarter && (
+              <span className="absolute -top-3 left-6 px-3 py-0.5 text-xs font-bold uppercase tracking-wider rounded-full bg-emerald-600 text-white">
                 Current Plan
               </span>
             )}
             <div>
               <div className="flex items-center justify-between">
-                <h3 className="text-lg font-bold text-slate-900 dark:text-white">Trial / Starter</h3>
+                <h3 className="text-lg font-bold text-slate-900 dark:text-white">Starter</h3>
               </div>
               <div className="mt-4 flex items-baseline">
-                <span className="text-4xl font-extrabold text-slate-900 dark:text-white">$0</span>
-                <span className="ml-1 text-sm font-medium text-slate-500">/14 days</span>
+                <span className="text-4xl font-extrabold text-slate-900 dark:text-white">₹5</span>
+                <span className="ml-1 text-sm font-medium text-slate-500">/month</span>
               </div>
               <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">
-                Free 14-day evaluation environment for small schools and pilot deployments.
+                Built for schools and single-campus institutions running core daily operations.
               </p>
 
               <ul className="mt-6 space-y-3 text-xs text-slate-600 dark:text-slate-300">
                 <li className="flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 text-emerald-500 flex-shrink-0" />
-                  Up to 100 enrolled students
+                  Up to 1,000 enrolled students
                 </li>
                 <li className="flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 text-emerald-500 flex-shrink-0" />
@@ -388,10 +424,27 @@ export const TenantBillingSettings: React.FC = () => {
 
             <div className="mt-8 pt-4 border-t border-slate-100 dark:border-slate-800">
               <button
-                disabled={isTrial}
-                className="w-full py-2.5 px-4 text-xs font-semibold rounded-none bg-slate-100 dark:bg-slate-800 text-slate-400 cursor-not-allowed text-center"
+                onClick={() => handleUpgrade('STARTER')}
+                disabled={isStarter || upgradingTier === 'STARTER'}
+                className={`w-full py-2.5 px-4 text-xs font-semibold rounded-none flex items-center justify-center gap-2 transition ${
+                  isStarter
+                    ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400 cursor-default'
+                    : 'bg-slate-900 hover:bg-slate-800 text-white shadow hover:shadow-none'
+                }`}
               >
-                {isTrial ? 'Currently Active' : 'Default Trial'}
+                {upgradingTier === 'STARTER' ? (
+                  <>
+                    <RefreshCw className="w-4 h-4 animate-spin" />
+                    Opening Razorpay Checkout...
+                  </>
+                ) : isStarter ? (
+                  'Active Plan'
+                ) : (
+                  <>
+                    Upgrade to Starter via Razorpay
+                    <ArrowUpRight className="w-4 h-4" />
+                  </>
+                )}
               </button>
             </div>
           </div>
@@ -411,7 +464,7 @@ export const TenantBillingSettings: React.FC = () => {
                 <Sparkles className="w-5 h-5 text-slate-800" />
               </div>
               <div className="mt-4 flex items-baseline">
-                <span className="text-4xl font-extrabold text-slate-900 dark:text-white">$99</span>
+                <span className="text-4xl font-extrabold text-slate-900 dark:text-white">₹15</span>
                 <span className="ml-1 text-sm font-medium text-slate-500">/month</span>
               </div>
               <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">
@@ -484,7 +537,7 @@ export const TenantBillingSettings: React.FC = () => {
                 <ShieldCheck className="w-5 h-5 text-slate-800 dark:text-purple-400" />
               </div>
               <div className="mt-4 flex items-baseline">
-                <span className="text-4xl font-extrabold text-slate-900 dark:text-white">$299</span>
+                <span className="text-4xl font-extrabold text-slate-900 dark:text-white">₹25</span>
                 <span className="ml-1 text-sm font-medium text-slate-500">/month</span>
               </div>
               <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">

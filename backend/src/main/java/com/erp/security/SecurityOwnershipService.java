@@ -7,6 +7,7 @@ import com.erp.guardian.entity.Guardian;
 import com.erp.student.repository.StudentDocumentRepository;
 import com.erp.student.entity.StudentDocument;
 import com.erp.auth.model.UserPrincipal;
+import com.erp.multitenancy.TenantContext;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.stereotype.Service;
@@ -44,6 +45,24 @@ public class SecurityOwnershipService {
         this.timetableSlotRepository = timetableSlotRepository;
         this.admissionApplicationRepository = admissionApplicationRepository;
         this.studentFeeRepository = studentFeeRepository;
+    }
+
+    /**
+     * Restricts platform-wide control-plane actions (listing/suspending/migrating other tenants)
+     * strictly to SUPER_ADMIN users belonging to the platform control-plane ("default") tenant.
+     */
+    public boolean isPlatformSuperAdmin(Authentication authentication) {
+        if (authentication == null || !authentication.isAuthenticated()) {
+            return false;
+        }
+        boolean hasSuperAdminRole = authentication.getAuthorities().stream()
+                .map(GrantedAuthority::getAuthority)
+                .anyMatch("ROLE_SUPER_ADMIN"::equals);
+        if (!hasSuperAdminRole) {
+            return false;
+        }
+        String currentTenant = TenantContext.getTenantId();
+        return currentTenant == null || currentTenant.isBlank() || "default".equalsIgnoreCase(currentTenant);
     }
 
     public boolean canAccessStudentData(Authentication authentication, Long studentId) {

@@ -35,9 +35,9 @@ export function useConnectivity(checkIntervalMs = 30000): ConnectivityState {
     }
 
     try {
-      // Probes backend /api/health with strict 5-second timeout
+      // Probes backend /api/health with a 15-second timeout to handle cloud cold starts
       await axiosClient.get('/api/health', {
-        timeout: 5000,
+        timeout: 15000,
         headers: { 'Cache-Control': 'no-cache' },
       });
 

@@ -39,9 +39,9 @@ describe('BillingDashboard Component', () => {
     expect(screen.getByText('Enterprise')).toBeInTheDocument();
 
     // Verify default monthly prices
-    expect(screen.getByText('$99')).toBeInTheDocument();
-    expect(screen.getByText('$299')).toBeInTheDocument();
-    expect(screen.getByText('$999')).toBeInTheDocument();
+    expect(screen.getByText('₹5')).toBeInTheDocument();
+    expect(screen.getByText('₹15')).toBeInTheDocument();
+    expect(screen.getByText('₹25')).toBeInTheDocument();
   });
 
   it('switches to annual pricing when annual billing toggle is selected', () => {
@@ -50,9 +50,9 @@ describe('BillingDashboard Component', () => {
     const annualToggle = screen.getByRole('button', { name: /Annual Billing/i });
     fireEvent.click(annualToggle);
 
-    expect(screen.getByText(/Billed annually \(\$990\/yr\)/i)).toBeInTheDocument();
-    expect(screen.getByText(/Billed annually \(\$2990\/yr\)/i)).toBeInTheDocument();
-    expect(screen.getByText(/Billed annually \(\$9990\/yr\)/i)).toBeInTheDocument();
+    expect(screen.getByText(/Billed annually \(₹50\/yr\)/i)).toBeInTheDocument();
+    expect(screen.getByText(/Billed annually \(₹150\/yr\)/i)).toBeInTheDocument();
+    expect(screen.getByText(/Billed annually \(₹250\/yr\)/i)).toBeInTheDocument();
   });
 
   it('triggers onSelectPlan callback with plan name and billing cycle when Upgrade is clicked', () => {
